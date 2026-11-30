@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069910;
-	b=n+ZmSkRBHA0IFEc4cYF9uFMaGD8n6ZVgQEF5pUXVNNJXbjKdInwxj0tyiIfaXioo2dFt
-	 xSyTfZDPy2OFHmXZqT/ZqxM+DTfX7ivGQGjud39LT1agST6B7YaqHn4ku9Pya+1DWRiLU
-	 ROMzm56OIoLeGA8A7TdNfhLnjwdgJoxnPweLcK2mK+2RSC2+lfZXOh1EihY+SDD9ou+Qz
-	 xoUndbyCsWEmp603UACM87tZn8OHYCrUrmETwQ8d44HWOdD/3X1oatodvIcufRoOCvYcd
-	 3STv5KJErnBhAYoB5zC3nMCgFRWH2l2rDuUn7lhcns5OA2dBomSfKJ18MrpcvBOid7g==
+	t=1796071884;
+	b=JBLnIpXDJJokjSXbC9EW620RMgDXL/033qYtifzCfK+OdTjAU24GFa8eS1HcP/8Zuh1A
+	 0tpuchEoAviUaYXOGTBnPWeCtX+mDvhcFvEJkXVlkBh5udzpLBxZOT4xc+UVFzSaVRZg6
+	 XCJpNo214jpjMwvVZzWIW/xBKr9P9Qjwkqi3H5LFY2mrM3MwWobzaLIRUnWcvcr+8dOXN
+	 LkJJJC6iSz/qwxeJSl5N+T2mKx/emn5NanZeuoQXXWrtaCev+SF+t09EsRbEw8fBg7ME0
+	 Q2EbGgrb1pDU67hqcGo50vepUZJym7wdjGnNLJpSzWhU54kRaULmFqVs5XSBGQ4nH6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071884;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Scanned-By;
-	bh=ERV7W/+RGKi34VqyqqXt9v0koWcyx4Td6OgxwAJpt0E=;
-	b=BxpOWk+j8UPQ9htMLc2r6eRrymDq2ihdcVSf2qmzIWPg3KsZcIBMCjx4AxOdKJ/kjoYv
-	 kTm1huoLJtc19FKFYR+yrKaV34m12rmKr8OXnScO50+Z//1+iQoMy0PFZcnD9v8lZ266I
-	 p8c5ubRU3p+WJsQYoMKYAXQHWwH1ZXLK4Qt2G6IEUT8ltZTDIaQxe9uLtMh7Z+el0vtJ4
-	 o7xkJBHpiYx3bOb4d/DDLboORxeD1teyPECd62QNlAgpOKOQdS0sgUlqnQIrtBS1GoIxP
-	 Tr+cUO2tU5I1Z25tnkrhb0WW8BIyjosOJuX82QXMGJduPeseBnejHdcGlU/cB4XH6kA==
+	bh=SX/zQAK1kWCaGeiNsXUP5//PrX2PxDOvmifwS0/cLws=;
+	b=fYE83gYqZrTxti+VrOgoxZGMT7cYu7ThU8NdgC5GmDxbTNHYoCFbSj+R13uZuk1nHrGz
+	 DefT/GgAcBDv5UNoU19lDxN/3OYDxaituaM6u553A0lVY0lkDaAbSfAUpCQXJCpIZ9s11
+	 K7eeBnAzwEShGvcFQem3z3OzLHo+N2Tg37gJ4jDLpa15YJMdHsPfuS7c8TMmN/dFNWpl/
+	 +EvgDrz5OFzvrLYRDof3zBJ22bNNDX8Ixx/O0bcIYp+ywr5x09gAxAudZpRoG2izfX6Bh
+	 ST1oNoSUEsVheMBQjAMYAnL3lDtTpGY3wXyyEUHPPRMA76PJYdF765gWTM4/iJTDOWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OYBAJZDo;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MDgm5yMU;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F69606A32C
-	for <live-patching@vger.kernel.org>; Mon, 30 Nov 2026 20:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F69606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67F6606A32E
+	for <live-patching@vger.kernel.org>; Mon, 30 Nov 2026 20:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67F6606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OYBAJZDo
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MDgm5yMU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796069909;
+	s=mimecast20190719; t=1796071882;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ERV7W/+RGKi34VqyqqXt9v0koWcyx4Td6OgxwAJpt0E=;
-	b=OYBAJZDohA56jo/ae6A46t1CAxwFAq4tOYusUXFSR4x5mHNHDYDZo2Gn3vVrzhQQZbV6/P
-	z1HN1M0okhDPeSJxAzyr3rR2UzmJPnnSchtKCGdzOzLXnx07NRpBEF+O3vVtpHeirGRlKF
-	K7rZCk5il7Vci7d3qB8hm5G1WiW5JXY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=SX/zQAK1kWCaGeiNsXUP5//PrX2PxDOvmifwS0/cLws=;
+	b=MDgm5yMUdByhZpHuwRH5hmaUUNXrriNFq2fLFkBHvjkblMHuSmjpgsfhxc8XhULUOVDFHs
+	HEJgOX07QegIu41JCGNP92mfV189Ym/X78zD9grk/MOmIrmxRfHW/REM96jh6emZ+E9yjO
+	RTJvJ984izOI8+46PI3UiBN545xiyKg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-207-f3wChEiwMwWknzSKq0raRQ-1; Mon,
- 30 Nov 2026 20:18:25 +0000
-X-MC-Unique: f3wChEiwMwWknzSKq0raRQ-1
-X-Mimecast-MFC-AGG-ID: f3wChEiwMwWknzSKq0raRQ_1796069904
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-588-Kl4a1CQgPICZOToGwigL5g-1; Mon,
+ 30 Nov 2026 20:51:19 +0000
+X-MC-Unique: Kl4a1CQgPICZOToGwigL5g-1
+X-Mimecast-MFC-AGG-ID: Kl4a1CQgPICZOToGwigL5g_1796071878
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BC87218004D2;
-	Mon, 30 Nov 2026 20:18:23 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D68F51955F08;
+	Mon, 30 Nov 2026 20:51:17 +0000 (UTC)
 Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C6B5B1955F71;
-	Mon, 30 Nov 2026 20:18:21 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:18:18 -0500
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7A5CE18004F5;
+	Mon, 30 Nov 2026 20:51:16 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:51:14 -0500
 From: Joe Lawrence <joe.lawrence@redhat.com>
-To: binoy@vt.edu
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Song Liu <song@kernel.org>,
-	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org
-Subject: Re: [PATCH] objtool/klp: Copy constant pool entries for local labels
-Message-ID: <aw3aCsf3Nyoljtmt@redhat.com>
-References: <20261127-objtool-klp-cst-v1-1-dc19b08c8676@vt.edu>
+To: Seke Kazuru <kazuruuni@gmail.com>
+Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, mbenes@suse.cz,
+	"pmladek@suse.com" <pmladek@suse.com>,
+	"song@kernel.org" <song@kernel.org>, peterz@infradead.org,
+	bpf@vger.kernel.org
+Subject: Re: objtool/klp: ___bpf_prog_run jumptable is correlated to the
+ original, fix never runs
+Message-ID: <aw3hwnJKWXXF8KUE@redhat.com>
+References: <CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -79,125 +81,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-objtool-klp-cst-v1-1-dc19b08c8676@vt.edu>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+In-Reply-To: <CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Fri, Nov 27, 2026 at 08:26:09PM -0500, Binoy Ravindran via B4 Relay wrote:
-> From: Binoy Ravindran <binoy@vt.edu>
+On Sat, Nov 28, 2026 at 08:51:14AM +0200, Seke Kazuru wrote:
+> Hello,
 > 
-> The compiler refers to a constant in a .rodata.cst* pool through a local
-> label such as .LC32. The label has no size. Since commit 51e1dfce24c8
-> ("objtool/klp: Don't correlate .rodata.cst* constant pool objects"),
-> klp-diff clones such a label together with its data. But
-> __clone_symbol() copies data only for a symbol with a nonzero length or
-> for a section symbol. For a .LC label it copies nothing and places the
-> label at the current end of the output section.
+> A livepatch module built by klp-build for a fix to ___bpf_prog_run()
+> loads, reports "patching complete", and lists ___bpf_prog_run as
+> patched, but the fixed instruction handlers never run. The replaced
+> function dispatches through vmlinux's copy of its static jumptable,
+> whose entries point into the original function body.
 > 
-> The patched function then reads whatever ends up at that place when the
-> module is linked. Building livepatches with klp-build for recent fixes
-> on v7.4-rc2 (x86-64, GCC 12), three of 54 modules read the wrong 2-byte
-> constant:
+> Setup: Linux 6.19, x86_64, gcc 13, a config without BPF JIT (so every
+> program runs in the interpreter), klp-build from the same tree:
 > 
->   fib_table_insert()          .LC32  expected 0x0000, reads 0x6e00
->   ieee80211_rx_mgmt_beacon()  .LC68  expected 0x0000, reads 0x6e00
->   cfg80211_inform_bss_data()  .LC9   expected 0x1000, reads 0x0000
+>   ./scripts/livepatch/klp-build -T --no-replace -o lp.ko fix.patch
 > 
-> In each case the bytes come from the end of an unrelated string in the
-> module's .rodata. The modules load and patch without any warning. We
-> confirmed this in a running kernel: with the first module loaded, the
-> patched fib_table_insert() loads 0x6e00.
+> The fix is c77b30bd1dcb ("bpf: Fix undefined behavior in interpreter
+> sdiv/smod for INT_MIN"), which changes the signed DIV and MOD handlers
+> inside ___bpf_prog_run(). Those handlers are reached only through the
+> computed-goto table:
 > 
-> A label in a SHF_MERGE constant pool names one entry of sh_entsize
-> bytes. Copy that entry when the label has no size. With this change, all
-> three modules hold the compiler's constants.
+>   static const void * const jumptable[256] = { ... &&label ... };
 > 
-> Fixes: 51e1dfce24c8 ("objtool/klp: Don't correlate .rodata.cst* constant pool objects")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Binoy Ravindran <binoy@vt.edu>
-> ---
-> A small problem in __clone_symbol(): a .LC label in a .rodata.cst*
-> pool has no size, so its constant is never copied into the livepatch
-> module, and the patched function reads whatever bytes follow. Details
-> and the three affected modules are in the patch.
+> klp diff refers every static local of a changed function to the
+> original kernel's copy unless is_uncorrelated_static_local() exempts its
+> name. "jumptable" is not on that list (6.19, and still not in
+> 7.4-rc4). The module's ___bpf_prog_run therefore carries a relocation
+> to .klp.sym.vmlinux.jumptable.12 (R_X86_64_32S at +0x40), and every
+> dispatch lands in the original handlers.
 > 
-> Tested on v7.4-rc2 (x86-64, GCC 12): with the fix, the three modules
-> hold the compiler's constants, and three unaffected modules are
-> unchanged. The patch applies to tip objtool/core and to mainline.
+> Test, under KVM: a small helper module runs a three-instruction
+> program through the interpreter (r0 = S32_MIN; r0 s/= 2 as ALU32 DIV K
+> with off 1; exit) and prints r0. Unfixed code returns 0x40000000,
+> fixed code 0xc0000000.
+> 
+>   boot 1, klp-build module as built:
+>     before load:              0x40000000 (6 of 6 runs)
+>     after load, enabled=1, transition=0, "patching complete",
+>     /sys/kernel/livepatch/<mod>/vmlinux/___bpf_prog_run,1 present:
+>                               0x40000000 (6 of 6 runs)
+> 
+>   boot 2, same command and same fix, with "jumptable." added to the
+>   list in is_uncorrelated_static_local():
+>     before load:              0x40000000 (6 of 6)
+>     after load:               0xc0000000 (6 of 6)
+> 
+> The build prints no warning, and every kernel signal reports success.
+> Any klp-build fix to ___bpf_prog_run has this effect on kernels that run
+> the interpreter, that is without CONFIG_BPF_JIT_ALWAYS_ON when the JIT
+> is off or unavailable.
+> 
+> Two possible fixes:
+> 
+> 1. Add "jumptable" to is_uncorrelated_static_local(). This is the change
+>    tested in boot 2. It covers this function only.
+> 
+> 2. More generally, do not correlate a static local whose relocations
+>    point into the changed function's own text (label addresses). Such a
+>    table describes the code, not shared state, so it has to follow the
+>    new function. This would also cover any other computed-goto table.
+> 
+> I can send the helper module, the program, the kernel config and the
+> two klp-build logs. I am glad to test a patch on the same setup.
+> 
+> This came up in a study of live-patch module fidelity. Of 70 klp-build
+> modules built from real stable fixes on 6.19, this is the only one in
+> which a changed function's new code does not run.
+> 
+> Thank you for your time.
 
-Hi Binoy,
+Hi Seke,
 
-This fix looks reasonable to me:
-Acked-by: Joe Lawrence <joe.lawrence@redhat.com>
+Thanks for the detailed report. 
 
+On the fixes: option 2 seems preferable.  Option 1 (adding "jumptable"
+to the list) may work but sounds fragile, it only catches tables spelled
+"jumptable", right?
 
-Can you take a look at
+On the other hand, keying on "a static local whose relocations point
+into the changed function's own text" would be compiler/name-agnostic I
+believe.
+
+Before settling on a fix, could you turn this repro into a regression
+test for the objtool klp suite?  It'd be fix-independent (any correct
+fix makes it pass) and would guard this going forward.  See
 tools/objtool/Documentation/{klp-write-tests.txt,klp-test-design.txt}
-(or point your AI agent there) and incorporate a test case into the
-objtool tests?  This patch looks like a good test candidate, and since
-the the section is idential with the only difference between gcc and
-clang being the zero-size .L* label name (.LC0 vs .LCPI0_0), a single
-test in generic/ with that asserts on the .rodata.cst* section (rather
-than the label name) should cover both compilers when CI runs the
-matrix.
+and tools/objtool/tests/generic/test-switch-rodata.sh, which covers a
+similar Clang switch-table test.
 
-Thanks!
+A computed-goto test, run under both gcc and clang, should reproduce it.
+In my experience, AI agents can usually create a reasonable test from
+the docs and a report like your own.
 
--- Joe
+Thanks,
 
-
-> ---
->  tools/objtool/klp-diff.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index 95d0d86666d7..f8a638b29a26 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
-> @@ -923,6 +923,7 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
->  
->  	if (data_too && !is_undef_sym(patched_sym)) {
->  		struct section *patched_sec = patched_sym->sec;
-> +		size_t len = patched_sym->len;
->  
->  		out_sec = find_section_by_name(elf, patched_sec->name);
->  		if (!out_sec) {
-> @@ -946,7 +947,17 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
->  		if (!is_sec_sym(patched_sym))
->  			offset = ALIGN(sec_size(out_sec), out_sec->sh.sh_addralign);
->  
-> -		if (patched_sym->len || is_sec_sym(patched_sym)) {
-> +		/*
-> +		 * A local label in a constant pool (.rodata.cst*) has no size,
-> +		 * but it names one entry of sh_entsize bytes.  Copy that entry,
-> +		 * or the label ends up pointing at whatever data follows it.
-> +		 */
-> +		if (!len && !is_sec_sym(patched_sym) &&
-> +		    (patched_sec->sh.sh_flags & SHF_MERGE) &&
-> +		    !is_string_sec(patched_sec) && patched_sec->sh.sh_entsize)
-> +			len = patched_sec->sh.sh_entsize;
-> +
-> +		if (len || is_sec_sym(patched_sym)) {
->  			void *data = NULL;
->  			size_t size;
->  
-> @@ -957,7 +968,7 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
->  			if (is_sec_sym(patched_sym))
->  				size = sec_size(patched_sym->sec);
->  			else
-> -				size = patched_sym->len;
-> +				size = len;
->  
->  			if (!elf_add_data(elf, out_sec, data, size))
->  				return NULL;
-> 
-> ---
-> base-commit: b99a5337da3c847db216476d645b69acd714c3ba
-> change-id: 20261127-objtool-klp-cst-53a24047f0e9
-> 
-> Best regards,
-> --  
-> Binoy Ravindran <binoy@vt.edu>
-> 
-> 
-> 
+--
+Joe
 
