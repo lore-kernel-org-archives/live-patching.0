@@ -1,75 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071884;
-	b=JBLnIpXDJJokjSXbC9EW620RMgDXL/033qYtifzCfK+OdTjAU24GFa8eS1HcP/8Zuh1A
-	 0tpuchEoAviUaYXOGTBnPWeCtX+mDvhcFvEJkXVlkBh5udzpLBxZOT4xc+UVFzSaVRZg6
-	 XCJpNo214jpjMwvVZzWIW/xBKr9P9Qjwkqi3H5LFY2mrM3MwWobzaLIRUnWcvcr+8dOXN
-	 LkJJJC6iSz/qwxeJSl5N+T2mKx/emn5NanZeuoQXXWrtaCev+SF+t09EsRbEw8fBg7ME0
-	 Q2EbGgrb1pDU67hqcGo50vepUZJym7wdjGnNLJpSzWhU54kRaULmFqVs5XSBGQ4nH6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071884;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=SX/zQAK1kWCaGeiNsXUP5//PrX2PxDOvmifwS0/cLws=;
-	b=fYE83gYqZrTxti+VrOgoxZGMT7cYu7ThU8NdgC5GmDxbTNHYoCFbSj+R13uZuk1nHrGz
-	 DefT/GgAcBDv5UNoU19lDxN/3OYDxaituaM6u553A0lVY0lkDaAbSfAUpCQXJCpIZ9s11
-	 K7eeBnAzwEShGvcFQem3z3OzLHo+N2Tg37gJ4jDLpa15YJMdHsPfuS7c8TMmN/dFNWpl/
-	 +EvgDrz5OFzvrLYRDof3zBJ22bNNDX8Ixx/O0bcIYp+ywr5x09gAxAudZpRoG2izfX6Bh
-	 ST1oNoSUEsVheMBQjAMYAnL3lDtTpGY3wXyyEUHPPRMA76PJYdF765gWTM4/iJTDOWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MDgm5yMU;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.143
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796083121;
+	b=HDSxSnfA6ogqmR6EIkMl2jbnHKmy4XJF/13oJLfRUJnBkvRXssJuo8lrN36EhfOamWpO
+	 PYz/Yhr2RX4KmPVo4fFv88mGuGd7Sb3gpnoOgHdiaSsfu/X4WOqQ0SUfCY+421Jk5UCMR
+	 IvPjC5oJF3rVbPw+ouXsEv+6QQ3ID83V17AGMb6NeMxYgse/rzwSzopG1nirM1w2JYnG0
+	 tx6MpzRjx8ORGAl36rvcVRWUZF26Kpw213QEzEf1quPLys580eKbyY5TOfewx54Qz1IXg
+	 E661ZMnXjxaWCzXOj+eEMfjbio/9lUKDohp7ulp9/oJd1zARdmewjs2JHtosc1F9atw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083121;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OWj9HKR15JAPoQjL5mv0DQ0RSdBg5qZj+OaS0KWOyS8=;
+	b=0F9PvQAsoEPHA9l7bFmJrpp0uIRrmsol/Eya2/mjndChN0syzqSylv97ldnAQFUOU7Wy
+	 z/2IpKkAFSA4G80xD5+tgP1UXwhIVf2eNH2ZPDRFFD5l8MvH1M5A49p86YyoJkOT9h1ww
+	 /zl9bgX9Tn+/xSHl0O3Xqh1+ejMCsijN3piV5sgmt8xrjuMCHr4eaM7A7ZZP6olYpxtt1
+	 dtxZqdBOFk0Zskvt4PmQL4/XpxtGb25ut13LDT2/SjzIRPeA9TL32lqVnKzf9XpO28xKY
+	 AUGjFH03YHiLO5JCNiDHhj4DAMjMNNxkr6d1UbtL1qnIXz+DhOTVQs5i43fXCI3Ha3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vt.edu;
+	spf=pass smtp.mailfrom=vt.edu;
+	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=XTHTX5Qu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.143
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022143.outbound.protection.outlook.com [40.107.209.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67F6606A32E
-	for <live-patching@vger.kernel.org>; Mon, 30 Nov 2026 20:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67F6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF503606A31A;
+	Mon, 30 Nov 2026 23:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF503606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MDgm5yMU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796071882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SX/zQAK1kWCaGeiNsXUP5//PrX2PxDOvmifwS0/cLws=;
-	b=MDgm5yMUdByhZpHuwRH5hmaUUNXrriNFq2fLFkBHvjkblMHuSmjpgsfhxc8XhULUOVDFHs
-	HEJgOX07QegIu41JCGNP92mfV189Ym/X78zD9grk/MOmIrmxRfHW/REM96jh6emZ+E9yjO
-	RTJvJ984izOI8+46PI3UiBN545xiyKg=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-588-Kl4a1CQgPICZOToGwigL5g-1; Mon,
- 30 Nov 2026 20:51:19 +0000
-X-MC-Unique: Kl4a1CQgPICZOToGwigL5g-1
-X-Mimecast-MFC-AGG-ID: Kl4a1CQgPICZOToGwigL5g_1796071878
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D68F51955F08;
-	Mon, 30 Nov 2026 20:51:17 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7A5CE18004F5;
-	Mon, 30 Nov 2026 20:51:16 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:51:14 -0500
-From: Joe Lawrence <joe.lawrence@redhat.com>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, mbenes@suse.cz,
-	"pmladek@suse.com" <pmladek@suse.com>,
-	"song@kernel.org" <song@kernel.org>, peterz@infradead.org,
-	bpf@vger.kernel.org
-Subject: Re: objtool/klp: ___bpf_prog_run jumptable is correlated to the
- original, fix never runs
-Message-ID: <aw3hwnJKWXXF8KUE@redhat.com>
-References: <CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=XTHTX5Qu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LYIlC5ZJ0eNJgWqy+K1+onq7uF7d+tQtVDjt+nB34hL/AJh4FX18JvVNXovrwU/FtzAkQsBKsPjYsyp851ibmPPAEOfvAIbW9APax9Yzf5auYmPcIXt7T1gebO2boN1tZcF5RFtW3bI1XeeLIJMpK9TnrNdyBmFjsL3n1F6kKvR3BWDiHVNywOUtaOCA4sodkWTsUZ60CmrAx7aQBwzK7TbddaN0AlyQEAdKQFQInz7hcpuGL8ltuXPBJlKsZBc3hajDMA8t5t+tvvXYHftPkeadFHkSL2V+0lKZJPUsB+cxJYJSGxTb2yuOBC8Ps2hhlMGadWzm3hRwAZVTggjR8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=OWj9HKR15JAPoQjL5mv0DQ0RSdBg5qZj+OaS0KWOyS8=;
+ b=TcN4SH42FO8rnGkEekicY/4HJXnwQaA3T1+TdLRDVMJljTehtdBHtkshL5i32naD7ypkIl3NX54F5NQmF5QXqsahx9RJqyoc/dx0owN2lqCd+AUQ8za44aNRZgW5+5b87pNJASCdviLEdkTm1mM7Ehjxjj9GMQ0V/4BMaaEi0w7lY/pJ1eXfjP3bafrgGl6DBG2TDUUg85pd98bACfY8p4BH9+RwDp7fg98VpaVqA5c5nR2lGwt8ZsFXnO701oMYgRQ1CU+zbNdwT5mnNgyZF+zRkJksJo3+GamzONVT8d/NhTGxtiv9OtoQP4nCj0+u4D7Afu3Y18mLDFI374T7bQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
+ header.d=vt.edu; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OWj9HKR15JAPoQjL5mv0DQ0RSdBg5qZj+OaS0KWOyS8=;
+ b=XTHTX5QuGENa0eK52PIF8LjMEEPe+63bP2JgzO7sRGRJI7q1iVv9SBYnrA0DE+rU1BTwx0i4qUayeops0RwMH/q3vHFtv80tpKly/9V+saqVnj0VEJgKDznMXrq/e7///1RQ62MeaNYyyqvlTUS3ZGwG+Yq8h1T8gRBHhbC2rfE=
+Received: from DM6PR05MB4137.namprd05.prod.outlook.com (2603:10b6:5:81::28) by
+ BY3PR05MB8305.namprd05.prod.outlook.com (2603:10b6:a03:3b4::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.4; Mon, 30 Nov
+ 2026 23:58:38 +0000
+Received: from DM6PR05MB4137.namprd05.prod.outlook.com
+ ([fe80::a6db:3b91:d780:cd9b]) by DM6PR05MB4137.namprd05.prod.outlook.com
+ ([fe80::a6db:3b91:d780:cd9b%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 23:58:37 +0000
+From: "Ravindran, Binoy" <binoy@vt.edu>
+To: Joe Lawrence <joe.lawrence@redhat.com>
+CC: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Song Liu <song@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>
+Subject: Re: [PATCH] objtool/klp: Copy constant pool entries for local labels
+Thread-Topic: [PATCH] objtool/klp: Copy constant pool entries for local labels
+Thread-Index: AQHdfteBvy/M+BjVTUeghFvf8tWCnrdHEjAAgAA8COE=
+Date: Mon, 30 Nov 2026 23:58:37 +0000
+Message-ID:
+ <DM6PR05MB4137A4BDFC6FF18B754F4CEFD14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
+References: <20261127-objtool-klp-cst-v1-1-dc19b08c8676@vt.edu>
+ <aw3aCsf3Nyoljtmt@redhat.com>
+In-Reply-To: <aw3aCsf3Nyoljtmt@redhat.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vt.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM6PR05MB4137:EE_|BY3PR05MB8305:EE_
+x-ms-office365-filtering-correlation-id: 41f125fd-1ab5-402b-be77-08df4f3dd9d5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|10070799003|23010399003|376014|786006|366016|18002099003|6133799003|22082099003|56012099006|261026140227099003|11063799006|261026121527099003|261021121427099003|261022113327099003|261102123227099003|261022105027099003|261028144727099003|4143699003|261009223027099003|261022075727099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ 9O1B6qa5bOmlPT65K7IlyLoHMVEniy922HXg65c5gtDsf7ZfLvoqJbL/JV+8bBF8Unozxx+5VCSkkxJS8bjlCtHsouSfsTIbtnQrG+P25G5e2ap8VaLBhrxeTUeEhj8xk5+ecExEOX3U8W/QJl2DIXWtVk6fCRpYv20iLHht4Z0b29zctLqBjY/9KGZWI511Zqmm/O5D9THwSAkSlxSKRjbYpOVAsiq/DT8pnroa/BN888PrziojMAQAUblKcRVqW8yeYVT5EGaX9T5tA7bhrKfyux/Hf5TUJ0xZmU5n42Emaol9RV81RrKwRq7fMlNoABoaj7sZnQ1K90vMbEhDLpzkXWzp6PBCkzWwq17w0kO8s7eA+S0meF/K4F9zg2vO7cE3Uy8y7noGf3vRfwZfI9XPj2qXxObC9CottxopKxnoNrO4K5dDQ1d01uPxsM2n9cgORjtj85oTyCdJqbqWIHPJEE1r18GxNfPTL7gWbzONg1r27FHBCmH/AtumFZuczAkvJBZ+79U/W8OWQY1dK7sQ1Qp7Koy8BqieD4kq5+4NeztPuG44Jd9O18y9k9J4PbTGBco4DNh0SJLfMLxyTYEoU3KMRQlLsQZPQ1a4NBJ/GnA9kDuCfUnWOf586A+U4HI722KIXK0z4k1nnhU0Z8x8TkNYaoswjWLXY3z5+RR1bffNy4T7cpdSEEZQtVuS
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR05MB4137.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(376014)(786006)(366016)(18002099003)(6133799003)(22082099003)(56012099006)(261026140227099003)(11063799006)(261026121527099003)(261021121427099003)(261022113327099003)(261102123227099003)(261022105027099003)(261028144727099003)(4143699003)(261009223027099003)(261022075727099003)(10067099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?XXOcr0F7/1G40KQ26NAcI31dJvzke6aQdHlqfKDfRAvZKrYKXe0mcN/n4W?=
+ =?iso-8859-1?Q?OQebhMnrJ0sZfr96G4PDrtiGIPtraCMuOJoL7CXafF+WgWsza7KA5ddJQk?=
+ =?iso-8859-1?Q?Yb1SWegfg8iwMFSorXn6GHEZn2+2kY3Hj38IQqUAVG8qEfPowS9VFmiZYy?=
+ =?iso-8859-1?Q?gIn+mFdRuRM4/1YUigLIX5cT7nHPTsrsbV4Guqqhp0UiIfoVlcnwcL19SW?=
+ =?iso-8859-1?Q?1FAk9TUvDoLHo6loXPoHG5FZEZHoOY1wv6aZwAk7e8LyLRKK//ANRtOHlJ?=
+ =?iso-8859-1?Q?sHWZaGJLGXlEXCHNsDUP5KWbek1s3ydX3lk6CzNZR/oM3H+fssHSFvZn0R?=
+ =?iso-8859-1?Q?fOoMLPYtPy5L80JXz/H1X0s/Uj/GHYS/vg9iHR/9sT5Rcvx19N95bdsdAM?=
+ =?iso-8859-1?Q?25LDgB+GBkyEs3eQhyTpOZfmCipQl93ugdXHDTB/MEylwEb8z5RXTW+RIK?=
+ =?iso-8859-1?Q?Rir33z0usXkLNPekruX5jI4cP7Xfmz1yu7r9qAQVS00cJTGqe2y3foSLrm?=
+ =?iso-8859-1?Q?5hK3Yrw60KCDix5id8Imm/FXIablMpw3tXectW42AwzkqAKVseknC3jbW8?=
+ =?iso-8859-1?Q?53kbIqCB9blu59WSTBnDOSQc3U0JoNYMkudiNv7Mr7c0nC+O1EyXV81d3I?=
+ =?iso-8859-1?Q?vbhH49NsbhFUbf9t9dj+LRHgfDaoqgh/YmzA6O5jRjjIH/8YdLJFt+eBWC?=
+ =?iso-8859-1?Q?D9DINFPADvmSaTUel+aea4G1xF6VuIsWOugP4z/OxHhPBZ6kBzKBnh320l?=
+ =?iso-8859-1?Q?NhwRKdlXxlG1EftuUSYTc22Y6ma8Ins7WXU5GSiiLRz6OpUbC4cNY0q7tC?=
+ =?iso-8859-1?Q?Oam9NyV9wuAg/Nsggmf742mRd9woZ9zCwlS8lY4bkHdJW7DkSy1rDriu45?=
+ =?iso-8859-1?Q?mBpR5rFZwopPz2+mWQsL8GtbSvaZvCAfK6Qk/atJmjNJQV00nU9tcvUaMZ?=
+ =?iso-8859-1?Q?I44GI0Rhp4NWtZc/m/O9k6Z1VJ25g48T2pPOMGmGmrVPB7GbaZ2+li8WLl?=
+ =?iso-8859-1?Q?bcMP4rs3jZBX/7RZlhRj8s+t9Bp6tNTNc6NZO7l686m3ZM2Y3O0JHfvYGf?=
+ =?iso-8859-1?Q?mPe1QuVzxaZkmO4FK3W16h+YEbfdz2fxluPrhnHfW/n3MBRSeQ0Cv/490+?=
+ =?iso-8859-1?Q?DoL9I3Kcl7Wl2WsiIg7eqjr+5awSC8Tl0jpb1pxXyr27Yl5+HslYRJpXE3?=
+ =?iso-8859-1?Q?sLIaWSWvZS5RS7f4lFOiEM/RMi6xWcRwg3/1znJ+YiST/yvUZZ6Th6A1i6?=
+ =?iso-8859-1?Q?Rk6nig2GMgrV2TT36WOjBNtph/y5/Zk0bEqCiAgwtpKc6CvJtFfPRFadLU?=
+ =?iso-8859-1?Q?Pq8plEcBsE04LrjbNzXiqj7vI2O20CPoA/wHRymGlsrwkfaShX85OkjbKk?=
+ =?iso-8859-1?Q?iEEOQK9K2i0j5bOF5Qb5L/gF64P7txAAGBK4Lx8ufBb2Px57H6KEhGjIBc?=
+ =?iso-8859-1?Q?RoUta/atE9H/EbmM7ZPzwDNOb3S9xMQLMtuHRe96ngBruG7lZqV6ouIs+V?=
+ =?iso-8859-1?Q?5/TZzeYhZshQ4nhfPmUMua3LDQm2eVFR9OcAmpO1KgH8ronS0/maM9gNiA?=
+ =?iso-8859-1?Q?JDOqW0lKVqdBjo09P8Ps6ntmFXX+7EUNtM6TrAOSnzJ21aQSwzVFa3hRWv?=
+ =?iso-8859-1?Q?e7KoGPgsuOTq1kdfCnblks0LA+7mO4WAxN0qy4QdhfcAboP00zbQL7yEAD?=
+ =?iso-8859-1?Q?TuBUnKeTj+BQvzFYOL6nnuRXWatWLnymm0wnLAilwiIDTG//zE2Sn+sbzg?=
+ =?iso-8859-1?Q?EDhDQ07+Lb5P1mGhsq81t7FHFUV80z8ftxtfuhBQhxvIge?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -79,104 +146,34 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-OriginatorOrg: vt.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR05MB4137.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 41f125fd-1ab5-402b-be77-08df4f3dd9d5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 23:58:37.5110
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: xxpgY3pgCi1svwZrrsjXfEIwb4vDxO6Hj3+NYMikkzjfk2CLG9raLxVM/M/MpnF+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY3PR05MB8305
 
-On Sat, Nov 28, 2026 at 08:51:14AM +0200, Seke Kazuru wrote:
-> Hello,
-> 
-> A livepatch module built by klp-build for a fix to ___bpf_prog_run()
-> loads, reports "patching complete", and lists ___bpf_prog_run as
-> patched, but the fixed instruction handlers never run. The replaced
-> function dispatches through vmlinux's copy of its static jumptable,
-> whose entries point into the original function body.
-> 
-> Setup: Linux 6.19, x86_64, gcc 13, a config without BPF JIT (so every
-> program runs in the interpreter), klp-build from the same tree:
-> 
->   ./scripts/livepatch/klp-build -T --no-replace -o lp.ko fix.patch
-> 
-> The fix is c77b30bd1dcb ("bpf: Fix undefined behavior in interpreter
-> sdiv/smod for INT_MIN"), which changes the signed DIV and MOD handlers
-> inside ___bpf_prog_run(). Those handlers are reached only through the
-> computed-goto table:
-> 
->   static const void * const jumptable[256] = { ... &&label ... };
-> 
-> klp diff refers every static local of a changed function to the
-> original kernel's copy unless is_uncorrelated_static_local() exempts its
-> name. "jumptable" is not on that list (6.19, and still not in
-> 7.4-rc4). The module's ___bpf_prog_run therefore carries a relocation
-> to .klp.sym.vmlinux.jumptable.12 (R_X86_64_32S at +0x40), and every
-> dispatch lands in the original handlers.
-> 
-> Test, under KVM: a small helper module runs a three-instruction
-> program through the interpreter (r0 = S32_MIN; r0 s/= 2 as ALU32 DIV K
-> with off 1; exit) and prints r0. Unfixed code returns 0x40000000,
-> fixed code 0xc0000000.
-> 
->   boot 1, klp-build module as built:
->     before load:              0x40000000 (6 of 6 runs)
->     after load, enabled=1, transition=0, "patching complete",
->     /sys/kernel/livepatch/<mod>/vmlinux/___bpf_prog_run,1 present:
->                               0x40000000 (6 of 6 runs)
-> 
->   boot 2, same command and same fix, with "jumptable." added to the
->   list in is_uncorrelated_static_local():
->     before load:              0x40000000 (6 of 6)
->     after load:               0xc0000000 (6 of 6)
-> 
-> The build prints no warning, and every kernel signal reports success.
-> Any klp-build fix to ___bpf_prog_run has this effect on kernels that run
-> the interpreter, that is without CONFIG_BPF_JIT_ALWAYS_ON when the JIT
-> is off or unavailable.
-> 
-> Two possible fixes:
-> 
-> 1. Add "jumptable" to is_uncorrelated_static_local(). This is the change
->    tested in boot 2. It covers this function only.
-> 
-> 2. More generally, do not correlate a static local whose relocations
->    point into the changed function's own text (label addresses). Such a
->    table describes the code, not shared state, so it has to follow the
->    new function. This would also cover any other computed-goto table.
-> 
-> I can send the helper module, the program, the kernel config and the
-> two klp-build logs. I am glad to test a patch on the same setup.
-> 
-> This came up in a study of live-patch module fidelity. Of 70 klp-build
-> modules built from real stable fixes on 6.19, this is the only one in
-> which a changed function's new code does not run.
-> 
-> Thank you for your time.
-
-Hi Seke,
-
-Thanks for the detailed report. 
-
-On the fixes: option 2 seems preferable.  Option 1 (adding "jumptable"
-to the list) may work but sounds fragile, it only catches tables spelled
-"jumptable", right?
-
-On the other hand, keying on "a static local whose relocations point
-into the changed function's own text" would be compiler/name-agnostic I
-believe.
-
-Before settling on a fix, could you turn this repro into a regression
-test for the objtool klp suite?  It'd be fix-independent (any correct
-fix makes it pass) and would guard this going forward.  See
-tools/objtool/Documentation/{klp-write-tests.txt,klp-test-design.txt}
-and tools/objtool/tests/generic/test-switch-rodata.sh, which covers a
-similar Clang switch-table test.
-
-A computed-goto test, run under both gcc and clang, should reproduce it.
-In my experience, AI agents can usually create a reasonable test from
-the docs and a report like your own.
-
-Thanks,
-
---
-Joe
-
+=0A=
+On Mon, Nov 30, 2026, Joe Lawrence wrote:=0A=
+> Can you take a look at=0A=
+> tools/objtool/Documentation/{klp-write-tests.txt,klp-test-design.txt}=0A=
+> (or point your AI agent there) and incorporate a test case into the=0A=
+> objtool tests?=0A=
+=0A=
+Thanks, Joe. v2 adds the test in generic/, and it checks the bytes in=0A=
+.rodata.cst8 rather than the label name, so it covers both compilers:=0A=
+=0A=
+https://lore.kernel.org/r/20261130-objtool-klp-cst-v2-0-2718c17fca37@vt.edu=
+=0A=
+=0A=
+It fails with the fix reverted and passes with it, under gcc and clang.=0A=
+=0A=
+Thanks,=0A=
+Binoy=0A=
+=0A=
+=0A=
