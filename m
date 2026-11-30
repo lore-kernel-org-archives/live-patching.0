@@ -1,76 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068534;
-	b=ZTC7fBmfhERfyFx0WUIMmsqhJIC3K7uzHBumOpZoGqMUErANJzi+mzoIZN5mYENXV9l2
-	 sXom/DCi9y/eFsgivGvU28OkXfNrq5uNLM/1EbopCDUrq805s4jte/LL8W2tGy/KJb23W
-	 3Kg2SZLm1WwfZAEmZMu/5EDWyBjaDzTfTOzZ6gVSN7+QfgwIo5Uxr7F+O+UXoaFrXsz5X
-	 nS+w3gW0mZpDDedDMl5hdz8NEnqNnjpeFLkt7GzfMPr8zf8xVMcowSIuJljBzXyk+JFRV
-	 eTzsrcoIz915DXJXgKPPOt6zrid0otePlSmajkfa+XbD6rJgth2heYifkbRbKpe4lmA==
+	t=1796069910;
+	b=n+ZmSkRBHA0IFEc4cYF9uFMaGD8n6ZVgQEF5pUXVNNJXbjKdInwxj0tyiIfaXioo2dFt
+	 xSyTfZDPy2OFHmXZqT/ZqxM+DTfX7ivGQGjud39LT1agST6B7YaqHn4ku9Pya+1DWRiLU
+	 ROMzm56OIoLeGA8A7TdNfhLnjwdgJoxnPweLcK2mK+2RSC2+lfZXOh1EihY+SDD9ou+Qz
+	 xoUndbyCsWEmp603UACM87tZn8OHYCrUrmETwQ8d44HWOdD/3X1oatodvIcufRoOCvYcd
+	 3STv5KJErnBhAYoB5zC3nMCgFRWH2l2rDuUn7lhcns5OA2dBomSfKJ18MrpcvBOid7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068534;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wga1SBo3RzLWDHgtRh2+2MNUdWwboet3Uw5mXFFgIdo=;
-	b=OXNW7IE/ghCshPi1XTaK6GHJRtdK4b1njRwndqngjRMmzOgDNuztF4q+M3vdUuGwYUVK
-	 h8KaBxch3W+j4gwZXR6efioAlH1vUzp/PEIeAOr5VPUVYROUI7ejoCd8jpmSnzN+HJY44
-	 MwYk0JGlQek6g/bO+zuMKu4EbZ0NngmT/SolAgY+3nLqg5o14pOKPLqQYlo0OFnHVEkbJ
-	 5bqZeZQ4EG1JdLC+LvtRQfpWk6YnDLIvlA3vU9AjzXVtEzQI+97xylC/tdKoPIJBs8HhS
-	 47oyoc3vJqoU8vzTMtZh4MK4yzIqkMYDtv/m1lRKB/r4OgE8zH+oQ4uuvaZyF85vU5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069910;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=ERV7W/+RGKi34VqyqqXt9v0koWcyx4Td6OgxwAJpt0E=;
+	b=BxpOWk+j8UPQ9htMLc2r6eRrymDq2ihdcVSf2qmzIWPg3KsZcIBMCjx4AxOdKJ/kjoYv
+	 kTm1huoLJtc19FKFYR+yrKaV34m12rmKr8OXnScO50+Z//1+iQoMy0PFZcnD9v8lZ266I
+	 p8c5ubRU3p+WJsQYoMKYAXQHWwH1ZXLK4Qt2G6IEUT8ltZTDIaQxe9uLtMh7Z+el0vtJ4
+	 o7xkJBHpiYx3bOb4d/DDLboORxeD1teyPECd62QNlAgpOKOQdS0sgUlqnQIrtBS1GoIxP
+	 Tr+cUO2tU5I1Z25tnkrhb0WW8BIyjosOJuX82QXMGJduPeseBnejHdcGlU/cB4XH6kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOgrR+VC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OYBAJZDo;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9B4606A32C;
-	Mon, 30 Nov 2026 19:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F69606A32C
+	for <live-patching@vger.kernel.org>; Mon, 30 Nov 2026 20:18:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F69606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOgrR+VC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E051F00896;
-	Mon, 30 Nov 2026 19:55:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068533;
-	bh=wga1SBo3RzLWDHgtRh2+2MNUdWwboet3Uw5mXFFgIdo=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=GOgrR+VCsozsPgv64G9QP0NvhucFAi99tw1bPrAOdMAja+h6AMbWAt12pFNobGxzl
-	 5gqdtg5jRJyVS82XHttjGWCy1Y5lt3nQ8+jUCmY+7Y/4kR0vlfANHOFj1w7VqScUxS
-	 DBQne8CjZ+1/j7Mnmlz4Rz1jpYYrLa8Yzi4Y2QVufvXne2vDImu0l04alj2B3q48zs
-	 y1SyyHGxR7zTPIaGHh07Gr0crmgca78P7eHD8DuJHU2VRDSvXLgl7aSLPYQ2LAyYVK
-	 +EdbcPQJi4Z0Lw57pJxQJJNfJq025jhFKFN6mXFkGFut9+sfbUw3yV59kv5u5ZOj1E
-	 /soBMLtFqpchg==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 42E34CE1691; Mon, 30 Nov 2026 11:55:33 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:55:33 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: "Ravindran, Binoy" <binoy@vt.edu>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Ingo Molnar <mingo@kernel.org>, Jiri Kosina <jikos@kernel.org>,
-	"rcu@vger.kernel.org" <rcu@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	"Shastri, Jaidev" <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Message-ID: <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
- <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
- <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OYBAJZDo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796069909;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ERV7W/+RGKi34VqyqqXt9v0koWcyx4Td6OgxwAJpt0E=;
+	b=OYBAJZDohA56jo/ae6A46t1CAxwFAq4tOYusUXFSR4x5mHNHDYDZo2Gn3vVrzhQQZbV6/P
+	z1HN1M0okhDPeSJxAzyr3rR2UzmJPnnSchtKCGdzOzLXnx07NRpBEF+O3vVtpHeirGRlKF
+	K7rZCk5il7Vci7d3qB8hm5G1WiW5JXY=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-207-f3wChEiwMwWknzSKq0raRQ-1; Mon,
+ 30 Nov 2026 20:18:25 +0000
+X-MC-Unique: f3wChEiwMwWknzSKq0raRQ-1
+X-Mimecast-MFC-AGG-ID: f3wChEiwMwWknzSKq0raRQ_1796069904
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BC87218004D2;
+	Mon, 30 Nov 2026 20:18:23 +0000 (UTC)
+Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C6B5B1955F71;
+	Mon, 30 Nov 2026 20:18:21 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:18:18 -0500
+From: Joe Lawrence <joe.lawrence@redhat.com>
+To: binoy@vt.edu
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Song Liu <song@kernel.org>,
+	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org
+Subject: Re: [PATCH] objtool/klp: Copy constant pool entries for local labels
+Message-ID: <aw3aCsf3Nyoljtmt@redhat.com>
+References: <20261127-objtool-klp-cst-v1-1-dc19b08c8676@vt.edu>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -82,56 +79,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
+In-Reply-To: <20261127-objtool-klp-cst-v1-1-dc19b08c8676@vt.edu>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Mon, Nov 30, 2026 at 06:17:41PM +0000, Ravindran, Binoy wrote:
+On Fri, Nov 27, 2026 at 08:26:09PM -0500, Binoy Ravindran via B4 Relay wrote:
+> From: Binoy Ravindran <binoy@vt.edu>
 > 
-> On Mon, Nov 30, 2026, Paul E. McKenney wrote:
-> > OK, I will bite...
-> >
-> > Why not simply invoke synchronize_rcu_tasks(), after which any of the
-> > tasks that were missed will have already exited?
+> The compiler refers to a constant in a .rodata.cst* pool through a local
+> label such as .LC32. The label has no size. Since commit 51e1dfce24c8
+> ("objtool/klp: Don't correlate .rodata.cst* constant pool objects"),
+> klp-diff clones such a label together with its data. But
+> __clone_symbol() copies data only for a symbol with a nonzero length or
+> for a section symbol. For a .LC label it copies nothing and places the
+> label at the current end of the output section.
 > 
-> That was our first attempt, and it is not enough, for two reasons.
+> The patched function then reads whatever ends up at that place when the
+> module is linked. Building livepatches with klp-build for recent fixes
+> on v7.4-rc2 (x86-64, GCC 12), three of 54 modules read the wrong 2-byte
+> constant:
 > 
-> First, the task we miss can be in a quiescent state as far as RCU Tasks
-> is concerned. It is sleeping voluntarily in do_exit() after
-> exit_notify(), with a return address into the old patch's code on its
-> stack. A voluntary context switch is an RCU Tasks quiescent state, and
-> check_holdout_task() drops a holdout as soon as its nvcsw has changed,
-> so the grace period can end while the task is still asleep there. When
-> it wakes, it returns into freed text. With synchronize_rcu_tasks()
-> before the free of the replaced patch and a 2 s sleep injected after
-> exit_notify(), 5 of 6 runs still crashed.
+>   fib_table_insert()          .LC32  expected 0x0000, reads 0x6e00
+>   ieee80211_rx_mgmt_beacon()  .LC68  expected 0x0000, reads 0x6e00
+>   cfg80211_inform_bss_data()  .LC9   expected 0x1000, reads 0x0000
 > 
-> Second, the problem is not only the free. The transition must not
-> switch a task while one of its frames is in a function being patched.
-> The invisible task is never checked, so klp_try_complete_transition()
-> can finish while the task still runs the old function, and the
-> consistency model is broken whether or not anything is freed. A wait
-> at free cannot repair that, since it runs after the transition has
-> already completed.
+> In each case the bytes come from the end of an unrelated string in the
+> module's .rodata. The modules load and patch without any warning. We
+> confirmed this in a running kernel: with the first module loaded, the
+> patched fib_table_insert() loads 0x6e00.
 > 
-> So the transition itself has to see these tasks and check their
-> stacks, which is what the rest of this series does. In v5, which I
-> plan to post this week, the two helpers in this patch are replaced by
-> a single walk of the exit lists that can drop the list lock, using the
-> same cursor scheme as rcu_tasks_postscan(). If you would prefer a
-> different interface on the RCU side, I am happy to rework it.
+> A label in a SHF_MERGE constant pool names one entry of sh_entsize
+> bytes. Copy that entry when the label has no size. With this change, all
+> three modules hold the compiler's constants.
+> 
+> Fixes: 51e1dfce24c8 ("objtool/klp: Don't correlate .rodata.cst* constant pool objects")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Binoy Ravindran <binoy@vt.edu>
+> ---
+> A small problem in __clone_symbol(): a .LC label in a .rodata.cst*
+> pool has no size, so its constant is never copied into the livepatch
+> module, and the patched function reads whatever bytes follow. Details
+> and the three affected modules are in the patch.
+> 
+> Tested on v7.4-rc2 (x86-64, GCC 12): with the fix, the three modules
+> hold the compiler's constants, and three unaffected modules are
+> unchanged. The patch applies to tip objtool/core and to mainline.
 
-I suspect that we are talking past each other.  ;-)
+Hi Binoy,
 
-I am *not* suggesting replacing your overall algorithm with a single
-call to synchronize_rcu_tasks(), just the piece of it that uses the
-RCU-Tasks helper functions.
+This fix looks reasonable to me:
+Acked-by: Joe Lawrence <joe.lawrence@redhat.com>
 
-I instead suggest keeping your overall algorithm, including your walk
-of the tasks list, and replacing the call to your Tasks-RCU helper
-function with synchronize_rcu_tasks().  This does not wait for tasks
-with preemption disabled that are working towards their last call
-to schedule(), but those can be handled with a subsequent call to
-synchronize_rcu_tasks_rude().
 
-Does that make sense, or am I still missing something?
+Can you take a look at
+tools/objtool/Documentation/{klp-write-tests.txt,klp-test-design.txt}
+(or point your AI agent there) and incorporate a test case into the
+objtool tests?  This patch looks like a good test candidate, and since
+the the section is idential with the only difference between gcc and
+clang being the zero-size .L* label name (.LC0 vs .LCPI0_0), a single
+test in generic/ with that asserts on the .rodata.cst* section (rather
+than the label name) should cover both compilers when CI runs the
+matrix.
 
-							Thanx, Paul
+Thanks!
+
+-- Joe
+
+
+> ---
+>  tools/objtool/klp-diff.c | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index 95d0d86666d7..f8a638b29a26 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
+> @@ -923,6 +923,7 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
+>  
+>  	if (data_too && !is_undef_sym(patched_sym)) {
+>  		struct section *patched_sec = patched_sym->sec;
+> +		size_t len = patched_sym->len;
+>  
+>  		out_sec = find_section_by_name(elf, patched_sec->name);
+>  		if (!out_sec) {
+> @@ -946,7 +947,17 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
+>  		if (!is_sec_sym(patched_sym))
+>  			offset = ALIGN(sec_size(out_sec), out_sec->sh.sh_addralign);
+>  
+> -		if (patched_sym->len || is_sec_sym(patched_sym)) {
+> +		/*
+> +		 * A local label in a constant pool (.rodata.cst*) has no size,
+> +		 * but it names one entry of sh_entsize bytes.  Copy that entry,
+> +		 * or the label ends up pointing at whatever data follows it.
+> +		 */
+> +		if (!len && !is_sec_sym(patched_sym) &&
+> +		    (patched_sec->sh.sh_flags & SHF_MERGE) &&
+> +		    !is_string_sec(patched_sec) && patched_sec->sh.sh_entsize)
+> +			len = patched_sec->sh.sh_entsize;
+> +
+> +		if (len || is_sec_sym(patched_sym)) {
+>  			void *data = NULL;
+>  			size_t size;
+>  
+> @@ -957,7 +968,7 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
+>  			if (is_sec_sym(patched_sym))
+>  				size = sec_size(patched_sym->sec);
+>  			else
+> -				size = patched_sym->len;
+> +				size = len;
+>  
+>  			if (!elf_add_data(elf, out_sec, data, size))
+>  				return NULL;
+> 
+> ---
+> base-commit: b99a5337da3c847db216476d645b69acd714c3ba
+> change-id: 20261127-objtool-klp-cst-53a24047f0e9
+> 
+> Best regards,
+> --  
+> Binoy Ravindran <binoy@vt.edu>
+> 
+> 
+> 
+
