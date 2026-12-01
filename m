@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118807;
-	b=lT/I03f0q3s+HqCWCy+MkUpFJgcB4y5hpn43LDPuNbOyWpeHeHEmt6M7jlNjdpVo2/MR
-	 R3vVyW1+T+vKo+YzgNTW6hFvJhBDfqLf1a9mbEbA/CFaVETk1euutT6+ULXJMBJnx3PIS
-	 v40b91v6s8dM52W3/qF0RQE8t4EjxiSWpohC6sBGr3UXKHjVIaqOUQgSZTJQiMKcWErhN
-	 vSx6Qyr1l9rDy1utX9mkE9PydF8n0nkKsx658Slr2yCSsjwS5wgteW7YrXihhOtzZQRG2
-	 fzm5D2KdIWePUmhY6oJhHsK8Mk1UKQYV4mbtdkAQKni0Scr8qblKQl+okWzCReAmRtQ==
+	t=1796119477;
+	b=BYG1XlP/wDDYhx8Us94y5V36qe/CZDz+WoHmXoqulqEZQa97coxhrcMRkKWoHSCVPkG/
+	 khIkc4hy0QLA5egrnAQMsNawq73I93OQ4rZP1KmAYLWr8nYM810vvzG0C0dDt1x09n10q
+	 7msxWWcgsJQ83Ma4i3AREDoRb2muKA5S8AcffMqmyHRpak14ARNL6/c0S70y6E8qQmlYy
+	 +fvVWIYWMv/90+Amz/KDrsuvNT7RSF79PSmHzfSG4kOXZ80sgh4Kt1jYpGF/jPFXn1thk
+	 J7I/s8d1Vj9HbX2fDtWeBjfZFY5SqtND1d9xMG/y4lCQnpyeM1wyJ7Z7oER7iJNfONg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=F3+h61AdUFZJ7Yyq3GhIjIMt0A7mkRcQVbb/tB4f1zs=;
-	b=r3FPla8wZAQ5ZR//Tg7gmevqWPpFR7A85cjhG2UhM67alM3emXkkiJ5j7RCMXVCNjO72
-	 0iE2GlOBu2f0XrGuRgGNVEaRe3gcf4a0SxEyxz2kAgnWGmD9uBR9ZZykUwJX0PFW43/mb
-	 cuaHo3knCLq185oJwvq2S2VQ2W5GHVwfllg68q/iAYiaVP2UAAjGNgsKNnPLGIz9rYYRM
-	 9dEV020ttFlfllUPH3kYOIWptVGRGSJAl/Yw+wuWBKiJJNoq8DzG1bKsxvM+E3aRVhndo
-	 2OyXSfNvxexXAtxA/P/XyeekUtm4JFeAxZrKlzaPZfHn4YoAR9ZDli6HUYxJGe/nxhQ==
+	bh=vgfouqa2e91qoS7Bptc/J2u9aQnS4FHE5CaCykqCY34=;
+	b=O5HZZ3/cBE7X1tCYV4LLlFY9hVu0Aa/q7oDj6IUKEvEgXuNE93XBSiYUxCc4PmlOGOgF
+	 De/YfV2msDxTfmXw9KYXpEGeVT8agXBJUErRsP8ywWumntfhIX0rG6ik6KBaYga+lSlPC
+	 antAjyykv+WTN8Fv+m5f6D/+I325RG6u0+Tmu6usrvnlWaXGkEzBybKd2d9boGw+EqFBP
+	 OC3eiMiSgUTLZHBfhon/OKFr6NzWhhT0XrfrzNxCn3CVAbwN7lRyw3kPNXdKftBEb0Php
+	 874pQ7/LRAzcGy6WuZt8inY8QFoPUM3hmTpDxKXOpCWo4zOccWRuni5F8JbCB8S1hVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UIV3lPvl;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="a4QO/zDv";
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E885606A33C
-	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 09:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E885606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E06606A320
+	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 10:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E06606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UIV3lPvl
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so97785495e9.0
-        for <live-patching@vger.kernel.org>; Tue, 01 Dec 2026 01:53:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a4QO/zDv
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8a52db5f9so13883545a12.3
+        for <live-patching@vger.kernel.org>; Tue, 01 Dec 2026 02:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796118805; x=1796723605; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796119475; x=1796724275; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=F3+h61AdUFZJ7Yyq3GhIjIMt0A7mkRcQVbb/tB4f1zs=;
-        b=UIV3lPvl0aKh2UcVwOkqxrGoBV/3wjJ5wvmWL5Srfp4nnvVec3OP+6QHyexpRVJ7nP
-         4ub45obHcMg6M5i6+Tfk8eX9fSPNzKps3QrQ4fz2HbywgllIq+iEZCGmisG1B/JSiC1R
-         NP4SE+bjKr/0L3xFSPwlopph2M8n6OcM3lxzCYPyJPWBjqDi96VAiXcRSP2zh+u/qCcf
-         g4N+w143KUnJjZZziIBYeYLwf7stwyKDLe8oFi4cBUpmNHW5ExzwzxSmpw/IcHpKTidz
-         58Ldc91RGeZnlq29FaDKN938PHJ4oi5CTnqiuuOBocqH2gxiJhds76+7thmBoEVxZGgs
-         DBPw==
+        bh=vgfouqa2e91qoS7Bptc/J2u9aQnS4FHE5CaCykqCY34=;
+        b=a4QO/zDvCTEteNXvvnbdYUCdMQA25RXX42gAcZfASnRfk3+FHL7g+soQG78p2HAIPG
+         hjrogcHg6eP7oFkGgh39TkMFAcKt4h02MpkmJsuntMyd3qi1scQ050r5kWA6zfshqcdz
+         B+BxFZF5zw3wHeqMIISE1jZC2/eaiO0oIL9T/tcBwaEEPOtRLjoh8BkDXkgI63tZYag1
+         2rrDzFf8OtsMCD8KCPrfTIEpUG0/62EK6R+us7h7xweQI7aCTAbZwjMeFkbX8ZfpkkqY
+         aSTG1cyowoJPemN9DYkPLGQC6LIeuruc2OhG4kXuQmESuSh3ajwKJwLLiRXKJ4d6MFia
+         qWXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118805; x=1796723605;
+        d=1e100.net; s=20260707; t=1796119475; x=1796724275;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=F3+h61AdUFZJ7Yyq3GhIjIMt0A7mkRcQVbb/tB4f1zs=;
-        b=PlwR+hNEa0CxgOFMiVYM+5WBIKIk0XzAAs4lRPew2ukroZ3/UrK1iQT9Uc4lEDtdHZ
-         a4ON6K/3ocezOa+EbvEOiKNvW8q+5Jm2cbUGWCAII6AeKNhMmyJuT3GoO4IQhGraxBTP
-         xi+yv3/vULVlEKnoFngYIAJpjANiVIoCtFyxF/pF2M5S8tAWkrc89mNvpSQTbaOXhUFE
-         0CegBB0wb8+qmgzYoO3l0i8hoVv3/Vntp1uKCqvysgpGzjwAc6RNo1F3WXO2XKjc8jNA
-         gwjsfDyWMDqBpCLF+kGUaL8bbSRkluscpudXiK1zKv1LPUcpMSA+2+TGMW/VOPKCNRfA
-         UoKw==
-X-Forwarded-Encrypted: i=1; AL+hErFMrbdgXiZiY3/x/4iwQEoviIJ5Y6SHm/Dm7WN2KRCsBeff6/GsQ22pyx1gBc0y4EnT1mSyAM5hI5vL2Gnb@vger.kernel.org
-X-Gm-Message-State: APuU4Z9o9zZ9kEsmu4NFJz7ZILJutHxZrwt0QxbAlXX0p3ng4TQFyBKg
-	VIXervrdaZKgUN0OIv0p2g2pmStSFjQj133WM5AnhaWLvjQUZkZTJtUKHVnvpiJb7Rw=
-X-Gm-Gg: AZFdTZdTSZ7Fq6VHVBEO82R40A+cch6nLCNPzRywP0FvwAL2OKUcOfwb3grC+taaSnW
-	GcJoM0wmUvs97jJiiYsvWK+NtixgfqYMkw6mg2UfOjppT72FMSEYjNtOgYsBpSHqNARSjs4ruoX
-	NsCVNAkkSWGzgkKVU8OiTkWzQTZqtPrREyTiJG+hb2TnRIDpTYde8KruH94LThlUy6xnbFfjD9q
-	YSKYWw5x0c3K57qpkT8apNTPuP8hYIUrTntTso+Ovsszsy63Zefz3HuR30Xpd0DoMmFW0IQEd2+
-	chkpvdA4NdDKmVUERPWbCVD/N2jAkh84ucbibm6dAHuI3l4VHHRWfDu0KLiRwPaJrOrnJ3GX9aZ
-	VFDSym1dE8YYFgNhqAmmaBkbKi5DUPn1HHY9dCpe7S5RPt9HMFR3mqg968pTqEh2mSjddVoEXoN
-	YXo63kMIMJABhJuJhEG1foOJaa8709n2ONoOtWd8pbYFvU/Xt8Ku86pbiqyU7K65aK4r1RP1jJY
-	uU9bqd4KBMco3Up236fzg4yCDCwxVOyODWu/RBQZtBqPO8X9iywL8lqMOtbBhjf+mqtpi+b/Y1c
-	fGIrhjk7ygc2EuHNTSbpQHRnq6ZWa6o=
-X-Received: by 2002:a05:600c:8b76:b0:4bb:b796:66f8 with SMTP id 5b1f17b1804b1-4bbb7966874mr237708305e9.21.1796118805513;
-        Tue, 01 Dec 2026 01:53:25 -0800 (PST)
+        bh=vgfouqa2e91qoS7Bptc/J2u9aQnS4FHE5CaCykqCY34=;
+        b=ZCiYQ2Upr2HTkhLuGow+9AgXzFwPSAZgeQjRbkZlItKNDyKYpqCJvsJqkD6TrpMCyG
+         j7fCA++u+ncw9ZwtOuKr75mxVxnXsLDtP0N+9MxoxwhIbKc7pWfA+DBr6iIw6Ol17WH8
+         cnc1kr+2yv+obF5qQqZIYnjA4GZDXe0wuojlunaN4ejRFXqCQ1TqF5LnyyMNQ4lEyinO
+         7aLdYHlKsM66dVq3RjKx7PwEIPpRtlSzvDAK4xY5s1+rTpZ7X+o4crS5uWV3fLzdCV5Q
+         G7pM2xTv/x1c5WVZfq3ETjFTnFGB9RfDTcKq1ud7L6ErBiFcxvVKquVl0060Oq++ATGs
+         aFsw==
+X-Forwarded-Encrypted: i=1; AL+hErEY0NZa8FRKbBkQ1okBhATogrsiVl6TmWqApzFN5p9hWwKCwZefJTFrnUivZMz9aBrPhx2zEfTLP5EOGV8z@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ioItjHnNlkO8K7jbHh5crT8FoyPauog0iihyU47nqZtKVsbP2
+	uI+WrH6aoMSdSFjt833r6Lus99Jh0wHg8a8ZY5sDL8A8TGm5i1/gCcAW2/tJW/3mCa4=
+X-Gm-Gg: AZFdTZfCxi5bmN7ZYfPoGcFM/PisfrThp8a0LsYfnClo4UwWSmwmVvnfWxAU92P7pNJ
+	5Vp+1Bp03RiXGGke7t+f/8doyb/dLao7NX0YuhNIr0preGEyQwhwbxL9kg1ryah34uah4pg/776
+	+MzKCIVtYB8BtAC7lgr0b1YEEnBuA1HY5p00WHk+KG7zSBfTsykuFawKJOXp4qGpj/UQBo4mUgn
+	Ck67f/vFXep86/8toExuHa9n24xQOhLQVt8ntLFbiYcCPc9iwtkm6Rz/Hf/zWdSx6/CvMnB4KOt
+	Ir3UBzwzng9eONGl/4kz0V3Vp+2sS+Vz03GKEPm9iIPAXQQ7gpWIw47D94GF+11ZGpUtDBpxpD9
+	uB/2D25pgnSGAg/d/1JnajX0ptaIpPsxGUZQqJVeMIhTPvfdSQXrXFZbohs8LYbvVnxCmj6Aape
+	PA/cdaNEWtCYklhinHAleguzoS4Q9bEmFf8J2nVsjNlZpMF7/Zt0TwCbN+wZ+jlCDclQMfU0D7P
+	aiOmNWqGgb0B90buSJTwPT17BuG7eTV+gRxDqRZqmFjZuxCmO8qJ4jaMH8zwVpl/VN5KsNRZqvW
+	8jm5SSr492O4l8IPic1OjmWG8ZToVntcTfvBetB9prReXRSHY8w=
+X-Received: by 2002:a05:6402:8:b0:6b8:7769:ffec with SMTP id 4fb4d7f45d1cf-6ba37e9c293mr20458711a12.29.1796119475062;
+        Tue, 01 Dec 2026 02:04:35 -0800 (PST)
 Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm937572625e9.6.2026.12.01.01.53.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm58533559f8f.45.2026.12.01.02.04.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:53:25 -0800 (PST)
-Date: Tue, 1 Dec 2026 10:53:23 +0100
+        Tue, 01 Dec 2026 02:04:34 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:04:31 +0100
 From: Petr Mladek <pmladek@suse.com>
-To: Yafang Shao <laoar.shao@gmail.com>
-Cc: jpoimboe@kernel.org, mbenes@suse.cz, joe.lawrence@redhat.com,
-	song@kernel.org, live-patching@vger.kernel.org,
+To: Sasha Levin <sashal@kernel.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>,
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
+	Marcos Paulo de Souza <mpdesouza@suse.com>,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	Yafang Shao <laoar.shao@gmail.com>, Shuah Khan <shuah@kernel.org>,
+	live-patching@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] livepatch: clear internal flags at init
-Message-ID: <aw6ZE0nLOqIszNfg@pathway.suse.cz>
-References: <20261123024000.15130-1-laoar.shao@gmail.com>
+Subject: Re: [PATCH v4 0/4] selftests/livepatch: build and run the tests
+ outside the running kernel
+Message-ID: <aw6br4UYR0AkXMSb@pathway.suse.cz>
+References: <20261110161050.2451750-1-sashal@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -99,21 +104,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261123024000.15130-1-laoar.shao@gmail.com>
+In-Reply-To: <20261110161050.2451750-1-sashal@kernel.org>
 
-On Mon 2026-11-23 10:40:00, Yafang Shao wrote:
-> func->nop and obj->dynamic are internal flags. However, a patch module can
-> set them in its static initializer and nothing validates that. The release
-> path uses them to decide whether kfree() has to be called, so with such a
-> patch the kernel ends up calling kfree() on memory it does not own.
+On Tue 2026-11-10 11:10:46, Sasha Levin wrote:
+> The livepatch selftests build their test modules against the running
+> kernel and skip every test without its devel files, so they do not
+> work when built for one kernel and run on another, as CI systems do.
+> In KernelCI, 36 of 69 kselftest builds of mainline fail to compile the
+> modules because the kernel lacks CONFIG_LIVEPATCH, and where the
+> modules do build, the installed tests skip themselves.
 > 
-> Explicitly clear these flags during init to avoid that.
+> - Patch 1 skips the modules and tests when livepatch is not enabled.
+> - Patch 2 lets "make clean" remove the modules without a kernel build
+>   directory.
+> - Patch 3 builds the modules against the kernel in O= or KBUILD_OUTPUT.
+> - Patch 4 runs the tests with the installed modules, without the devel
+>   files.
 > 
-> Suggested-by: Miroslav Benes <mbenes@suse.cz>
-> Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
+> Tested on x86_64 against kernels built with O= and in place, a kernel
+> without livepatch and the Debian headers. The modules build and clean
+> in every case, and the installed tests pass 8/8 in a VM without devel
+> files, where they were all skipped before.
+> 
+> Changes since v3:
+> - Split into four patches, rewrote the commit messages and added
+>   comments. (Petr)
+> - Moved the CONFIG_LIVEPATCH check into test_modules/Makefile, which
+>   drops the extra clean target (Petr), and read it from
+>   include/config/auto.conf.
+> - Patch 4 still skips when neither the modules nor KDIR are available.
+>   (Petr)
+> 
+> v3: https://lore.kernel.org/all/20261103222706.1642224-1-sashal@kernel.org/
+> 
+> Sasha Levin (4):
+>   selftests/livepatch: skip the tests on kernels without livepatch
+>   selftests/livepatch: clean the test modules without a kernel build
+>     directory
+>   selftests/livepatch: build the test modules against the kernel in O=
+>   selftests/livepatch: run the tests with prebuilt test modules
+> 
+>  tools/testing/selftests/livepatch/Makefile    | 26 +++++++++++++++++
+>  .../testing/selftests/livepatch/functions.sh  | 13 ++++++---
+>  .../selftests/livepatch/test_modules/Makefile | 29 ++++++++++++++-----
+>  3 files changed, 57 insertions(+), 11 deletions(-)
 
-JFYI, the patch has been committed into livepatching.git,
-branch for-7.5/trivial.
+JFYI, the patchset has been committed into livepatching.git,
+branch for-7.5/selftests-build.
+
+Note: I had some doubts whether I should push this when I was the only
+      reviewer. I did it because these changes in Makefiles are hard
+      for review so I doubt that anyone else would volunteer for doing
+      another review. We could get more feedback only when it breaks
+      anyone's workflow. So, I think that it is better to get this into
+      linux-next rather sooner than later.
+
+      Feel free to ask me to remove it from linux-next if you do not
+      like the changes.
 
 Best Regards,
 Petr
