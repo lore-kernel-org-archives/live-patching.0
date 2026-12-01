@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138266;
-	b=iQNkHVtpP8mQ0qzVlvd+MBmIGdpcK9Xk1j0zG7Fw0CUfLNeM0wiGNN4JZQUUrzKhAMkk
-	 Lluaa2zfGVd786iQ3HJc0IHP4/EEtI2r9CA/OmnlJerar3SBmZv28LOkHTd1pngtADKtS
-	 IWuhpSSEB3pvvYmvfM8eL7YxvGmxupm7RHenI+U6AiLRhSru6MaRWeS9OlvOubPJlpce0
-	 6jKgrZFASBP8Q3aoJqYEU9Z1VxMsB91TUOPCwSfKm4n1IWvvb567HHpn9wk9aSTUyfdwY
-	 Zq9Dicw/+kavUEf89KjTNeFw2f4x/F0EF8N/YRCPDvk9MePGDRjSeonECqqgmN1Fmkg==
+	t=1796138573;
+	b=JuGPfxGdH/VVTQVMNGIjKNn2/VqE5nMhxFUUwZ/MeItmDHFYrmFVBN0WEBw3zHaGiNkH
+	 yymSyyYSpJYymTPC4s36qdpy8zSNOT3Bkd3mi22qGW5IBsZpbJqJdGZ/n70Ze7VuaNzfn
+	 eX96ZAXnYI8iVjR3C/oxpZZlkalRSlnUTnBNpPIZbFdWT1Dn8jwbrc4HxRPESt7Oa/MMi
+	 WVyY1bxKCc2Dz0iRSbUAJkfm3jMh3wlWnBsaTwHC1uR9yWcGOA3uYdfIUixpD8UKpR5OM
+	 2Gt8LjhHdk3YBmbb96JFcWGi2DHcc/xQpoLRDDGss0zDvh92pfbJNrZuQ/BH//S/z1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kuWV08KeMV+8NrLfff3rvnVy8FM6qYrGYbROojMbfkU=;
-	b=ucCMfjn+CyNB5wAD49L68JNOdRGsPcgbtx+WYJJ3aLh2Lub6ZN0G6R9fNaFbyF7BphGM
-	 iHqGEH3rU/RpO1BS60yTAsJcFQWkS/oK3hTHd3XeC/V7+bIvMNqtBieHeoQSZeJsr80ct
-	 NpAAZMDcMtFUdezYg/fvVSSsJ4q9ELiZEg131G3+arP93b/G+q4jl02gf5z+dPttrCYjo
-	 s/hxPt9MdCsy6Mr+vjBLKl8V2yeztc66Wq0UyhDvI9P0VxJgGBYZwruG0P/UXtaoqKcKY
-	 L39ER38uLnqtC9fc9MV7H3ogOpjfovN6e1boLDA4r9uVUuBCmV10SmkghjviKAbR0FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138573;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=mbs0gFfWSh03USc8eNAi47B5XgY5TMKiIKmSoiFiXDM=;
+	b=ZLr+XKwy4Onqfqnqm1pbvNL5PPd/fgsDIeOLRVfvHaYYhMfEC29zv8QIRmbpSW1nCQPt
+	 H1aihVkTgb4BRTj63CPdoqztBBpCHj6ck2hOLnP4+bK4/egtYQfytRnsxIihAC6WyPIlx
+	 0YXSgWJ6HnqeMvdszUiUpjZyU/lVQBevE+99HkIbTjjqCLFagRPQcWHTL9y3AUSzXi4yR
+	 tUZ58Ga6Li85f0ptmPTCDlh/ZpeXbKYMos8DVg+c4GRJdqyGf8FAKlvFjBuqdsv2QfpNS
+	 0B13cNMSDbjaPIv7Ipvb6cKm3MYtH85CSufnLoqoHQRq4KxtobxXns0nnBWLnIek3SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zU98em8v;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHD+vtiJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E82606A330
-	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 15:17:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E82606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E32D606A31A;
+	Tue,  1 Dec 2026 15:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zU98em8v
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so12094725e9.1
-        for <live-patching@vger.kernel.org>; Tue, 01 Dec 2026 07:17:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796138265; x=1796743065; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kuWV08KeMV+8NrLfff3rvnVy8FM6qYrGYbROojMbfkU=;
-        b=zU98em8v2hK801L7L2qdjmzsaTX1ufbm0XPRXj+lHvPSZUBx3/FGj0eM6tNw/7bf/P
-         uspNBfp/+aHTO9pRhHDzbP9pmN94L4u6lrU/NNKtGbx7ukSYckNzrdA6/I7b9V7fxseg
-         e+/XKnJ462+7hnYzI/o6gvLYcxnd9uag2xyLOijZEIe7cf91G6H7+bYV5HjOR63gDvys
-         Qwx4/gEY3tSkGTZJ+QxEyofwoLqxqSCUMjv9NcFwvt8IGTfGAYm2ixVbZJRV1geVL69Q
-         tYcdI4Z2TLzNsMOwxWJG/wQAaEwVdD5xCC3mXd+8nsWl8BMV1NOXz5s022IlP/hb29bg
-         EJHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138265; x=1796743065;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kuWV08KeMV+8NrLfff3rvnVy8FM6qYrGYbROojMbfkU=;
-        b=V6AElMOf36AdIVKEbLsvoMAOkVoc5ysFQaaM8SDMV5+dQ3yItbU1JD3XcuPjucQaAX
-         IBn0Xn+h73NM4jgo895B3qF7C+5q2FF/DdfLVjJGWnySM6/dKdUD6709SorJCLSam4aV
-         dgkWbeyGR7QSkzpSKHwfatPHdMaEwj7v6dg1VAfvH+kVuzD/ayttHRHvaya5H2kYO9Uf
-         6jin79JGsAdruHCJXw6SaSFKKRFJSccOaeHDn1JpCltXVT308FyEWUd11OBc2idJU928
-         hDBXuPJR1ltF/oLph2i1kUuFGQCXUVNfJjz7TKRhWbbgHjHaPhiUPwfuVyXalcjpkfNg
-         +WzA==
-X-Gm-Message-State: APuU4Z9g8PrGtqI43JTDNizYx/NDjPo1wLuusa3Th9iXwHE0nePZvIDS
-	DU3ITWeBwS5j8WK03haPRk53MUASz9XOEfSq4S7fQCoMJgbFvYwdFV91
-X-Gm-Gg: AZFdTZdgY/0mQ4Atz8mlPe4tYNUVZBn9fp4bnpX1suodJ5wVqngGY4wchBCzB93NT7c
-	g205V+NSBS+EWfWgLZNoG9I9BPHSvwPGuKRgUy3Ci1B0hN+V3OdWTTGXzDJT3yqak0UUhOo1cPT
-	KZr1jahj/sX3P6wbU2aF8j9rTGGrUE4d7g/azRefBAa1YUaDiRU+hYvLkmwRlbFLDQSs352ToaH
-	YaPhBhXnWJOOT9l64WiUr8KAhi2x8rCTiby//OIE0lz2bzkYQNkhE3By0G4A7GBF+6NadnWevUS
-	r+hBxDu/m/Zu/jH4eyW0fP2Gq+G899CSs3PvUWJDaRNjLy+M89hW5dhBFelR75Rpv0FGq8afQ1U
-	LJvvpFaKuXed+kPzawKqDJ44Bs04ATyzyjXimoKJ1l7kGQPXG7Onfwn5Lws0WJuC/wqQcc5RCqp
-	quoy+bYeAafv8b1CcHxHqHltNALM6CIph38ope02DQ57O2FJrgILqf+pvbmoixth05/tDp4pLSv
-	i0IDVLoIOJ6SUkm5ffKCIkM1+LwX8q0BXdOtSedel+/3WfPuAzv0nAGX/GwPvVKGvOI4Fo8OFyg
-	Dm5G4XfJMDTsYNrsXyrwvPvaOC6cfHTHoRXU2usd8dUnsyw0IKzhBD0kNts0yNN6SGLuG/2g2Mw
-	gmMfLoBQyw5jq7HJJPKZ/9h0kA3bOThsMJRXV+EGRrKtLzUgkDIfveQ==
-X-Received: by 2002:a05:600c:8b6b:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbba61a187mr240897865e9.7.1796138264586;
-        Tue, 01 Dec 2026 07:17:44 -0800 (PST)
-Received: from Developer ([216.234.217.221])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906e4ce6sm667503295e9.4.2026.12.01.07.17.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:17:44 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: joe.lawrence@redhat.com
-Cc: live-patching@vger.kernel.org,
-	jpoimboe@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	song@kernel.org,
-	peterz@infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] objtool/klp: Build x86 test fixtures with -fcf-protection=none
-Date: Tue,  1 Dec 2026 17:17:38 +0200
-Message-ID: <20261201151738.1776-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHD+vtiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 606891F00898;
+	Tue,  1 Dec 2026 15:22:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796138572;
+	bh=mbs0gFfWSh03USc8eNAi47B5XgY5TMKiIKmSoiFiXDM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZHD+vtiJVA+Wu4jyEcPlm4ppAJa9S/z87oHcNymuoKb0aMQ0bzv2Xg5en+H4mE1Ao
+	 1aPDhLgyGstr0uMQ9BN5avHgWY00Za1CnliYGZcp8geFeSzWbpEVo9NOzHK2skHORk
+	 7FlFUyYSMz9R3fKcxA89xochJTiHjaQk8J48sjovf4AV6DbZcJT9XfHYdb6p8RWSwv
+	 v6Qj6xeIGDOlqGUxo5Sw3hVdpc6gqG4gQQjr3j9tvpM0/7wJhvqCVHGtd9Ch9rmLnS
+	 KQ2ZtDsGq6xncJMEJbzsil0a2bDnFY+K+slqzxI9Pj7Iqoj97BhsxxPP+1wJ3zsQsD
+	 C/JGSfhaURljA==
+Message-ID: <sashiko-outbox-243568@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] objtool/klp: Add test for computed-goto jump tables
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Seke Kazuru" <kazuruuni@gmail.com>, joe.lawrence@redhat.com
+Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, mbenes@suse.cz, pmladek@suse.com, song@kernel.org, peterz@infradead.org, bpf@vger.kernel.org
+In-Reply-To: <20261201151430.1712-1-kazuruuni@gmail.com>
+References: <aw3hwnJKWXXF8KUE@redhat.com>
+ <20261201151430.1712-1-kazuruuni@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 15:22:51 +0000
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -97,55 +59,79 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-x86 kernels always choose -fcf-protection themselves: =branch with
-CONFIG_X86_KERNEL_IBT, =none without (arch/x86/Makefile).  The test
-fixtures pass neither, so they get the compiler's default, and Ubuntu's
-gcc defaults to =full.  That puts an ENDBR at the start of a global
-function but not of a static one, so a patch which only changes a
-function's linkage changes its code.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] objtool/klp: test-computed-goto-table.sh fails due to
+  correlated jump tables
+--
 
-test-local-to-global-flip makes exactly that change and fails with
-Ubuntu's gcc 11 to 14: flipped_up gains an ENDBR, klp diff rightly
-reports it as changed and clones it, and the test, which expects it to
-be correlated, fails.
+commit 97b09a5c42cefb33596dc72561fccb7f73672b2a
+Author: Seke Kazuru <kazuruuni@gmail.com>
 
-Build the fixtures for the kernel without IBT, as the kernel would.  A
-test about IBT can still override it.
+objtool/klp: Add test for computed-goto jump tables
 
-Verified with Ubuntu gcc 11, 13 and 14, Debian gcc 16 and Clang 18 and
-23: test-local-to-global-flip fails on the three Ubuntu compilers before
-this change and passes after it, and no other test changes on any of
-the six.
+This commit adds a livepatch diff test and fixture covering static local
+computed-goto jump tables when label offsets move or remain unchanged.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
----
- tools/objtool/tests/lib.sh | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Link: https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYE=
+o=3D9rGuobnhpU-LPxv_dA@mail.gmail.com/
 
-diff --git a/tools/objtool/tests/lib.sh b/tools/objtool/tests/lib.sh
-index 4da168d0dd..41048960f8 100644
---- a/tools/objtool/tests/lib.sh
-+++ b/tools/objtool/tests/lib.sh
-@@ -153,6 +153,15 @@ EOF
- FIXTURE_CFLAGS="-O2 -ffunction-sections -fdata-sections -fno-common \
- 		-fno-asynchronous-unwind-tables"
- 
-+# x86 kernels always choose -fcf-protection themselves (arch/x86/Makefile):
-+# =branch with CONFIG_X86_KERNEL_IBT, =none without.  A compiler's default never
-+# reaches kernel code, and some distributions' gcc defaults to =full, which puts
-+# an ENDBR at the start of a global function but not of a static one -- so a
-+# patch which only changes a function's linkage would change its code.  Stand
-+# in for the kernel without IBT; a test about IBT overrides it.
-+[ "$KLP_TEST_ARCH" != x86 ] ||
-+	FIXTURE_CFLAGS="$FIXTURE_CFLAGS -fcf-protection=none"
-+
- test_name="$(basename "$0" .sh)"
- workdir=
- 
--- 
-2.43.0
+> diff --git a/tools/objtool/tests/generic/test-computed-goto-table.sh b/to=
+ols/objtool/tests/generic/test-computed-goto-table.sh
+> new file mode 100755
+> index 0000000000000..46789654c9910
+> --- /dev/null
+> +++ b/tools/objtool/tests/generic/test-computed-goto-table.sh
+> @@ -0,0 +1,137 @@
 
+[ ... ]
+
+> +	run_diff
+> +
+> +	assert_patched interp
+> +	assert_not_patched other
+> +
+> +	# The table is the patch's own copy, pointing into the new interp
+> +	# (klp diff names it by the function symbol, interp + <offset>).
+> +	assert_no_klp_sym "$table"
+> +	assert_symbol "$table"
+
+[ ... ]
+
+> +# Labels move: rejected as "changed data" today.  Unconditional, so the =
+test
+> +# can never skip as a whole.
+> +check
+> +check -DANNOTATE
+> +
+> +# Labels stay: the silent case.  Built last, since a compiler which move=
+s a
+> +# label anyway can only skip it.
+> +check -DSAME_SIZE
+> +check -DANNOTATE -DSAME_SIZE
+> +
+> +# The same in a module: the state it shares is the module's.
+> +MODULE=3Dklp_test_mod check -DANNOTATE -DSAME_SIZE
+> +
+> +pass "computed-goto table carried with its function, whether or not its =
+labels move"
+
+[Severity: Medium]
+Should test-computed-goto-table.sh use xfail or be paired with the
+corresponding tools/objtool/klp-diff.c fix so it does not break the
+objtool test suite?
+
+Without a change in dont_correlate() / is_uncorrelated_static_local() to
+leave static local computed-goto jump tables uncorrelated, correlate_symbol=
+s()
+pairs orig.o's and patched.o's jumptable symbols.  In the segments where
+labels move, mark_changed_functions() rejects the table with "changed
+data", causing run_diff to fail; in the -DSAME_SIZE segments, klp diff
+emits a .klp.sym reference to the original kernel's table, causing
+assert_no_klp_sym "$table" to fail.  As a result, running
+"make -C tools/objtool tests" fails unconditionally on every run.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201151430.1712=
+-1-kazuruuni@gmail.com?part=3D1
