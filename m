@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100057;
-	b=TQr4F8EoiPFfwbN3GkXNzaffvhQw8iLZEi9QiJ5tzL1sy75ofDWNPPL9iyazmk/NuxjY
-	 nWowlNVY56IAd1tNfxglFD2F9yCm1qmww+Dh0fgbKQAwTdWJqGxRATsnDNSNHreliFic7
-	 qh3muGT0iZQekMr7otmWgGJA+x9RXUi/SzguK0dPIsJbFnF3VG1ftjcBUFdBp5V7RD1qn
-	 1fYEs4cHOMQx18oQWD1OPPWam5eExcBNqHTaKe4ZuNBdXS5XOXb4yDbvup5rrHFiukmaA
-	 tAc0NT2YmCrZBuw6Kj3GO1m9JTD7uZDFrbsCYYUJjTtUhyAkUONqHqxQhzS3OXftpvw==
+	t=1796100426;
+	b=e0QdfSy6TAvQc2ErZCV0Iqt1yqDdrumVcMO4FqJ5AtCYqr76h5Aoeq6ndjpiZvKk0VLR
+	 BbFZSjd07G9DG1RLTz3/Ph1tlzL81TLn3XE2zyToCL6fLe+zBpxieBvmNFq+geL2Ci8h4
+	 s4YknfLs/WUeNJjjdvtkgfO9AKK9J9mbNnyFpC+j40+JjeOg1r7cqBmucb24R0UE1WE9I
+	 r06UO3NqlCagdqNdxYPOyYGv0NTANyH39kZy6M+V/NIfuYvQRyMe3FUhc2yGhqbNuRq29
+	 XRVla6UF0e+QtALB16A0ZGjNTqVserw5n5lYjtDLF7jb729I1VaRCseCa3RINsJPi7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100057;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=j4Ymrc6GQoPVPvd392UNRGCDjSB8juIDJPxJLWSqKIw=;
-	b=NOdwQ/4c0MQoLXLjLr0sT3X+/uRBRgqjuT4q683GIVYwtQUmyOsCx+C9H4LE1NbDDbUX
-	 cWqzCH1/faROFC8gikH1TP7oCadp+IubnHAnU+FBu12Rm1U9PL4Kjf+eEpPKyJT5WQWs9
-	 2xUHHcz6sSAeJgXxVfdx0TWw7eGzxo1h6Oa+BRrHVR2QMivBVzRA+L5/9kIkn+4umaha+
-	 1EK6HO5QsaXntxGrHY6Kqqp8AMkOOG2fHGpFfAv7gLkowgidDZBQGEUyIOdPJ4DXgSouR
-	 UA8JPgf3fWl/b+N5ICpyFJ4mseW5IjDmfCX9zTApDDxQ03OXESOxWlkfxn3EI2GV9yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100426;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6uWes0sO6Kf7RJvL5YzAsY+/zScQ8tZhBmRduRlhnqA=;
+	b=2AjSSbiOiFk7k6C39KCJL1pYh7sSKWRraAorFua4jeAfRTlFijP2Rf2IJZXd4jm09aVb
+	 0gFeqKqOakpiGVbMO4qFOuWGJp3LgZ4+lwv8ARxfyiYD0d889Rp0b8khvQfXKPEZ8NLet
+	 CmJQkjD5EcVo5oJyIccHkUZZWhaSN6dQ1rKaDbQUD71vJaD2t0W92/VxE0DZGAnoTGLa+
+	 IiE7MDXwEDODMiKuN0FooVE2RTJBPb+WaQIbyMj2563sYmlVxa/6kZLpe6P8qF3o+mGF2
+	 5voj8YNcbOgXBrKX//j8C7wd57cMvQ4s8cKSx6WyPTTNOAdxEIO2/47cIy2GmdE3VNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozSNlCup;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvgUF97R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46399606A32C
-	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 04:40:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1294F606A31A;
+	Tue,  1 Dec 2026 04:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozSNlCup
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4051F00919
-	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 04:40:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvgUF97R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE6C1F00893;
+	Tue,  1 Dec 2026 04:47:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796100056;
-	bh=j4Ymrc6GQoPVPvd392UNRGCDjSB8juIDJPxJLWSqKIw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ozSNlCup7xqn/FphvtzY28jKnEdfQXB87aHvw1FrFPrAmLfSN/t0qq6EE6toq+Rue
-	 7Wa7Vf56RLH0+WQZhM04VQhhwjhGYhSYJ2nfn7TeNE6z61GemVkaB2kGPX2/GtWUwp
-	 rXSDDkXvk5v0+b2KVryru2b/8mhnJ2vAwOSzPN6e+nZ9eVTrkj2Guc3+QclsT7gUay
-	 NcnWe9/nja3/YtEeTq9AhJmkbMGHQqkJuPxXVThgmxCVb9K2YyfQMFR6EgAA8+F6ZO
-	 V6EjwNxdTEMzpBxCdaX0f7ZUVOCqqEowBPtQkPiMZDbrnL36/Wm+EyOALlQm1lBSqc
-	 Eb3dlAq/yqCLA==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f2f2edb19so934154885a.0
-        for <live-patching@vger.kernel.org>; Mon, 30 Nov 2026 20:40:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGeYLFiOySDttuW9gI/SC3EfRmEaKMkIeazC5JssyGXMOEx3ex91zgIuA48lZPsqiK1adLWl8OS8vOkOoD3@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oa42jUqVQo8h1ghNv0PaJzxsq4nLLG6e4vv1dIgndOmpnH18B
-	PxgksWN/sJFznqwFBpebh/1eUigpNYSkYyztWc9Xim8DLllRlnmMjJfnuk98ocYhi69Jh7Z5g1A
-	p0smiUDQNS0xup+Kc0fIGxc/noiBPBy8=
-X-Received: by 2002:a05:620a:3914:b0:949:673f:72c1 with SMTP id
- af79cd13be357-949bac9c6e7mr5272357385a.83.1796100055644; Mon, 30 Nov 2026
- 20:40:55 -0800 (PST)
+	s=k20260515; t=1796100425;
+	bh=6uWes0sO6Kf7RJvL5YzAsY+/zScQ8tZhBmRduRlhnqA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QvgUF97Rb/Jv2HsP92RMA2ZwNyyXP2MdFe4RHjDAPidtO+ltTh58JUvLjCPCcXEUn
+	 h5Njn4WdqzLc1jjeW2xOueB1pV0+IBOCw6mjXHxFAXUTDOz9v+f+AcpnLlKn68/wrV
+	 Y6kOqgyNEBKyYY6Kb+xHk8q2xsUcBllM9KRKgSfk06z1c7z5MVvYO7NOT8AakJqfta
+	 PBX7zD4l5Of5BYlArHmsXpbeaE78gv0dxMnrfps/G9UX5qq2kcxLyG3Vn2p9uW6v+/
+	 w3IRXNP+AJMXK1c0qdxOgIEUdCEDYx4057QC/xzrgyFiVLTx0DiBlQo8jyzu5mE0Fv
+	 u4rqxE0Pp3oiw==
+Message-ID: <sashiko-outbox-242541@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 19/22] arm64: Mark the stack unwinder helpers notrace
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, bpf@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+In-Reply-To: <20261201042201.3199928-20-song@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-20-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 04:47:04 +0000
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -58,49 +59,63 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261023011049.1164625-1-song@kernel.org> <20261023011049.1164625-8-song@kernel.org>
- <20261023093256.20d3e300@gandalf.local.home> <CAPhsuW78w86tV3gwRWQMOdWUK7Rcc8dSsp==XypKdB5BMP6QiQ@mail.gmail.com>
- <20261028210844.105c431f@fedora> <CAPhsuW54Tco1Y_khWHeomq_ZTxvDoHFuX77w9cqojuXCrhGKWg@mail.gmail.com>
- <20261029134721.66bb584c@gandalf.local.home> <CAPhsuW5t2OqERqVm5LDCGDjae17LNpijqRgB3mbi8Mmv41P2RQ@mail.gmail.com>
- <20261116103450.4575d61b@gandalf.local.home> <CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
- <20261130131001.4ad016a9@gandalf.local.home> <20261130131151.1f2bbae6@gandalf.local.home>
-In-Reply-To: <20261130131151.1f2bbae6@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 30 Nov 2026 20:40:43 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW6qqFgkeneda8iXpZV_rzb8TtSXLnxYs+9kkq9rkcv3eQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pHl_SobexxO6dLT57axgTySDxw8Zrikr8g7F6C6hmGq-EzhZsDSTUWA98
-Message-ID: <CAPhsuW6qqFgkeneda8iXpZV_rzb8TtSXLnxYs+9kkq9rkcv3eQ@mail.gmail.com>
-Subject: Re: [PATCH v2 07/16] tracepoint: Mark __do_trace_##name() notrace
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	live-patching@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Steven,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: missing notrace or __always_inline on
+  unwind_find_stack()
+--
 
-On Mon, Nov 30, 2026 at 11:12=E2=80=AFAM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Mon, 30 Nov 2026 13:10:01 -0500
-> Steven Rostedt <rostedt@goodmis.org> wrote:
->
-> > Ah, I never updated Patchwork to delegate these patches to me and was s=
-till
-> > thinking they were going through the BPF tree.
-> >
-> > I'll pull them into a separate branch and start testing them.
->
-> They no longer apply to mainline. Can you send another version and rebase
-> on either rc4 or rc5?
+commit b836a86f5820d0a3b22ab6c11f3d581e0f3097d0
+Author: Song Liu <song@kernel.org>
 
-Please find v3 here:
+arm64: Mark the stack unwinder helpers notrace
 
-https://lore.kernel.org/lkml/20261201042201.3199928-1-song@kernel.org/
+This commit marks the stack unwinder inline helpers in <asm/stacktrace.h>
+and <asm/stacktrace/common.h> as notrace so that out-of-line copies cannot
+be instrumented.
 
-It includes a few more notrace annotations.
+> diff --git a/arch/arm64/include/asm/stacktrace/common.h b/arch/arm64/incl=
+ude/asm/stacktrace/common.h
+> index 821a8fdd31af4..d592e65db321c 100644
+> --- a/arch/arm64/include/asm/stacktrace/common.h
+> +++ b/arch/arm64/include/asm/stacktrace/common.h
 
-Thanks,
-Song
+[ ... ]
+
+> @@ -99,7 +99,7 @@ static struct stack_info *unwind_find_stack(struct unwi=
+nd_state *state,
+>   *
+>   * Return: 0 upon success, an error code otherwise.
+>   */
+> -static inline void unwind_consume_stack(struct unwind_state *state,
+> +static inline void notrace unwind_consume_stack(struct unwind_state *sta=
+te,
+>  					struct stack_info *info,
+>  					unsigned long sp,
+>  					unsigned long size)
+> @@ -142,7 +142,7 @@ static inline void unwind_consume_stack(struct unwind=
+_state *state,
+>   *
+>   * Return: 0 upon success, an error code otherwise.
+>   */
+> -static inline int
+> +static inline int notrace
+>  unwind_next_frame_record(struct unwind_state *state)
+>  {
+>  	struct stack_info *info;
+
+[Severity: Medium]
+Should unwind_find_stack() in this header also be marked inline notrace?
+
+It is defined as a plain static function without inline or notrace, and
+is called on every frame by unwind_next_frame_record() and by the
+__always_inline helpers in arch/arm64/kernel/stacktrace.c inside noinstr
+arch_stack_walk().  An out-of-line copy of unwind_find_stack() remains
+instrumented by ftrace and kprobeable, which can trigger recursive tracing
+or a fatal kprobe recursion BUG() when lockdep unwinds via
+return_address() -> arch_stack_walk().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201042201.3199=
+928-1-song@kernel.org?part=3D19
