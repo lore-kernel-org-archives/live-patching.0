@@ -1,82 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099348;
-	b=tVyf94ZNz05s2zi7p/N3gHuUmnXSanRKk3bXgbL14u7I1lS/1t3cTnI+Tqtk1Ygn7h2J
-	 97cweDttMQ7pS39P3aXGQp9odoB6DVOS95sHV680fPu7b14Ba1hPf6/HrlAS0E+JlR3y/
-	 RhCEggziFGhsfd/XoG3wm/z/g3FmYIeRvMmRytRVa4XVvIBEJyWi6HumB1DBCqz6uWNt6
-	 Zte9CnWwHUG9snf7GlzV1SVzOHoYMFbTpyr7iKUmK7AaYcRavTLFQxzFKBjXS4F20yMTE
-	 sJcgq1DEDWqV5SBKfMlvtoRSWzNmOzDUzEyzzsdTqPogihsdKkLIySgKPf240vbPPAg==
+	t=1796099786;
+	b=JhTnCBmkaZPRhtbJIafLg0ny/QXep9fzi44HwWxt07pk2dArZfP2uf5vSJZuDm57qLcX
+	 gccZ+b898qTnCBf5ZTLjiksfohydxeiBod6lZEt3Bv8y8NX8nTyFwWeZEFXFpA+EqS+3W
+	 f5ioqPEkjwXqkCOOsKg4UDv078MsDkTB5MCgoHGpqf9YK523W8ci6e2OtRwXO9zZqoLgY
+	 H/1Kj6lcnLoEJ/sqb5cRRFOTLxeI6zdhSaVd8QNg8KuqhT7CPlUUB99zIFc7M/roGBKn4
+	 HMVAz9GdzWCuHb9RQKrktudk09l271d6+YoUQr/jFTFefT9mFFqtakaH2v/Rq2QaSTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099348;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pikHyg43itw1qKYXF+g+7QRY9QwaAjLz6993IUpQ0ws=;
-	b=mM0Qt8QZzFm084Ir9jxyDO4YFOq/YgnfEh9g3YyJWMzmSYnAhOO9hDoRz2lMAFZazutZ
-	 TpEhI/R2SuZs6Ch3IMMJraVwxu2ilowfQg0zR66mD9LUcmS4MCnAIiKDlP5gjSSpObmmi
-	 LiZYcf+4w5/FyQIXoYNC9DtERndxF9u8TFMsdAQ944+FYgbCu9UrVXkxnj/5+KfO4gviX
-	 rklvQ+ljWsPQYTfWPOqa4YgRHNh1+Q4+tWoD6yv+FVB9K9GdvsWyByw8KRRfowKWXedWQ
-	 hwZFDI5xn49eo733iMV56+hS25SZ8gSCfVvssJ4hR/+93q+Z0MZa8Ms1hYJzfocih2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099786;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=83dLT3RAyag9zeYPtxjQ0/uFDRcj+DnqWXEoUyxbdmw=;
+	b=zwEIVUy0uTSVjyhR/W2psXLu2VYKDCyU/eshzg0Xv1TXaq/0vNeHx7gDnu5A2PBZ+IcV
+	 w1gw4b+zbKc9FUuEUvtzGUyfdWpdSanfDbvs7ab00Onyc2YOnhOY9qbkNn44/WRLfZ4TE
+	 bVOVZd3XE2XNoQJFL0goDsbiT5UVvIjC+kSYLUekHX5ORb4YDtJRLSXx2xAS9pVO1Q6dD
+	 XzaDqw7WI2le6dgjqOMjnfSdMOlBjGnmL7IDe/uv3QiG50mWemSaYgpS/UaiwYamlJ/IJ
+	 XZrYFIuTCkJW8/It8sacO0LnuZ3KpslqUe9ofGTnfiknLI0K7eLvMMyirTZTY8Yh0Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+9Ewufk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJoG851;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2874B606A31A;
-	Tue,  1 Dec 2026 04:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1DC606A31A;
+	Tue,  1 Dec 2026 04:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+9Ewufk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041461F00898;
-	Tue,  1 Dec 2026 04:28:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJoG851
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28551F000C1;
+	Tue,  1 Dec 2026 04:36:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099347;
-	bh=pikHyg43itw1qKYXF+g+7QRY9QwaAjLz6993IUpQ0ws=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X+9Ewufk298IuLiPP6Wv9D6IRr+u+uzQ8+QH0us9EC0co1+8TyKxqTHzn/Bc20mgZ
-	 hYjPXXd87cksC2k/2/aG9FopcqJpGn2rf2AsO4UEkqSKTsUVZrNxs6xEB6Sv0xeWYK
-	 ee590yGuaBnV+xSSqWGRe7gw4rco/0Npr0aDcs6x1AUX7OoGchBSswFL2sxsL8NrAJ
-	 mK1UJp7AuJTf1Jg+NpdkpjpyfG3GtViVMM+NvVxJM6GusUAFHyDLm8yf3hPM/d/vz1
-	 wRsx46oSrttkkVOKrRDmg0QyH0fkK0FMrSJpk80zph1u6pgJQlbtjAKM3uBZii0lsP
-	 2Yuu1cYgkWW3Q==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
-Date: Mon, 30 Nov 2026 20:22:01 -0800
-Message-ID: <20261201042201.3199928-23-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
+	s=k20260515; t=1796099786;
+	bh=83dLT3RAyag9zeYPtxjQ0/uFDRcj+DnqWXEoUyxbdmw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OOJoG851YNxdYiKLvVYzXhrv2MXF74tpCl7zI7SuPSjzq5cAGaVLzjQWwcT3Q1mQv
+	 UWYngmNr7Falv8XUZYF5SzlxEF5PGboY5JHSI8WNYBO8unNfC5e3gqhVgsG4eW0K1W
+	 hTCBmA/m8/7AzcXCQmC87dGXTZRbdKTaGeOeEjkVvmyEZN9wUP0A4MvsRpLdNRDa20
+	 jUIr6g/l4QfgIfat5Ovt0u1c4ORsmBSyysCsQXb5WVKtUgXt6ZK5O9Pnp5MFDqw+TB
+	 t6aSoO8YMbTrBfOPjbtQEHdKgQWvpNWngFvpqgPb75LbESMr1faHKkMOgpnHwCaddA
+	 N0ASo46nTMm2Q==
+Message-ID: <sashiko-outbox-242519@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 14/22] kallsyms: Mark the kernel text address checks
+ notrace
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, bpf@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+In-Reply-To: <20261201042201.3199928-15-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-15-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 04:36:24 +0000
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -85,89 +60,50 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit 45959ee7aa64 ("ftrace: Do not function trace inlined functions")
-added notrace to the inline macro. At the time, inline was only a hint
-with CONFIG_OPTIMIZE_INLINING, and whether a given inline function got
-an mcount call depended on the gcc version. Some functions that must
-not be traced, such as the paravirt native_*() helpers, were marked
-inline and relied on being inlined, so a different gcc could silently
-break the function tracer. Making all inline functions notrace removed
-that dependency on the compiler.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kallsyms: missing notrace on in_gate_area_no_mm() called by
+  is_kernel_text()
+--
 
-That trade-off no longer makes sense. CONFIG_OPTIMIZE_INLINING was made
-always on by commit ac7c3e4ff401 ("compiler: enable
-CONFIG_OPTIMIZE_INLINING forcibly") and removed by commit 889b3c1245de
-("compiler: remove CONFIG_OPTIMIZE_INLINING entirely"). The compiler
-also inlines static functions that are not marked inline, and creates
-.constprop, .isra and .part clones, so the set of traceable functions
-already depends on the compiler. notrace on inline does not make it
-consistent. It only hides the inline functions that the compiler chose
-not to inline. Hidden functions cannot be traced with ftrace or used
-as BPF fentry/fexit targets. They also cannot be livepatched, because
-livepatch redirects functions through ftrace, so a fix to one of them
-has to be shipped by livepatching its callers instead.
+commit 2feaa205ac66915ee68ecd74dd6cf20dacbb4d93
+Author: Song Liu <song@kernel.org>
 
-A function that must not be traced should say so. The previous patches
-mark notrace the inline helpers that relied on inline implying notrace:
-the paravirt native helpers, the helpers used by resume and kexec, the
-helpers used by bpf_spin_lock, the BPF trampoline and bpf_mem_alloc,
-the helpers used by ftrace recursion protection, tracepoints, SRCU, the
-trace clocks, core_kernel_text() and the nofault accessors, and the
-helpers that noinstr code calls on arm64, powerpc and riscv, including
-the generic exception_enter(), exception_exit() and thread flag
-helpers, and the arm64 stack unwinder helpers.
+kallsyms: Mark the kernel text address checks notrace
 
-Keep notrace on __always_inline. Such functions are meant to be inlined
-into their callers. An out-of-line copy exists only when the address of
-the function is taken or when it has external linkage, and those copies
-are mostly low-level helpers used by entry, context switch and tracing
-code.
+This commit marks is_kernel_inittext(), __is_kernel_text(), and
+is_kernel_text() as notrace so out-of-line copies of these inline helpers
+cannot be traced when called from core_kernel_text().
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- include/linux/compiler_attributes.h | 6 +++++-
- include/linux/compiler_types.h      | 3 +--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+[ ... ]
 
-diff --git a/include/linux/compiler_attributes.h b/include/linux/compiler_attributes.h
-index 476c4c560d17..5fdc07b3e380 100644
---- a/include/linux/compiler_attributes.h
-+++ b/include/linux/compiler_attributes.h
-@@ -49,10 +49,14 @@
-  * to its docs (and also "warning: always_inline function might not be
-  * inlinable [-Wattributes]" is emitted).
-  *
-+ * The compiler still emits an out-of-line copy of an __always_inline function
-+ * when its address is taken or when it has external linkage. These functions
-+ * are often used by code that must not be traced, so mark them notrace.
-+ *
-  *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
-  * clang: mentioned
-  */
--#define __always_inline                 inline __attribute__((__always_inline__))
-+#define __always_inline                 inline __attribute__((__always_inline__)) notrace
- 
- /*
-  * The second argument is optional (default 0), so we use a variadic macro
-diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-index c5921f139007..ea7f2a928b4d 100644
---- a/include/linux/compiler_types.h
-+++ b/include/linux/compiler_types.h
-@@ -230,9 +230,8 @@ struct ftrace_likely_data {
-  * externally visible function. This makes extern inline behave as per gnu89
-  * semantics rather than c99. This prevents multiple symbol definition errors
-  * of extern inline functions at link time.
-- * A lot of inline functions can cause havoc with function tracing.
-  */
--#define inline inline __gnu_inline __inline_maybe_unused notrace
-+#define inline inline __gnu_inline __inline_maybe_unused
- 
- /*
-  * gcc provides both __inline__ and __inline as alternate spellings of
--- 
-2.53.1-Meta
+> diff --git a/include/linux/kallsyms.h b/include/linux/kallsyms.h
+> index d5dd54c53ace6..93c830b35aeba 100644
+> --- a/include/linux/kallsyms.h
+> +++ b/include/linux/kallsyms.h
+> @@ -24,7 +24,7 @@
+>  struct cred;
+>  struct module;
+> =20
+> -static inline int is_kernel_text(unsigned long addr)
+> +static inline int notrace is_kernel_text(unsigned long addr)
+>  {
+>  	if (__is_kernel_text(addr))
+>  		return 1;
 
+[Severity: Medium]
+Should in_gate_area_no_mm() also be marked notrace?
+
+When __is_kernel_text(addr) returns false (for example, on module or
+.init.text addresses before core_kernel_text() reaches
+is_kernel_inittext()), is_kernel_text() calls in_gate_area_no_mm(addr).
+On MIPS and other architectures without __HAVE_ARCH_GATE_AREA,
+in_gate_area_no_mm() in include/linux/mm.h is a plain static inline
+function without notrace, so an out-of-line copy of it can still cause the
+MIPS function graph tracer to recurse without bound when inline no longer
+implies notrace.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201042201.3199=
+928-1-song@kernel.org?part=3D14
