@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101710;
-	b=eg3Vh1MEjpkWttBKIdmgklmY3ME+9S4ngg13p6FNvAHQmEuubbODfX1jwcRpboURNZbD
-	 +O0RtFbcbboztUMXUeobMIGPbJxs7a5sqVRCMn4ipG47QRR5JOQScEPeZJAjcj4ZvGDuP
-	 8y1Nh+4RgJD5H1xdemRSfBT9epS1wCb0lMWLCSaD4vXOiYzoluV1OEJ5Dhjp4igdxetYP
-	 5VfAt2ls6q6yKj8HaRDxr+Qp6UYa61co0Agq3EcrRnN+FRu8TQV9DhPlAoPXFfy1+zTS2
-	 1AwZE0KU3g9+N+7CVhvKSqhTuThsem02Pmsy2YqL4gnuksclMfU/PjQgA5krjfvAKsw==
+	t=1796102260;
+	b=IJJ+6uqPJbPWZvwmDFz2u3NMV45L/jmxdOthpRR+QfDc6GZ8Nt/rKI7cNlm9OIs8cNnt
+	 3dmJAxcsxg88vLm3Li9jq+kYMzp3vjlgS7NsJBGSp1XWom+3DvB3B0WC17zYyee2Uh7qj
+	 FYsFtsie3+eoscp5dcMspeZlYJ58puVvXeT28FXD2mbT5bCCIvpSzxTza7kLdymDW5VlT
+	 PIdtv8uSFcM6huMdkx0U56rgJ9FMt7VO+Gy4y1Ghqfslb6HxAlW1GPOLe19YZW1lHCNNs
+	 3zFGAVRImhYJHAeWVV0QvMaxpgeuKMHLGH9xAecR5pwMalia9B2eKjsW/rsgvnoJpfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101710;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=JtSUcPdJ89aL8ygW/bTFcT/AYyFlq2sRTki1IRyFkv8=;
-	b=o0jau7EHkCb0OpuB0Rf+tQjLstCXhsRJfV7fqUIu6muM58E/6KexacFQF4no50Tpwhst
-	 fYEBISfToA6Gsf28+2Qe1kt7wzwyE+MENqwBXunltSSL9wRAjcDQef7bsbgLxC1vGdbLW
-	 3UMynOdwNNNDM5GcjaJ2qlHpT+e0TSO30NJzsu7ewfkMbM8Zr4fwmu0wRVvadgtSqHga0
-	 m20aTyL5DKtNfLcy0UqRkti6c7kjChF0hpwMOcOMLx7YYseQqov5ebqn7z6AFhPmX/doA
-	 YwSY6ZOcCthULp3H0PuOchrNPNjGW1/dtktalWb8zffSiqcon8gyXSw505TE9vCZ7GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102260;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=NPL+8yqLPGWDoTwXkvXfNNyVXQSzzoWUG/6kISBKGUs=;
+	b=ZI1rICuHKo5ERUWm3erVfQmpmlsrmzwDp/qxH1YYA+nR7ZA33D5GpwTF4RgahCkAtpjC
+	 +jVVFylxG9kirM3Jz81diUt0P22nVd3oe2gkLZUEtWkBRh7GzbeB/d4QkFH3E5b0HAA8M
+	 YlsXnkfCqCKDfznzvMvJ6VXYIM8ijVUGbJrk6jcslr776KaS0qHcz1TWsziWqJPZWWMLB
+	 8fzWrqgCNE4/OoBve4fNDiK3iMh464lExNmvkDgfKJgmYDdAFjkX6It2C2eix0DiQZ7QR
+	 k6zu79+Zka5OJ4KhaS1oQximCEVpNnT5LCCfcWP5i7r3MSpz5vjWZ4OuYkmstVz+0PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJkNmeIh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRegl0LD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89A6606A325;
-	Tue,  1 Dec 2026 05:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D14606A31A;
+	Tue,  1 Dec 2026 05:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJkNmeIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3E31F00893;
-	Tue,  1 Dec 2026 05:08:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRegl0LD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11341F000C1;
+	Tue,  1 Dec 2026 05:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796101710;
-	bh=JtSUcPdJ89aL8ygW/bTFcT/AYyFlq2sRTki1IRyFkv8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=PJkNmeIhvAjG7XscqQ0fRHnWpzb7knDIgWXCEbomhTXWlJq8GgN1F3uWgGjOe7S4S
-	 b1R3nl/HUF+h3bcCRYftGGOogb3Tg7qvGUU6TV54jTbQ4UvDbVeyGbg4fJVu67ocKO
-	 VjNGN3LBglxipdWfEcT4Gks7i/rEnKKU0Owh/coxv4mTDOv6TbFaHL5dkxOe2rkUly
-	 KOMmRI5GqnSMJSW4BKYEd2b1QhPk2FsRWnfaPy8VBK5F0MS/propSiXsQBP72Ly+W5
-	 T/pRXA0XpNAueY1wGTVAhAuswWv/uhZ6IL2XUnqPFHp9NiNPQBHFvRy5B1HRLnRveo
-	 F9ZW7qsZr0Uvg==
-Content-Type: multipart/mixed; boundary="===============1979937825657277329=="
+	s=k20260515; t=1796102259;
+	bh=NPL+8yqLPGWDoTwXkvXfNNyVXQSzzoWUG/6kISBKGUs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HRegl0LDaq7fVS0Sx5df6i5QM3gnr/sH85tQlijIBMkNCe19xHvwUNkJt676oK0Os
+	 GckxJwGcpFDQpbW3rjXV0mpmIM21JL8dOsODmM3hsCWt2Jg7PjDA8VgEKs+3SlyK4o
+	 cCAOX4vbDHUnuInDpAySCXP9fOuh38j1htj58ZuCfQ14S+8QS/BA41ToK3nv0ftDAR
+	 hTf8Rv5fty+5JabO3jliQ/yFKgIbsT5L+9u60fiyi5zUAgPQUPHDO6Rtp6AI0SYxCj
+	 PyghZXl8aI1bQneXl73C31RlHOyZF2bySqPn7LWI6llDrpHKQIkLAEVYF4oqWUvuzx
+	 c1+Z695V/K0Vg==
+Message-ID: <sashiko-outbox-242570@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to
+ __always_inline
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, bpf@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-23-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 05:17:38 +0000
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -48,153 +60,163 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <b1e91154cf4de089c651430a2fe68f3fbb43b3aceee9a28edb11ff3a76f74d3a@mail.kernel.org>
-In-Reply-To: <20261201042201.3199928-5-song@kernel.org>
-References: <20261201042201.3199928-5-song@kernel.org>
-Subject: Re: [PATCH v3 04/22] bpf: Mark the BPF trampoline helpers notrace
-From: bot+bpf-ci@kernel.org
-To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:08:27 +0000 (UTC)
 
---===============1979937825657277329==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] compiler_attributes: undefined notrace in __always_inline
+  breaks powerpc build
+- [Medium] microblaze: missing notrace on current_thread_info() after
+  inline change
+- [Medium] compiler_types: missing notrace on powerpc/loongarch local_t
+  and seqlock helpers
+- [Medium] srcu: tiny SRCU helpers called by notrace paths lack notrace
+  after inline change
+- [Medium] context_tracking: missing notrace on
+  !CONFIG_CONTEXT_TRACKING_USER stubs
+--
 
-> bpf: Mark the BPF trampoline helpers notrace
+commit 5cd366f4e5c4bf3ecfbc5c1521c4971b8756f081
+Author: Song Liu <song@kernel.org>
 
-TL;DR:
-- Possible unbounded BPF trampoline recursion if powerpc local_add helpers
-  stay unmarked notrace
-- Same possible recursion on arm64 via unmarked __percpu_add_case_64() used by
-  percpu_ref helpers
+compiler_types: Move notrace from inline to __always_inline
 
-> diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
-> --- a/arch/x86/include/asm/local.h
-> +++ b/arch/x86/include/asm/local.h
-> @@ -16,7 +16,7 @@ typedef struct {
->  #define local_read(l)	atomic_long_read(&(l)->a)
->  #define local_set(l, i)	atomic_long_set(&(l)->a, (i))
->
-> -static inline void local_inc(local_t *l)
-> +static inline void notrace local_inc(local_t *l)
+This commit removes notrace from the inline macro in
+include/linux/compiler_types.h and adds it to __always_inline in
+include/linux/compiler_attributes.h so that out-of-line copies of plain
+inline functions can be traced and livepatched.
 
-The commit message says local_inc() and local_add() are marked "on x86",
-because u64_stats_inc() and u64_stats_add() reach them from
-bpf_prog_inc_misses_counter() and __update_prog_stats().
-
-Should the powerpc equivalents be covered as well?  powerpc64 also
-supports BPF trampolines and has its own plain __inline__ helpers in
-arch/powerpc/include/asm/local.h:
-
-#define LOCAL_OP_RETURN(op, c_op)                                     \
-static __inline__ long local_##op##_return(long a, local_t *l)        \
-...
-#define local_inc_return(l)             local_add_return(1LL, l)
-#define local_inc(l)                    local_inc_return(l)
-
-On 64-bit, local64_inc() and local64_add() map to local_inc() and
-local_add() (include/asm-generic/local64.h), so:
-
-__bpf_prog_enter_recur()
-  bpf_prog_inc_misses_counter()
-    u64_stats_inc()
-      local64_inc()
-        local_add_return()
-
-__bpf_prog_exit*()
-  __update_prog_stats()
-    u64_stats_inc()/u64_stats_add()
-      local_add_return()/local_add()
-
-Nothing in this series touches arch/powerpc/include/asm/local.h, and a
-later commit in the series (compiler_types: Move notrace from inline to
-__always_inline) removes the implied notrace from plain inline.  If an
-out-of-line local_add_return() gets a patchable entry, attaching to it
-would make __bpf_prog_enter_recur() reject the program and call
-bpf_prog_inc_misses_counter(), which re-enters the trampoline, without
-bound.
-
-loongarch looks similar one level down: local_inc()/local_add() are
-macros for atomic_long_inc()/atomic_long_add(), ending in
-arch_atomic64_add(), a plain static inline in
-arch/loongarch/include/asm/atomic-amo.h.
-
-Should the powerpc local_add()/local_add_return() helpers be marked
-notrace together with the x86 ones?
-
-[ ... ]
-
-> diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-> --- a/include/linux/percpu-refcount.h
-> +++ b/include/linux/percpu-refcount.h
-
-[ ... ]
-
-> @@ -195,7 +195,7 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
+> diff --git a/include/linux/compiler_attributes.h b/include/linux/compiler=
+_attributes.h
+> index 476c4c560d174..5fdc07b3e380d 100644
+> --- a/include/linux/compiler_attributes.h
+> +++ b/include/linux/compiler_attributes.h
+> @@ -49,10 +49,14 @@
+>   * to its docs (and also "warning: always_inline function might not be
+>   * inlinable [-Wattributes]" is emitted).
 >   *
->   * This function is safe to call as long as @ref is between init and exit.
+> + * The compiler still emits an out-of-line copy of an __always_inline fu=
+nction
+> + * when its address is taken or when it has external linkage. These func=
+tions
+> + * are often used by code that must not be traced, so mark them notrace.
+> + *
+>   *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.=
+html#index-always_005finline-function-attribute
+>   * clang: mentioned
 >   */
-> -static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
-> +static inline void notrace percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
->  {
->  	unsigned long __percpu *percpu_count;
->
+> -#define __always_inline                 inline __attribute__((__always_i=
+nline__))
+> +#define __always_inline                 inline __attribute__((__always_i=
+nline__)) notrace
 
-This marks percpu_ref_get_many() and percpu_ref_put_many() notrace because
-__bpf_tramp_enter() and __bpf_tramp_exit() call them.  On arm64, though,
-the per-CPU op they use is still a plain inline helper that nothing in the
-series marks:
+[Severity: High]
+Does adding notrace to __always_inline in compiler_attributes.h break
+translation units that include compiler_attributes.h without
+compiler_types.h?
 
-this_cpu_add()
-  this_cpu_add_8()
-    __percpu_add_case_64()
+notrace is only defined in include/linux/compiler_types.h under
+__KERNEL__.  In arch/powerpc/boot/Makefile, the pre-boot wrapper is built
+with -include include/linux/compiler_attributes.h and without
+compiler_types.h or -D__KERNEL__.  When CONFIG_KERNEL_XZ=3Dy,
+arch/powerpc/boot/decompress.c includes lib/decompress_unxz.c and
+lib/xz/xz_dec_lzma2.c, where static __always_inline helpers such as
+rc_normalize() expand with an undeclared notrace token and fail to
+compile.
 
-and this_cpu_sub() is this_cpu_add() with a negated value.  In
-arch/arm64/include/asm/percpu.h the helper is generated as:
+> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_type=
+s.h
+> index c5921f1390079..ea7f2a928b4da 100644
+> --- a/include/linux/compiler_types.h
+> +++ b/include/linux/compiler_types.h
+> @@ -230,9 +230,8 @@ struct ftrace_likely_data {
+>   * externally visible function. This makes extern inline behave as per g=
+nu89
+>   * semantics rather than c99. This prevents multiple symbol definition e=
+rrors
+>   * of extern inline functions at link time.
+> - * A lot of inline functions can cause havoc with function tracing.
+>   */
+> -#define inline inline __gnu_inline __inline_maybe_unused notrace
+> +#define inline inline __gnu_inline __inline_maybe_unused
 
-#define __PERCPU_OP_CASE(w, sfx, name, sz, op_llsc, op_lse)           \
-static inline void                                                    \
-__percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)    \
+[Severity: Medium]
+Can removing notrace from inline cause infinite ftrace recursion via
+current_thread_info() on MicroBlaze?
 
-The arm64 trampoline calls __bpf_tramp_enter() before the fentry programs
-when BPF_TRAMP_F_CALL_ORIG is set, so:
+MicroBlaze selects HAVE_FUNCTION_TRACER and uses generic preempt_count()
+and preempt_count_ptr() from include/asm-generic/preempt.h, which both
+call current_thread_info().  In include/linux/trace_recursion.h,
+trace_test_and_set_recursion() calls trace_get_context_bit() ->
+interrupt_context_level() -> preempt_count() before setting
+current->trace_recursion.  Because current_thread_info() in
+arch/microblaze/include/asm/thread_info.h is a plain static inline
+function without notrace or __always_inline, any out-of-line copy emitted
+by the compiler will be instrumented by ftrace and recurse indefinitely.
 
-arm64 trampoline
-  __bpf_tramp_enter()
-    percpu_ref_get()
-      percpu_ref_get_many()
-        this_cpu_add()
-          __percpu_add_case_64()
+[Severity: Medium]
+Does dropping notrace from inline leave the PowerPC and LoongArch local_t
+helpers and the 32-bit seqlock helpers traceable from notrace BPF paths?
 
-and likewise __bpf_tramp_exit() -> percpu_ref_put_many() -> this_cpu_sub().
+The notrace BPF trampoline helpers (__bpf_prog_enter_recur() ->
+bpf_prog_inc_misses_counter() and __bpf_prog_exit_recur() ->
+__update_prog_stats()) and bpf_mem_alloc helpers (unit_alloc(),
+unit_free(), unit_free_rcu()) call local_inc(), local_dec(), local_add(),
+local_inc_return() and __u64_stats_update_begin() /
+__u64_stats_update_end().  Both 64-bit PowerPC and LoongArch implement
+BPF trampolines, but local_add(), local_add_return() and
+local_sub_return() in arch/powerpc/include/asm/local.h,
+local_add_return() in arch/loongarch/include/asm/local.h, and
+arch_atomic64_add() / arch_atomic64_sub() in
+arch/loongarch/include/asm/atomic-amo.h remain plain static inline
+functions without notrace.  On 32-bit builds, __u64_stats_update_begin()
+and __u64_stats_update_end() also call write_seqcount_begin() and
+write_seqcount_end(), whose underlying helpers in include/linux/seqlock.h
+(such as do_raw_write_seqcount_begin()) are plain static inline.  If the
+compiler emits an out-of-line copy of any of these helpers, attaching a
+BPF fentry/fexit program to it can trigger infinite trampoline recursion
+or re-enter bpf_mem_alloc around c->active updates.
 
-The only later commit in the series touching arch/arm64/include/asm/percpu.h
-is "arm64: Mark helpers called from noinstr code notrace", which marks only
-__kern_my_cpu_offset().  Its changelog says clang emits an out-of-line copy
-of that helper in an arm64 defconfig build, and __percpu_add_case_64() has a
-longer ALTERNATIVE asm body, so an out-of-line copy seems at least as
-plausible.
+[Severity: Medium]
+Should __srcu_read_lock(), __srcu_ptr_to_ctr() and __srcu_ctr_to_ptr() in
+include/linux/srcutiny.h also be marked notrace?
 
-Once "compiler_types: Move notrace from inline to __always_inline" lands,
-such a copy gets a patchable entry.  An fexit or fmod_ret program attached
-to it would recurse:
+With CONFIG_TINY_SRCU=3Dy, the notrace helpers __srcu_read_lock_fast(),
+__srcu_read_unlock_fast() and srcu_read_lock_notrace() call those three
+functions directly:
 
-trampoline -> __bpf_tramp_enter() -> __percpu_add_case_64() -> trampoline
--> __bpf_tramp_enter() -> ...
+include/linux/srcutiny.h:__srcu_read_lock_fast() {
+	return __srcu_ctr_to_ptr(ssp, __srcu_read_lock(ssp));
+}
 
-This happens before any __bpf_prog_enter*() recursion check runs.  On x86
-this_cpu_add() is an asm macro, so this is specific to arm64.
+Because __srcu_read_lock(), __srcu_ptr_to_ctr() and __srcu_ctr_to_ptr()
+are still plain static inline without notrace, any out-of-line copy
+emitted by the compiler will be instrumented by ftrace when called from
+tracepoints or other notrace SRCU paths.
 
-Should the arm64 __percpu_*_case_*() helpers, or at least the add case used
-here, be marked notrace as part of this commit?
+[Severity: Medium]
+Can the !CONFIG_CONTEXT_TRACKING_USER stubs in
+include/linux/context_tracking.h be traced when inline loses notrace?
 
+When CONFIG_CONTEXT_TRACKING_USER is disabled, user_enter_irqoff(),
+user_exit_irqoff(), exception_enter() and exception_exit() in
+include/linux/context_tracking.h are defined as plain static inline
+functions without __always_inline or notrace:
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+include/linux/context_tracking.h:
+static inline void user_enter_irqoff(void) { }
+static inline void user_exit_irqoff(void) { }
+static inline int exception_enter(void) { return 0; }
+static inline void exception_exit(enum ctx_state prev_ctx) { }
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
---===============1979937825657277329==--
+user_exit_irqoff() and user_enter_irqoff() are called from noinstr entry
+and exit paths (enter_from_user_mode() and exit_to_user_mode() in
+include/linux/irq-entry-common.h) and from notrace exit paths in
+arch/powerpc/kernel/interrupt.c, while exception_enter() and
+exception_exit() are called from preempt_schedule_notrace() in
+kernel/sched/core.c.  If the compiler emits an out-of-line copy of these
+stubs, it will be instrumented by ftrace and cause noinstr violations or
+trace within non-traceable entry and preemption paths.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201042201.3199=
+928-1-song@kernel.org?part=3D22
