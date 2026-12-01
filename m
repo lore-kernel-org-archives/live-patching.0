@@ -1,66 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135815;
-	b=CWpfsCiKkA2s/rM4MAhp7sLC7Ty1mn+KvXHhEJOzW5LF7YaIXT8OZczkbxhIeScI96PJ
-	 S/aKGuGm5xaft1A5X7jod7vlleCYBSNZfFCYy2GYd/uwFNefEEsEO4ZFpe9B5cZwievR5
-	 z1XRw6EMALee1C6jGgaBcEM1M/SSTg1x0YRjKfBUGJVHz5fDQ4uIgY4UZ4tk6IG74UA7/
-	 z7w7qJZJTsy/ug64QrKytiSr/OVYhX/72dlpE5mq1UWc6NFjTlsRInfyRZXisjBUIEVPg
-	 ITDItQcyxVWn2l8tEZoIuj8sOpbpsrYr5HTbf2TWcyXOOnSnV9cnIV75wBgT8BgqZTQ==
+	t=1796136026;
+	b=3NsoVbsvRUGL5bXH34Xq24UQBmkCrM6WdchBuW5kOQvQFiF77R2XYV2tPEPYxgWy7Cjb
+	 fLgD2KqccyHL4HTSW7d21bzQjEdOccIVWgFEIAljJ3JdXdGMCtbF1RZrCUJ8V2NMbUI1T
+	 Y9iVA36LtK2P9GvImr3eqv3dFnMC8M6sJCuee7uQ8h0G7auSMiAM9oE8HPMOtAWeZuN8l
+	 Yr6ojfsBmm7PKH96lD9UV4GTKmf1pJrcroXsMTGlk0kwLWgs12OOKHkOV11F3cnn/YjE8
+	 8OMXBpqyDB2hQvXjqCUDCB+GAy9D6LhbdnnGn1AOmXz/LnGZcGzxDNHELPm0qU39YPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136026;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
 	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ZXqp9sNf2x4njRDrSiU4aN0j6KA1bCCIzKeJmTobHXA=;
-	b=O0C+xK2gH3J6B2hkfOugkClGHC/u9OdUVV3oM5nXz9+9BzIGnpQHgj8AaG9xwF7GAF2n
-	 fnXJnXPvhaWUcflGFTLKjBHa3PSk8UZ59vmY84EH3rzT0mQkOKWT9E1oFk5ZmFT4x72tP
-	 Msq69Jass4WCh1Zhsw7v/6WydV0/z0CBfYJIErW7VMNU6ZZqpF+DEWGTD5Z8WYylRTm4M
-	 n7YAhpkiYd3VTzjxNf1iS+5LoptUhFW1p5NEiBIxlJoQQWGQAS+AXjHFpLOFZ0r8++wnY
-	 VUWYU2+KoY96o3HFe7AYKc2goyaBhr9btgh2dQFMdUtM5In9Ftj9YEVNqr14LxGSW3Q==
+	bh=nZ8FI9Ae/Ubw8YQxrmuZbFfetxx9Kp8KfxMgETC2ZU4=;
+	b=EstHJl/D8YGa+DqDl75I1egBdd7Y8bov1DZheHBADat1kDkDhI0uwJtAipycWzsD3Ylo
+	 1NpQv33/OHfOVOYa8AlG/gQWszg4meoCTNzPx1Qd7Yb7+R3+nCXYJD9Snx1wGdgXkJCXI
+	 nx7EmWWs/8ldsjIrMDaRJlIjBui4BvHru6LcAf/QIKb6RTLa7iA5KbW5qy1MVJ4GyqVme
+	 2n+triLlwjxEorywPDCyrwSmfNeNYBo7EfnNzJcUAzUwj1JZ31dNj1yYQR7+zMGlyStU8
+	 /bU2kZ9ss4cDwBoFnzc9N2JyKAgeDpGJkM1AmjbIjBad68aAWzOykhTujQA4cpKEQ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JAAJnWSJ;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Vkt9pzDI;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A7D606A31A;
-	Tue,  1 Dec 2026 14:36:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A7D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F1F606A32C;
+	Tue,  1 Dec 2026 14:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F1F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JAAJnWSJ
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6347C1A0D98;
-	Tue,  1 Dec 2026 14:36:50 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id 57B756000A;
-	Tue,  1 Dec 2026 14:36:44 +0000 (UTC)
-Date: Tue, 1 Dec 2026 09:36:42 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Vkt9pzDI
+Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id AF454404F6;
+	Tue,  1 Dec 2026 14:40:23 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id D882820025;
+	Tue,  1 Dec 2026 14:40:21 +0000 (UTC)
+Date: Tue, 1 Dec 2026 09:40:20 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
  kernel-team@meta.com
-Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers
- notrace
-Message-ID: <20261201093642.57ab2300@gandalf.local.home>
-In-Reply-To: <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<20261201042201.3199928-2-song@kernel.org>
-	<20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+Subject: Re: [PATCH v2 07/16] tracepoint: Mark __do_trace_##name() notrace
+Message-ID: <20261201094020.21093f44@gandalf.local.home>
+In-Reply-To: <CAPhsuW6qqFgkeneda8iXpZV_rzb8TtSXLnxYs+9kkq9rkcv3eQ@mail.gmail.com>
+References: <20261023011049.1164625-1-song@kernel.org>
+	<20261023011049.1164625-8-song@kernel.org>
+	<20261023093256.20d3e300@gandalf.local.home>
+	<CAPhsuW78w86tV3gwRWQMOdWUK7Rcc8dSsp==XypKdB5BMP6QiQ@mail.gmail.com>
+	<20261028210844.105c431f@fedora>
+	<CAPhsuW54Tco1Y_khWHeomq_ZTxvDoHFuX77w9cqojuXCrhGKWg@mail.gmail.com>
+	<20261029134721.66bb584c@gandalf.local.home>
+	<CAPhsuW5t2OqERqVm5LDCGDjae17LNpijqRgB3mbi8Mmv41P2RQ@mail.gmail.com>
+	<20261116103450.4575d61b@gandalf.local.home>
+	<CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
+	<20261130131001.4ad016a9@gandalf.local.home>
+	<20261130131151.1f2bbae6@gandalf.local.home>
+	<CAPhsuW6qqFgkeneda8iXpZV_rzb8TtSXLnxYs+9kkq9rkcv3eQ@mail.gmail.com>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
@@ -73,45 +74,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 57B756000A
-X-Stat-Signature: mgx3umkf1nrgddix9cboaanju3er4bfc
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: D882820025
+X-Stat-Signature: 687adskf44nyxccbfidb48oqgdmq7gzq
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/Xe4ggDKc0MEGE5DQpL6cn5NrBI9bZ1UQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ZXqp9sNf2x4njRDrSiU4aN0j6KA1bCCIzKeJmTobHXA=; b=JAAJnWSJBrtEZjNpF9+VZlomvvVzOtYsQ+r0OKGVLsKYnMK5kMEsp/MrZyyo3K+/gZDH7NCDqAqvwwUlFNAzvsmBysWOu5/SRltS1VtV8egpk6Sg68Wk9rCwTijhxwKENn15kJcEeKrcaY2jxD8Wx9gZvXaz2QNVIHilNFsTS9Y=
-X-HE-Tag: 1796135804-15097
-X-HE-Meta: U2FsdGVkX19q3ScQl3wkURluAlNr7xzycvc2TiJKdmlng4ghv4NcoRoNMSEYCo6W2ELrnRs+BPe2P709ajuwAkv1xLSWwGii4qCsX3R4Tn81UkwiwAtQvgX5jJ5LySmT1Cf6JfRiOTbhsuvKCMuoBprChkXos3Du8DeSNjrL8pdk84Az86SrNRT6xryWd3qJfkw19KQDNxa7pnKmWaC6dns8DG6sDKEBu803Hk+jRejWaTYMbu5uFMRt/YhA5lxMVyy1EihOSlGFSDQ+ihqGVY2pFhN7TTl28QQetgYn2WCWISERjlu6aaloD/FJjezRTVunh//EQnbJmdA9fC3MoboyQo6lWgqJ7lI5rZjHjuICNw9kbtoWDQfxWuw9l4iU
+X-Session-ID: U2FsdGVkX1+IioqaHlc34F9W57vnhLImONU18cclLgI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=nZ8FI9Ae/Ubw8YQxrmuZbFfetxx9Kp8KfxMgETC2ZU4=; b=Vkt9pzDIcE+19rnXYSnxde9n08jERJGTWXGbaIaeZ0nVTzTDmbhjsm+8/Vc3449sRujiuzY2qIvLH0igO4Y3sMb2/zF4+kuNmSbhWH5krWwDnUQ9FtmtNtvCg+lTarwnP09SyFZ6g9kyuyuGcpEofxqa2aX4wluKVDBCFNMDccY=
+X-HE-Tag: 1796136021-442452
+X-HE-Meta: U2FsdGVkX19WDes7xjPktDr2GX2IjDyj4sMVL+Y/tQ1AsJJBMPPRyWUBvTxAaZClXci+BzZ//w9kq2to9CnhkZ3/VzFTe3COUUNufYZm/Mlvlm15fJVtWS+0hu/+kcgY11Qz01eLVqfOehqaxubtOM+3JqFiADTlVcIG21QWwb0LDNMQCju7e/RC9k/yYaNRskxdJUtm51kDPLyZXRTG2IJ97uZ1ninE3goi/PqIQQGo/AF0hzbZy6vNKD7qhZi9U//MLTCqPMQbFeBv/yeYCzJSpZq2qVscRzB9dAzSry0UNOEoF+8iOpCvlHQt7hIR2psHtHt69zttqzNSKv6DFMyvrCEWA5bC
 
-On Tue, 1 Dec 2026 08:43:53 +0100
-Peter Zijlstra <peterz@infradead.org> wrote:
+On Mon, 30 Nov 2026 20:40:43 -0800
+Song Liu <song@kernel.org> wrote:
 
-> On Mon, Nov 30, 2026 at 08:21:40PM -0800, Song Liu wrote:
-> > The native implementations of several pv_ops are static inline functions
-> > in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL the
-> > compiler emits an out-of-line copy of each one, and pv_ops calls go to
-> > that copy. Today these copies are not traced only because the inline
-> > macro implies notrace.
-> > 
-> > Some callers of these helpers must not be traced:
-> > restore_processor_state() is notrace and runs during resume,
-> > __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
-> > and arch/x86/kernel/tsc.c, which call several of them, are built
-> > without -pg.
-> > 
-> > Mark these helpers notrace explicitly, like native_write_msr() and
-> > native_write_msr_safe() already are, so they stay untraced if inline no
-> > longer implies notrace. No functional change.  
+> > They no longer apply to mainline. Can you send another version and rebase
+> > on either rc4 or rc5?  
 > 
-> I must say.. I hate this with a passion. This is unmaintainable garbage.
+> Please find v3 here:
+> 
+> https://lore.kernel.org/lkml/20261201042201.3199928-1-song@kernel.org/
+> 
+> It includes a few more notrace annotations.
 
-Can you elaborate more? What exactly do you hate? It's not much different
-than the noinstr code. That is, basically everything that should be noinstr
-should also be notrace. notrace may have a little bigger scope than noinstr
-but not by much.
+Yeah I see that. It also has a lot of comments from the AI bots, not to
+mention Peter's complaint.
 
-Note, if you really want something inlined, use "__always_inline" which
-will never be traced. But "inline" itself is leaving it up to the compiler
-to decide. Like noinstr, this means if you really do not want something
-traced, you need to use __always_inline or explicitly state notrace.
+I'll wait a bit more for things to settle down before pulling this in.
 
 -- Steve
