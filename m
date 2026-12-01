@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099963;
-	b=eQKXhfP4ri2QavoRVn7jIiDPUIdxtuOs9sxUhfzmi5H6OnwyATUzQVi/UCfWfK7wTPBn
-	 r0PLv3ZMw57ESMF4062f3VbqRj0cTzY18rX59EFHLZsqTTdjYX2BMHES3bDBc+7RbulIC
-	 rzT2OKr4MhTdunT+BnvK2L05wbg+idU5lT0BE5VluufTTerMZiC6WipaII4NBKHPwlDpb
-	 /3IepaOzvKzwI6nGpEKwxV1SGZWT4K1FWHvdZ+0GFlBz6In1SfmIkq0onze6KjmT/DvxN
-	 Wo6KkkTaLWm8LCqHZEU2IW+sdOBc2rNRLRu5/HfdDyxkuqUB06Ly5D6icUCqgyGlfcA==
+	t=1796100057;
+	b=TQr4F8EoiPFfwbN3GkXNzaffvhQw8iLZEi9QiJ5tzL1sy75ofDWNPPL9iyazmk/NuxjY
+	 nWowlNVY56IAd1tNfxglFD2F9yCm1qmww+Dh0fgbKQAwTdWJqGxRATsnDNSNHreliFic7
+	 qh3muGT0iZQekMr7otmWgGJA+x9RXUi/SzguK0dPIsJbFnF3VG1ftjcBUFdBp5V7RD1qn
+	 1fYEs4cHOMQx18oQWD1OPPWam5eExcBNqHTaKe4ZuNBdXS5XOXb4yDbvup5rrHFiukmaA
+	 tAc0NT2YmCrZBuw6Kj3GO1m9JTD7uZDFrbsCYYUJjTtUhyAkUONqHqxQhzS3OXftpvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099963;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=papEizXueKSljNwe0aqGNfs7ntDxA2s/qTt4Uf62mIU=;
-	b=GbZHe9itX1JBlCq6IASEcKnqx6J6CyCFdBLLddTzuv0lnSg7YAmgdVl3+r7qo5lbWIHH
-	 i5ZbmeBLKoSOCC4wGpcIdjT0L0ecTIWWqq9GvPki+KU7kVq0//7ucuCi9+auw9Cm3zPaB
-	 SO/kgdtaqQnG1+PNgQmk+oYTFzrEjuQmxxR9p4vziGh/Iu2qmC5hJYtDH07yfTTnqrsU9
-	 u6jwJt7MCGCLQekiTb3TV4aTSBHW6DAkOlCuI8eW2nC4BVZN4aTPYO7oSngblnGXsUD5u
-	 HSCzXZ8sA48NEG8u4CDYPk3e2cv/mDF8/IodVaH6qMyzOx+oRW5JdxbH+G+zmHWdFrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100057;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=j4Ymrc6GQoPVPvd392UNRGCDjSB8juIDJPxJLWSqKIw=;
+	b=NOdwQ/4c0MQoLXLjLr0sT3X+/uRBRgqjuT4q683GIVYwtQUmyOsCx+C9H4LE1NbDDbUX
+	 cWqzCH1/faROFC8gikH1TP7oCadp+IubnHAnU+FBu12Rm1U9PL4Kjf+eEpPKyJT5WQWs9
+	 2xUHHcz6sSAeJgXxVfdx0TWw7eGzxo1h6Oa+BRrHVR2QMivBVzRA+L5/9kIkn+4umaha+
+	 1EK6HO5QsaXntxGrHY6Kqqp8AMkOOG2fHGpFfAv7gLkowgidDZBQGEUyIOdPJ4DXgSouR
+	 UA8JPgf3fWl/b+N5ICpyFJ4mseW5IjDmfCX9zTApDDxQ03OXESOxWlkfxn3EI2GV9yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9xLuyQH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozSNlCup;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0809606A31A;
-	Tue,  1 Dec 2026 04:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46399606A32C
+	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 04:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9xLuyQH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170491F000C1;
-	Tue,  1 Dec 2026 04:39:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozSNlCup
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4051F00919
+	for <live-patching@vger.kernel.org>; Tue,  1 Dec 2026 04:40:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099963;
-	bh=papEizXueKSljNwe0aqGNfs7ntDxA2s/qTt4Uf62mIU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j9xLuyQHIYBgeEZCQqLKKIcgxXa4nuIwy7lt0D9NCdlWZvDGmiDcXTA59SyefpU1I
-	 cywqmDrxkyFa351ZAzDsdYpnhuNxYcsnB+n1hJhzElXVlSCHogBYdqrGHSUKBf6An3
-	 etU9PKe7tVpDOdd8EUul6XLNdceeGQg9jOBMmeImmS7TlV87U8UotPoCqDZJvEG3sf
-	 4XDlIoF9MGZJFqaaKz87CI/qyb5KpZNytkSgLlX8fz/ON5cDTlvJTOv+weNgmpfOip
-	 8yLDt6aq8khGlIgME+O7xrveyZkahbRCe7rnJjRu+Iwcws9LS9rWS8xf1HChLYPVfc
-	 jzEGOkv2yGTow==
-Message-ID: <sashiko-outbox-242522@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/22] srcu: Mark the fast notrace read-side helpers
- notrace
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, bpf@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-In-Reply-To: <20261201042201.3199928-9-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
- <20261201042201.3199928-9-song@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 04:39:21 +0000
+	s=k20260515; t=1796100056;
+	bh=j4Ymrc6GQoPVPvd392UNRGCDjSB8juIDJPxJLWSqKIw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ozSNlCup7xqn/FphvtzY28jKnEdfQXB87aHvw1FrFPrAmLfSN/t0qq6EE6toq+Rue
+	 7Wa7Vf56RLH0+WQZhM04VQhhwjhGYhSYJ2nfn7TeNE6z61GemVkaB2kGPX2/GtWUwp
+	 rXSDDkXvk5v0+b2KVryru2b/8mhnJ2vAwOSzPN6e+nZ9eVTrkj2Guc3+QclsT7gUay
+	 NcnWe9/nja3/YtEeTq9AhJmkbMGHQqkJuPxXVThgmxCVb9K2YyfQMFR6EgAA8+F6ZO
+	 V6EjwNxdTEMzpBxCdaX0f7ZUVOCqqEowBPtQkPiMZDbrnL36/Wm+EyOALlQm1lBSqc
+	 Eb3dlAq/yqCLA==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f2f2edb19so934154885a.0
+        for <live-patching@vger.kernel.org>; Mon, 30 Nov 2026 20:40:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGeYLFiOySDttuW9gI/SC3EfRmEaKMkIeazC5JssyGXMOEx3ex91zgIuA48lZPsqiK1adLWl8OS8vOkOoD3@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oa42jUqVQo8h1ghNv0PaJzxsq4nLLG6e4vv1dIgndOmpnH18B
+	PxgksWN/sJFznqwFBpebh/1eUigpNYSkYyztWc9Xim8DLllRlnmMjJfnuk98ocYhi69Jh7Z5g1A
+	p0smiUDQNS0xup+Kc0fIGxc/noiBPBy8=
+X-Received: by 2002:a05:620a:3914:b0:949:673f:72c1 with SMTP id
+ af79cd13be357-949bac9c6e7mr5272357385a.83.1796100055644; Mon, 30 Nov 2026
+ 20:40:55 -0800 (PST)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -60,61 +58,49 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261023011049.1164625-1-song@kernel.org> <20261023011049.1164625-8-song@kernel.org>
+ <20261023093256.20d3e300@gandalf.local.home> <CAPhsuW78w86tV3gwRWQMOdWUK7Rcc8dSsp==XypKdB5BMP6QiQ@mail.gmail.com>
+ <20261028210844.105c431f@fedora> <CAPhsuW54Tco1Y_khWHeomq_ZTxvDoHFuX77w9cqojuXCrhGKWg@mail.gmail.com>
+ <20261029134721.66bb584c@gandalf.local.home> <CAPhsuW5t2OqERqVm5LDCGDjae17LNpijqRgB3mbi8Mmv41P2RQ@mail.gmail.com>
+ <20261116103450.4575d61b@gandalf.local.home> <CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
+ <20261130131001.4ad016a9@gandalf.local.home> <20261130131151.1f2bbae6@gandalf.local.home>
+In-Reply-To: <20261130131151.1f2bbae6@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 30 Nov 2026 20:40:43 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6qqFgkeneda8iXpZV_rzb8TtSXLnxYs+9kkq9rkcv3eQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pHl_SobexxO6dLT57axgTySDxw8Zrikr8g7F6C6hmGq-EzhZsDSTUWA98
+Message-ID: <CAPhsuW6qqFgkeneda8iXpZV_rzb8TtSXLnxYs+9kkq9rkcv3eQ@mail.gmail.com>
+Subject: Re: [PATCH v2 07/16] tracepoint: Mark __do_trace_##name() notrace
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] srcu: missing notrace on Tiny SRCU inline helpers called by fast
-  lock/unlock
---
+Hi Steven,
 
-commit 58446ad08cebec81369ae61a32f8e4673fca1dc1
-Author: Song Liu <song@kernel.org>
+On Mon, Nov 30, 2026 at 11:12=E2=80=AFAM Steven Rostedt <rostedt@goodmis.or=
+g> wrote:
+>
+> On Mon, 30 Nov 2026 13:10:01 -0500
+> Steven Rostedt <rostedt@goodmis.org> wrote:
+>
+> > Ah, I never updated Patchwork to delegate these patches to me and was s=
+till
+> > thinking they were going through the BPF tree.
+> >
+> > I'll pull them into a separate branch and start testing them.
+>
+> They no longer apply to mainline. Can you send another version and rebase
+> on either rc4 or rc5?
 
-srcu: Mark the fast notrace read-side helpers notrace
+Please find v3 here:
 
-This commit adds explicit notrace annotations to
-srcu_read_lock_fast_notrace(), srcu_read_unlock_fast_notrace(),
-srcu_check_read_flavor(), and the Tiny SRCU implementations of
-__srcu_read_lock_fast() and __srcu_read_unlock_fast().
+https://lore.kernel.org/lkml/20261201042201.3199928-1-song@kernel.org/
 
-> diff --git a/include/linux/srcutiny.h b/include/linux/srcutiny.h
-> index 47a368f945e34..c6f9ff9e15579 100644
-> --- a/include/linux/srcutiny.h
-> +++ b/include/linux/srcutiny.h
-> @@ -114,13 +114,14 @@ static inline struct srcu_ctr __percpu *__srcu_ctr_=
-to_ptr(struct srcu_struct *ss
->  	return (struct srcu_ctr __percpu *)(intptr_t)idx;
->  }
-> =20
-> -static inline struct srcu_ctr __percpu *__srcu_read_lock_fast(struct src=
-u_struct *ssp)
-> +static inline struct srcu_ctr __percpu notrace *__srcu_read_lock_fast(st=
-ruct srcu_struct *ssp)
->  	__acquires_shared(ssp)
->  {
->  	return __srcu_ctr_to_ptr(ssp, __srcu_read_lock(ssp));
->  }
-> =20
-> -static inline void __srcu_read_unlock_fast(struct srcu_struct *ssp, stru=
-ct srcu_ctr __percpu *scp)
-> +static inline void notrace
-> +__srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percp=
-u *scp)
->  	__releases_shared(ssp)
->  {
->  	__srcu_read_unlock(ssp, __srcu_ptr_to_ctr(ssp, scp));
+It includes a few more notrace annotations.
 
-[Severity: Low]
-Should __srcu_read_lock(), __srcu_ctr_to_ptr(), and __srcu_ptr_to_ctr() in
-include/linux/srcutiny.h also be marked notrace?
-
-__srcu_read_lock_fast() and __srcu_read_unlock_fast() call those plain
-static inline helpers directly (and srcu_read_lock_notrace() also calls
-__srcu_read_lock()).  Once commit "compiler_types: Move notrace from
-inline to __always_inline" drops notrace from inline, any out-of-line copy
-of those helpers under CONFIG_TINY_SRCU will be traceable when called from
-tracepoints.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201042201.3199=
-928-1-song@kernel.org?part=3D8
+Thanks,
+Song
