@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199966;
-	b=PemNUtQ2BSDnoKYbgFGKAB+C7Qf3sYmtxgx3Q5gJ9knCpojGh7bCtHAy0AUxk4mNu3+P
-	 bXYbQuiE8fYwt5cU8AoQFTrw6IxthYLXJOvjo4Sd/1cjrq6xrz95BsdCt++Kxevg3V5co
-	 qkwpu5gZ+D8M3vSlyfZaKWrheqXdDFbL08L4lSXwoOLLVYPzahrT3flxe7gdePge5bbME
-	 kCmlSJ5V9fMS9XB/gFFPbVPB4wTXJqTDR3bBvJr5bMCirRC0SUHvuQdyVPg07U+Cy14bV
-	 MqR+OqEj8NnmhFEVy8k81acyz/T8Ra41ak/yScySeDDMy4qpuKNo9uWVxGAB+zIRnoA==
+	t=1796200280;
+	b=sVFQ1EVsloIqs2mbg+h6pfhz75ID2URqGGWXTN61tlNdK32dGkVq8FHuodHQK3IxmnwO
+	 U0XUMV+Ka18Q/m++4SMhbnt8VYfP6JqfdZ/l2Lb8MCAk62dw5T7qTsgShcs5hfvSfe461
+	 009R8oH29Szqp3CF81ktyJQ8X1sq9tsmlVujgZ1qgIwC6I+q1p86mqBzb/I5iESXBNtTH
+	 m4RYRkVlQcv/bV+IlllogjfdP6IzETljRJXcpXRVIQXNohXicPDOwFliAEfCZ6RrF9TaZ
+	 X3WsqjD7LqexPWD0yExM9GnvATuMNO/+YvlEr7ah3E55/aEDjuxcGqWJrZi+1rqqCPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200280;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0i4h6kKi0lOCynpaFu1Wso96mC9Ogr9pVl0Yghy9Pxs=;
-	b=4Dx6fy2sD2PX4alstcVq3fexG7XufHjGS/U0pBai4CTSY/jUCIxo0fvWHpWXvguKIm0z
-	 y5cG4X4gLokjSqgngJHOVn5mmUSPfiTWI5ji0mGZez1A5JZlDVLW0e8PAE18wE2P4rkQr
-	 ZRK5/sNzDlJvMP1a76uEABduz1znnGAYOomNG7sGDx4yYhp5dJCSvMnwFm7xJNY4Gko0X
-	 0TcSz4g5bkQX0+t7lSkEHTQwFlxVoSMnow33svrE1hoMY8JX21towe80TR0tFZ9s05l7A
-	 yf/LzVjo/l1vnmss6Q1aO860bmPbz6VP9nEzs3RP4Kizl3QqLgCRmFEaaqhRqg/wZ7g==
+	bh=aqQ1sCv3Kh1f8rf/smBKrN/KcDpJfIZFaqCi9rlS/AE=;
+	b=wWXMsplnAvAR0kpHiBneF38OKfkxjjn/hBDVclU/gi6uVrKZE+or7BZcKYT/4D0yXgDV
+	 U/8NXjuP0UgrYt6DntRvGjXb4iZBGWN0ThmP9kEWgTAkR/qAO2J7vGBdV1FLHIciWNns8
+	 fu+QKB4L9UtUR7jzlDvNg/HJKjTLUTgFkzb7dq2FtGbGmOYW8ifkVHCKCdA9R1wMjhNwd
+	 n5bmCgO0tbUu0fkjLgaAYLMxhyDXBMYYLgkXRWIj86Vu57fC3jlP1p9I5xM9btkKCfasj
+	 vaxgR7uN/gKBI8monLiv5GimeLUkLT5Hg5azO3zeQ62OnIpaEhpM45xMuiTw2RtmXXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dLNySZQu;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VDyA+yyv;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43259606A31A;
-	Wed,  2 Dec 2026 08:26:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43259606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED2E606A32F;
+	Wed,  2 Dec 2026 08:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED2E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dLNySZQu
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VDyA+yyv
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796199957; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=0i4h6kKi0lOCynpaFu1Wso96mC9Ogr9pVl0Yghy9Pxs=;
-	b=dLNySZQutRA+3ArPUYI18mSJZYpJ78Lv6ZaBYBKYDWi3eseuiAw3GDqYOfPZXwbk3+QaimfO57aTPz8GbPbpuPui/shGGcfOYcP2M4Owi1H00D3q8PHt5/Tkvky79AamcZXa13Ds9eG5WO8ApN3XLr3+ouusLtZByQCDQajp0RQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=33;SR=0;TI=SMTPD_---0XG8MFsu_1796199954;
-Received: from 30.246.164.13(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XG8MFsu_1796199954 cluster:ay36)
+	t=1796200271; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=aqQ1sCv3Kh1f8rf/smBKrN/KcDpJfIZFaqCi9rlS/AE=;
+	b=VDyA+yyv770kIjDMBsoeacpdcl6Vbdt5RQSFiymNN5Y5rr/OQa1/Y/APf/V4gFD0SMg95DzkHV1lpG/DgVVZnDwFDljYrS/ZRnIvoyG0wKmeI+Rhy94dfNOARLUtKDrmxkq3h5KXiv3H5G88f+SqGAy+7YEFEr2XMp7COTHqIvQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R881e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=33;SR=0;TI=SMTPD_---0XG8NoWa_1796200268;
+Received: from 30.246.164.13(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XG8NoWa_1796200268 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:25:55 +0800
-Message-ID: <ab3b61f8-37c3-45a1-830c-48205fc0db3f@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 16:25:53 +0800
+          Wed, 02 Dec 2026 16:31:09 +0800
+Message-ID: <15263562-1e0a-493b-a0b9-e29323b45be5@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:31:08 +0800
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -54,8 +54,7 @@ List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 01/10] riscv: stacktrace: do not report the walker's
- own frame from arch_stack_walk()
+Subject: Re: [PATCH v7 04/10] riscv: stacktrace: Add frame record metadata
 To: sashiko-reviews@lists.linux.dev, palmer@dabbelt.com, pjw@kernel.org,
  aou@eecs.berkeley.edu
 Cc: alex@ghiti.fr, oleg@redhat.com, rostedt@goodmis.org, mhiramat@kernel.org,
@@ -70,106 +69,72 @@ Cc: alex@ghiti.fr, oleg@redhat.com, rostedt@goodmis.org, mhiramat@kernel.org,
  linux-perf-users@vger.kernel.org, live-patching@vger.kernel.org
 References: <20260914092648.51254-1-xueshuai@linux.alibaba.com>
  <20261110013750.36800-1-xueshuai@linux.alibaba.com>
- <20261110013750.36800-2-xueshuai@linux.alibaba.com>
- <sashiko-outbox-206002@kernel.org>
+ <20261110013750.36800-5-xueshuai@linux.alibaba.com>
+ <sashiko-outbox-206003@kernel.org>
 From: Shuai Xue <xueshuai@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-206002@kernel.org>
+In-Reply-To: <sashiko-outbox-206003@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 11/10/26 9:52 AM, sashiko-bot@kernel.org wrote:
+On 11/10/26 9:54 AM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] riscv: stacktrace: off-by-one frame unwind in
->    __walk_stackframe() for !FRAME_POINTER
+> - [Medium] riscv: entry: use call instead of tail for handle_bad_stack()
 > --
 > 
-> commit 0ad8b77869cf04ae7e9c217cd0f43219461f68f7
-> Author: Karl Mehltretter <kmehltretter@gmail.com>
+> commit ed05329452fecde9e16a00910af1efec91f2922b
+> Author: Wang Han <wanghan@linux.alibaba.com>
 > 
-> riscv: stacktrace: do not report the walker's own frame from arch_stack_walk()
+> riscv: stacktrace: Add frame record metadata
 > 
-> This commit moves the stack walker into an always-inlined __walk_stackframe()
-> helper called directly from arch_stack_walk() and reduces the skip count in
-> return_address() from level + 3 to level + 2.
+> This commit adds a metadata frame record to struct pt_regs and initializes
+> it across exception, overflow, boot, and task-creation entry boundaries
+> for frame-pointer stack unwinding.
 > 
-> Link: https://lore.kernel.org/r/20261010132712.46931-1-kmehltretter@gmail.com
-> 
->> diff --git a/arch/riscv/kernel/return_address.c b/arch/riscv/kernel/return_address.c
->> index c8115ec8fb304..4da1cfd249d3d 100644
->> --- a/arch/riscv/kernel/return_address.c
->> +++ b/arch/riscv/kernel/return_address.c
->> @@ -33,7 +33,7 @@ noinline void *return_address(unsigned int level)
->>   {
->>   	struct return_address_data data;
->>   
->> -	data.level = level + 3;
->> +	data.level = level + 2;
->>   	data.addr = NULL;
->>   
->>   	arch_stack_walk(save_return_addr, &data, current, NULL);
->> diff --git a/arch/riscv/kernel/stacktrace.c b/arch/riscv/kernel/stacktrace.c
->> index c7555447149bf..28c5744889bac 100644
->> --- a/arch/riscv/kernel/stacktrace.c
->> +++ b/arch/riscv/kernel/stacktrace.c
+>> diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+>> index 61b7a77166971..4c69132d59785 100644
+>> --- a/arch/riscv/kernel/entry.S
+>> +++ b/arch/riscv/kernel/entry.S
 > 
 > [ ... ]
 > 
->> @@ -102,10 +111,18 @@ void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
->>   	}
->>   }
->>   
->> +void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
->> +			     bool (*fn)(void *, unsigned long), void *arg)
->> +{
->> +	__walk_stackframe(task, regs, fn, arg);
->> +}
+>> @@ -354,6 +376,19 @@ SYM_CODE_START_LOCAL(handle_kernel_stack_overflow)
+>>   	REG_S s3, PT_BADADDR(sp)
+>>   	REG_S s4, PT_CAUSE(sp)
+>>   	REG_S s5, PT_TP(sp)
 >> +
->>   #else /* !CONFIG_FRAME_POINTER */
->>   
->> -void notrace walk_stackframe(struct task_struct *task,
->> -	struct pt_regs *regs, bool (*fn)(void *, unsigned long), void *arg)
->> +static __always_inline void __walk_stackframe(struct task_struct *task,
->> +					      struct pt_regs *regs,
->> +					      bool (*fn)(void *, unsigned long),
->> +					      void *arg)
->>   {
->>   	unsigned long sp, pc;
->>   	unsigned long *ksp;
+>> +	/*
+>> +	 * Create a metadata frame record for the overflow pt_regs. The
+>> +	 * overflow path is entered from kernel context, so this is a nested
+>> +	 * pt_regs boundary and the unwinder can resume from the pre-overflow
+>> +	 * frame pointer saved in PT_S0.
+>> +	 */
+>> +	REG_S zero, (S_STACKFRAME + FRAME_RECORD_FP)(sp)
+>> +	REG_S zero, (S_STACKFRAME + FRAME_RECORD_RA)(sp)
+>> +	li t0, FRAME_META_TYPE_PT_REGS
+>> +	REG_S t0, S_STACKFRAME_TYPE(sp)
+>> +	addi s0, sp, S_STACKFRAME + STACKFRAME_RECORD_SIZE
+>> +
+>>   	move a0, sp
+>>   	tail handle_bad_stack
+>>   SYM_CODE_END(handle_kernel_stack_overflow)
 > 
 > [Severity: Medium]
-> Does the !CONFIG_FRAME_POINTER version of __walk_stackframe() still report
-> walk_stackframe as its first entry before scanning the stack?
+> Should this use "call handle_bad_stack" instead of "tail handle_bad_stack"?
 > 
-> arch/riscv/kernel/stacktrace.c:__walk_stackframe() {
->      ...
-> 	} else if (task == NULL || task == current) {
-> 		sp = current_stack_pointer;
-> 		pc = (unsigned long)walk_stackframe;
-> 	} else {
->      ...
-> 	while (!kstack_end(ksp)) {
-> 		if (__kernel_text_address(pc) && unlikely(!fn(arg, pc)))
-> 			break;
-> 		pc = READ_ONCE_NOCHECK(*ksp++);
-> 	}
-> }
-> 
-> Unlike the CONFIG_FRAME_POINTER version, which initializes level = -1 so the
-> initial walk_stackframe placeholder is skipped, the !CONFIG_FRAME_POINTER
-> loop passes pc = (unsigned long)walk_stackframe directly to fn() on the first
-> iteration before reading arch_stack_walk()'s saved return address from *ksp++.
-> As a result, when CONFIG_FRAME_POINTER is disabled, stack_trace_save() still
-> starts one frame too early, and reducing data.level from level + 3 to
-> level + 2 in return_address() causes return_address(),
-> ftrace_return_address(), and CALLER_ADDRx to stop one caller too early.
+> Because tail does not update ra, handle_bad_stack()'s prologue saves a
+> frame record on the overflow stack that pairs the new s0 (pointing at the
+> overflow pt_regs metadata record) with the interrupted pre-overflow ra.
+> When panic() unwinds from handle_bad_stack(), the unwinder consumes
+> regs->ra before reaching the pt_regs metadata record, and if that return
+> address was hooked by function_graph or kretprobes, recovering it with the
+> overflow-stack fp fails and aborts the stack trace before reaching the
+> overflowed task stack.
 > 
 
-Yes, you are right.
+Yes, will use "call handle_bad_stack".
 
-Will fix it in next version.
 Thanks.
 Shuai
-
