@@ -1,80 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242012;
-	b=q9fI+mkGK+/kNYWHHQmukr6JIImm+6H3vB3GfY7jmh+Qcy7NAEaUgS1ADV83NQgEUG2F
-	 3QAKFGb0qHpkBcFHf8Kxq8W54nMqoayKfbOggEM6y13Qa+W/9ZVNMH4l4xR/XWc1eZH1H
-	 j8XkoOsVRxToS4IEizqecRFxnM8NE6mjfmmKHnHY2l4DcBnbXRNMbYqmdQG9CaRu4QFIl
-	 Lt9LYoHeLu4b6pIG0brpoXE6FCeRqVyUYNoU4+zAl2nTMbIfWE/AzaGbErTAJmXmogB+V
-	 bywA3xagjH6N62iAGqn85L4tANkOO49gN63/VhoB+aYlrE+UoszMLmbshmMDZhIiKGw==
+	t=1796252207;
+	b=S7EKh29vTufqNejlpXciKobS0psFbrZpiTXtx8ekMs4CxxuyOOHvJtVWdvK5aXmdPlst
+	 T1KJJc0DM58/2LV5gsziU05mYP7VXeEjgh5JaJK8f3U3WmQxYod5MjS1wwszDJNL1cvaW
+	 evwUEN92dO9SobaUfzoYRAZuMF1D6OOq5vtR7VJSjdQkpryLePOT/B/y8ur0BLKyz/ptb
+	 I8we8hmwPgcuw4PRH3BSMNNOeZsDmKz2VvAnsJWs/vCQ11JH02sYroEjGxQgxc0ZBDtG6
+	 gz2dTMrd2uGWxez7OotuXcOjR+ecW/uf/CT5+zv82LWJ6tVVOBJq4Glfl2BgcJs39RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242012;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=M7kpwfijreD+3b+GNmKNKlUAcRxW0RHMbK29s2TlmrE=;
-	b=3NzDp2ZdwYnhXA0Gmd7tbgOpVEja+CrkhzpK+2XnPw3J3KyX8grIa1NtLCkrlJQNK91y
-	 gjvfAfVf2BJq06Fynup89WaeClmdZvr8VNIZ5LCO0INTtnorfnl0WFY6BHeL8iSFrG8GW
-	 RNopaie7/+LfU5iYrYYeGAxd9N5MRw5Z5cHqszfKyrrh2mN8ejvHxN9PeTOWsUa3Mv8sZ
-	 DdmKDHZl/bGwmhinB3f6RGkdTAjOkL6VVBiVV5IVQ+yhl9YKsFT+RwXAK524aqJZ2Yg4X
-	 3mxKN7j8u++AAH8BhdbornqUq93hQQ8xiTYdGRInmtkIECYAbwD/mj9VuGnb2H54jUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252207;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fqFw/jpaAGCbrUlW4e7a02H7PDS1BunsFWOVhQmEhes=;
+	b=2e7u868w3HYjDw3IwP/a+GdR8ymHD+zrPTBdcihmBQWtlj4jIeacZPYLBipG8y3nBrvC
+	 8ykMbWPbNdXYfXcJLEI0bqMGM4hyoaDt8iw2A7bgw/igJ7IW/+BMhzGKFwV5xOZsKoYJr
+	 BsvO+1tIAVHkxRLMc7wpqVNQjbOLl/5wHtuzX3AtB1xwAPfCxeEjSfLJRFXYGvemI6S0p
+	 3Ndimd1cdHn6v7b9xE9fXMPV1aoVjLaCjGye2q+1fcbVHxoqmwi8Feb6e9AdgIh6TqO+a
+	 qSEdd2e9zA8vHwmZo//lapcPrbq8bghaTFKoqyrheGQSNsKgqNJzDL9mRSJ53xAbEjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JR4QS/9+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0ww57Nc;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD2B606A322;
-	Wed,  2 Dec 2026 20:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1559606A322
+	for <live-patching@vger.kernel.org>; Wed,  2 Dec 2026 22:56:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1559606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR4QS/9+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A63C1F00893;
-	Wed,  2 Dec 2026 20:06:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242012;
-	bh=M7kpwfijreD+3b+GNmKNKlUAcRxW0RHMbK29s2TlmrE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=JR4QS/9+vT96zM/greL4aew0x1wZCd1VM//G/DoA8W3wQWAx22C2OWoHmwzJ+wg7w
-	 ecJxuyJLPtek4qLLpxfjDdYhez7zr+HLUSUg/42I3lNomKao9QyUwjIm8VvuV2Ua/p
-	 /CQUIwxNzTs8EV/UQdkwJ2Hq1CyDN6/JG+W6qg7A7LZJtzkr3c3Eld6DoYevtdh9lD
-	 fqcpb1GFPfZo+TFyV50n3vRJRxTL3zn+qAbfEyvIXfvpr/ldY2a5oJw7kGZ7YZ9ppd
-	 eU/8JCfwt+66mBJ6ybiv+/PyjR1AGP3B7rTAeFUhKnu9XpHK+T3LnkJhfypWa6zjW4
-	 bP9ZirGNN9XEw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id C59A7CE08F8; Wed,  2 Dec 2026 12:06:51 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:06:51 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: "Ravindran, Binoy" <binoy@vt.edu>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Ingo Molnar <mingo@kernel.org>, Jiri Kosina <jikos@kernel.org>,
-	"rcu@vger.kernel.org" <rcu@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	"Shastri, Jaidev" <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Message-ID: <8d1e7bd5-57c8-40b3-b150-5bc9d2f4f589@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
- <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
- <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
- <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
- <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0ww57Nc
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso12197686f8f.2
+        for <live-patching@vger.kernel.org>; Wed, 02 Dec 2026 14:56:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796252205; x=1796857005; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fqFw/jpaAGCbrUlW4e7a02H7PDS1BunsFWOVhQmEhes=;
+        b=G0ww57NcRPCRWn44jsI5UmoP8pc37ahqKF//0plP3VV0e2pXCZs0l2WVN5fCEnuLPa
+         B9Ql8W1FiVmDOzKzRoBHe0k1lny0ywVuTLXxviFIQwOAXyCIs96r/xPOQzIZRluvsVQS
+         HsLYjvekCLxcgZ3i+uXaE/3xd9d6vLiKBCOswj9Vo5qI8wxCIjNfgWghkHSDYdgBdG+f
+         BOe3Do7SiJQzvFBHBAe2gKNl1t7CXe2LO6mVL0m9FS5DR2Rvw2ZzNxeAqu164zzKj5ck
+         4gUQtGeknON/5Pzh1+5MWzai9niwpd0LLGWBEFThQVPsEgRJCTh0emSoZTmJHLN1wOEj
+         RXqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796252205; x=1796857005;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fqFw/jpaAGCbrUlW4e7a02H7PDS1BunsFWOVhQmEhes=;
+        b=r152Zh5Ol2+lIxOm2CIBTfn9JOi3yY+A1pMUXRRH5ZOotP8y85RnO7nbCu++QdWZHg
+         ia/k7LOoUdLyaC7CpoahRFfWw0bMI5eimT1uf5gEFszPD3UD2rVap1YzbLTe3VLygomA
+         OTaohfGDWM3KoAA8p5LX/cN5nAlgIk7mK2qNW8Al7VoZqsIQrEXuH9EQ6Y8Kc/PWCbP+
+         G+flQ0trelHxEkry6/V6Hg+pXh4RPodYmT81dr6gGVZifdAyCoAOOjKdTKKk6sZD3+kU
+         5O9uHMQj5FhRuIojMtWq4sjP+Js3T+KTjlZDhH1u/IC2YZJNv1ppBTfjpckuFe7twREN
+         P7Kg==
+X-Forwarded-Encrypted: i=1; AL+hErHrAIH7F8ZyB6xEYPfsvJFYVmcnlaWoX70M1wb6ZbVp46son8YthIq2raGep5z/+KWaDWeDVwZNh9mH4PSM@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Vu9cGIhsfehGmZnMmZO39ZZP1cMJhjraC6YZ5Dv0b1ubf7khT
+	Y7CSrt+N/xTBzFcx3YSBAJctmOdsKQjRac+WxSJ5T4UsHmNK3l5Fwoeo
+X-Gm-Gg: AZFdTZfbCLzj++Wm5ZrkH1vjhXWdK5EjTTcs/Dl2uR1z2NuTBPyIhZCRGu3LM4Xtagj
+	PUGywxJchOmRqCL1O4XCjgoX4gQe1PYLtUIXlOBuE8yFnYOnsO30frQDesRWpnjBMMvF340ak24
+	6Kk92Fe5XiKIBLO+D/KBelkS6pg0RK3QDXatk8hrREK500bkMO8oiZcyfk0XkdoED4zNW58x2HY
+	Yg17jeDTGUYRT1JccBeYg36V3odf9gzjJU0hziMgG/O9vNPlk6+o155Qwl/IKuNuPmfnNQTOtwY
+	u7NAEvInitcvp2rkIy8wMlt0Jvf7MHHil1ctibNYEjVR2/VXGbIgdW6ip9c7iyYXBJ4iku/6c69
+	vNBFADW1HBowqyKvbP0VzoZP6jxHldOx6MjSj32Cf0dYHprucBo+jn4zNVngr+cWrFJC5CcprlG
+	fcG4ja3TjW2yRA+RmaaCpRGcl4wb2WBAuLTYJBsgTpzjAC4RnFTw+nMZjnWQJNOdv9kgPlGn193
+	M+vzLccvyyL+qkwiJUNfglW0iNALXBv8xdKYRpMH/Zh9iaohHmXp8lRt9UH3OtYJEH0JVXZpg8D
+	LL34VHwkd6oD5Uon7jshdte9LMPh7yrNkLRK9pkPG5HtUkFDNmtH3uaoV/lovQGxOKMYz+3cz34
+	Wh1/rK55E1g==
+X-Received: by 2002:a05:6000:428a:b0:4a9:dcdb:2e11 with SMTP id ffacd0b85a97d-4abb8406ea4mr84829745f8f.41.1796252205424;
+        Wed, 02 Dec 2026 14:56:45 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm79902710f8f.10.2026.12.02.14.56.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 14:56:44 -0800 (PST)
+Date: Wed, 2 Dec 2026 22:56:43 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Song Liu <song@kernel.org>
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org,
+ mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
+ frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
+ will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Message-ID: <20261202225643.0004cfb1@pumpkin>
+In-Reply-To: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
+References: <20261201042201.3199928-1-song@kernel.org>
+	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
+	<CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -84,106 +110,79 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 06:16:32AM +0000, Ravindran, Binoy wrote:
-> 
-> On Mon, Nov 30, 2026, Paul E. McKenney wrote:
-> > Apologies for my confusion, but so many RCU versions!  ;-)
-> 
-> No apology needed, and thank you.
-> 
-> > Would it work to add those __srcu_read_lock() and __srcu_read_unlock()
-> > calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish(),
-> > respectively, then have your code do synchronize_srcu() instead of
-> > synchronize_rcu_tasks(), presumably by invoking a helper function in
-> > kernel/rcu/tasks.h?
-> 
-> Yes, it works in our tests.
-> 
-> I built it on v7.4-rc2 with our series. exit_tasks_rcu_start() enters an
-> SRCU read-side critical section on a static SRCU domain, and keeps the
-> index in a new task_struct field. exit_tasks_rcu_finish() leaves it. A
-> helper in kernel/rcu/tasks.h calls synchronize_srcu().
-> klp_try_complete_transition() calls it after every task on the task
-> list has switched, before the cleanup.
-> 
-> > Some thought and/or experiment maybe required to come up with the optimal
-> > variant of __srcu_read_lock() and __srcu_read_unlock(), but those are
-> > good places to start.
-> 
-> I used plain __srcu_read_lock() and __srcu_read_unlock(). I have not
-> tried other variants yet.
-> 
-> > This assumes that your code would not be holding mutexes across my
-> > proposed synchronize_srcu() that are also acquired by do_exit() between
-> > its calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish().  See
-> > here for more details:
+On Wed, 2 Dec 2026 11:12:09 -0800
+Song Liu <song@kernel.org> wrote:
+
+> Hi Masami,
+>=20
+> Thanks for your review!
+>=20
+> On Wed, Dec 2, 2026 at 6:49=E2=80=AFAM Masami Hiramatsu (Google)
+> <mhiramat@kernel.org> wrote:
+> [...]
 > >
-> > 1612160b9127 ("rcu-tasks: Eliminate deadlocks involving do_exit() and RCU tasks")
+> > In my view, ftrace operates on the following assumption: it is always
+> > safe to call a standard `static inline` helper function from within a
+> > function marked `notrace` (or from within the ftrace recursion-
+> > protection path in code compiled for instrumentation). =20
+>=20
+> Hmm.. Do we really have the protection today? For example, on x86,
+> __switch_to is marked with __notrace_funcgraph. But __switch_to
+> calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xtra
+> is actually traceable.  Is this a problem?
+>=20
+> > If the `notrace` designation were removed from an inline function, that
+> > function - should it be generated as standalone code rather than being
+> > inlined - would become subject to tracing. This could trigger recursion
+> > within ftrace or fgraph. If this occurs before the recursion-protection
+> > flag is set, it could even lead to infinite recursion.
 > >
-> > If your code does need to hold such mutexes, back to the drawing board.
-> 
-> Our code does hold klp_mutex across synchronize_srcu(). I checked
-> against 1612160b9127, and as far as I can see, nothing between
-> exit_tasks_rcu_start() and exit_tasks_rcu_finish() takes klp_mutex. No
-> test deadlocked.
-> 
-> The test is the same as before. A test-only hook makes exiting tasks
-> sleep after exit_notify(), and two livepatches that both replace
-> do_exit() replace each other in a loop.
-> 
-> Safety: 120 runs and 1,440 cycles, with no sleep and with sleeps from
-> 20 ms to 2 s, had no crash. 42 of those runs used your SRCU change
-> without our exit-list walks, and they also had no warnings. I did not
-> test forced transitions with SRCU.
-> 
-> Lockdep: I ran three kernels under PROVE_LOCKING, PROVE_RCU and
-> DEBUG_ATOMIC_SLEEP: your SRCU change without our walks, your SRCU
-> change with the rest of our series, and our current series. Each
-> kernel ran 16 runs, with a 2 s sleep, a 200 ms sleep and no sleep.
-> There were no lockdep or sleep-in-atomic reports, no hung tasks and no
-> crashes. The only warning was the reschedule IPI warning at
-> arch/x86/kernel/apic/ipi.c:71, which we also see without either change.
-> 
-> Latency: here the two designs differ. The SRCU wait covers every task
-> in the exit window, even one that never runs patched code. Our walk
-> waits only for exiting tasks that still run patched code. To show this,
-> I used two livepatches that change getpid(), so no exiting task runs
-> patched code. Transition times, from "starting patching transition" to
-> "patching complete", as p90 / p99, from 36 runs per exit sleep (18 for
-> no sleep):
-> 
->   no sleep:  our walk 1.68 / 1.79 s,  SRCU 1.68 / 1.78 s
->   500 ms:    our walk 1.73 / 1.84 s,  SRCU 1.89 / 2.26 s
->   1 s:       our walk 1.75 / 1.91 s,  SRCU 2.48 / 2.80 s
->   2 s:       our walk 1.84 / 2.03 s,  SRCU 3.60 / 3.86 s
-> 
-> Both designs retry the transition once a second, which accounts for
-> most of the time with no sleep.
-> 
-> With no injected sleep, I also ran 24 runs per design while the guests
-> tore down PID namespaces, about 430,000 for each design. The p99 was
-> 1.78 s with our walk and 1.76 s with SRCU. The longest transition was
-> 1.94 s with our walk and 3.97 s with SRCU.
-> 
-> Slow exits do happen without an injected sleep. We traced exits while
-> PID namespaces were torn down in a loop. The longest voluntary sleep in
-> the exit window was 146 ms on an arm64 host and 2 ms on an x86-64 host.
-> Every voluntary sleep of 1 ms or more was a namespace's init waiting
-> for its children.
-> 
-> So in these runs, SRCU cost little when no exit was slow, and it added
-> the length of a slow exit when there was one. It is also simpler and
-> needs no new walker interface on the RCU side. Which would you and the
-> livepatch maintainers prefer? I am happy to rework the series around
-> SRCU if that is the better fit.
+> > In v3, there are still some problems here:
+> >
+> > - Patch 12 marks tracing_gen_ctx() and tracing_gen_ctx_flags() notrace,
+> >   but arch_local_save_flags() and arch_irqs_disabled_flags() that they
+> >   call remain plain static inline on arm, csky, loongarch, mips, and
+> >   parisc.
+> > - trace_test_and_set_recursion() reads current_thread_info() before
+> >   setting current->trace_recursion, yet current_thread_info() in
+> >   arch/microblaze/include/asm/thread_info.h is still plain static inlin=
+e.
+> > - Patch 14 marks is_kernel_text() notrace for core_kernel_text() (called
+> >   by the MIPS function graph tracer), but in_gate_area_no_mm() that it
+> >   calls remains plain static inline.
+> >
+> > More importantly, there is a structural maintainability problem.
+> > It is impossible to know in advance whether a `static inline` helper
+> > function will actually be inlined or generated as standalone code.
+> > Unlike `noinstr` on x86, there is no compile-time check tool
+> > (such as objtool) detecting - across different architectures -
+> > calls from a function marked `notrace` to a function that is
+> > traceable. =20
+>=20
+> To clarify, the motivation is not to trace functions marked with
+> "inline". We observed the issue when we want to livepatch a
+> function marked with "inline". If the function is actually inlined
+> by the compiler, we will livepatch the callers of it, which works
+> as-is. However, if the compiler decides not to inline this function,
+> we need extra work for the livepatch (basically apply a bunch of
+> s/inline/__always_inline/). This is not too difficult or too much
+> work. However, I still don't think "inline" means "if not inlined,
+> still not traceable/livepatchable".
 
-I very much like the SRCU approach:  About the same latencies in
-the common case, much less code, simpler code, no need to rework for
-CONFIG_PREEMPT_RT, less list walking, and the lists are traversed
-single-threaded.
+Well, the compiler can inline some (but not all) calls to a static
+function and also inline calls to a non-static function.
+So unless you force everything either noinline or always_inline
+you'll always get multiple copies.
+Not to mention the 'constprop' alternatives it can generate when one
+argument is constant.
 
-							Thanx, Paul
+David
+
+>=20
+> Thanks,
+> Song
+>=20
+
