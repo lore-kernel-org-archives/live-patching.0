@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219723;
-	b=XVLWI/BMs4KF5xmNWu+SV+O7du3H6vUHY/W+X4+bHZrjq1u4jkFRGe1QL5htFxJbMuGP
-	 Ab+KWUN29Go2df8F7QHHPERQQ+J4++nPDQJ40lKotn07T4HlarbCRJBw+xFWCtpZM0bIw
-	 j7bTdEHqqvrgqnnlpWJb/SqprGuU3aQRI00fyaBaefIIwEezXYiIy1f7okCBz+gp4HTyS
-	 /fu+lNxKuydcCKwlmvlbLqxJA7MAnxeQAC1y+JTnerJr3ENUHDI3AvzjizDiZs3NFnIqu
-	 Pxuf5A+0/Iuxl2QpQcggNUjvwdUXXcQBf5yXySf05Kihv3j1egX/5I+Wi2g6suJNpFw==
+	t=1796231523;
+	b=DLiCN1cXyfGGGlbiTGkLywfKMlGPgsH555dkdbxWVzmxrtSjvTd4POu0Ock4CBzmRW5r
+	 1eQEKL9SdQp2PVyiigSb7hbi08KFhrnMAyCw6DV/A42Qv2crxTFezXZYi0IaQMkz6CKqP
+	 L+QjXz+NwJWeQgPd8E5l4kiyGbYYLC/nbaAhsCzE3qPApPj7ZxonEpFXjAj2cuhTs6heg
+	 /exSZxAKZKdKfiX/hvGIAeg9es1/KRq3lbDDAsqBOKPXY3XkrDKMcVGSa5zjeghKBHFbN
+	 pyVfHesfmWlbatr/tiB6MNM3yHS7ij2iIkG9j4rhw80i0z4/W6a93vLK29HK7XeP5mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219723;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=D/8pkoOwCDsRx1rMQiVkKBPHQ7nmWFDXof2gw5rd9M4=;
-	b=VoNogKPnP2NKwDG7RUcCe5BC5vM5IZhErKiuby+iSX1S9XrVfFiRYSufgfvse+bJpOzC
-	 eXORS4Q6D/2EldVDW5vow7O+FaTRcYb1Vx8cUBxJzFK7gcb+TCp5Z7gdJgiA3HA9+ZaOp
-	 OPtqpkuRGS2jCHLgxYWkM8GQmgUXt6T8EfOFxMet3gl7+trCufrfY5G12XYZwhZS7M/qK
-	 9nt26Iyc+FerGNl1j4zuIR2FwEzhQB6Yzv9Gx2h/TTZXgKvFR4jsq+/z3Vs/O2Mk6VnG9
-	 DPyFTnMajZEBolwA4jSTU5Ia8x1F9cNZUj8TRWJzDRPcpmXfyNouOef3O3Z1URSCNgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231523;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=6hkX7dY/HM4A8LuXvW5Jk2n8fqRTqWKmVEFg/i/ABIc=;
+	b=kuQXn3+ObTcdvOGs5svkvDeoasHHdTKxK5IL2mk/uS92yzT1ncyHI47facoyMAMzvbTo
+	 XQkGWoUTGsDi6h4C4QPa623ct+jNxPWV2XuKczPPj8im/KO8DAMjGtjki6/yowOwzTSgd
+	 L4fwL1fC6WRABOGROXvdD5iveYOWlHpChyKYNq/VBiasE7nYWDVVZNItiJWj5B4/KDorm
+	 C9hue8lrwZ2sV3XJQP3YEdpnorHSQus10WrN+qW3KIUzqSyM9UPCd7VaHVmi46Zri8QYE
+	 TrpnZhCA2aRC3ENbysWRyd8HkINq/nW5xGpMT4azr7hj/wZpKQ3o5GCugjnKpTikksQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="R/A/mwtR";
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F24606A322;
-	Wed,  2 Dec 2026 13:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F24606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C11606A31A;
+	Wed,  2 Dec 2026 17:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36C11606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=D/8pkoOwCDsRx1rMQiVkKBPHQ7nmWFDXof2gw5rd9M4=; b=bv3rnLNc4+rdr9XdBJrPXuZWZB
-	PYOa2wsVBonwirnCaGfTETqkaVaMlOi4DYLVYrCbu7iw2Zom68aCvVv0i4YM+gztrfFRDlpdCjdx5
-	by3JTuBgW+k4cIVd8otMjokMnMK6NeGvLZt+8CTIAu+nt5keal0mvci3t2Nio4TTIYnrr00Lkh0zs
-	dBIXu4N8eU2x+FXwC3WngwhDq+dUpLrZeR5j/gN223LtV7nJU/ONmen197/JXfsmgosW5R9f6+p8j
-	O3rKpaWLV2OqqYMvoQXXt3ZBCQ4vrnBegK0XGJvQdDk52h/2z8zNpniPqZIpGCV8Bv1yNGyKJmqoI
-	5IoV/eiA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYknh-0000000GRtr-17EA;
-	Wed, 02 Dec 2026 13:55:13 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id B3EF6300428; Wed, 02 Dec 2026 14:55:12 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:55:12 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
-	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers notrace
-Message-ID: <20261202135512.GB677025@noisy.programming.kicks-ass.net>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=R/A/mwtR
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3BD031C3AE3;
+	Wed,  2 Dec 2026 17:11:58 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 127D817;
+	Wed,  2 Dec 2026 17:11:51 +0000 (UTC)
+Date: Wed, 2 Dec 2026 12:11:50 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: song@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
+ catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
+ palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
+ kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Message-ID: <20261202121150.15e37fc8@gandalf.local.home>
+In-Reply-To: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
 References: <20261201042201.3199928-1-song@kernel.org>
- <20261201042201.3199928-2-song@kernel.org>
- <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
- <20261201093642.57ab2300@gandalf.local.home>
+	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -78,47 +69,33 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201093642.57ab2300@gandalf.local.home>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: aumesp5qus6icxxdr5fbn3zny8wucrak
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 127D817
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/I9orv3ODgPdqgkbrSoWI1G5xtk9eTO5M=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=6hkX7dY/HM4A8LuXvW5Jk2n8fqRTqWKmVEFg/i/ABIc=; b=R/A/mwtRaBdvyU+cB4bgKAi7sEfgEFxV/cX6dEK3ImUozcE4u/ntn+bSTD1WnQY5tNjHcgdz9Ray+iF5vS4CY85RJhIR5jDifnOyaq2cDXGGbAaLjuS9QqQ44wocYU4aYkyg7+/kJNi1STnYrKkGVcLOaLlHHC3FaU4dE8WVG48=
+X-HE-Tag: 1796231511-709100
+X-HE-Meta: U2FsdGVkX1+QVsedUy7e53rD0l1D/CsVDsU7yPgYE/X4cAWVBK+siMt5RBvzzB5h6F1jLvBnRzlsjz2GIZ66AGEc5sObykStFZ6u/3dDNXZh6FMhZoiblTkdvBoLxfOT0pluCJHesDGws54gh0QGPsOmER/ZqACJghBr4OdV8KHPBDe/1hif8URNPegVHuCnICOcJgnpIDePwsi7kCXM8mKLsIuNB18KCwR0AgkRSMB+/ISCW6+vOLpIr+ik357Imx8OcLOQEkKsiLOVxxwqKfyPYla71TmcdjTerSrhwOp8d0oGKVuUDfwiWJS1LzDUcQ0UnjDQKGwtcSA2jFETtKAbayFNf8u1
 
-On Tue, Dec 01, 2026 at 09:36:42AM -0500, Steven Rostedt wrote:
-> On Tue, 1 Dec 2026 08:43:53 +0100
-> Peter Zijlstra <peterz@infradead.org> wrote:
+On Wed, 02 Dec 2026 22:49:41 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+
+> More importantly, there is a structural maintainability problem.
+> It is impossible to know in advance whether a `static inline` helper
+> function will actually be inlined or generated as standalone code.
+> Unlike `noinstr` on x86, there is no compile-time check tool
+> (such as objtool) detecting - across different architectures -
+> calls from a function marked `notrace` to a function that is
+> traceable.
 > 
-> > On Mon, Nov 30, 2026 at 08:21:40PM -0800, Song Liu wrote:
-> > > The native implementations of several pv_ops are static inline functions
-> > > in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL the
-> > > compiler emits an out-of-line copy of each one, and pv_ops calls go to
-> > > that copy. Today these copies are not traced only because the inline
-> > > macro implies notrace.
-> > > 
-> > > Some callers of these helpers must not be traced:
-> > > restore_processor_state() is notrace and runs during resume,
-> > > __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
-> > > and arch/x86/kernel/tsc.c, which call several of them, are built
-> > > without -pg.
-> > > 
-> > > Mark these helpers notrace explicitly, like native_write_msr() and
-> > > native_write_msr_safe() already are, so they stay untraced if inline no
-> > > longer implies notrace. No functional change.  
-> > 
-> > I must say.. I hate this with a passion. This is unmaintainable garbage.
-> 
-> Can you elaborate more? What exactly do you hate? It's not much different
-> than the noinstr code. That is, basically everything that should be noinstr
-> should also be notrace. notrace may have a little bigger scope than noinstr
-> but not by much.
-> 
-> Note, if you really want something inlined, use "__always_inline" which
-> will never be traced. But "inline" itself is leaving it up to the compiler
-> to decide. Like noinstr, this means if you really do not want something
-> traced, you need to use __always_inline or explicitly state notrace.
+> So, I am opposed to making global semantic changes before such tools
+> are in place.
 
-noinstr is validated by objtool. Nothing tells me if notrace is correct
-or not.
+Could simply add a config to make all inline nops. If you really need
+something inlined, you use __always_inline.
 
-This patch adds a gazillion non-obvious notrace annotations that *will*
-get lost/broken/etc. as code changes.
+-- Steve
 
-There is no correctness guarantee anywhere near here.
