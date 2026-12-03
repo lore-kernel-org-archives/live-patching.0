@@ -1,100 +1,162 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.95
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796263927;
-	b=F25blHBMThDf1Fse6dNlcP144u8VJPR6qVeAXrWrslgRfV+ULvqadxjijuUewz42XqTM
-	 GcMERW13oJoc4kXSnl/6HA5jTw5uCuo9jqofKXNctFCRvQWkbMpjqV3h6aeWhlo5FiUsp
-	 XqkS7L/Zgad15Z0zNEXNNljL5NnBOfSaki97FmALjd8sha2RN9gCDUMYm0yaUiJYuBL2A
-	 erGYVWGsRKuJdsoEd+HMt+y+w5thNrEtbSclx2rJZPDEzVAuA3O2FMw17Gkn/v/ZmO097
-	 uovE6LwA+OjuBf0IQ8rWk/C0iW4mnnlK1QL4Sb/a5q+bY3KmQHnVuTBTGyy83Lk2a0Q==
+	t=1796264216;
+	b=SZmLaz4PnPvqyVsssiWE2pxi8RcwwSSkmMDbYuTUnrQjVmPGv7at770gCO4JQqI5x66l
+	 k8fCAj7x6+NPvcZoQY+6qvXHzBhDao2FY28yU3Rigocw08xUPdLCm6cbI5lL2Qr6ywjkG
+	 YlF8t68KLUH28rbcwFPa5bGwuK2PP6+ACDgAuwXUI/kToxNlqWJub/X7REL3knbReHf3Q
+	 NsHgnHTle+8I47GIRULN/x2LXk2xywzCZ1D5kHOd4YD1FFfX27xzJKgebCQ4uyvpnIIqX
+	 zau/AaoYm+QgO6poVdGDBzmqXcLmKFqS7JHcrG0YuHMDSJRqpZ48wZ+ius8daN2tV2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-	b=VLmxIglgJxwXPJ6BkK6jTzYQqGGFJMeWh58p0+vpqhNuw7IekGwlD8Kqrl2+6yQH1Ve3
-	 49gKbIIXwiHACOWIM2cMEcuE5gPvdlvhtoW6BVypyLsdd6bz6LdS+gwq0k/whuZOYPmqn
-	 E3DaPEA1y7tUUf7W56sRJ/o4MLvcDHeQcDwzpUQz7Qwc+eMifSjy39g2CEsgNNTGrxypI
-	 YapYDcjRBdMJy/+LBudRTYNTZN8ASYBRnAmvDpJoMFnMVpSkHOLd6B7jKZhyVbZjZ6HtL
-	 IYTjb2hkf1VE3ercVG45mwZHWvHwOCIKAb8sqGH9eheUUTEFKfsFU99mmQ9Bn44rG/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264216;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rqsSLfsqs0pOX0kxCrh9SzzKyXN7w4TasyKyBP/1COY=;
+	b=HhgLD3NMn8D4eE/RLGySz0XIIDaXheD4JT2ujiF37S8QNkGz5fttcdy9Wr3ezqiVI5Tk
+	 xcJs0xaxihpjQ8YD5ozJqMl3U16A3xU8QAfjdk7MlioJh3BZ+jYYOboYHpFzd8DvKCLP0
+	 HFJRUuI/OQUgwBiWolTEDIIjUmS5qAfvXVuIBJEdGY2T/rzwmnZwrEEaC+dw/C9Dk7SZ5
+	 1N8+gLqfIyk25rndIvDW1ypkm0fJpOFISiO7e8Tl1pqnNmEHgVmIZs5VuWkyTf0lfWsqZ
+	 MGhRFCFRcU+1iBvCb/QVzGfypH6DPzALiWZIlMJ4CzLt9rpKRqMf5YVoFGv50ru16gg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iydnPxRk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.53
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vt.edu;
+	spf=pass smtp.mailfrom=vt.edu;
+	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=s2fIU3Ii;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.95
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11022095.outbound.protection.outlook.com [52.101.48.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D819606A330
-	for <live-patching@vger.kernel.org>; Thu,  3 Dec 2026 02:12:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D819606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA6D606A322;
+	Thu,  3 Dec 2026 02:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA6D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iydnPxRk
-Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-9906870a9baso6622595241.0
-        for <live-patching@vger.kernel.org>; Wed, 02 Dec 2026 18:12:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796263925; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BtbL18dXKQmNo2kbhs3diwyil648ZSvqrWH3RLXBGMAkJY3PpVf+puyO50fgNw1V4i
-         DmHyKHnaFOa5iertMhvHW50Re7kpO3jjWPyzzyKNlwZGgd/M3G7Tm5t6Zfl41i0bLVaV
-         H3N+UwsXihPu64H+rof8fG6f4eySO4utfefy8e6eT0KjSX/5kkpN+lJvTADF3r3qQo4v
-         a8b8PRIAgKMWIcV10Fzx7U1Ukkl5onq56iz2lZn/zR94EBvruWzgk4mZazSl5jWXs3S5
-         YOL++DyNFQJEDAGrCJpEKQoWMVRuLDAvOu4L2tfeOSuv0dmWCv17DmjzeisIzb1iM0+M
-         W7MA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-        fh=Pxlhrfjgr4D7uY2rdKq5MNIF07WzvFznvST38Gwp4ZE=;
-        b=TODK/WxlPN7636XavI+msYDfA5QuXy+KvXR28dQ3d/7Q8t1r9YmNSAP1NiT4dh9rki
-         oQWxuEcveDwLFzC8ZjHkotZsOFdwthmuAN54JZdB1yc4WmkxX3SgJc5Dl6AKPL6phDOK
-         cujOUA4l8mveJh3t0IpB3hrY740NXf5dHzP53iMCANiXuVdSHZzC547Elgk8/wcQ6umC
-         5kadtPdSt4b51IDsto6bpzUCujAuRnghggoWximL5RrLOqWyquyZLYB5DaWCuHgkFGOE
-         6w4XxPo3YD6gGDA7lggzdqF1GxHNov5KoquQrzEg0L6LRvA1YQOPuZn6HQU0edvY/MiF
-         nD4g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=s2fIU3Ii
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nwSaD4SN5k6UH0lqxQccizuwXhvzK8G5tt+y5+TMHUW87YsNhghdWTCr9F29NiFzUm1eIi/tAqB+K7+8kzjiMTNiKHXGKMUo9ASJBBIKNlrDcNiVkIKwUsvJWCP5MOxU5svLASav0hHi7UdE3PiOdhcdNkTyJsRtFxesZm91CGxnicvLE3rF4v0up/d/xg+9VC1uQMAkd+ibRAjVu3b2j5lqC+ziN5oZrnojTh3BKHYRv84LXVun3NV3wZYN4JSaAHbyxe80Le0iGhPLrYCqv515IZ+MuCZUyB3rDGfMqgrr7a2qb7q98LYpbbo27281bNmXnlj/7yX3HNMg/Z0LYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=rqsSLfsqs0pOX0kxCrh9SzzKyXN7w4TasyKyBP/1COY=;
+ b=EiMyizR9NaT+RX+fc/KC7uLN/Vh9qsdaFP/abMA+fZi0/TZD5ruYBb3SCNMJ9vzUot5NJhs7XiscULNOwLfmXqd8gaORhhdU/Mi0TThXzCe1d9anyhI41r/VOaqO8Uvs2CF/tRE7oBB+6KTj8R/bld57VzFjxpXwqYpUnseWAakKp1OHxAeDvuwk0Johd3lbvdUsrur2ZYGZTWsfTe5QehC2rsQCnEBdVbjoHyTVghmqy1fz0mxYexXAPE5r146yvj7FIbRN6PTODemKZTWNXSeP34cGHTIM2G0xiK8J4dqjghFEv1jxwaWDpxiy50DyUINT0keXfS6QLTGL8RuFvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
+ header.d=vt.edu; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796263925; x=1796868725; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-        b=iydnPxRk5P69yiA2DzWjVQUm3m7rvM3tgU/kNft5eQT9VZL12BrDpqryxJPwB5gewf
-         NdL2I9wNO5bD3a+9pwfyINoBuDtuSMkI5Va0S7ro1OTC6d4IAcB3o81dLSs1NbEn5utL
-         E/hfNFzFMlaM8XIc2kTVfgkryerpGTX/v/VaYIFUwSpAe++cVTpwpVtFCXEFZv3wMPuP
-         26KkOdUmlYTBBC6q3ml9+ZhV7C2mE/6N776BY31IhchsWNGvpPcoOfA2pIb2wtpSdmwf
-         h/rTVP0/gCM+QWtLw6nS7Iivr6vndrZ05SH6CV3p/WMTj0qE4svAv4D36Y2zjxK+I1rO
-         BAIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796263925; x=1796868725;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-        b=fagviwBTb6MUmY1elEx/jXE8o6lRFh2YEw5I4K11fGFvKdLWnOVjK8wc+ZOa6kWG4Y
-         aNyUk4Mt0FnDGmD6ucshmDTuB+gWXqaPo2u4kNQwLTqgs9+pBeaiTjG9D83JUriHUD2D
-         UgVsazaw69mgIYmhfE1DNvTkRcB4+qCNCel8MQDNQ7rXLPYQKZsKyqfe0J4OpLtEoOs2
-         fsy1rblEH9P2UpKpbW7X4TpQ6al1bKhskOlOMeH1mraNMLGRUW58itFk1Sk7K95+SVRD
-         1keezUgCAoHRqC3ISNIf7f7aMSrjJYAGoOk1axmoaTLp64Vr/dZpCaw4oPSic9ZoIhQw
-         1g2A==
-X-Forwarded-Encrypted: i=1; AL+hErG46KAQKt6nGEW4GipuF+/7mM/RU8+iKCHTcZKnAT90jW98WU0ebNPEQh6IQL6C0n7a/glYd0f+Xp9FVPGx@vger.kernel.org
-X-Gm-Message-State: APuU4Z8nZ/DFRLB/ryzU2H1t4ZnWTWQjVfE5xZI4rDfH87PoPi71p/zQ
-	u44vQ5lxO/zOxtxC+tEY+r+3Hh9aWchGc2M+Qq+dlqVijm9xfS9duSUHF0HMw5hT2x/3NvRSNTQ
-	ZR2AVh0ms5P1USK9eLX7/y1mnZNaSjGF3Zktea0ea
-X-Gm-Gg: AZFdTZcBHTVN2rpR7W+IBfiShLfNh4ZHufpRnOCIcELp9DFnYdBjBMKaxuKEajWTsWB
-	gz7ZVx95+tbvlCnCFhe6pNqE0fkwgoZxtZnZ756xbb4sMOtyA5T3OeuEo2WpkDen1Zc6Ehu8vpr
-	/JDmchEgSVLjb8HiDS+p3CVj4j8ACnHZYHbS8RMhD5NdO47k4iQC+jULS2j5qJwBxeEBA5d3BEs
-	Wtx5lfEpMP6nEFS14GXGh0Y/3IRBsontcN8xmZp9/Gb68s2xwevC6+fJzGDSOdLBdIagO4MP4pE
-	NhS8D/YHTY22tQzmlWGV69lSZJUkKyzxAdRm6999hZyZmgaT4aITgW5GM6xbbDdWIGty8NcLepx
-	HOmoUXUX3P+bCTd2wBhAqwSzB5os6u/Mpp8s4
-X-Received: by 2002:a05:6102:41a9:b0:7c7:f976:ea9c with SMTP id
- ada2fe7eead31-7d7393aff31mr28747642137.13.1796263924369; Wed, 02 Dec 2026
- 18:12:04 -0800 (PST)
+ d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rqsSLfsqs0pOX0kxCrh9SzzKyXN7w4TasyKyBP/1COY=;
+ b=s2fIU3Iijoi7jNHDOLKkI3y01qRNiOXRVnhv6ZWGgsv6RYyMTPLInuPYHm7h9qQW17Faz8GpHf+hXO436oQRj1yr/n0usBVCM/qVy35HKNt1E+3BvTwoPZh83a85bqEo5ImEvhOIXyUnioxUPjHWfDoLtBJAbxptE1VIw9Vs/78=
+Received: from DM6PR05MB4137.namprd05.prod.outlook.com (2603:10b6:5:81::28) by
+ SABPR05MB999134.namprd05.prod.outlook.com (2603:10b6:806:569::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 02:16:52 +0000
+Received: from DM6PR05MB4137.namprd05.prod.outlook.com
+ ([fe80::a6db:3b91:d780:cd9b]) by DM6PR05MB4137.namprd05.prod.outlook.com
+ ([fe80::a6db:3b91:d780:cd9b%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 02:16:52 +0000
+From: "Ravindran, Binoy" <binoy@vt.edu>
+To: "paulmck@kernel.org" <paulmck@kernel.org>
+CC: Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
+	<neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
+ Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan
+	<jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Josh Poimboeuf
+	<jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek
+	<pmladek@suse.com>, Joe Lawrence <joe.lawrence@redhat.com>, Song Liu
+	<song@kernel.org>, Ingo Molnar <mingo@kernel.org>, Jiri Kosina
+	<jikos@kernel.org>, "rcu@vger.kernel.org" <rcu@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>, Yafang Shao
+	<laoar.shao@gmail.com>, "Shastri, Jaidev" <jaidevshastri@vt.edu>
+Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
+ lists
+Thread-Topic: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
+ lists
+Thread-Index:
+ AQHdfcUQnIWlHKLdE0+Y6XoN8dKWBLdG6O8AgAAHtTaAAB1WgIAARtsvgAAVAICAAeG/64AA6jiAgABl2cU=
+Date: Thu, 3 Dec 2026 02:16:52 +0000
+Message-ID:
+ <DM6PR05MB4137D0C9F591C79FCA59F217D14B2@DM6PR05MB4137.namprd05.prod.outlook.com>
+References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
+ <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
+ <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
+ <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
+ <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
+ <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
+ <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
+ <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
+ <8d1e7bd5-57c8-40b3-b150-5bc9d2f4f589@paulmck-laptop>
+In-Reply-To: <8d1e7bd5-57c8-40b3-b150-5bc9d2f4f589@paulmck-laptop>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vt.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM6PR05MB4137:EE_|SABPR05MB999134:EE_
+x-ms-office365-filtering-correlation-id: 1b328c9f-2a87-4adc-712c-08df50e37ed1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|7416014|376014|786006|23010399003|1800799024|10070799003|4143699003|11063799006|22082099003|18002099003|56012099006|10067099003|261028144727099003|261026140227099003|261022105027099003|38070700021;
+x-microsoft-antispam-message-info:
+ 4wfpe8k+WMEn4nrRLNboHVF1lNv4DBbzlhQasfU5vfvpfPb2TlcCsnsT3N7M4DhFH67rFNIqSJVzLY3+9aDNoU17cyugULAuGOAaMKjJ2mxizL9Lv93wTpg6ojOuvvXxAR8Q3L/eEsL3dzPw1a9NkwFcp82MdBVNDdM19bUigCbDC/egJ+UZHkFdJelFZYhJOBrxiVooSZQYaxnoMyZ3xp65tmYZE3B1NCH+mdUZFUbDB7JLR8MpUcvV9Zr6FPsyrV8R65LhRwRnSuiHzTmiJI0J7tcT3hejwko58PqoVh9c5sqXg4rDICMgUJOj7TscYNME64GdhtZWS2UJmye230PJ78+ozfiVlnCIOLVmWO1+u+l3FhYXcERfeEYC0vBRCWeLzAN3aUNr158QN/Xk60umrbohAHBAv+lj5loX15+vm8uo5ZMmv06uf3gn5x5vMEq7FXHJJ92deaaaFVk9JnUa2DTmDTBKLqm8fc7nhgqV+pHGBCDzQQLjjQLoHYx8n3E+QbrB+oIyGA0hBytB7XhxsU7aVRSZPOaH0QQl/aWiOTztD5ey2WyonEhrlw+5GN4pFzXzUwFbBiE0FQyndp1aBmrPVZUVi2TYc2MsKtdkNWNtI222rvKhiKpZ4mL8a+1ptXQTv3/uQvqZxL/CrlpoQvw+2OBGHxlnr2enpYCQreWnosxAc/yDghT5tTKCA8utcmzcKnXdxKNMClky1rM5bxQdSMquihx8q94o/Nk=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR05MB4137.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(786006)(23010399003)(1800799024)(10070799003)(4143699003)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?TetkRNre/uQTEjNGDTmUe9dTxp3Yx8UyElK7Pte4776dtSbeSVfWWYbRbF?=
+ =?iso-8859-1?Q?q2rMQnVZreaAtSOF3AcB7ibj8vt86niCuCfU34FO0yL23HAIn15AGGyjJS?=
+ =?iso-8859-1?Q?6sAIdRAtl7O954HDO1YCGvKmbm1eGIdlYD8zbPept/0ODbFADucI/PZj2E?=
+ =?iso-8859-1?Q?IpyvxTEEOIUV8zLMWamS+H6MhItsawsZC7tqy1YO9b3xkphGMwt5LOExyv?=
+ =?iso-8859-1?Q?vnPQ/aPq5Kabzfj2Nb/KwmFfbMgox4+u0WZn/L5QbEq+1rKfwvyEPttVJb?=
+ =?iso-8859-1?Q?R9koijKRl9QN1W9LASrOYVbmwFQuSQF5cvRKr9Z0OwimHYwRoJzmNSEl85?=
+ =?iso-8859-1?Q?jDk3LdfTnUkXLyPKZAMqiMxowxQkiypiRa08OO4V9fbKxAUyRWmttPE7DI?=
+ =?iso-8859-1?Q?JUfaijmne7Eej54B7HjOnmheRZDFOWFmi6q8nzSjtbvJtMLe6ihL45LPZ/?=
+ =?iso-8859-1?Q?/Qfc6JkdOWLgLNc/YZzbxc3GsEy2T9Nr4CstByJvo/80p6CRbPN53jmHuD?=
+ =?iso-8859-1?Q?r3GPRVRJMxnyy2cPCNchCKol4YdaUzF+909IetpDKnmjCZKtGDOaq8HqFf?=
+ =?iso-8859-1?Q?g8acRYcduS1/tU2LPtJv5Hwo8AkGb3x9goofOQZSInnyczC84R5Y/cNdjc?=
+ =?iso-8859-1?Q?+uCz6HL0L7cWFZx3SQLPXijj01XRyflTrI+dO2kWI+mowfX5cDSrsd8A8O?=
+ =?iso-8859-1?Q?91JtrFZdTCTApQ4Ay7nh0Yyh9Piv9qN+LOfYjBZTBktGtg0wuzLOLZN8kL?=
+ =?iso-8859-1?Q?9/W6md0h5DkGf03EEfzfGqcg+1JRqkj7uh8tIuQN8ZFLOjk2jUmTbhGIKH?=
+ =?iso-8859-1?Q?DbWnnc+JaYp71zwrSWjQHUcbK8We/b3mtVPcN5Q8iBGsvZUVsMQHH6/Csw?=
+ =?iso-8859-1?Q?k3AZKpN7vEA+HyIxRwSTKhvhh46ri8togOSj5d2YCCqUFsdHAm6Erlrsqi?=
+ =?iso-8859-1?Q?QdbrudL7yMpHfYL4FejyF/p+wchGssTqn0obolSUaTItrhPEIR7H6ZWeIf?=
+ =?iso-8859-1?Q?W6WsX2XGXEorJYMcvB0MTEkGxvY1CUS7MM2flyNoMNuuFiPInCVBVRUBfE?=
+ =?iso-8859-1?Q?uiJk/lcSxPkGCesT9MHo44aeS3pjwtXosCqPOfP7UJ4G5mrdgYbCVKx2mE?=
+ =?iso-8859-1?Q?LfRFGGF+HADLQQTNqNk2vkiqDgKmSaMWAEsGkCKirJ7Qfe+K4Z0uvWTZlo?=
+ =?iso-8859-1?Q?vHUuJ8K72vVYomXITXdFXpHRqBEdRzzvuFrsRrc7giColNDOQYe0Lb6VN8?=
+ =?iso-8859-1?Q?bcNyEMCzLHcWd/xbIzVSsevKAP0ruRqincbXn8/tAWZ+GITwBY0gkMJV36?=
+ =?iso-8859-1?Q?ar8LEPnOoVxPAQd2Rwh12N/ITnFIIEdgqBTwfOl1T0EEwi+1m6m9oK3Izx?=
+ =?iso-8859-1?Q?SUVpmkKRIkToyB+o0CMFPuQYXQjb300vIcPuPjeUvGdwUCECoTduICzcAV?=
+ =?iso-8859-1?Q?V1btM5iHKp28f5EcF64x+WjiBMg6QbRKWE7gZeuJMJYue5v4AK0iFAoL9E?=
+ =?iso-8859-1?Q?btq4HrrMM5y1othZ0Q1mu3oMjaZFPHaVMF3d1Y0JcBsufq61oXW3OyA6mv?=
+ =?iso-8859-1?Q?0xkLybv2akXRHEFhOVYWC4WtzZ7DxKba6tS5C2PD7r0LBWRZNyEGNZnihw?=
+ =?iso-8859-1?Q?5bAK7t1aDDHOBXu/nJY/M52Zr+TsnDxdJQwheY5uSXKMUoLDGkgG5Lpq2T?=
+ =?iso-8859-1?Q?V/kcdXwoNvKncgakjqCdlVp6WrUABrnqNZ2cOcfbYFlfZd2Mzc2+fX2Ug8?=
+ =?iso-8859-1?Q?ZO3R/5H5/fQrCrbdbnYqnbN9V7QmH5fLpuYdtlpAG1ZLReg3sWLAvu2P7B?=
+ =?iso-8859-1?Q?zFJzZaH7ug=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -104,173 +166,32 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125041900.3243569-1-dylanbhatch@google.com>
- <20261126142919.GG49833@noisy.programming.kicks-ass.net> <20261126144151.GC83911@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261126144151.GC83911@noisy.programming.kicks-ass.net>
-From: Dylan Hatch <dylanbhatch@google.com>
-Date: Wed, 2 Dec 2026 18:11:52 -0800
-X-Gm-Features: Aa3M54o4VWLhAUqB2r7dQyT4ic8E9vwJD8ntdgB0B0Q-CGr8DOn4JLy12ZwIiH8
-Message-ID: <CADBMgpzT3M-i3Gw0HW+qCvGLMJ7x58KMfVegnj7sGhOohR9YDA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] sched, livepatch: Fix transition stall for
- CPU-bound tasks
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Shuah Khan <shuah@kernel.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, live-patching@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: vt.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR05MB4137.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b328c9f-2a87-4adc-712c-08df50e37ed1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 02:16:52.5328
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: JaW8FR01pvIGxu6h+f8V40riIm06+w253aJD0IXT6NQ5gL61jTOLgM/q0+3t5S4L
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SABPR05MB999134
 
-Hi Peter,
-
-On Thu, Nov 26, 2026 at 6:41=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
->
-> On Thu, Nov 26, 2026 at 03:29:19PM +0100, Peter Zijlstra wrote:
-> > On Wed, Nov 25, 2026 at 04:18:58AM +0000, Dylan Hatch wrote:
-> > > Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
-> > > live-patching") moved klp_sched_try_switch() from _cond_resched() int=
-o
-> > > __schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABL=
-E.
-> > > This causes livepatch transitions to stall when CPU-bound kthreads,
-> > > PF_USER_WORKER threads (such as vhost-<pid>), or user tasks in long
-> > > kernel loops spin with cond_resched():
-> > >
-> > > 1. Even when __schedule() is entered via preemption or an unfreezable
-> > >    sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
-> > >    sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
-> > >    TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
-> > > 2. A sole runnable task spinning in the kernel never gets
-> > >    TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
-> > >    wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
-> > >    TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
-> > >    without TIF_NEED_RESCHED, so the resulting reschedule IPI returns =
-to
-> > >    kernel mode without entering __schedule().
-> > >
-> > > Patch 1 fixes both issues by dropping the TASK_FREEZABLE check from
-> > > klp_sched_try_switch() (relying on stack_trace_save_tsk_reliable() in
-> > > klp_check_stack()) and kicking still-running unmigrated tasks via
-> > > resched_cpu() in klp_send_signals() (as well as waking interruptibly
-> > > sleeping PF_USER_WORKER tasks).
-> >
-> > So I didn't get a reply on my v1 comment, and I still have the same
-> > quesiton; how isn't any of this a problem for the freezer?
-
-Sorry about that, I was too hasty in preparing v2 and missed your comment.
-
-> >
-> > The intent was to make sure that a patch problem is a freezer problem
-> > and we fix both together.
-> >
-> > Both cases above would also delay freezing, no?
-> >
-> > It seems I have overlooked try_to_freezer() /
-> > kthread_freezable_should_stop(). Those should also do the patching
-> > thing. And then its a matter of adding either of those to whatever loop=
-s
-> > you think are lacking.
-
-I think the freezer and livepatch needs/behavior don't align in a
-couple of ways:
-
- - PF_NOFREEZE kthreads are skipped by the freezer, but still must be
-livepatched. With your suggested freezer-based patch, the selftest in
-patch 2 still fails.
-
- - A kthread holding a lock cannot be frozen (can't call
-try_to_freeze()), but it can still be livepatched. Since the livepatch
-consistency model enforces only that the patched functions aren't
-being executed, this seems like an unnecessary restriction.
-
->
-> Perhaps something like so?
-
-I think this patch is useful as a complement to the existing patch 1.
-Since it switches freezable kthreads without an IRQ pt_regs frame, it
-may aleviate the unwind issue on non-ORC arches. Would it make sense
-to incorporate this (in addition to the klp_send_signals() logic) in a
-v3?
-
->
-> ---
-> diff --git a/include/linux/freezer.h b/include/linux/freezer.h
-> index 0a8c6c4d1a82..479e35b4f2cf 100644
-> --- a/include/linux/freezer.h
-> +++ b/include/linux/freezer.h
-> @@ -9,6 +9,7 @@
->  #include <linux/wait.h>
->  #include <linux/atomic.h>
->  #include <linux/jump_label.h>
-> +#include <linux/livepatch_sched.h>
->
->  #ifdef CONFIG_FREEZER
->  DECLARE_STATIC_KEY_FALSE(freezer_active);
-> @@ -56,6 +57,7 @@ extern void thaw_process(struct task_struct *p);
->  static inline bool try_to_freeze(void)
->  {
->         might_sleep();
-> +       klp_try_to_freeze();
->         if (likely(!freezing(current)))
->                 return false;
->         if (!(current->flags & PF_NOFREEZE))
-> @@ -87,7 +89,11 @@ static inline void thaw_processes(void) {}
->  static inline void thaw_kernel_threads(void) {}
->  static inline void thaw_process(struct task_struct *p) {}
->
-> -static inline bool try_to_freeze(void) { return false; }
-> +static inline bool try_to_freeze(void)
-> +{
-> +       klp_try_to_freeze();
-> +       return false;
-> +}
->
->  static inline void set_freezable(void) {}
->
-> diff --git a/include/linux/livepatch_sched.h b/include/linux/livepatch_sc=
-hed.h
-> index 065c185f2763..8b9acffa3b64 100644
-> --- a/include/linux/livepatch_sched.h
-> +++ b/include/linux/livepatch_sched.h
-> @@ -18,8 +18,18 @@ static __always_inline void klp_sched_try_switch(struc=
-t task_struct *curr)
->                 __klp_sched_try_switch();
->  }
->
-> +static __always_inline void klp_try_to_freeze(void)
-> +{
-> +       if (static_branch_unlikely(&klp_sched_try_switch_key) &&
-> +           !(current->flags & PF_NOFREEZE)) {
-> +               guard(preempt)();
-> +               __klp_sched_try_switch();
-> +       }
-> +}
-> +
->  #else /* !CONFIG_LIVEPATCH */
->  static inline void klp_sched_try_switch(struct task_struct *curr) {}
-> +static inline void klp_try_to_freeze(void) {}
->  #endif /* CONFIG_LIVEPATCH */
->
->  #endif /* _LINUX_LIVEPATCH_SCHED_H_ */
-> diff --git a/kernel/kthread.c b/kernel/kthread.c
-> index fdb8fb07f40b..87a13421da7a 100644
-> --- a/kernel/kthread.c
-> +++ b/kernel/kthread.c
-> @@ -198,6 +198,8 @@ bool kthread_freezable_should_stop(bool *was_frozen)
->
->         might_sleep();
->
-> +       klp_try_to_freeze();
-> +
->         if (unlikely(freezing(current)))
->                 frozen =3D __refrigerator(true);
->
-
-Thanks,
-Dylan
+=0A=
+On Wed, Dec 02, 2026, Paul E. McKenney wrote:=0A=
+> I very much like the SRCU approach:  About the same latencies in=0A=
+> the common case, much less code, simpler code, no need to rework for=0A=
+> CONFIG_PREEMPT_RT, less list walking, and the lists are traversed=0A=
+> single-threaded.=0A=
+=0A=
+Thank you. I will rework the series around SRCU and post it as v5,=0A=
+with the SRCU part credited to you. Unless the livepatch maintainers=0A=
+would prefer otherwise, v5 will drop the exit-list walks entirely.=0A=
+=0A=
+Before posting, I will also test forced transitions and look at whether=0A=
+a polled wait would avoid holding klp_mutex across synchronize_srcu().=0A=
+=0A=
+Thanks,=0A=
+Binoy=0A=
+=0A=
