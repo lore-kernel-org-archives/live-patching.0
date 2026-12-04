@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398923;
-	b=eMloBTx0ZYslom9LVYH+/ZmbyzxvQdDboA+tCPqW4+kj+HeuhSzjgQ1HpnumYOmjQOKn
-	 fARMwvvvuDS+xZhTjs0tC8nYCg3fuxwnI/hJkbg9AY6vrwXGSZSuUun9svvfdac3xwpZ3
-	 YnqancnvqqMZlHU62B4HYyYxIQOSCMEi4L1LgYfP42gxsXJ2YJokiWa5y3elOn5jYMnLl
-	 7IUI1DaKQFotqhDAN/63LGD9qT5X+H2ZiFyAFnhWaCBGXiTIvQC3knYN32qoHup5Hd9/4
-	 c5YlgOveTqHJtyMVKHWvD2YpkgBo+8eCQ1vksqPjmfVufAxbRUimnuT4q25uxj7Bhkw==
+	t=1796407343;
+	b=QnBLG9SiK6u/zVR2VzmlNa5IirXwbIZa6EuRpJe66mwy2bvQBYDhu/Eu6R9qMZSb6y40
+	 SNpNkFdist79Y+YkB2MlDhbZ29ngZ5PvLeO4i/953miekiW12VMue15TEvQJn85nUGy0v
+	 nuzSWpSa6uyUYGsVGRlFcx3WLNM4IbOtuEz9Ziav5IP777gQQ6h0zhkqBaJL2KiH4aeJD
+	 ez54bUBE1PcEWkJXwKGPNtoExybO/SrvZ4/HvzqBAHcjZ9EOP5bigY6DrT3QPJqjinjkc
+	 tRD7C6qwC/vpQ1+Bbc9DZXKYr5wUqyWmUS2rzqt3jcPmU+piwYYp9MbgC43/B2Y7A4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398923;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ju4RNZqBtpACv8P+jAiHJx+xECSlns6LMVoqOff0Ikc=;
-	b=3LK8g4VEoNXOsOOZdoMgwnsCWQ8dt/msDf9jFkVlidl2QAX72sYTxwAk2TIS5ek0rEAY
-	 1UUgSOm5Su249D38n6AuS01gsPI75usGaIAZwUR3JdNeeC0SHMxP6cStJvTGQspjTc4L7
-	 ZhkSlCtw5ECIF66e8nzNwLy6thXpEohcTdf5yptz1q4mY7dURplG4i381tEY1iiI7KVN9
-	 6QugNZ7e+Mj6+sFIW+6ixBPm8CTUTCj0YeFOS5vkfrxiHg5Q7Az9TX64ZrK7BbwKntPHZ
-	 ntLU6IA+mbQXMWeAhFuGMFge9Au+w9fB1IKyYAsHHVWdLrbc3T0kC0a5s9jN1TfVt8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=yMf/SnZybGHUx54zVpw61vn9afMssTN6/20iKgIOxGM=;
+	b=XiiZW/PS77fuE4OttNIsddqH9DPHCpIdNmdPPU8f4Ve2g8wbiBtRHZV9cz/HXohauBb9
+	 DIaUhMUXErJ9BUbKlEBf6YMu76Noxxb9U1TuMW/a8l8niYlxCBlrksf1ufsiKYGXAP1O4
+	 Y/lQLZDC1snFQIbn/av9QkAGiDJuyvUivhaJLzzWQBACxj4BwWO6M9+Z0287ZCcA++ESf
+	 vRFskIBX9wccSdTm2W7aYGLLbHdiTwC6CgCIT9S0aqzT0TJzuhJ60iSVkgYm/p15TkHFe
+	 3gEdlia2s6Lo96H0zYpbJzL96XFSwt1GXrfFp0C4P+By7mMz3EipRj2EhHMRk9L1JPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf2pWH9k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="K/wyLJRe";
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034B4606A322;
-	Fri,  4 Dec 2026 15:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FDC606A336
+	for <live-patching@vger.kernel.org>; Fri,  4 Dec 2026 18:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FDC606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf2pWH9k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427951F00897;
-	Fri,  4 Dec 2026 15:41:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398922;
-	bh=Ju4RNZqBtpACv8P+jAiHJx+xECSlns6LMVoqOff0Ikc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jf2pWH9kNaoW0rVGOFBwu/oJwDiAsjusp/p45IUUQtIW8JmyUKP+KEoSkOcOQw0vZ
-	 QH3jzU4DEA1A8rnxRmSFikhrOxXfXCbTGiN1CkqYc8RHw9S1TFfyahPCuWAU+4tZPz
-	 dRWeFhQpeoPO3yTYjg7Z+3rFtLHiJHYy/gLNceW9MYJaxH/1QufhJH/lBrsALBJyv1
-	 P73mKGKbVGjOWuTiODbyn8K5F0EipbBlL91H07nqmuMZkGRAg6JpPeNC5h+3TGBhVx
-	 t0fy4BrMgHdW9nNlZf+JIGVuiZihyorMUZjLbN23qAg6eGlDP7a/qjA3nyGzLRhAtM
-	 5M7wrI+m0XmLg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Song Liu <song@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Date: Sat, 05 Dec 2026 00:41:54 +0900
-Message-ID: <undine-1796398914565982910-3410a3bada702b0f@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local> <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local> <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local> <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K/wyLJRe
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso1641944c88.0
+        for <live-patching@vger.kernel.org>; Fri, 04 Dec 2026 10:02:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796407342; x=1797012142; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yMf/SnZybGHUx54zVpw61vn9afMssTN6/20iKgIOxGM=;
+        b=K/wyLJRe5vm6SK6TgQwYWdWjrDr7g6zbkGtJohBCs4Vcl3NASuipyw1mXsv4Wx1KCi
+         fNV89oCNtEqGhwzTC7LMzISyuF+oyH18gINXx2Ufq2xX+iRwLrnjyv/UNK8fyg8SSbJJ
+         GlusVlU+09DNxOaU+2rx87N3M5O6NJn3O3uKQjpYlxoq1qE4fYpoeJ/RsT9ivn+gB8FR
+         O67HMHx7a5u4HjoioeSlu5COTKo9MRdWCvzIPasNbwcImvnpIzFXLUBdySA7cqO+0R+D
+         YXHCzKUPOrkIyZCaZRng8vADYqdcbgQxDNpk9oGFbexrEcb8PlJquM5X1CRH+Yo4dauy
+         WjLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796407342; x=1797012142;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yMf/SnZybGHUx54zVpw61vn9afMssTN6/20iKgIOxGM=;
+        b=Ru07Cyq64U40HlIHuD0oN6lN3LuFCVJPiT9mltXceTJC61/3d32/UShjBxvEJteaTW
+         L5nHFsU1ESdVDleeHuoMCFZGvLQC+XMuZw+XMwo7KOA/RaqyuprzAfrSlx57wO/VOoUU
+         O+5zrTeoOMM3M5Mbsa/NkxpSu5iYbfuQjXrb4m/s7TbUxElFTivN5njqGcrxqxXcbMwu
+         x/y9vLvsAKwO3HHS/VPX8vtZ57a5D8hNv6WJCDj4fluVxfIJFE4AF3Yy9H3UU05qk3z1
+         0zj2w1kYkpGGlrEIF60WdLo0hRC2KwkMLKHK7EZwQEarqsB/vpaToZ7jnIg0KAhA5Pwq
+         diIA==
+X-Forwarded-Encrypted: i=1; AL+hErHGSUi1ZCCl/oFPtQDKCDvWkM24qdoMCSh9YvYugNGGP3l1q7ObCr7pa7kVA8YVbyoP7XBS/9E6OGdmAUPo@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YhQzH93NdDDJ/m3pGFmj8ORSQJtTc4EVSH0njfiBdWfoUK8nD
+	3YX+EkK7kIgzZZM8UKSQYH/piwXeH0L/p8bJtdDFgPSLpV7UMgWiJoX5m5JSgZh+/WReKxrpTra
+	JgPPDFg==
+X-Received: from dlbps10.prod.google.com ([2002:a05:7023:88a:b0:1a4:c892:b166])
+ (user=chuyee job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:270e:b0:1b3:b53e:b4cd
+ with SMTP id a92af1059eb24-1b5d70f488bmr2617202c88.21.1796407342159; Fri, 04
+ Dec 2026 10:02:22 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:02:21 +0000
+In-Reply-To: <sashiko-outbox-249141@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -57,37 +78,54 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <cover.1796344045.git.chuyee@google.com> <cover.1796357900.git.chuyee@google.com>
+ <370addaa39777621da6828eea8e1d0b17bc26b2e.1796357900.git.chuyee@google.com> <sashiko-outbox-249141@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204180221.1862093-1-chuyee@google.com>
+Subject: Re: [PATCH v2 3/3] livepatch: check task stacks against a sorted
+ range table
+From: "Zhu, Yi" <chuyee@google.com>
+To: sashiko-bot@kernel.org
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Wilson Felipe Pereira <wfelipe@google.com>, Dylan Hatch <dylanbhatch@google.com>, 
+	live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 3 Dec 2026 20:44:17 -0800, Song Liu <song@kernel.org> wrote:
-> Hi Masami,
-> 
-> On Thu, Dec 3, 2026 at 6:28 PM Masami Hiramatsu (Google)
-> <mhiramat@kernel.org> wrote:
-[...]
-> > On the other hand, if notrace is removed from inline macro without static
-> > verification, an un-inlined "inline" helper called from notrace or
-> > ftrace pre-recursion paths has no such safeguard. That is why I believe
-> > we need compile-time validation (similar to noinstr checks) before
-> > changing inline globally.
-> 
-> However, it appears that we are using "inline" as "notrace", which
-> seems wrong. IIUC, recursion avoidance is the requirement for the
-> tracing subsystem, but "inline means notrace" applies to the whole
-> kernel.
-> 
-> Shall we review all the "inline" uses in the tracing subsystem, and
-> add "notrace" to functions that cannot be traced. Then, we can
-> remove notrace from "inline". Would this work? AFAICT, we may
-> or may not need a static analysis tool for this.
+On Fri, Dec 04, 2026 at 05:25:38AM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can range->name become a dangling pointer to a freed func->old_name while a
+> reader still uses an older klp_stack_ranges table?
+>
+> For a dynamic NOP in a replacing patch, func->old_name is freed synchronously
+> with kfree() in klp_free_func_nop(), whereas klp_stack_ranges is freed with
+> kvfree_rcu().  In klp_complete_transition(), klp_discard_nops() runs before
+> klp_synchronize_transition() and before clearing klp_stack_ranges.
 
-Yes, I think that approach should work. In any case, I believe it would
-be better to introduce a post-build tool that performs static analysis.
-Steve, what do you think?
+[ ... ]
 
-Thank you,
+> Because obj->patched is already false and klp_resched_disable() does not wait
+> for preemption-disabled readers already in __klp_sched_try_switch(),
+> klp_discard_nops() can free func->old_name with no RCU grace period.  If
+> CPU1's stack matches the stale range, pr_debug() reads freed memory.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+This can only happen with a forced transition, and it isn't new with
+this patch.
+
+Without force, the transition can't complete while a task is still
+failing its own check in __klp_sched_try_switch(): it hasn't switched,
+and other CPUs get -EBUSY trying to switch it while it runs.
+
+With klp_force_transition(), the existing per-function check has the
+same window and is worse off: it walks the NOP funcs that
+klp_discard_nops() frees, not just their names. Like the race fixed by
+patch 1, this dates from e3ff7c609f39 ("livepatch,sched: Add livepatch
+task switching to cond_resched()").
+
+A klp_synchronize_transition() before klp_discard_nops() in
+klp_complete_transition() would fix both. I can send that as a
+separate fix.
+
+Thanks,
+-yi
