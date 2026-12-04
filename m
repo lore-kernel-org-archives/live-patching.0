@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280587;
-	b=qGWV8xKoiwzuBmM68yprKMd6Upg9BU5n6YZt9p4EVIVKB+6jLmRGsJiKlKxj1alxQjAI
-	 p8VF9o6VYfs4t6wem/8x4E/R9kE8G9j9ytnSc8T9H7Ct/E7Xp8cS7CVX3xhTw7ndb5I5t
-	 QNnydy6orJwFCU9lm0YA6dB4pDtKn178uBl1aISPR0n71gkRvOy4fv8RDhpu7+k7R9i+i
-	 NTBqvzaE82aTBoiGE4eZZcnvfmfZGWrtxQtNSG5OGLMpPociVWd4vHtIRCpRn3ZegLS1d
-	 RNjopKCRowSVx7weycvHiLtv1VoQVi2sMEAiPaCAvQTul0jEed00pC6axkkWyOGj4LQ==
+	t=1796344510;
+	b=2MPHsmNdxfW2g/POBKEhUgphXCn2Kv4HLcCU3cbAFJ4rEhtzljS3tTI3VRxAxvQfOpEX
+	 oe6KGNCDlmZmj0WgrMAHwXCHqDwQX43wo5F7GJ/Lq/DM8jVdz98Hp0fsTinfAizudVK+D
+	 0kW0Dt9jSeIc7QcLRdqTXitoCxpGQMpInO8bOIRb26kTkwYaBUhSAO1L9ttcy2uCmw7Rl
+	 bZA/wPiKRbt4hlQ+itaubfBCzd0XrlGUuy+RwYWiwY/gAJvvW9yEMpU7M0abQA3JN7CQG
+	 UjHtQr3/d0pisooEhHLOOveWA4sZusBTvRW0dtHo3ho18v9y9ggnQmYDZ86jnVqhPIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280587;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
-	b=Cb4Aumt1B/oZ+fjPbr8pzM60S8dCrUAs3SWrOEcqqyIvVZ2HHI24WbZp+mQqrdjCb21A
-	 lnFdRMK1KHsf7uT9Bv9ZRqCwq+PIT5CsW6KlEJOmRbmGhhqzQW3XBdqh4bZ05cuuflh8Y
-	 xZ38MP8ZYCBH8loqF6AF+5QSJwUgOoGKef1BlPDANH2dVNSgODG5V64tzKJtQpxqUqWUt
-	 zSVdST9wKliwNNaaJeQZcqNkpBahgYEYJ9PwbKn9nEWjP4eCIEBo/+NKZ8mrJODDv0XDt
-	 9HrWQ9vh58RmXVOF5mf5RdBE6IKkFz8nhtTsz34JFMctO2WjgD1NMAZ7bHeso00v+2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
+	b=Bxini3ow0HOJ9U9L+1kh+y/nM7nwCQFgYeWpxn0urStfV70/pm5LCmNpb9yNFlaEz3lj
+	 DfTaQIhg85ecAxAiEsj1WqzpKgngNCwm56yZIduRjnCt+MAWsIP5M0ZTQcTqzMZsTtt/e
+	 /lcaxVMPL+yzB5s0mLGUcnX40jJ0KOW0BjJlbp3abkkysEXzlix4LRQu1IJ1XGNXumqXj
+	 Bu09ThlM65UXULkeQwtFFMq1LpPeN0K/i1M1tv/gjXRrkIwInt8o0s5qatk5VXxM/Ou99
+	 /ej3t5gf+Rr5VzFolvFR3kNqAbq4lHgKf70U1ByKLKjMvCq69guDK91Jj1djBqQIYzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VCwl0hu1;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB5D606A330
-	for <live-patching@vger.kernel.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F751606A335
+	for <live-patching@vger.kernel.org>; Fri,  4 Dec 2026 00:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F751606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA7A1F0092A
-	for <live-patching@vger.kernel.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280587;
-	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Zl4LxSjM+sqt7uBGElj38ej6U4fbhItNp0ExhK/agkd9ceqHddUtdcYCjwcTrs10N
-	 6zPcEBETEycoh2SnaFXknsip6bg251q1lzHoTT/6+xDQqHiXFDLrYT7Ia7FPAHhEq+
-	 cWU9unAgcHiFVqVcxVnH82NvZsBfIRzjARHsk49q6YcRyL1Yuc9KwwDXKDFMKCqXYh
-	 yrJ4VTRjW7RqX4S22N01MMYzOGAapoZuE9YRTfmru1LHzX//mKrZh7AuVUnWOSVmg7
-	 ZH75rnveoeS4p8bIMKM6e6KPH+NVAp/I5Sgp8HrCy5SJn6OvQztzU3ArRcgnsvIIt9
-	 YEpIHsBirfvBA==
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9214032a2fdso117139586d6.0
-        for <live-patching@vger.kernel.org>; Wed, 02 Dec 2026 22:49:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEkA6Q1V8NtRm4cxXp0VMbghcXLHcPkD/GI6wYNBaztLmdrhuEmouTMyJ0J77oW2z/gA7P/4ZkiMZpbiyfb@vger.kernel.org
-X-Gm-Message-State: APuU4Z87RqvL3E60IcTZNcKWsCS9s25RCQSqIWDfB7pve7NOhQuKNUfD
-	Un4s6KChbKcRU6h8SI9fYG0y4NHx3L7ISGYwh4G6lUx9LHX8f/rCvI10RkcOvRhCAYT+s1IaRAE
-	9AnUxK10Clbqj0sIB+apkw/nxHlt0VME=
-X-Received: by 2002:a05:6214:495:b0:921:230d:4aeb with SMTP id
- 6a1803df08f44-9213497c411mr830253406d6.3.1796280586255; Wed, 02 Dec 2026
- 22:49:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VCwl0hu1
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso554045eec.1
+        for <live-patching@vger.kernel.org>; Thu, 03 Dec 2026 16:35:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796344508; x=1796949308; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
+        b=VCwl0hu1LtP4p69X4JUl4PfUSv4u71V2uc8Nxa+ZHKz+5pt7+2Ci3MMV3NaWkJhmTC
+         AMnn2XQiqwerBuX7TvwvwCCSc0oXD6NCXk046pTwZJE0HnOBrZmwjn2X6oN+LH6F7byt
+         eICMtF6qFjX3F5I2XdsWUjROhLIGTd7ynkvaFvyLB1dxntdgc3A1+KKYr+DxYgOYudw4
+         wkU4q5pYAQZxF+wF7J/Vpc9VaKREsZNvKAILcVvS+HZGJAx0+Z1ByqJ4zYzv3+QN9VTV
+         TCyijWTrRfwjMD5V5dk0S79icoUp/nMiU8BSzPtlbesHZhZhANHEydXSSSHlnauF8A+8
+         eTAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344508; x=1796949308;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
+        b=Mt6DYN/Cw5OD1GoZiTmGkRd8swkFEJO4CsPmdYLF2v4pZ75Xt674GOKlTuTpSmydyE
+         UlKnfZGMlTI3qDkkaw/c4ZitBXD8z0H+80f4zC86Ff0vMwxBM/7XqZGLkYhwuma/O7WB
+         JKUUfpMxqJb7Q5g1g3fZympSDpb651KDfL/+bMHOz+6Xvy5CSlz6g1pnBOlWP/UZtMHA
+         NtzSajJ5B/IvY91eDB1bjFqTJ8XNwTLUyBUmMrc5fnEpJHC5Z4XB5uaVuOTY+hhVevX3
+         1Nm9jE6YYe/S0AzsS7wlqMgxhyqHRGXSKQwh4cqsnwrV/d5c1dqEBXhdpMn6w2DXXXaZ
+         2r5g==
+X-Gm-Message-State: APuU4Z+0tF5VMaZaDPOB0BoyH/7Xt5gqvWE2+uyFHTWy/QtU/5qphlFN
+	fg0ScJvStm1bKW7XgvXfmyH8uYF6XRAXVELqeFFBq1q/v+xa+sWUELdziJIctEOzpKGcI5yJ/tj
+	0hvqunw==
+X-Received: from dylq9.prod.google.com ([2002:a05:7300:5989:b0:387:4468:72c7])
+ (user=chuyee job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1a83:b0:387:4916:5f2c
+ with SMTP id 5a478bee46e88-38752153968mr439380eec.31.1796344507930; Thu, 03
+ Dec 2026 16:35:07 -0800 (PST)
+Date: Fri,  4 Dec 2026 00:35:05 +0000
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -58,66 +74,88 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
-In-Reply-To: <undine-1796261589185057774-8ff3144da289638c@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 22:49:34 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-X-Gm-Features: Aa3M54q6jR9x-lACfgwhVAjFNHY_u_nV6eO9coevV2Uavf09HAZDX2CQkuA5pPc
-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <cover.1796344045.git.chuyee@google.com>
+Subject: [PATCH 0/2] livepatch: make the transition stack check scale with
+ patch size
+From: "Zhu, Yi" <chuyee@google.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Wilson Felipe Pereira <wfelipe@google.com>, Dylan Hatch <dylanbhatch@google.com>
+Cc: live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 6:33=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
->
-> On Wed, 2 Dec 2026 12:11:50 -0500, Steven Rostedt <rostedt@goodmis.org> w=
-rote:
-> > On Wed, 02 Dec 2026 22:49:41 +0900
-> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> >
-> > > More importantly, there is a structural maintainability problem.
-> > > It is impossible to know in advance whether a `static inline` helper
-> > > function will actually be inlined or generated as standalone code.
-> > > Unlike `noinstr` on x86, there is no compile-time check tool
-> > > (such as objtool) detecting - across different architectures -
-> > > calls from a function marked `notrace` to a function that is
-> > > traceable.
-> > >
-> > > So, I am opposed to making global semantic changes before such tools
-> > > are in place.
-> >
-> > Could simply add a config to make all inline nops. If you really need
-> > something inlined, you use __always_inline.
->
-> As David mentioned, depends on the optimization level, normal
-> "static" functions can be inlined silently. Maybe what Song need is
-> a config option to set "-fno-inline". :(
+During a patching transition, every task's stack is checked against
+every patched function. Two things make that expensive for large
+cumulative livepatches:
 
-Static functions being inlined silently is not an issue for livepatch.
-The binary diff algorithm will figure out which function(s) really need
-livepatching.
+- klp_check_stack_func() calls klp_find_ops(), a walk of a global list
+  with one entry per patched function, for every patched function.
+  The per-task check is therefore O(N^2) in the number of patched
+  functions N.
+- Even without that lookup, each task repeats the same O(N * D) scan
+  (D = stack depth), although the forbidden address ranges are the
+  same for all tasks.
 
-The issue is "inline annotation" plus "not inlined" (compiler decision)
-means not livepatch-able. The proposed fix is to make inline
-annotation does NOT automatically include "notrace".
+The first transition pass runs under read_lock(&tasklist_lock), so on
+large patches this stalls fork() and exit() machine-wide for seconds to
+minutes.
 
-Does this make sense?
+Patch 1 keys klp_ops on the patched function in an RCU hash table.
+Patch 2 builds a sorted, RCU-published table of the patched address
+ranges once per transition state change, and looks up each stack entry
+with bsearch(). The per-task cost drops to O(D log N). If the table
+can't be built, the existing per-function check is used.
 
-Thanks,
-Song
+Testing, on livepatching/for-next (2c3787447317) with and without the
+series, in a 32-vCPU QEMU/KVM guest (Intel Xeon @ 2.60GHz host,
+CONFIG_PREEMPT_LAZY):
+
+- livepatch kselftests, with lockdep, PROVE_RCU and DEBUG_LIST: 39
+  passed, 4 skipped (legacy replace attribute not present), 0 failed on
+  both kernels; no lockdep, RCU or WARN splats.
+- A synthetic target module with N noinline functions and a livepatch
+  replacing all of them; idle threads added to reach the task counts
+  below. The first klp_try_complete_transition() pass, timed with a
+  kprobe, and the time from insmod until the transition completes:
+
+                      first pass               insmod -> patched
+    N       tasks     base         patched     base        patched
+    100     ~1.9k     19.6 ms      1.7 ms      1.9 s       1.9 s
+    1,000   ~1.9k     3.41 s       1.9 ms      4.9 s       2.9 s
+    2,000   ~1.9k     14.5 s       1.7 ms      17.9 s      4.8 s
+    3,000   ~1.9k     30.7 s       2.2 ms      36.1 s      6.9 s
+    5,000   ~1.9k     156 s        1.8 ms      167 s       11.8 s
+    10,000  ~1.9k     1,069 s      1.8 ms      1,096 s     27.2 s
+    2,000   ~3.4k     25.9 s       3.0 ms      29.3 s      5.0 s
+    2,000   ~50.4k    -            35.5 ms     -           5.5 s
+    10,000  ~50.4k    -            37.5 ms     -           27.8 s
+
+  On base, the first pass triggers soft lockups from 3,000 functions
+  on; with ~3.4k tasks, udev-worker tasks on other CPUs report soft
+  lockups too. The patched kernel shows no soft lockups or RCU stalls
+  in any run. Its remaining insmod time is module loading, symbol
+  resolution and ftrace registration, which this series does not
+  change.
+
+Disabling a large patch has a separate cost: two synchronize_rcu()
+calls per function in the ftrace unregister path. That will be
+addressed separately.
+
+Zhu, Yi (2):
+  livepatch: look up klp_ops in a hash table
+  livepatch: check task stacks against a sorted range table
+
+ kernel/livepatch/core.c       |  10 ++
+ kernel/livepatch/patch.c      |  38 ++++---
+ kernel/livepatch/patch.h      |   8 +-
+ kernel/livepatch/transition.c | 190 +++++++++++++++++++++++++++++++---
+ kernel/livepatch/transition.h |   1 +
+ 5 files changed, 221 insertions(+), 26 deletions(-)
+
+
+base-commit: 2c37874473176739f4107c70739a930501d619c8
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
