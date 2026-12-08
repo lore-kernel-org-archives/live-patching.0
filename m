@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726707;
-	b=WP4E9wWs1fG+y7MnJAWHL6K99Tkc9B5rKJoopdEL7P62G7xUL2mJ4UjQRFvUMz5o76XC
-	 KPxuSt7r06nKJ55Ko2FNHuEzeKXnk26bnSyt+HXsRedTjQ5ZfxKgclkt7GBpv3/Q/u6Hk
-	 ZH+ggyywp51kWfUFPGqX45YudmRuTDVUuyoYCX3WsObU8N2ST8g3LuNu7QBsUQ4Scl/MB
-	 3L04kPq5b2C8wtZWfTor9PbDj0cZ+xq3wyYotOlPQSBGuGSKVQRKrY1Jv44yWG7dCbQio
-	 5v/EK7cDkyOEAUi+DbTegzabI9MnLQclED58EtFzMIpYiLeE2Zd/GzLROWA7OuLHsQg==
+	t=1796740724;
+	b=AmMdOFrSk8b8UIpYY5zxYGtomW6t2vOzDUIBlr8UZNoRZq/9JoEYVnJwmpPqHSOdQxf3
+	 p+mT93kEVIeuUcZnjW/6fXhCpZZz73uFUoMK7tNEPbgOgBmK1fHERS4KYNrzKq5lj3AM0
+	 f2EL7+H6o0rBMPrQ5VSd4IDAMXVpySEF+jwY0ESbnaTgltFFQ62FihPxGpYezByCWE0Px
+	 vXNGXggj76LRm0Z8FDlvwvLtBZeJ2W8hULgpCknwGXawqnm2GbBy8pjkg50KQEH3pgSv/
+	 z783QwxnUh+JYnXjK29eM7+OFHHzTiYqWTz8IRx3PVzHrHEsx5fXgOGj596IDIUZn4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740724;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=HcTCNtmhfDRxbxZDZ4/fuiiNAcnj6utxWQaK+pbPgaY=;
-	b=2d2im6j6tWgykwwk/nTH+vQhBBWKbeVY8NXoVU2LpNko7jGHjb7cuJ5n8UHLNdJNtfgM
-	 sUwo6QEQblagndkrQC7Ql9oTvZHDo052171bGSPkH/94Odb0Rh9fxYS8cEqLbVNQvTf8Y
-	 E0ulmLSlQuU2vcaHC+n6UncRObINg0AiJ9xndJhjWaE3xX2vRLe646aN3+ELrR5j/wEjZ
-	 J4kbeak/RtJzMTlP4YQ6V8R4R9XivGrLoOvjFh6DOKznUY6poIcMU+jwWJ4YnJ4fyG86W
-	 uojThqvnmW2nPZS4FFg7Gq8MMogdrl14O2FlvsXVIH+a9eePKmoeoKb0BxmJFFcYowA==
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bcOfi3NTWdHcMVisDY1FEIbVbyLobgd5X68OTTG3ke0=;
+	b=oodgtz10U1alqddRs9jbhS088K+VZMpymsaLzUCBZU8rBLP5w8jwQ2rbKqOjCyUm2DKO
+	 TkBKjtMC9uUWwH+c6kVIllpe4zaxvO251/aTpW1bpvhEVcpxpVuC4oH0nckVMBryrY4g8
+	 /0hab2kuDA68DGMdg/89cwwS1uY6gtBwoueDxoaCv+bSI8PQRbrUCFyEJ5AGOpSvB+5qF
+	 8KqyN03ZzbDgfeh3fxvGP2WKEqrS7RYscPvFYEtq6Bg3m4Bq0zQy8ahL84sm484xMpLJE
+	 S2TGtMW+oT+SF7iaNZCdDBJV8m5NuO105LRm8SueMLaxUNz5mPS8KQhW+mKCUdFbc4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=I5X8RYyH;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LtJ2S7dA;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC6D606A32D
-	for <live-patching@vger.kernel.org>; Tue,  8 Dec 2026 10:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC6D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC00606A32D
+	for <live-patching@vger.kernel.org>; Tue,  8 Dec 2026 14:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC00606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=I5X8RYyH
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so3680138f8f.1
-        for <live-patching@vger.kernel.org>; Tue, 08 Dec 2026 02:45:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LtJ2S7dA
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so3760420f8f.1
+        for <live-patching@vger.kernel.org>; Tue, 08 Dec 2026 06:38:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796726705; x=1797331505; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HcTCNtmhfDRxbxZDZ4/fuiiNAcnj6utxWQaK+pbPgaY=;
-        b=I5X8RYyHDLMPJ1/QiYu7NJTrMI2f8cmU9P3VEhNFM61EG1VhcyTjIeZmJE3xHX7aS7
-         d1mnXfdvVeB9rR98V5wXaGulrABZS36v9IYRoqti05xJIeqjhceg++rQczQ89u32NKGi
-         xgPXA/fFfPW5OaQZuJSPpsaSt9NVUgfk9ZDxUVr3dGuurRlYEFqBnXQmekUcFvbPiUrw
-         HC8uQK1e380IQByDfl+aGOgbjsX3WLV05pGKjRztIWQYWv9yzhttlZZYGsr+IsI6O6l4
-         CQgnIEgfQxG+pAozZ/9RtT1CLXjbis9KUFr/oCXqc+kQAAy2JqOiRbbx8GLdp3Xlb+wu
-         mmEA==
+        d=suse.com; s=google; t=1796740722; x=1797345522; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bcOfi3NTWdHcMVisDY1FEIbVbyLobgd5X68OTTG3ke0=;
+        b=LtJ2S7dAhRWl1JIf7eoH+p7OcBYjaKTujLrCkNQCPi3wigLm5qC6u8r/Ku9VfHVeTS
+         xFqkWZljcjuOXMVAVawSlznZcfHdv2/1byzaGOonNsaJE1lDZwnLXyjPuup2WP7JNUmy
+         37Xk26ZdyhFc7Jqlg05yWeh/ERE0SD1A+O25TFP//lyMXI68zhVdpJwNuAgtN0BBjato
+         ewdBRR3WUUZLTnfqEjqqBURlV5dq6Zu1ZHxmEinPlr44KmDTO/Ob/OSd+R1U4kuOFUiG
+         F5qpEIxbodjN0ZYtJSDTHcBuKkoDFZsb0xPuQwT0R1iCvp4L5v0UJAC8JzxIgKZv9nW7
+         HAWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726705; x=1797331505;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=HcTCNtmhfDRxbxZDZ4/fuiiNAcnj6utxWQaK+pbPgaY=;
-        b=TR6hizkQuiR3iim9s/3OJwdhJDZZBCTD2pFeDBRq13bS5Y71/KIyxQj8l3pIAMpkiI
-         nNRRNvdrrjawqE+GL4Gz0H7tfPv5lSvnBZiAebNN1BsJOplWChQv9pX7owAEFY8TPSIM
-         0aLed/dx4EL9l0EYe17Xe/qbImHh9muk5LV4+EDl59xcYVY/mmLLmYyiMErf3FddpZD7
-         JFZp0Fl63N/VmclWtQL2WVoaqZHLyRS0SUOvP4Ld+Qq9OemwRGZTo2CAg0BKqyEGQrs8
-         GFb+R/27Hw01Yy2RWvP20O80a31Denw10nNUaxQmREjlPAnEYdXqz2t2uwsrqlONB17Z
-         ezGA==
-X-Forwarded-Encrypted: i=1; AL+hErEj0Q6ss99jCnFbmLhmq5rkv+UO02r/79RLCZSAlwmpA9Xp8udMqEXKqKx52nsEFUUztjXIZrOuE1VzHJYR@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQduhlY1YyF4XuqZetIHow7Tj5295Vjc1iIf36C1U+HY/y2TBO
-	IGYfSO7EFGGPqdXwCsxxuOeU8IgodJOsjBcvDIeUpOviyNckalPoxQkV8fPlIE1bNBNndWOMrWi
-	JVKWxSsQ=
-X-Gm-Gg: AZFdTZcN4b2Kp5UR9vm+hX1Yy0ZJ0M/J8q9e1+vg/HeCyZdwoYFSUTh+bau4cO9btkF
-	NqLiO3Sctyc/DxBwNcR8OEAw0/ResGQ5mEUleOmgEAhQs+2tRk514VDTKM/VbjWVZuwgsdvMhRO
-	X+9h+h9hgKbCTL0PKnORzGXC+IBpkhr00fFZsRjo3ni/z6tXNM/JLFmBICwje0xqMxlJ7YsnuKX
-	Al2HfVvFFCMYSysmLoSSOz1RWe4FS6boyTPzCuVwGdt+xJfEK1LZv/1As93Z+E/BtbAGhCwhRQ6
-	eJgzP+JU6GEOl0yCHBfRKC2iIp2YBIclTVnny3b9c3/NhcsUHCkP3xGw/HE9v12QmZ05SCDSUgK
-	WQeyRXde+BozT9IU547Ult+JB4Ch84G21OJ8rmvk1Ogwf23EGPfmTnE+ms6rC1uHqXrKUPqcz+W
-	OM6ZFr0vIUmy8EJnLmikU9lEEJK5FAWUffLVY2BdPN3poj1rxx0qnexDhn270kKje6Vgx0BpOgw
-	n8SOrF/eYoHM+Ok7GB7iJ0FpV7L3XkzgNdZauNTxMmB0pEuEzI00pTtJKAP8dYMQcPr6Q8MzBaS
-	MwKmsj5jF/7Z9+dbIowslDLjw/OuPA==
-X-Received: by 2002:a05:6000:2c09:b0:4a5:4367:dc84 with SMTP id ffacd0b85a97d-4d1e8cc360dmr27883034f8f.18.1796726705527;
-        Tue, 08 Dec 2026 02:45:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796740722; x=1797345522;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bcOfi3NTWdHcMVisDY1FEIbVbyLobgd5X68OTTG3ke0=;
+        b=r4LtD2qY4g+UvMTRgIVpZrKSgBHAeu3NaN971KpBw4Wp6kw4kkLRPTLg10tEO2aVoF
+         9GWOay+2pIOlX9Az7gXFROGsU4MLYe1IEpMKUuNu2z4dzdtcRMOJR/wyRqDl9NWJCdo8
+         DLj6gnsPV2gR0yZZZpmXqFisjIeuQjOISUMV7PYbGNPR+V+ytr+TWB74wSAJv2kWXOUe
+         Cogizov0sVlUMvL4+IVKrXRnLykq8IO5ma+pZq12bZZQx5ipfWRJ/qoVS1rH+YVwnHz1
+         LxYe/HcrMgchJQwsNyBUGFVKqx7sIQTznsfKkLSVRkBzL3wSIufP17zS4IcQUYKszbbQ
+         U4+g==
+X-Forwarded-Encrypted: i=1; AL+hErFjcvQ/PAtfKE+cduUhjpHyQupN+KQw2cA6BAsuZP/DDrXtqzt3H+eSySiKEsXXjhuBLrVyink1gfM4+Xch@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpAwymTqQ4hcGXYHeoUEo1Qw7c7NBqB0QIRUasteL+SDGYb1VZ
+	7S3S9PdA0M5CJPA1b/lKq2V87P3UGLlN4nyPFQDnSuAzBy4/ezCk4/YT0Qf6k+m4bis=
+X-Gm-Gg: AZFdTZeuPnHqLAQtY+eFJa8MR9xo4xOEIW3gOK26yEwBdoi7Otr/u/PizTqpRruow5F
+	cSMUfSnANlZ/iFBYN9h3m28r+g334QGlPKqVCUCsRSvQXNNp84t23Koki6rqJTcar0yYekk2nhk
+	eSleaVFBXVomxqQyuxM2v/eayuk832pZzITXqm5ZWPW5kbL00X3LYI33r5tYmRws6uvfuAXUibf
+	+6PKPZ8kqBih5zBEfVYUUQkWD9UtudHD9E8JnXFGNucu4nfOPvoloqhLZIWKKekEcZ9ZaF13r0x
+	mI0WrePm4nYhBvACW1wNNOtRVUWH9rhfS+Pmq0rK/feQCJb0yLHtqnVdyu1vBSbeUfBnYScFmBh
+	RWv/zkmPXj5Qs62h0d6Ntar5nT8imKvNVDUndHHbI6pSYAIzM5DaxfwFfaiOAlbLqry6CZrHEH7
+	4WiRetvZI91NMaTN2EIlX9dadenBhzuawr9arPyJlGeD0P1jD+I31bIfgZreZejN1zuGkyK5xyp
+	URbsEcXz5OsV6zABdCUqRYW4/dLRJZJp5/UEwkndVM+NFWt75dR16lt2kbmrXgctwzlOldKqTOz
+	36q88SWQdnYWW87nxMIHnAay2Yj6CA==
+X-Received: by 2002:a05:6000:3c9:b0:4b7:8178:f7ea with SMTP id ffacd0b85a97d-4d1eb030b9emr30075254f8f.51.1796740721982;
+        Tue, 08 Dec 2026 06:38:41 -0800 (PST)
 Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm31053129f8f.7.2026.12.08.02.45.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e29b89dsm34661607f8f.8.2026.12.08.06.38.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:45:04 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:45:03 +0100
+        Tue, 08 Dec 2026 06:38:41 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:38:39 +0100
 From: Petr Mladek <pmladek@suse.com>
 To: Yafang Shao <laoar.shao@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, jpoimboe@kernel.org, mbenes@suse.cz,
-	joe.lawrence@redhat.com, song@kernel.org,
-	live-patching@vger.kernel.org
-Subject: Re: [PATCH v2] livepatch: Avoid blocking tasklist_lock too long
-Message-ID: <axffrxl62sQ6I4cA@pathway.suse.cz>
-References: <20261123024119.16154-1-laoar.shao@gmail.com>
- <sashiko-outbox-228569@kernel.org>
- <CALOAHbBQytiNG1+JQi0kDGRtkXzQR0Lua-DyeB1xq86HNBGASA@mail.gmail.com>
+Cc: jpoimboe@kernel.org, mbenes@suse.cz, joe.lawrence@redhat.com,
+	song@kernel.org, live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org, sashiko-bot <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v3 1/2] livepatch: Protect the per-CPU stack buffer in
+ klp_check_stack()
+Message-ID: <axgWb1np_g7Mj-kB@pathway.suse.cz>
+References: <20261126072829.97792-1-laoar.shao@gmail.com>
+ <20261126072829.97792-2-laoar.shao@gmail.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -101,134 +99,146 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CALOAHbBQytiNG1+JQi0kDGRtkXzQR0Lua-DyeB1xq86HNBGASA@mail.gmail.com>
+In-Reply-To: <20261126072829.97792-2-laoar.shao@gmail.com>
 
-On Mon 2026-11-23 11:56:13, Yafang Shao wrote:
-> On Mon, Nov 23, 2026 at 10:52 AM <sashiko-bot@kernel.org> wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] livepatch: broken current handling in
-> >   klp_try_complete_transition()
-> > --
-> >
-> > commit 9627aa0e09bd9a194e83552843dfca92987dfda2
-> > Author: Yafang Shao <laoar.shao@gmail.com>
-> >
-> > livepatch: Avoid blocking tasklist_lock too long
-> >
-> > This commit splits the task iteration in klp_try_complete_transition() into
-> > a first pass under rcu_read_lock() and a conditional second pass under
-> > tasklist_lock to reduce tasklist_lock hold times during livepatch
-> > transitions.
-> >
-> > Link: https://github.com/redis/redis [0]
-> > Link: https://lore.kernel.org/all/20250227024733.16989-1-laoar.shao@gmail.com/ [1]
-> > Link: https://lore.kernel.org/all/Z8CRXxfI24E9_IHC@pathway.suse.cz/ [2]
-> > Link: https://lore.kernel.org/all/20250213013603.i6uxtjvc3qxlsqwc@jpoimboe/ [3]
-> >
-> > > diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-> > > index ef70ff582da18..e5df13fa6fbde 100644
-> > > --- a/kernel/livepatch/transition.c
-> > > +++ b/kernel/livepatch/transition.c
-> > > @@ -444,12 +444,38 @@ void klp_try_complete_transition(void)
-> > >        *
-> > >        * Usually this will transition most (or all) of the tasks on a system
-> > >        * unless the patch includes changes to a very common function.
-> > > +      *
-> > > +      * To avoid holding the tasklist_lock for too long, we iterate over the
-> > > +      * tasks in two passes. In the first pass, we use the lightweight RCU
-> > > +      * read lock to iterate through most tasks. This pass will cover the
-> > > +      * majority of tasks, except for some newly forked tasks which may be
-> > > +      * added into the tasklist concurrently. In the second pass, we acquire
-> > > +      * the tasklist_lock to handle the tasks missed in the first pass.
-> > >        */
-> > > -     read_lock(&tasklist_lock);
-> > > -     for_each_process_thread(g, task)
-> > > +
-> > > +     /* First pass: Iterate over tasks using the lightweight RCU read lock. */
-> > > +     rcu_read_lock();
-> > > +     for_each_process_thread(g, task) {
-> > > +             /* klp_check_stack() requires preemption to be disabled */
-> > > +             if (task == current)
-> > > +                     continue;
-> > > +
-> > >               if (!klp_try_switch_task(task))
-> > >                       complete = false;
-> > > -     read_unlock(&tasklist_lock);
-> > > +     }
-> > > +     rcu_read_unlock();
-> > > +
-> > > +     /*
-> > > +      * If the first pass succeeded, grab the more heavyweight tasklist lock
-> > > +      * to check current and any newly forked tasks.
-> > > +      */
-> > > +     if (complete) {
-> > > +             read_lock(&tasklist_lock);
-> > > +             for_each_process_thread(g, task)
-> > > +                     if (!klp_try_switch_task(task))
-> > > +                             complete = false;
-> > > +             read_unlock(&tasklist_lock);
-> > > +     }
-> >
-> > [Severity: Medium]
-> > Does deferring current to the second pass still call klp_check_stack() with
-> > preemption enabled on CONFIG_PREEMPT_RT?
-> >
-> > As the new comment in klp_copy_process() notes, tasklist_lock is a sleeping
-> > lock on CONFIG_PREEMPT_RT, so read_lock(&tasklist_lock) does not disable
-> > preemption.  When task == current, klp_try_switch_task() calls
-> > klp_check_and_switch_task() directly instead of going through
-> > task_call_func(), so klp_check_stack() triggers
-> > lockdep_assert_preemption_disabled() and leaves the per-CPU klp_stack_entries
-> > array unprotected if current is preempted by a task that runs
-> > __klp_sched_try_switch().
-> >
-> > Skipping current in the first pass also leaves current unswitched whenever
-> > any other task fails to switch (complete == false), and forces an
-> > unnecessary second pass under tasklist_lock when current itself cannot
-> > switch.  Disabling preemption around klp_check_and_switch_task(current, ...)
-> > in klp_try_switch_task() would avoid both issues and allow current to be
-> > handled in the RCU pass.
-> 
-> Makes sense.
-> Seems this is a pre-existing issue.
+On Thu 2026-11-26 15:28:28, Yafang Shao wrote:
+> klp_check_stack() stores the unwound stack into a per-CPU buffer and
+> requires preemption to be disabled. It currently relies on the caller for
+> that. However, on PREEMPT_RT even read_lock(&tasklist_lock) is a sleeping
+> lock. Therefore, we must disable preempt explicitly in klp_check_stack().
 
-I agree.
+> --- a/kernel/livepatch/transition.c
+> +++ b/kernel/livepatch/transition.c
+> @@ -253,17 +253,27 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+>   */
+>  static int klp_check_stack(struct task_struct *task, const char **oldname)
+>  {
+> -	unsigned long *entries = this_cpu_ptr(klp_stack_entries);
+> +	unsigned long *entries;
+>  	struct klp_object *obj;
+>  	struct klp_func *func;
+> -	int ret, nr_entries;
+> +	int nr_entries;
+> +	int ret = 0;
+>  
+> -	/* Protect 'klp_stack_entries' */
+> -	lockdep_assert_preemption_disabled();
+> +	/*
+> +	 * The unwound stack is stored in a per-CPU buffer, so preemption
+> +	 * must be disabled.  Do not rely on the callers for that: on
+> +	 * PREEMPT_RT even read_lock(&tasklist_lock) is a sleeping lock.
+> +	 * When called via task_call_func(), this is nested inside its
+> +	 * raw spinlock and is a no-op.
+> +	 */
+> +	preempt_disable();
 
-Well, I wonder if it could break anything when the current task get
-scheduled while checking its own stack.
+First, I thought that the read_lock() might be safe even on RT
+because rt_read_lock() disables migration:
 
-IMHO, the only weird thing is that it might get migrated during the
-schedule by __klp_sched_try_switch() so that it will became
-running again already migrated. But this should not break anything.
+void __sched rt_read_lock(rwlock_t *rwlock) __acquires(RCU)
+{
+[...]
+	migrate_disable();
+}
 
-So, the only problem might a lockdep warning. Maybe, we should do
-something like:
+But it is not really about the CPU migration. It is rather about a
+nested call:
 
-	if (task != current)
-		lockdep_assert_preemption_disabled();
+CPU0:
 
-But there might be more similar lockdep checks in the called code.
+klp_try_complete_transition()
+  klp_try_switch_task()
+    klp_check_and_switch_task()
+       klp_check_stack()
+	 *entries = this_cpu_ptr(klp_stack_entries);
+	 stack_trace_save_tsk_reliable(entries)
 
-A simple workaround might be to just disable preemption around
-checking stack of the current task:
+   Interrupt
 
-	if (task == current)
-		preempt_disable();
+	__schedule()
+	  do_sched()
+            klp_sched_try_switch() 
+              __klp_sched_try_switch()
+                klp_check_and_switch_task()
+                 klp_check_stack()
+	           *entries = this_cpu_ptr(klp_stack_entries);
+	           stack_trace_save_tsk_reliable(entries)
 
-	if (!klp_try_switch_task(task))
-		complete = false;
+BANG: The nested stack_trace_save_tsk_reliable() is storing another
+      stack into the same klp_stack_entries array.
 
-	if (task == current)
-		preempt_enable();
+      => It will break it for the outer call.
 
-We could do this in the 1st stage under rcu_read_lock(). And we could
-skip the current task in the 2nd stage. It does not make sense to
-check "current" twice from the same context.
+Result:
+
+Either we really have to disable preemption to prevent the nested
+call. Or we need to prevent the nesting another way.
+
+The easiest solution seems to be to disable the preemption.
+But I would use preempt_disable_nested() which was created exactly for
+this purpose. The advantage is that it is really a NOP on
+non-PREEMPT_RT kernel.
+
+Also we should make the reason clear, for example:
+
+	/*
+	 * Make sure that the preemption is disabled even with
+	 * PREEMPT_RT where read_lock(&tasklist_lock) is a sleeping lock.
+	 * Otherwise, __schedule() might try to switch the current task
+	 * in klp_sched_try_switch(). The nested klp_check_stack() would
+	 * mess the klp_stack_entries[] array for the outer call.
+	 */
+	 preempt_disable_nested();
+
+But wait! Is it actually about read_lock(&tasklist_lock)?
+
+This would regress with the next patch which would try to check the
+tasks under rcu_read_lock(). We will rely there on task_call_func()
+which disables interrupts. But it is not used for the "current" task.
+
+
+So, I would keep lockdep_assert_preemption_disabled() as is here.
+Instead, I would disable the preemption in klp_try_switch_task()
+when "current" task is checked. Something like:
+
+--- a/kernel/livepatch/transition.c
++++ b/kernel/livepatch/transition.c
+@@ -323,10 +324,21 @@ static bool klp_try_switch_task(struct task_struct *task)
+ 	 * functions.  If all goes well, switch the task to the target patch
+ 	 * state.
+ 	 */
+-	if (task == current)
++	if (task == current) {
++		/*
++		 * Make sure that the preemption is disabled even with
++		 * PREEMPT_RT where read_lock(&tasklist_lock) is a sleeping
++		 * lock. Otherwise, __schedule() might try to switch
++		 * the current task also in klp_sched_try_switch().
++		 * The nested klp_check_stack() would corrupt
++		 * the klp_stack_entries[] array for this outer call.
++		 */
++		preempt_disable_nested();
+ 		ret = klp_check_and_switch_task(current, &old_name);
+-	else
++		preempt_enable_nested();
++	} else {
+ 		ret = task_call_func(task, klp_check_and_switch_task, &old_name);
++	}
+ 
+ 	switch (ret) {
+ 	case 0:		/* success */
+
+
+The above variant is for this preliminary patch.
+
+The next patch would need to replace preempt_disable_nested() with
+preempt_disable() because it will be needed when called under
+rcu_read_lock() with PREEMPT_RCU even without PREEMPT_RT.
+
+Ufff. Does it make sense, please?
 
 Best Regards,
 Petr
+
