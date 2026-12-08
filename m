@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692932;
-	b=hNwuvgX9vMNc3l+MKs/VmK1q9pnCk9tdytZm6zENyG2vbGIUJgO6BwNUtA+gMFIIMnDs
-	 SJElEnBkZDLyOASWy9HGHoRNhufqstFCgoPceY7ehljCcOU43YsZZgfTWupJrLhu0O785
-	 avoDq1ec2sQpcEljAymUza8fuUoqoTL0l9MWzqUIqQnIcAGkiX5+zak0IShBztAIXptoh
-	 wG+byIvL0/EyrW9IQf2MiINcxgtqBwtYnf7ASH7kgOUTLtH3aocoZhuWhYh+KIcMsqja6
-	 8MsXt8sCVoRixhoJZviKNrMjiEYCs1uhi4/5/F+VeiZ+AY2rcwNvsMnVc2lDT+u+Y3Q==
+	t=1796694844;
+	b=o3A1kzPIFgvDYmXFGkegv/0LjRjupwm//vGh9Op5Q0vfCrIcIVm021LxCZMN9rLfXBpS
+	 IGkHozKhnW5Ed2y9jbXqLnFn+Va9CxOhDB1ZtQ8G4MH2cPde/eACOsjuPNkW2olkUZjf7
+	 2pKh1SWV2JXpzanIr5ftQdnCPhny7gM1VJQ4iRzQeUVCYIQ5AWr6McwnwJ0EJvUe9NwNh
+	 c0L6iOvEqYoEC1reu8K07OGVGRPhcVwl+ir2XWWuqh/RZ4qYOH9g+cmQCXL0BkRSBOcX6
+	 Jw83suL1sPW516wjRxxEogk8uQ7NP3TQD3fB2RR41PcsD2WarwoE4cgp9qV8idty8Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692932;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QK/5RCW2jvSJwClc+TboDjlzujToulMNsBG7vuZ+o7g=;
-	b=VCnylb27FsW05kDlY9sSdWzVDdKCXp9IOFYZSvEtaeMfOd2cCrRX3TvND0y53Mt9E6GP
-	 ObcAmjvs4V2jrKH4Q/pbfxxWX8MVLkSLQF+vt3v/CG/lNl7xsE3oHy08aPFQTvTS6iPxP
-	 wJtFxhrucY8YRbKeeWIFZwOgY/Sz8zjc0J8JdYYskRmwlZP86wxdcR+2ij5kHbuqicYcc
-	 n2FXNbPKK9ymX4ec93EbFxNzxttE2fiRqtqhMIWR5D852+qEYSPB2YHCcmdzrnz975IZG
-	 P2HOsa3wS0pHNX3UHKw8Y7WD8/bqtvK6VGBWFWy8dKPIi8jPcL7VUWYsxTkn0/mE8Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694844;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xcioO5WjNDfJR9ow05CtQcFS8WE78+xVbJN5o7iFNBU=;
+	b=drgiPTd3dpBWhPDb2ltr/UNK4dE/AJmwh5Pd2F++J2HaScXxRVweG44VJ6FkPN5BDLMT
+	 zKBHx6go2/H5CbZhpklzsHTVoroUBp1T0ELMJbfwyh2ip2lkdGl6EThmifZblYEo3Nr7+
+	 VFbF6oM/wFWW/wB+BIx5CjxkFn005kUukKoFMHm07HOlWNT1AlfMfDR0bqK7OVtmjcScI
+	 7onakkEFi9VyjBthbEwIW6f5rMCcY5/cwKtbmxHhShDq1f0mDVE4dEnV2SVhz4n7OJlUe
+	 XMCXzip7vF2EIcWrvKf/RffnF+qEFtB3fAR7ZCGAWwcyQYclUrmOEqYwmCUKxhgsdbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/ttOTyy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zec8fOQC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8873E606A31D
-	for <live-patching@vger.kernel.org>; Tue,  8 Dec 2026 01:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1257A606A32D
+	for <live-patching@vger.kernel.org>; Tue,  8 Dec 2026 01:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/ttOTyy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F8261F0092B;
-	Tue,  8 Dec 2026 01:22:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zec8fOQC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2A61F00936;
+	Tue,  8 Dec 2026 01:54:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692932;
-	bh=QK/5RCW2jvSJwClc+TboDjlzujToulMNsBG7vuZ+o7g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W/ttOTyybIrcG0v4ifoZn6n+DoLQu4E3ffgdZ+8tsgTZcVAKu3mwVae0KaWmCnLqy
-	 WyDkUGQK+7FDPPfQQzBh1xeqfxFq9825dQ6oJ0ysSWIlTFFhvzZBP/MLyJRFZGQDo6
-	 S6Hzij3IYN4v/r5HCYC9uXUWCWmqFzOszYZkvN74hR1xXayQQTmnSCa9xsTsni+hRC
-	 Rs18ITU/ynwLq9RKXDBzNi1wrHLCymjobn0/AEvmtAMUivDOi2/hUMrLafU3TPEGII
-	 eHEkE5HHBfNHJSxfRaeJN1TAGRq9ofzX4WxONPawirPQWuQGughJcr7c8YN64PPKG8
-	 WApn4BVLiodQQ==
-From: Song Liu <song@kernel.org>
-To: live-patching@vger.kernel.org
-Cc: jpoimboe@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH 2/2] selftests/livepatch: Test functions with .cold parts
-Date: Mon,  7 Dec 2026 17:21:53 -0800
-Message-ID: <20261208012153.999193-3-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208012153.999193-1-song@kernel.org>
+	s=k20260515; t=1796694843;
+	bh=xcioO5WjNDfJR9ow05CtQcFS8WE78+xVbJN5o7iFNBU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Zec8fOQCYACNFaN0ISt798+yoqIWXDWUQQ2wICuIOarZPZCBy/a7XsXohm6iScRrL
+	 QutSE0azb82fqo7H5xSL02o5dcKY4B8+dD6zP7UKgb3hbuN8cC9aL7hvBPsKzQ8z0c
+	 6GI0SfB8HFfTic9Y+7w1PVT45RMdpXPUgJUs5fA/FkJbelM5QvuWVy8exMOrn3nq3v
+	 AmimMk9MAk4vIyBn2xoIrN6m8EyqrlD/HTrDYQCmV7q20QyXDPPOKpmyr0NUpuy158
+	 j/FZubIZ2L3puRYua6dlATTAzTiWv+EJO2Uh7dXcr1vwgRCUh7gPSsX7Urs0ZUD9Iy
+	 8FAu8teYylIAw==
+Message-ID: <sashiko-outbox-255576@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] livepatch: Check .cold parts of functions in the
+ stack check
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Song Liu" <song@kernel.org>, live-patching@vger.kernel.org
+Cc: jpoimboe@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com
+In-Reply-To: <20261208012153.999193-2-song@kernel.org>
 References: <20261208012153.999193-1-song@kernel.org>
+ <20261208012153.999193-2-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -61,396 +61,211 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 01:54:03 +0000
 
-Add tests for the stack check with functions split into a hot and a
-.cold part, as Clang does with CONFIG_AUTOFDO_CLANG=y:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] livepatch: UAF and NULL deref of cold arrays in
+  klp_check_stack_func()
+- [Medium] livepatch: missing barriers publishing cold arrays in
+  klp_module_coming()
+- [Medium] livepatch: klp_find_cold() misses GCC 8 .cold.<N> split
+  function symbols
+- [Low] livepatch: missing Fixes trailer for stack-check .cold bug fix
+--
 
- - A task sleeps in a call made from the .cold part of the function
-   being patched.  The patching transition must wait for it.
+commit 44f0fc3a3e115d8e50f27355ce704341165f234f
+Author: Song Liu <song@kernel.org>
 
- - A task sleeps in a call made from the .cold part of the new function,
-   in the livepatch module.  The unpatching transition must wait for it.
+> livepatch: Check .cold parts of functions in the stack check
+>
+> With CONFIG_AUTOFDO_CLANG=3Dy, Clang's machine function splitter
+> (-fsplit-machine-functions, or -plugin-opt=3D-split-machine-functions at
+> the ThinLTO link) moves the blocks that the AutoFDO profile says are
+> cold out of a function and into a separate "<func>.cold" symbol.  The
+> function enters its .cold part with a jump, not a call.  When a task
+> sleeps in a call made from the .cold part, or is preempted there, no
+> return address on its stack points into <func> itself.
+>
+> klp_check_stack_func() only checks [func, func + size), and the size
+> from kallsyms covers the hot part only, so the stack check misses such
+> a task:
+>
+>  - When patching, a task in the old <func>.cold is switched even though
+>    it is still running the old function.  It finishes the old code after
+>    it was marked patched.
+>
+>  - When disabling a livepatch, or replacing it atomically, a task in the
+>    new <func>.cold, in the livepatch module, is switched.  The transition
+>    completes, the livepatch module can be removed, and the task later
+>    returns into freed memory.
+>
+> GCC creates .cold parts as well, for blocks it predicts never run, such
+> as ones that call a __cold function.
+>
+> When the object is loaded, look up "<func>.cold" in kallsyms for the old
+> function, and the same for the new function, using its own symbol name.
+> Check those ranges in klp_check_stack_func() as well.  Kallsyms doesn't
+> say which function a .cold part belongs to, so when a static function
+> name isn't unique within the object, record every "<func>.cold" with
+> that name.  That can make a transition wait longer than needed, but it
+> never misses a task.
+>
+> The ranges are freed together with the rest of what
+> klp_init_object_loaded() sets up, in klp_free_object_loaded().  When
+> klp_module_coming() fails, call klp_free_object_loaded() for the object
+> that failed as well, instead of only clearing obj->mod, so that they
+> don't leak.
+>
+> Propeller (CONFIG_PROPELLER_CLANG) can also create "<func>.__part.N"
+> symbols, which this doesn't cover.
+>
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Song Liu <song@kernel.org>
 
-Clang only splits functions when it has a profile, so the test modules
-rely on GCC, which moves the paths that call a __cold function into a
-.cold part.  The kernel's __cold is empty with GCC older than 14 when
-CONFIG_FUNCTION_ALIGNMENT is set, which is always the case on x86_64.
-So the tests need the modules to be built with GCC 14 or newer, and are
-skipped when the functions have no .cold part.
+[Severity: Low]
+This fixes a livepatch consistency and module-unload use-after-free bug
+where klp_check_stack_func() misses tasks in .cold parts.  Should this
+include:
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- tools/testing/selftests/livepatch/Makefile    |   3 +-
- tools/testing/selftests/livepatch/README      |   3 +
- .../testing/selftests/livepatch/test-cold.sh  | 141 ++++++++++++++++++
- .../selftests/livepatch/test_modules/Makefile |   2 +
- .../test_modules/test_klp_cold_mod.c          |  84 +++++++++++
- .../test_modules/test_klp_cold_patch.c        |  74 +++++++++
- 6 files changed, 306 insertions(+), 1 deletion(-)
- create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
+  Fixes: d83a7cb375ee ("livepatch: change to a per-task consistency model")
 
-diff --git a/tools/testing/selftests/livepatch/Makefile b/tools/testing/selftests/livepatch/Makefile
-index a080eb54a215..defbc62e21d0 100644
---- a/tools/testing/selftests/livepatch/Makefile
-+++ b/tools/testing/selftests/livepatch/Makefile
-@@ -11,7 +11,8 @@ TEST_PROGS := \
- 	test-ftrace.sh \
- 	test-sysfs.sh \
- 	test-syscall.sh \
--	test-kprobe.sh
-+	test-kprobe.sh \
-+	test-cold.sh
- 
- TEST_FILES := settings
- 
-diff --git a/tools/testing/selftests/livepatch/README b/tools/testing/selftests/livepatch/README
-index d2035dd64a2b..2fc3afdb9e80 100644
---- a/tools/testing/selftests/livepatch/README
-+++ b/tools/testing/selftests/livepatch/README
-@@ -15,6 +15,9 @@ Config
- 
- Set CONFIG_LIVEPATCH=y option and it's prerequisites.
- 
-+test-cold.sh needs the test modules to be built with GCC 14 or newer, and
-+is skipped otherwise.
-+
- 
- Building the tests
- ------------------
-diff --git a/tools/testing/selftests/livepatch/test-cold.sh b/tools/testing/selftests/livepatch/test-cold.sh
-new file mode 100755
-index 000000000000..a16fe4aceb48
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test-cold.sh
-@@ -0,0 +1,141 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+. $(dirname $0)/functions.sh
-+
-+MOD_TARGET=test_klp_cold_mod
-+MOD_LIVEPATCH=test_klp_cold_patch
-+
-+setup_config
-+
-+# With CONFIG_AUTOFDO_CLANG, Clang moves the blocks that the profile says
-+# are cold out of a function and into a separate "<name>.cold" part,
-+# which the function enters with a jump, not a call.  A task sleeping in
-+# a call made from the .cold part has no return address inside the
-+# function itself, so the livepatch stack check has to look at the .cold
-+# part too.
-+#
-+# Clang only splits functions when it has a profile.  These tests rely on
-+# GCC instead, which moves the paths that call a __cold function into a
-+# .cold part.  The kernel's __cold is empty with GCC older than 14 when
-+# CONFIG_FUNCTION_ALIGNMENT is set (always on x86_64), so the test modules
-+# must be built with GCC 14 or newer.
-+
-+grep -qaF "test_klp_cold_func.cold" "test_modules/$MOD_TARGET.ko" &&
-+grep -qaF "livepatch_test_klp_cold_func.cold" "test_modules/$MOD_LIVEPATCH.ko" ||
-+	skip "test functions have no .cold part, build the test modules with GCC 14 or newer"
-+
-+# release_worker() - let the worker leave the .cold part
-+function release_worker() {
-+	log "% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition"
-+	echo 0 > "/sys/module/$MOD_TARGET/parameters/block_transition"
-+}
-+
-+# check_transition_blocked() - the transition must wait for the worker
-+#	while it sleeps in a .cold part.  Give the kernel 3 seconds, so it
-+#	retries the transition a few times.
-+function check_transition_blocked() {
-+	local transition="$SYSFS_KLP_DIR/$MOD_LIVEPATCH/transition"
-+	local i
-+
-+	for i in $(seq 30); do
-+		if [[ "$(cat "$transition" 2>/dev/null)" != "1" ]]; then
-+			release_worker
-+			die "transition finished while a task was sleeping in a .cold part"
-+		fi
-+		sleep .1
-+	done
-+}
-+
-+
-+# A task sleeps in the .cold part of the function being patched:
-+#
-+# - Load the target module.  Its worker calls test_klp_cold_func() and
-+#   sleeps in a call made from test_klp_cold_func.cold.
-+#
-+# - Load the livepatch.  The patching transition waits for the worker.
-+#
-+# - Release the worker, and the transition completes.
-+
-+start_test "patch a function while a task sleeps in its .cold part"
-+
-+load_mod $MOD_TARGET block_transition=Y
-+load_lp_nowait $MOD_LIVEPATCH
-+check_transition_blocked
-+release_worker
-+loop_until 'grep -q '^0$' $SYSFS_KLP_DIR/$MOD_LIVEPATCH/transition' ||
-+	die "failed to complete transition"
-+disable_lp $MOD_LIVEPATCH
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_TARGET.ko block_transition=Y
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_TARGET: test_klp_cold_wait enter
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition
-+$MOD_TARGET: test_klp_cold_wait exit
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit"
-+
-+
-+# A task sleeps in the .cold part of the new function, in the livepatch
-+# module:
-+#
-+# - Load the livepatch, then the target module.  The worker calls the
-+#   new function and sleeps in a call made from
-+#   livepatch_test_klp_cold_func.cold.
-+#
-+# - Disable the livepatch.  The unpatching transition waits for the
-+#   worker.  If it didn't, the livepatch module could be removed while
-+#   the worker still has a return address into it.
-+#
-+# - Release the worker, and the transition completes.
-+
-+start_test "unpatch a function while a task sleeps in the new function's .cold part"
-+
-+load_lp $MOD_LIVEPATCH
-+load_mod $MOD_TARGET block_transition=Y
-+log "% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled"
-+echo 0 > "$SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled"
-+check_transition_blocked
-+release_worker
-+loop_until '[[ ! -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]' ||
-+	die "failed to disable livepatch $MOD_LIVEPATCH"
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% insmod test_modules/$MOD_TARGET.ko block_transition=Y
-+livepatch: applying patch '$MOD_LIVEPATCH' to loading module '$MOD_TARGET'
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait enter
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+% echo 0 > /sys/module/$MOD_TARGET/parameters/block_transition
-+$MOD_LIVEPATCH: livepatch_test_klp_cold_wait exit
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit"
-+
-+exit 0
-diff --git a/tools/testing/selftests/livepatch/test_modules/Makefile b/tools/testing/selftests/livepatch/test_modules/Makefile
-index a13d398585dc..5c504c761701 100644
---- a/tools/testing/selftests/livepatch/test_modules/Makefile
-+++ b/tools/testing/selftests/livepatch/test_modules/Makefile
-@@ -6,6 +6,8 @@ obj-m += test_klp_atomic_replace.o \
- 	test_klp_callbacks_demo.o \
- 	test_klp_callbacks_demo2.o \
- 	test_klp_callbacks_mod.o \
-+	test_klp_cold_mod.o \
-+	test_klp_cold_patch.o \
- 	test_klp_kprobe.o \
- 	test_klp_livepatch.o \
- 	test_klp_mod_patch.o \
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
-new file mode 100644
-index 000000000000..fbc355b3c171
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
-@@ -0,0 +1,84 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/workqueue.h>
-+
-+/* load/run-time control from sysfs writer  */
-+static bool block_transition;
-+module_param(block_transition, bool, 0644);
-+MODULE_PARM_DESC(block_transition, "block_transition (default=false)");
-+
-+static void test_klp_cold_work_func(struct work_struct *work);
-+static DECLARE_WORK(work, test_klp_cold_work_func);
-+static DECLARE_COMPLETION(test_klp_cold_started);
-+
-+/*
-+ * Because this function is __cold, GCC moves the block that calls it out
-+ * of test_klp_cold_func() and into test_klp_cold_func.cold, which
-+ * test_klp_cold_func() enters with a jump.  While the worker sleeps here,
-+ * its return address points into test_klp_cold_func.cold only.
-+ */
-+static noinline __cold void test_klp_cold_wait(bool *block,
-+					       struct completion *started)
-+{
-+	pr_info("%s enter\n", __func__);
-+	complete(started);
-+
-+	while (READ_ONCE(*block))
-+		msleep(20);
-+
-+	pr_info("%s exit\n", __func__);
-+}
-+
-+/*
-+ * test_klp_cold_patch replaces this function.  __noipa stops GCC from
-+ * cloning it for the constant arguments, which would rename it to
-+ * test_klp_cold_func.constprop.0.  "return 1" keeps the call above from
-+ * becoming a tail call.
-+ */
-+static __noipa int test_klp_cold_func(bool *block, struct completion *started)
-+{
-+	if (READ_ONCE(*block)) {
-+		test_klp_cold_wait(block, started);
-+		return 1;
-+	}
-+
-+	return 0;
-+}
-+
-+static void test_klp_cold_work_func(struct work_struct *work)
-+{
-+	test_klp_cold_func(&block_transition, &test_klp_cold_started);
-+}
-+
-+static int test_klp_cold_mod_init(void)
-+{
-+	pr_info("%s\n", __func__);
-+
-+	if (block_transition) {
-+		schedule_work(&work);
-+		/* Return once the worker is in the .cold part. */
-+		wait_for_completion(&test_klp_cold_started);
-+	}
-+
-+	return 0;
-+}
-+
-+static void test_klp_cold_mod_exit(void)
-+{
-+	WRITE_ONCE(block_transition, false);
-+	flush_work(&work);
-+	pr_info("%s\n", __func__);
-+}
-+
-+module_init(test_klp_cold_mod_init);
-+module_exit(test_klp_cold_mod_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Song Liu <song@kernel.org>");
-+MODULE_DESCRIPTION("Livepatch test: target function with a .cold part");
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
-new file mode 100644
-index 000000000000..542d2b8adb5a
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
-@@ -0,0 +1,74 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/livepatch.h>
-+
-+/*
-+ * Same as test_klp_cold_wait() in test_klp_cold_mod, so that the new
-+ * function also has a .cold part, in this module.
-+ */
-+static noinline __cold void livepatch_test_klp_cold_wait(bool *block,
-+							 struct completion *started)
-+{
-+	pr_info("%s enter\n", __func__);
-+	complete(started);
-+
-+	while (READ_ONCE(*block))
-+		msleep(20);
-+
-+	pr_info("%s exit\n", __func__);
-+}
-+
-+static __noipa int livepatch_test_klp_cold_func(bool *block,
-+						struct completion *started)
-+{
-+	if (READ_ONCE(*block)) {
-+		livepatch_test_klp_cold_wait(block, started);
-+		return 1;
-+	}
-+
-+	return 0;
-+}
-+
-+static struct klp_func funcs[] = {
-+	{
-+		.old_name = "test_klp_cold_func",
-+		.new_func = livepatch_test_klp_cold_func,
-+	},
-+	{},
-+};
-+
-+static struct klp_object objs[] = {
-+	{
-+		.name = "test_klp_cold_mod",
-+		.funcs = funcs,
-+	},
-+	{},
-+};
-+
-+static struct klp_patch patch = {
-+	.mod = THIS_MODULE,
-+	.objs = objs,
-+};
-+
-+static int test_klp_cold_patch_init(void)
-+{
-+	return klp_enable_patch(&patch);
-+}
-+
-+static void test_klp_cold_patch_exit(void)
-+{
-+}
-+
-+module_init(test_klp_cold_patch_init);
-+module_exit(test_klp_cold_patch_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_INFO(livepatch, "Y");
-+MODULE_AUTHOR("Song Liu <song@kernel.org>");
-+MODULE_DESCRIPTION("Livepatch test: replacement function with a .cold part");
--- 
-2.53.1-Meta
+> diff --git a/kernel/livepatch/core.c b/kernel/livepatch/core.c
+> index 517fe427ff92d..3000347eca94c 100644
+> --- a/kernel/livepatch/core.c
+> +++ b/kernel/livepatch/core.c
+> @@ -193,6 +193,135 @@ static int klp_find_object_symbol(const char *objna=
+me, const char *name,
+>  	return -EINVAL;
+>  }
+> =20
+[ ... ]
+> +static int klp_cold_find_callback(void *data, const char *name,
+> +				  unsigned long addr)
+> +{
+> +	struct klp_cold_arg *args =3D data;
+> +
+> +	if (strcmp(args->name, name))
+> +		return 0;
+> +
+> +	return klp_cold_match_callback(data, addr);
+> +}
+> +
+> +static void klp_cold_walk(const char *objname, struct klp_cold_arg *args)
+> +{
+> +	if (objname)
+> +		module_kallsyms_on_each_symbol(objname, klp_cold_find_callback,
+> +					       args);
+> +	else
+> +		kallsyms_on_each_match_symbol(klp_cold_match_callback,
+> +					      args->name, args);
+> +}
+[ ... ]
+> +static int klp_find_cold(const char *objname, const char *name,
+> +			 struct klp_cold_part **cold, unsigned int *nr_cold)
+> +{
+> +	struct klp_cold_arg args =3D {};
+> +	unsigned int i;
+> +	int ret =3D 0;
+> +
+> +	args.name =3D kasprintf(GFP_KERNEL, "%s.cold", name);
 
+[Severity: Medium]
+Does this miss GCC 8 .cold.<N> symbols?
+
+GCC 8 (the minimum supported version in scripts/min-tool-version.sh) names
+cold split partitions <func>.cold.<N>, such as target.cold.0, rather than
+<func>.cold.  Because klp_cold_walk() does an exact match via strcmp() and
+kallsyms_on_each_match_symbol(), those symbols are never recorded, leaving
+tasks in .cold blocks undetected by klp_check_stack_func() on GCC 8 kernels.
+
+[ ... ]
+
+> +	*cold =3D args.cold;
+> +	*nr_cold =3D args.nr;
+> +out:
+> +	kfree(args.name);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can a concurrent __klp_sched_try_switch() observe a non-zero nr_cold with
+a NULL cold pointer on weakly-ordered architectures?
+
+When a target module loads during an active transition, klp_module_coming()
+populates cold and nr_cold via plain stores in klp_find_cold(), then
+klp_patch_object() publishes the object with a plain store to obj->patched.
+Concurrently, __klp_sched_try_switch() checks obj->patched locklessly in
+klp_check_stack() and enters klp_check_stack_func():
+
+CPU0 (klp_module_coming)          CPU1 (__klp_sched_try_switch)
+klp_find_cold()
+  *cold =3D args.cold
+  *nr_cold =3D args.nr
+klp_patch_object()
+  obj->patched =3D true
+                                  klp_check_stack()
+                                    if (!obj->patched)  (sees true)
+                                    klp_check_stack_func()
+                                      reads cold =3D=3D NULL, nr_cold > 0
+                                      klp_addr_in_cold()
+                                        cold[0].addr  <-- NULL deref
+
+Without smp_store_release(&obj->patched, true) paired with
+smp_load_acquire(&obj->patched) (or publishing the array and count together
+in a single RCU-protected structure), a weakly-ordered CPU can reorder the
+loads and dereference NULL or uninitialized heap entries in __schedule().
+
+[ ... ]
+
+> +static void klp_free_cold(struct klp_func *func)
+> +{
+> +	kfree(func->old_cold);
+> +	kfree(func->new_cold);
+> +	func->old_cold =3D NULL;
+> +	func->new_cold =3D NULL;
+> +	func->old_nr_cold =3D 0;
+> +	func->new_nr_cold =3D 0;
+> +}
+
+[Severity: High]
+Can klp_free_cold() cause a use-after-free or NULL pointer dereference in
+klp_addr_in_cold()?
+
+During an active transition, __schedule() calls __klp_sched_try_switch() ->
+klp_check_stack() -> klp_check_stack_func() -> klp_addr_in_cold() without
+klp_mutex.  When a patched target module unloads concurrently,
+klp_module_going() -> klp_cleanup_module_patches_limited() calls
+klp_unpatch_object() and immediately calls klp_free_object_loaded() ->
+klp_free_cold() with no grace period or klp_synchronize_transition():
+
+CPU0 (klp_module_going)           CPU1 (__klp_sched_try_switch)
+klp_cleanup_module_patches_limited()
+  klp_unpatch_object()
+                                  klp_check_stack()
+                                    if (!obj->patched)  (sees true)
+    obj->patched =3D false
+  klp_free_object_loaded()
+    klp_free_cold()
+      kfree(func->new_cold)
+      func->new_cold =3D NULL
+                                    klp_check_stack_func()
+                                      cold =3D func->new_cold
+                                      nr_cold =3D func->new_nr_cold
+                                      klp_addr_in_cold()
+                                        cold[0].addr  <-- NULL deref
+
+If CPU1 loads func->new_cold before it is cleared to NULL,
+klp_addr_in_cold() dereferences freed slab memory instead.  With stacked
+patches during a KLP_TRANSITION_PATCHED transition, the same race also hits
+prev->new_cold when klp_cleanup_module_patches_limited() unpatches and
+frees an earlier patch while klp_transition_patch still has obj->patched
+set.
+
+Deferring reclamation with RCU (for example via kfree_rcu() on a single
+RCU-published cold descriptor) or synchronizing before freeing would avoid
+this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208012153.9991=
+93-1-song@kernel.org?part=3D1
