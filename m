@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712838;
-	b=qTFsMFRto4ueVbX1E7AFgJTyg0Q8GrH4u+lo7sIYpbFXIpXnTUSpsKN+fbzwzDkJGA88
-	 Dx1Gg12LNPF4qYN5bLjSpR12Kz3RHPAMDssbfRROKZrfMtl2JaMH0+o4lkGRC2PKxBpOK
-	 keVWJqP9cGHG6mhZO/MaDeOvD+6lfxFqU6gKTYj990fhHtqBrzF/Q0BQXRXjhKMiVFpSS
-	 H/FS5rS7/Bh/IqkeglGhN3vrmceJaVgmrb3LqO814vkt4ymrZUVS+xnQ5sDiqBIwbXdJ4
-	 OZjmITe8WLy8E8ITxk5K7nOOBB4H0NE6UGp03W8zXBU30hQFCHzWXDzOLAYeDXM32rA==
+	t=1796712843;
+	b=I7BUf2Gm115sADV8RpiLtsm/CEsHnYjAU7goC1JYRW+zE0E2V6bQIfl0pY4SzxRf3e9E
+	 mm2m8WZCXPKhg8dADq3e8tur/kdu8AKMh7Vzrx+l9j3d2T2pLYq9IrIOULHOrKkf0TGu7
+	 p826rQZ7Smc4WMOGo0wPqSgJb4pCHAGOfDVF9i41q0Lss75slvYfu1FdPb8dEDVKVfGQC
+	 nSONcP+gn0vgf3eT/13QRY+z/6Zg7525J3Bc/ooYenepxid44K/eGnBjNcYIxOW8cMTWz
+	 ur82n5EVk9pkVkuXkbU5o4Tq7kxuCd2VcrEwyO1KR6D9eRzQBBY80XvxzmbZUMuBZqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712843;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YCz3pmRxD7S1CnJ0X5CAjDV1bxa81LRu/jEnvAOR+OY=;
-	b=ntS5hHH28TyKFUcEnH3lB+Lxk7YkRPwNwF1cCt54r7UDiI6TRRA6IpL+mJ2SHgn9Vdd9
-	 5fAYR7tfbh6NLdw3+VagWTqBVop32fYKwfvZZSCYMTn4eQ1lSF8xml8Sxm3dzNmODmd7J
-	 4B6kCVzJzLlAuUIERhxuvj0Df2wc9NATtfs5AI+W+HIgKJZbglAbb+1zIMOEKtSHYpYCq
-	 //4pVEzf75xwwlFmeQlFMz83f95PrvLtEoJuXfmtMbZyKf1gwEjpQuPi1KeDSfYJ7FcQI
-	 b9mRi62vQ/V63X4VpzklCYH14qYkLYnyG7jwglkYvXxjxpcyqTr8fE4OgKqeJDNIKYw==
+	bh=2A9V2exbnBgPswvDOvyTu8fZ+pzZT9SXFXdNepbTpHk=;
+	b=pi7tyO6XjAnNuHtjOZIav4Fsy6EWsQ0h84qivvkajdRzmkDo7paY+/m0VLU+DP5VHP5Y
+	 wdMitPZRVbLiYOIb0NSNJPXhF3euPUUHtb8WGvNSrmmLQdFl2ywxRHQDBX4DcPB4dNF2w
+	 PGEPR/m2yGeiCjMiPS7Jq08oeQUKB1DiVXLB4IPKQ5NfDFnqP+KmWac1/3pt44m3x9/Iw
+	 YqrdIE3eXApVjPqWtYmTeRwIVhzUilRzfdpqmsN7S+fghzgZBk4YZYFq5c+5/vQNrL1+H
+	 BaSBKRDYLjkIZMY2ZmgQS5ASBslolnyiGcFvBdmyDim/XODfADdyXoR6Tient6yCp6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="MOE/GBDg";
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DzvyXwC6;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0E9606A32F;
-	Tue,  8 Dec 2026 06:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0E9606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765C7606A32F;
+	Tue,  8 Dec 2026 06:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765C7606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MOE/GBDg
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DzvyXwC6
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796712835; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=YCz3pmRxD7S1CnJ0X5CAjDV1bxa81LRu/jEnvAOR+OY=;
-	b=MOE/GBDgDZQmtsy97Jo/xB65SDIgxH4MYCDfW8v984E2hMs/y9GHeKAtW2WYTzEIbaUGp9MG8G8Ir5jC+5nyKyJ5wjGVEvx6Sa+CJ8fCtoDPSqX+N0XqvThOJcBEkKVyxMP3Cqgu1zWp1+Z2WQgSrlzdtcNgVsIsSubcecRO63Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJRH_1796712832;
-Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJRH_1796712832 cluster:ay36)
+	t=1796712839; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=2A9V2exbnBgPswvDOvyTu8fZ+pzZT9SXFXdNepbTpHk=;
+	b=DzvyXwC6RXTfQLfraM2q6QZ4eXie/DD/wOwAW6euzKHowN6s3phf4mpCK+A38gs6cmqsy3HONv8QzZHE5kMbuuYkse1muzwlX8lX93MtJuMzRdCCpKdGx+EEzPF6qFSZ1294ko+mWJZIg06hiu24w/xvVJPCnj/AyCG60UGW0Ds=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJSv_1796712835;
+Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJSv_1796712835 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 14:53:53 +0800
+          Tue, 08 Dec 2026 14:53:56 +0800
 From: Shuai Xue <xueshuai@linux.alibaba.com>
 To: Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -70,9 +70,9 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 05/13] riscv: stacktrace: disable KASAN and KCOV instrumentation for stacktrace.o
-Date: Tue,  8 Dec 2026 14:53:15 +0800
-Message-ID: <20261208065323.35358-6-xueshuai@linux.alibaba.com>
+Subject: [PATCH v8 07/13] riscv: ftrace: maintain valid frame records in ftrace_caller and return_to_handler
+Date: Tue,  8 Dec 2026 14:53:17 +0800
+Message-ID: <20261208065323.35358-8-xueshuai@linux.alibaba.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 References: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
@@ -87,49 +87,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wang Han <wanghan@linux.alibaba.com>
+Frame-pointer unwinding across RISC-V ftrace trampolines currently loses
+frames or reads uninitialized stack memory:
 
-KASAN records stack traces for every alloc/free, which means it walks
-the unwinder very frequently. Instrumenting the stack trace collection
-code itself adds substantial overhead and makes the traces themselves
-noisier.
+  * In ftrace_caller() (mcount-dyn.S), SAVE_ABI_REGS saves the traced
+    function PC (t0), return address (ra), and caller frame pointer (s0)
+    into struct __arch_ftrace_regs without creating stack frame records
+    or updating s0.  Any ftrace callback called from ftrace_caller()
+    therefore links directly to the traced function's caller fp, causing
+    stack unwinders (including reliable unwinding for livepatch) to
+    silently skip both the traced function and its immediate caller.
 
-KCOV instruments every basic-block edge. The unwinder is a hot path,
-especially with KASAN enabled, so KCOV instrumentation has the same kind
-of cost and noise problem here.
+  * In return_to_handler() (mcount.S), SAVE_RET_ABI_STATE allocates
+    FREGS_SIZE_ON_STACK bytes, writes only ra, s0, a0, and a1 at low
+    offsets, and sets s0 = sp + FREGS_SIZE_ON_STACK.  The 16 bytes at
+    s0 - 16 are never initialized, so unwinding from inside
+    ftrace_return_to_handler() reads uninitialized stack memory as a
+    struct frame_record.
 
-Mark stacktrace.o as not KASAN- or KCOV-instrumented, matching the x86
-treatment of its stack unwinding code. RISC-V keeps the relevant unwinder
-code in stacktrace.o, so a single translation-unit annotation covers the
-equivalent scope. This is a prerequisite preference for the upcoming
-reliable unwinder, but the change is valid on its own.
+Fix both trampolines:
 
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Reviewed-by: Martin Kaiser <martin@kaiser.cx>
-Tested-by: Martin Kaiser <martin@kaiser.cx>
-Signed-off-by: Wang Han <wanghan@linux.alibaba.com>
+  1. Modelled on arm64's ftrace_caller(), reserve space for two frame
+     records above struct __arch_ftrace_regs in SAVE_ABI_REGS: one for
+     the traced callsite ({s0, ra}) and one for ftrace_caller ({fp, t0}),
+     and point s0 at ftrace_caller's frame record.  Keep FREGS_S0(sp)
+     holding the original caller s0 and restore both s0 and sp in
+     RESTORE_ABI_REGS.
+
+  2. Drop the bogus s0 adjustment in SAVE_RET_ABI_STATE so s0 continues
+     to point at the caller's valid frame record (matching arm64's
+     return_to_handler()), and export return_to_handler_end so the
+     reliable unwinder can identify tasks currently executing inside
+     return_to_handler().
+
 Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>
 ---
- arch/riscv/kernel/Makefile | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/riscv/include/asm/ftrace.h |  4 ++++
+ arch/riscv/kernel/mcount-dyn.S  | 24 ++++++++++++++++++++----
+ arch/riscv/kernel/mcount.S      |  2 +-
+ 3 files changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-index f54c336bf547c..c4c0f4d73368e 100644
---- a/arch/riscv/kernel/Makefile
-+++ b/arch/riscv/kernel/Makefile
-@@ -44,6 +44,12 @@ CFLAGS_REMOVE_return_address.o	= $(CC_FLAGS_FTRACE)
- CFLAGS_REMOVE_sbi_ecall.o = $(CC_FLAGS_FTRACE)
- endif
+diff --git a/arch/riscv/include/asm/ftrace.h b/arch/riscv/include/asm/ftrace.h
+index e5026cd8f022f..7a6f3bcc4bec3 100644
+--- a/arch/riscv/include/asm/ftrace.h
++++ b/arch/riscv/include/asm/ftrace.h
+@@ -239,4 +239,8 @@ static inline void arch_ftrace_set_direct_caller(struct ftrace_regs *fregs, unsi
  
-+# When KASAN is enabled, a stack trace is recorded for every alloc/free, which
-+# can significantly impact performance. Avoid instrumenting the stack trace
-+# collection code to minimize this impact.
-+KASAN_SANITIZE_stacktrace.o := n
-+KCOV_INSTRUMENT_stacktrace.o := n
+ #endif /* CONFIG_DYNAMIC_FTRACE */
+ 
++#if !defined(__ASSEMBLER__) && defined(CONFIG_FUNCTION_GRAPH_TRACER)
++extern void return_to_handler_end(void);
++#endif
 +
- always-$(KBUILD_BUILTIN) += vmlinux.lds
+ #endif /* _ASM_RISCV_FTRACE_H */
+diff --git a/arch/riscv/kernel/mcount-dyn.S b/arch/riscv/kernel/mcount-dyn.S
+index 26c55fba8fec7..e39d6e0145c91 100644
+--- a/arch/riscv/kernel/mcount-dyn.S
++++ b/arch/riscv/kernel/mcount-dyn.S
+@@ -71,7 +71,13 @@
+ *
+ * Here is the layout of stack for your reference.
+ *
+-* PT_SIZE_ON_STACK  ->  +++++++++
++* orig sp           ->  +++++++++
++*                       +  ra   + --+ // callsite frame record (caller ra)
++*                       +  s0   + --+ // callsite frame record (caller fp)
++*  s0 (new fp)      ->  +++++++++
++*                       +  t0   + --+ // ftrace_caller frame record (traced pc)
++*                       +  fp   + --+ // ftrace_caller frame record (callsite fp)
++*                       +++++++++
+ *                       + ..... +
+ *                       + a0-a7 + --++++-> ftrace_caller saved
+ *                       + t1    + --++++-> direct tramp address
+@@ -82,7 +88,7 @@
+ *                       +++++++++
+ **/
+ 	.macro SAVE_ABI_REGS
+-	addi	sp, sp, -FREGS_SIZE_ON_STACK
++	addi	sp, sp, -(FREGS_SIZE_ON_STACK + 4 * SZREG)
+ 	REG_S	t0,  FREGS_EPC(sp)
+ 	REG_S	x1,  FREGS_RA(sp)
+ 	REG_S	x8,  FREGS_S0(sp)
+@@ -104,8 +110,18 @@
+ 	REG_S	x16, FREGS_A6(sp)
+ 	REG_S	x17, FREGS_A7(sp)
+ 	mv	a0, sp
+-	addi	a0, a0, FREGS_SIZE_ON_STACK
++	addi	a0, a0, FREGS_SIZE_ON_STACK + 4 * SZREG
+ 	REG_S	a0, FREGS_SP(sp)	// Put original SP on stack
++	/*
++	 * Create frame records for the traced function callsite and
++	 * ftrace_caller so stack unwinding from ftrace callbacks sees
++	 * both the traced function (t0) and its caller (ra, s0).
++	 */
++	REG_S	x8, (FREGS_SIZE_ON_STACK + 2 * SZREG)(sp)
++	REG_S	x1, (FREGS_SIZE_ON_STACK + 3 * SZREG)(sp)
++	REG_S	a0, (FREGS_SIZE_ON_STACK + 0 * SZREG)(sp)
++	REG_S	t0, (FREGS_SIZE_ON_STACK + 1 * SZREG)(sp)
++	addi	s0, sp, FREGS_SIZE_ON_STACK + 2 * SZREG
+ 	.endm
  
- obj-y	+= head.o
+ 	.macro RESTORE_ABI_REGS
+@@ -130,7 +146,7 @@
+ 	REG_L	x16, FREGS_A6(sp)
+ 	REG_L	x17, FREGS_A7(sp)
+ 
+-	addi	sp, sp, FREGS_SIZE_ON_STACK
++	addi	sp, sp, FREGS_SIZE_ON_STACK + 4 * SZREG
+ 	.endm
+ 
+ 	.macro PREPARE_ARGS
+diff --git a/arch/riscv/kernel/mcount.S b/arch/riscv/kernel/mcount.S
+index da4a4000e57ea..779f16772dc41 100644
+--- a/arch/riscv/kernel/mcount.S
++++ b/arch/riscv/kernel/mcount.S
+@@ -31,7 +31,6 @@
+ 	REG_S	s0, FREGS_S0(sp)
+ 	REG_S	a0, FREGS_A0(sp)
+ 	REG_S	a1, FREGS_A1(sp)
+-	addi	s0, sp, FREGS_SIZE_ON_STACK
+ 	.endm
+ 
+ 	.macro RESTORE_ABI_STATE
+@@ -76,6 +75,7 @@ SYM_FUNC_START(return_to_handler)
+ 	mv	a2, a0
+ 	RESTORE_RET_ABI_STATE
+ 	jalr	a2
++SYM_INNER_LABEL(return_to_handler_end, SYM_L_GLOBAL)
+ SYM_FUNC_END(return_to_handler)
+ #endif
+ 
 -- 
 2.39.3
 
