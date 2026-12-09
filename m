@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851378;
-	b=Y4RzJU3Ez5XP8XMa+1C2AW+rygq0SEiM2ZlpO7b3Xvu8k47LEpU5Q+s4StFqEBMZ0EKI
-	 50rA6Ug+kR3CGGRTQnVQP5MhjD0+c17lvPMTVegr5rmqvp1+nsoOZR59FG46hHr+bKUUb
-	 PuhFEX7NYmXoiEwWrpnM2B/SpWNma0eWc++seSqGnGY0VLhrk73nGbd73qlkYmHH5Zx+Q
-	 c7xlzOOZCbgI6RQEhAs4Z1p5xASfuzxEfDkVCzY4DIUZ92qVxGcSiQEKzKM28dhFCyRL9
-	 kuGXMU5IHBrUjRZbVQ4EEEOo0eRpPiXmcuFpzoXc+kw67tKWqrD4gLezmUEUji45Bsw==
+	t=1796851381;
+	b=3uAaguQzYysE2LMIS2L3zj0ppOaIK318/7X6D9DefHsg/KrTLNkbr/QP5G27lMjTsfjs
+	 A9jTN8bMu631U15YtefOoq/Bga42CtxSLvG14lFsm6WpPi3q5Oa89wkOJ9+qakMWuymWo
+	 ruaRrktchkNsRPJGjO6zLY21iZbDiQOP9JDg4a9vDGnfWPkhKXcb0PzVLm+wOobYOosvS
+	 w178eZUJzHpDL8nG7BgMRMWyjr/bVstf2OW1u5L++Ae2ZS/OTq77QC40jqrfMscd5Na7z
+	 AME/0Lgo5RNXA9JUz352VOvXXGEzlHjjweSxzaw3XLtO5Uc3KeW0oBds99EqGQhA+yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851381;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Uh6LkoARUx70QY9m5H8PNnsk8BvFpXTPn6XWO/F9YcQ=;
-	b=jb1hdGO0V5e3bBNS2j4eJWlC+wbk7uNkLX8NEQVXDmICiHMZspm9CA8sSjMQnv6k+cCA
-	 jz6s2L9V7VfRqy4ZCHw4xE5WF1hDRwRuJFAynGNGru6v7o42zZHbCYT7rzIpHGkmvWTQE
-	 erV+xVB0nQUTm63cJvGHL2FRTwLJXuUefqt+DWtGkvpWBAkIKvL9wmGGrztZPBTW+UD2K
-	 gpKzteiW8ljVoIYkt1QnFQz98dqtQgMwPLJZ25ifp4Ej+DuadCg/Jz2M0yje1wVfHVOrP
-	 4uQiXy3yKGxzdLSZyqzc277wyjPizh3Um0ifD0Z9h+JgW+Ve5f/oOdWc4fzsnAUQhRQ==
+	bh=qfr0Jii9EUJMDbmY4KlKkAo1zD+n2apAND+0rpqveXA=;
+	b=UJkj5wqWk9pIQuV5kWwGaihmYwUPm7DlfTAf9ir0VcqiW7y1DZNWi+A1yYtDZa5REgXh
+	 0QnuxiiLvZAGinOyFmKS1ubJ8nhmqA6EppUD+LwPKKpTQgjDY/jx1hHtWDvZS9a7oB+Ke
+	 bCkhKfBWH2AX/ZyZfef6xkAWuHWxbXdpSv8TVLpTu2D+RFbj0lJ59w6V4pHGh6zpMjRWk
+	 wgoOK91z8DAqMPnxdx9V9DB6DSVa4zXZBKBklXSxnls3S113jDHT16rmUUgswU5rncc5P
+	 eaVmmuKudnb1BtSZVytzHKdg88iebwxoL4M6SGXGM1vSVHkBV0zxnxYhaJ7ksxil5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="at7YO/LH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/RvIxmb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F90606A31D;
-	Wed,  9 Dec 2026 21:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87D2606A31A;
+	Wed,  9 Dec 2026 21:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at7YO/LH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027421F00936;
-	Wed,  9 Dec 2026 21:22:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/RvIxmb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA361F00A1B;
+	Wed,  9 Dec 2026 21:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851378;
-	bh=Uh6LkoARUx70QY9m5H8PNnsk8BvFpXTPn6XWO/F9YcQ=;
+	s=k20260515; t=1796851380;
+	bh=qfr0Jii9EUJMDbmY4KlKkAo1zD+n2apAND+0rpqveXA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=at7YO/LHPVpoY2pNqR+I7zhJFEqBZlIPBPKPgWn+cQg8msDsLld33DkT3LXkntjcT
-	 09AB6prPO/Ah8pS1RUrf9f8MSWvzmqDwVRvbIVrnDHi5sRsxKK5kBiGsqVYbnWO48y
-	 Rw7ZpONhm0Cx4gxVEvPK/jQ14xPsW9UoBhAM10CYODGCkdZuL75DqFjp5Rx9hGNMhZ
-	 aOwWv7OOzBJpfyHMOJmmGd6A3RZPfADBg/n6UFPlWrE4bqLeR/ZLsxhajJP1DSWsuj
-	 Nu0pfawrBPwu4OpJgkFAnlAYi0bYacg2BBpQLHLdz8ic3pLOMtUNTNZYmiyfWRruKt
-	 9E7Q+J7lBzWAQ==
-Message-ID: <sashiko-outbox-259720@kernel.org>
+	b=O/RvIxmb42lcQlp19weAXtMHNffCkfROQZgiv2lpH3LwxHbzvwb/x+6QyzPNNXfv9
+	 zMjzraLP02m17jIaiK9SGAKDvyep7goDklX0ekr28XGclVR6hyyAOFt3pRFG4DwinL
+	 1Zf153IRMZWuZmAP9HBRuFW+QZKE35ASqxypMgglFxBojKhHO67owYhfLMan7a9grq
+	 bP1ILjvhVqcOE7LbBwavlGZMcD+6hUOq6Y6tfMGpW6QFDfmVHEXfwyVeXr8VtV3OAR
+	 JYJk9wEE14TSV3Y0+PFfCNHiCqmZ+KHzV+ETPsyqkVYVahVAkGX3BifNvxFIMNJ2Kg
+	 zFCxBIiNq3zlA==
+Message-ID: <sashiko-outbox-259732@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/31] u64_stats: Make the update helpers used by BPF
+Subject: Re: [PATCH v4 18/31] irqflags: Make the arch irqflags helpers
  __always_inline
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, "Ingo
- Molnar" <mingo@redhat.com>, "Will Deacon" <will@kernel.org>, "Boqun Feng" <boqun@kernel.org>, bpf@vger.kernel.org
-In-Reply-To: <20261208212023.2149318-7-song@kernel.org>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, "Russell
+ King" <linux@armlinux.org.uk>, "Guo Ren" <guoren@kernel.org>, "Huacai Chen" <chenhuacai@kernel.org>, "WANG
+ Xuerui" <kernel@xen0n.name>, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "James
+ E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>, "Madhavan
+ Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman" <mpe@ellerman.id.au>, "Nicholas
+ Piggin" <npiggin@gmail.com>, "Christophe Leroy" <chleroy@kernel.org>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Arnd
+ Bergmann" <arnd@arndb.de>
+In-Reply-To: <20261208212023.2149318-19-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-7-song@kernel.org>
+ <20261208212023.2149318-19-song@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -62,66 +70,58 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:22:57 +0000
+Date: Wed, 09 Dec 2026 21:22:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] u64_stats: 32-bit seqcount write helpers call plain inline KCSAN
-  stubs
+- [Medium] powerpc: msr_check_and_clear() left plain inline despite
+  notrace caller
 --
 
-commit 90666bb3e9ef93855c35e96bba519517653d2dc9
+commit 2ca860b25c3c6b5ec97a887b5fdbfce59c5b7a0e
 Author: Song Liu <song@kernel.org>
 
-u64_stats: Make the update helpers used by BPF __always_inline
+irqflags: Make the arch irqflags helpers __always_inline
 
-This commit converts the u64_stats update helpers used by notrace BPF code
-and the 32-bit seqcount write helpers they call from inline to
-__always_inline, so they remain untraced if inline stops implying notrace.
+This commit converts the architecture irqflags helpers (and powerpc's
+__hard_irq_enable(), __hard_irq_disable(), and wrtee()) from static
+inline to static __always_inline so out-of-line copies cannot be traced
+once inline no longer implies notrace.
 
-> diff --git a/include/linux/seqlock.h b/include/linux/seqlock.h
-> index f865491c4f2c2..b220a3002ea68 100644
-> --- a/include/linux/seqlock.h
-> +++ b/include/linux/seqlock.h
-
-[ ... ]
-
-> @@ -426,7 +426,7 @@ do {									\
->  	do_raw_write_seqcount_begin(seqprop_ptr(s));			\
->  } while (0)
+> diff --git a/arch/powerpc/include/asm/reg.h b/arch/powerpc/include/asm/re=
+g.h
+> index 541a493e13bfc..48a6358ff0104 100644
+> --- a/arch/powerpc/include/asm/reg.h
+> +++ b/arch/powerpc/include/asm/reg.h
+> @@ -1417,7 +1417,7 @@ static inline void mtmsr_isync(unsigned long val)
+>  #define wrtspr(rn)	asm volatile("mtspr " __stringify(rn) ",2" : : : "mem=
+ory")
+>  #define wrtspr_sync(rn)	asm volatile("mtspr " __stringify(rn) ",2; sync"=
+ : : : "memory")
 > =20
-> -static inline void do_raw_write_seqcount_begin(seqcount_t *s)
-> +static __always_inline void do_raw_write_seqcount_begin(seqcount_t *s)
+> -static inline void wrtee(unsigned long val)
+> +static __always_inline void wrtee(unsigned long val)
 >  {
->  	kcsan_nestable_atomic_begin();
->  	s->sequence++;
-> @@ -447,7 +447,7 @@ do {									\
->  		preempt_enable();					\
->  } while (0)
-> =20
-> -static inline void do_raw_write_seqcount_end(seqcount_t *s)
-> +static __always_inline void do_raw_write_seqcount_end(seqcount_t *s)
->  {
->  	smp_wmb();
->  	s->sequence++;
+>  	if (__builtin_constant_p(val))
+>  		asm volatile("wrteei %0" : : "i" ((val & MSR_EE) ? 1 : 0) : "memory");
 
-[Severity: Low]
-Do kcsan_nestable_atomic_begin() and kcsan_nestable_atomic_end() in
-include/linux/kcsan-checks.h also need __always_inline?
+[Severity: Medium]
+As reported by bot+bpf-ci@kernel.org on v3 [1], should msr_check_and_clear()
+just below wrtee() also be converted to static __always_inline?
 
-When CONFIG_KCSAN=3Dn, both stubs are plain static inline.  Under
-CONFIG_DEBUG_SECTION_MISMATCH (-fno-inline-functions-called-once), GCC can
-emit empty static inline stubs out of line, as seen in 9ac50f7311dc
-("context_tracking: Always inline ct_{nmi,irq}_{enter,exit}()").
+restore_math() in arch/powerpc/kernel/process.c is notrace and calls
+msr_check_and_clear() on Book3S-64 exception exit while hard IRQs are
+disabled and soft-IRQ state is unreconciled (__msr_check_and_clear() is
+already notrace for this reason).
 
-Because kernel/bpf/syscall.c and kernel/bpf/trampoline.c each call the
-u64_stats update helpers once, an out-of-line copy on a 32-bit kernel
-becomes traceable once commit "compiler_types: Move notrace from inline to
-__always_inline" lands.
+Once inline no longer implies notrace, an out-of-line copy of
+msr_check_and_clear() can be traced from restore_math(), letting ftrace
+callbacks that call local_irq_save()/local_irq_restore() trigger soft-IRQ
+state warnings.
 
-Attaching a BPF fentry program to that stub would then cause infinite
-recursion in bpf_prog_inc_misses_counter() or __update_prog_stats().
+[1] https://lore.kernel.org/r/26e0cda240be5b175f113ccbe299c7e04bdeb8037d73c=
+9918d60cacad9ac30ea@mail.kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208212023.2149=
-318-1-song@kernel.org?part=3D6
+318-1-song@kernel.org?part=3D18
