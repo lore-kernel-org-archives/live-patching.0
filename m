@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795864;
-	b=pmzFhf+8H49cS9GdzSzh2QfgjwQnWIPIy1LQS6g2NEKnXgp0dG3Fhpm78evY8u99HLCi
-	 HFHZjfUoqSlQWPr8/xqP02t2190jmsJOAffIKE/LiCYzrlVFs1P4shwOP50T0dU9auYgp
-	 gXa4Tyfxha16kFK5lSWZd+VE3biZsK6RUAUG3Ra2CczYhNRpBBK2AXe4OxrdOMUjMR8Hh
-	 pcbDAnupq0HP5yMa5JBMPU44gtKLbRiUbjclSwDLIhGOpXyd1da1eAhrmbQN3bDc1kQDo
-	 DGrQWHLz6aGAMZN0ieGWvN4uO9Mb3uxAMoyL+0+1Paq+nPfca8COSLS3ThV22B09EqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795864;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
-	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Mw829ranpnbIgnfpz03/LtUcPqoZa2HsMvgmAYXnJkI=;
-	b=YwnT6EFyJOFk6u1reFY7IUlsfnNZ0h4p0HPVGGXjCWPH7wZB3f1cu5hBrzm98+/esg3I
-	 XzMv0x2woR32S2Mfpguv9JYdaD3UuDTxHNMY5KHMIr5gtFjA2CiE87cph/Zg3RuyPshRv
-	 uxQNGZFXzLJO5aEP10oTw65bpWgASlHErIduBUORL6XsbHwVRsgh1VHqPb/TiCfHaOuvR
-	 W7d5enOVSL0FXE2JeAitYI8GFFhTQHHTFohfTKHqmmimY4N+w3FP46BEfv2o3uUR04E7z
-	 ttTvlmKX43cDm9NTMllf4mhmO+9MtFDoqA3ESN1xKULUIQAv8zCyfU80d8HxoB/IQmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796816879;
+	b=UatQRQr+UViZIylMr9DMhYsStuKPRidebHwXL/saHIJAyFdajyGZ+X3TtFK0s7Gq6Art
+	 ka64qy9+Usc2TegfXipKpYrhvpQdn097HWilWsHWWFl8mohPnlqEaTmJRgGMgbB7hqQkF
+	 WWBm+zH+ZWCzKUs9bTCvPD1C0ha0DZ48n6SmKQlpVinxdV4Odk22pVhvgU11WAfaoEG4p
+	 M6Wl2NWnwAxozZfCo4ZN6RotlQG3zmLOHM1GhEy11ev8E0MjEM6M73F07Q8l61LDbugus
+	 Rg1MncJGCFaQyih5qteG6Y0sZOcNcsmw6e1l929BGBb3XPAG2nIa2gqP4A3jbtHLCcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sHQaIVeux3JXmjxLB6FQtmgkDIPueasUo05JNveusj0=;
+	b=KpuxRq2cQr5f7nzTUcZ47Q1WPvcQZkONwlKe+z1t1bWIGp6BdZ3p1d5qRBchp5guL3/R
+	 v8DKGJDZf3pBWXMq/KYwFctE7DTacO6beyCUH+Tne8tPNY9BMKuXWHSTuQAjnY2VJ43q/
+	 zGplH2xsP+LzZQ2QD4IovBNDxsAE8cJKxA0RcsX4KBOSTA2Q1QxRcRW+lKSnVUlsCeXxH
+	 +3KvRbTSoy6W7DogvKMKpOvV+BrkTpYLoe+yyuLIfVt7xzMc53aIwanH668C69vb3RZEh
+	 WtyeYuPq3mZPE9OGsljc8hmqnGLCjRRLWXzkhetzkkPLaHWdxHYyacWoA3h8mHPJdsw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZ7TrNfb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77F6606A320;
-	Wed,  9 Dec 2026 05:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77F6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.259298-0.0259674-0.714735;FP=12426293407859246267|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kJoq4kH_1796795855;
-Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJoq4kH_1796795855 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 13:57:37 +0800
-Subject: Re: [PATCH v4 06/31] u64_stats: Make the update helpers used by BPF
- __always_inline
-To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
- peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
- kernel-team@meta.com, Ingo Molnar <mingo@redhat.com>,
- Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
- bpf@vger.kernel.org
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-7-song@kernel.org>
-From: Li kunyu <likunyu@open-hieco.net>
-Message-ID: <3cb39f2b-ee52-01a4-5b1d-ec9b6806f662@open-hieco.net>
-Date: Wed, 9 Dec 2026 13:57:43 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43173606A32D
+	for <live-patching@vger.kernel.org>; Wed,  9 Dec 2026 11:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43173606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZ7TrNfb
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67da69e7c31so898104d50.3
+        for <live-patching@vger.kernel.org>; Wed, 09 Dec 2026 03:47:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796816878; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BU70lSS4+9oct+9EyV6qmaMcml+dTongfixPtGZWDPRgc8QQKQBAGtNvcXFjJEaiI5
+         1TF3xIVVx/RO5EUEU6jQAWbJqNBSjmmQOqZUGPSlqg/JVnAS6VZx5g3usF/aI7biWB3W
+         UT58HzLPHTtgzmLd/s491H30KToJ3H6yqCSDGfKUpJ2xRVAwnRYOeih42ZfXa+WxkrWQ
+         NVW6z7K9LEq6MW/fkPLxzpbWPT4kj428aHjFGIdmKs4D9f+UxNekkrSCF9cOo/T1xNzv
+         1ZLV0rHouzDkytPn9h366nFQ5t/y4HXUAU8qzv7r8MS3qyHrSBSkmLnMYyexF7Lq0Sd2
+         z/Eg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sHQaIVeux3JXmjxLB6FQtmgkDIPueasUo05JNveusj0=;
+        fh=R2cBQk1Mzhnp5ZdIiNw56STKlPKfAgItLz+fqZYllfs=;
+        b=lfXHXKjlZ+VkZHQq//betclgfiLVKhYs6bDbmWB4BhQwAaYjMtxB/K7+mXbXqLSRWv
+         v7sZ19yasL0nipkfnQFWZNuVBe6skKbzQr86qdZaf/guf+XUfSVLTBOlx3mzYzcksivv
+         JyROWGu4OaOev1BMrsIzJA3i8QFLjEM4iYTrRBRDCCosPBdrzuy5g4oHGdYdqQo/fOYf
+         AO9HfNf969ofTHiaFkgBAiIdJ3IHFTsNgZbyz0aD3gFtGp5k938351uOuNYXkHm4/EyF
+         Y/ROl7lKiWro/NzLzQJaRaFwpHsxMb+d2w9IHYVMu0mPlCcqgvYtKYOPE3NSkMpPq89C
+         6j4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796816878; x=1797421678; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sHQaIVeux3JXmjxLB6FQtmgkDIPueasUo05JNveusj0=;
+        b=YZ7TrNfbPEcH+nZUHsFVBY+I0PxyG41APcRuegD/wtH+FX0yDh8FmlTcf7XovylyYJ
+         Q5+BdpPpczFDJua86UNkOLuUfTVElEAVq7AZ1UmZEHvVCBGWgwzVn2WWKpgC2A1xD8V5
+         Jk1x3JLv4NTrx2Clk8uHHUMmhNGti5NzyRyfw+F+0M32Hn8pE42axSi3IwApIopOcpPi
+         I3YMTClqv6n95SOFOZyVUTEywP88ud8FpVbwrVslTJTa3iSRLGOObC8Oqbw730BsmQnQ
+         WolXRXSbgq3MmhvjqAXU2LNlQq5jbKXmIE7J6IAh58wZ2qQ6WyhyuCjUhtSpM41RvW8k
+         TV/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796816878; x=1797421678;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sHQaIVeux3JXmjxLB6FQtmgkDIPueasUo05JNveusj0=;
+        b=dV3J+c7dkS1KYDI2xoni/96ht2QykWRUecOEQi07uBKugJuw8hpR8i/l9yBsHDjNrb
+         qULWp5wc6pHiA/IaQ9s7y9kwKtvEtP+KBZ1fnM2aubbTtfol6e5eQ3aXVbrWJ6FVJFMd
+         C648PF9eoUXYyzODPPQ1PedfHNUWrk//sqfQu9EAku7GuS6W8nHnVkHqPCEQIWbyy22s
+         IcKcgksq5ymGxDNYCGGOpxVcqk3XaFLyl2TeC6ML8268P5HOqU+ZegUPym3+jr9J45Dk
+         oERr2rT+2rcyamupQhRjMjirgugv/RZJi4vlSeyvEaelctwvPnUoYRnX537j726uYEir
+         IXDg==
+X-Forwarded-Encrypted: i=1; AL+hErHV8Nx2kK7boY7/UNbWUPnyTvEUWJnLxEh16AmnRnqsbNrdemPGySc1qUWIR0efPB6bylQi7NT1hy0maFrK@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xZxRMAnheIz0wJlnx26FQFue1hWsFVWiEnuv7Um7hr8wq8UV9
+	utjQdxU4Ka9Mt2FIVhxcynZ5H7XZ4NPc+WH33isg7PuuLgeiQQS3q2dRWWRgzT9oKKx6zOJBfne
+	r5k2CaSO4XXGYe3P1buABjMU9sNskb/g=
+X-Gm-Gg: AZFdTZdmSwu8LGV9tBzvgCSOd+eL0HmumRiDI+uXI9xUqyG+qN/o0734/LUJ6TLNHwj
+	jR0jPoWH/inYBqbGWYu5Y97VNG1CsWYcOhgy/f/uGhnkPy++rgsCH4GApn2rsG2kSyePRL3wmOu
+	mnk1yMzWhsd4NvPuzwNM/EguQTKtDkghxv4o4qhjyNkvfrZ/EhEwwJVWtnM/BnQq1V1OWE7CWVc
+	bq3c2Kr5MJ7ZjEr9YaXLMOGGDshdE3i0MB8Le6ANtcGqSOIIP8igWCFHiNK6VPDfQyILHLWAdGM
+	tRlgVknoiVtA7/fzY13KlGf9FwjalhVN6bg5TGPzTO/+Ec0LSIxCHRE62OC1qaKlttTnQvE0umS
+	IFeBrKPgju0FNgpWC7J16MEWwGkWAan7l8NlEd4R56+0M+v96bihr7nQuSjgwVeGisno=
+X-Received: by 2002:a05:690e:a47:b0:67d:b5fe:1ce1 with SMTP id
+ 956f58d0204a3-6802da9b0f6mr1065434d50.20.1796816878013; Wed, 09 Dec 2026
+ 03:47:58 -0800 (PST)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -60,223 +104,188 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261208212023.2149318-7-song@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+References: <20261123024119.16154-1-laoar.shao@gmail.com> <axfQ_IkoyYU8FPwa@pathway.suse.cz>
+In-Reply-To: <axfQ_IkoyYU8FPwa@pathway.suse.cz>
+From: Yafang Shao <laoar.shao@gmail.com>
+Date: Wed, 9 Dec 2026 19:47:21 +0800
+X-Gm-Features: Aa3M54qfkNRsn011EVj9UB3ObIPgE8311ZO9IBfM0jnXhOuh5XSs1RrxRgbJb_M
+Message-ID: <CALOAHbCCG+rvRBCX=2HJ8GPQ+wyEyyOwxthpvqZtFe+xqvoWrA@mail.gmail.com>
+Subject: Re: [PATCH v2] livepatch: Avoid blocking tasklist_lock too long
+To: Petr Mladek <pmladek@suse.com>
+Cc: jpoimboe@kernel.org, mbenes@suse.cz, joe.lawrence@redhat.com, 
+	song@kernel.org, live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Tue, Dec 8, 2026 at 5:42=E2=80=AFPM Petr Mladek <pmladek@suse.com> wrote=
+:
+>
+> On Mon 2026-11-23 10:41:19, Yafang Shao wrote:
 
+[...]
 
-On 2026/12/9 5:19, Song Liu wrote:
-> bpf_prog_inc_misses_counter() is notrace because it runs when a BPF
-> program was not run due to recursion. If it could call traced code, an
-> fentry program attached to that code would recurse forever. It calls
-> u64_stats_update_begin_irqsave(), u64_stats_inc() and
-> u64_stats_update_end_irqrestore(). The BPF trampoline calls
-> u64_stats_add() and u64_stats_inc() from __update_prog_stats() in the
-> same way. These are plain inline helpers, so an out-of-line copy is
-> untraced only because inline implies notrace.
-> 
-> Make these helpers, and the __u64_stats_*() helpers they call,
-> __always_inline, which implies notrace. On 32-bit, the update helpers
-> take a seqcount, so do the same for the seqcount write helpers and the
-> seqcount_t property helpers they use. On 64-bit, they use local64_t;
-> the local_t helpers that this ends up in are handled in separate
-> patches. No functional change.
+>
+> IMHO, the above backtraces and times are not that interesting.
 
-Reviewed-by: Li kunyu <likunyu@open-hieco.net>
+I will drop them.
 
-> 
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Boqun Feng <boqun@kernel.org>
-> Cc: bpf@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Song Liu <song@kernel.org>
-> ---
->  include/linux/seqlock.h        | 16 ++++++++--------
->  include/linux/u64_stats_sync.h | 30 +++++++++++++++---------------
->  2 files changed, 23 insertions(+), 23 deletions(-)
-> 
-> diff --git a/include/linux/seqlock.h b/include/linux/seqlock.h
-> index f865491c4f2c..b220a3002ea6 100644
-> --- a/include/linux/seqlock.h
-> +++ b/include/linux/seqlock.h
-> @@ -197,7 +197,7 @@ __seqprop_##lockname##_assert(const seqcount_##lockname##_t *s)		\
->   * __seqprop() for seqcount_t
->   */
->  
-> -static inline seqcount_t *__seqprop_ptr(seqcount_t *s)
-> +static __always_inline seqcount_t *__seqprop_ptr(seqcount_t *s)
->  {
->  	return s;
->  }
-> @@ -212,12 +212,12 @@ static inline unsigned __seqprop_sequence(const seqcount_t *s)
->  	return smp_load_acquire(&s->sequence);
->  }
->  
-> -static inline bool __seqprop_preemptible(const seqcount_t *s)
-> +static __always_inline bool __seqprop_preemptible(const seqcount_t *s)
->  {
->  	return false;
->  }
->  
-> -static inline void __seqprop_assert(const seqcount_t *s)
-> +static __always_inline void __seqprop_assert(const seqcount_t *s)
->  {
->  	lockdep_assert_preemption_disabled();
->  }
-> @@ -426,7 +426,7 @@ do {									\
->  	do_raw_write_seqcount_begin(seqprop_ptr(s));			\
->  } while (0)
->  
-> -static inline void do_raw_write_seqcount_begin(seqcount_t *s)
-> +static __always_inline void do_raw_write_seqcount_begin(seqcount_t *s)
->  {
->  	kcsan_nestable_atomic_begin();
->  	s->sequence++;
-> @@ -447,7 +447,7 @@ do {									\
->  		preempt_enable();					\
->  } while (0)
->  
-> -static inline void do_raw_write_seqcount_end(seqcount_t *s)
-> +static __always_inline void do_raw_write_seqcount_end(seqcount_t *s)
->  {
->  	smp_wmb();
->  	s->sequence++;
-> @@ -473,7 +473,7 @@ do {									\
->  	do_write_seqcount_begin_nested(seqprop_ptr(s), subclass);	\
->  } while (0)
->  
-> -static inline void do_write_seqcount_begin_nested(seqcount_t *s, int subclass)
-> +static __always_inline void do_write_seqcount_begin_nested(seqcount_t *s, int subclass)
->  {
->  	seqcount_acquire(&s->dep_map, subclass, 0, _RET_IP_);
->  	do_raw_write_seqcount_begin(s);
-> @@ -499,7 +499,7 @@ do {									\
->  	do_write_seqcount_begin(seqprop_ptr(s));			\
->  } while (0)
->  
-> -static inline void do_write_seqcount_begin(seqcount_t *s)
-> +static __always_inline void do_write_seqcount_begin(seqcount_t *s)
->  {
->  	do_write_seqcount_begin_nested(s, 0);
->  }
-> @@ -519,7 +519,7 @@ do {									\
->  		preempt_enable();					\
->  } while (0)
->  
-> -static inline void do_write_seqcount_end(seqcount_t *s)
-> +static __always_inline void do_write_seqcount_end(seqcount_t *s)
->  {
->  	seqcount_release(&s->dep_map, _RET_IP_);
->  	do_raw_write_seqcount_end(s);
-> diff --git a/include/linux/u64_stats_sync.h b/include/linux/u64_stats_sync.h
-> index f47cf4d78ad7..61d39dc0efc0 100644
-> --- a/include/linux/u64_stats_sync.h
-> +++ b/include/linux/u64_stats_sync.h
-> @@ -92,7 +92,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
->  	local64_set(&p->v, val);
->  }
->  
-> -static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
-> +static __always_inline void u64_stats_add(u64_stats_t *p, unsigned long val)
->  {
->  	local64_add(val, &p->v);
->  }
-> @@ -102,16 +102,16 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
->  	local64_sub(val, &p->v);
->  }
->  
-> -static inline void u64_stats_inc(u64_stats_t *p)
-> +static __always_inline void u64_stats_inc(u64_stats_t *p)
->  {
->  	local64_inc(&p->v);
->  }
->  
->  static inline void u64_stats_init(struct u64_stats_sync *syncp) { }
-> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
-> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
-> -static inline unsigned long __u64_stats_irqsave(void) { return 0; }
-> -static inline void __u64_stats_irqrestore(unsigned long flags) { }
-> +static __always_inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
-> +static __always_inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
-> +static __always_inline unsigned long __u64_stats_irqsave(void) { return 0; }
-> +static __always_inline void __u64_stats_irqrestore(unsigned long flags) { }
->  static inline unsigned int __u64_stats_fetch_begin(const struct u64_stats_sync *syncp)
->  {
->  	return 0;
-> @@ -145,7 +145,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
->  	p->v = val;
->  }
->  
-> -static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
-> +static __always_inline void u64_stats_add(u64_stats_t *p, unsigned long val)
->  {
->  	p->v += val;
->  }
-> @@ -155,7 +155,7 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
->  	p->v -= val;
->  }
->  
-> -static inline void u64_stats_inc(u64_stats_t *p)
-> +static __always_inline void u64_stats_inc(u64_stats_t *p)
->  {
->  	p->v++;
->  }
-> @@ -166,19 +166,19 @@ static inline void u64_stats_inc(u64_stats_t *p)
->  		seqcount_init(&__s->seq);		\
->  	} while (0)
->  
-> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
-> +static __always_inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
->  {
->  	preempt_disable_nested();
->  	write_seqcount_begin(&syncp->seq);
->  }
->  
-> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
-> +static __always_inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
->  {
->  	write_seqcount_end(&syncp->seq);
->  	preempt_enable_nested();
->  }
->  
-> -static inline unsigned long __u64_stats_irqsave(void)
-> +static __always_inline unsigned long __u64_stats_irqsave(void)
->  {
->  	unsigned long flags;
->  
-> @@ -186,7 +186,7 @@ static inline unsigned long __u64_stats_irqsave(void)
->  	return flags;
->  }
->  
-> -static inline void __u64_stats_irqrestore(unsigned long flags)
-> +static __always_inline void __u64_stats_irqrestore(unsigned long flags)
->  {
->  	local_irq_restore(flags);
->  }
-> @@ -213,7 +213,7 @@ static inline void u64_stats_update_end(struct u64_stats_sync *syncp)
->  	__u64_stats_update_end(syncp);
->  }
->  
-> -static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
-> +static __always_inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
->  {
->  	unsigned long flags = __u64_stats_irqsave();
->  
-> @@ -221,8 +221,8 @@ static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync
->  	return flags;
->  }
->  
-> -static inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
-> -						   unsigned long flags)
-> +static __always_inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
-> +							    unsigned long flags)
->  {
->  	__u64_stats_update_end(syncp);
->  	__u64_stats_irqrestore(flags);
-> 
+>
+> > =3D=3D=3D [2026-11-15 15:18:08] klp scan held tasklist_lock(read) ~ 350=
+4145 us (comm=3Dkworker/8:2)
+> >
+> >         klp_transition_work_fn+36
+> >         process_one_work+492
+> >         worker_thread+83
+> >         kthread+235
+> >         ret_from_fork+31
+>
+> This part should be enough to show the problem. It shows that the
+> tasklist_lock gets blocked for 3.5s.
 
--- 
-thanks,
-kunyu
+I will simplify it.
+
+>
+> >
+> >   crash> p klp_signals_cnt
+> >   klp_signals_cnt =3D $1 =3D 1
+> >
+> > The latency budget of our redis workload is 50 ms, while the clone() ca=
+ll
+> > observed during the livepatch transition took ~79 ms.
+>
+>
+> > Environment used for the reproduction
+> > ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> >
+> >   server: 256C AMD EPYC server
+> >   tasks: 1000~2000
+> >   number of patched functions: around 80
+> >
+> > Solution
+> > =3D=3D=3D=3D=3D=3D=3D=3D
+> >
+> > The redis application can work around this issue by removing the clone(=
+)
+> > from its data flush path, but I believe we should improve this in the
+> > kernel if we can.
+>
+> Use the imperative mood, please. It should be enough to make a
+> statement that blocking tasklist_lock for 3.5s is bad.
+
+will change
+
+>
+> > In 2025, we discussed completely replacing tasklist_lock with RCU [1], =
+but
+> > Petr pointed out that it is far more complicated than we expected [2], =
+so
+> > we ended up abandoning that idea.
+> >
+> > We still have a more lightweight way to partially replace this heavy
+> > tasklist_lock with RCU, as Josh suggested [3]:
+> >
+> >   : Maybe klp_try_complete_transition() could iterate the tasks in two
+> >   : passes?  The first pass would use rcu_read_lock().  Then if all tas=
+ks
+> >   : appear to be patched, try again with tasklist_lock.
+>
+> Please, describe why it is not enough to replace tasklist_lock with
+> RCU in an imperative language. And that it is solved by the two
+> phasses.
+>
+> It is great to add links to the older discussion. But the basic
+> facts should be mentioned/summarized in the commit message.
+
+will change
+
+>
+> > This patch implements that suggestion.
+> >
+> > Verification
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >
+> > I verified this solution on my test server:
+>
+> Imperative style: The solution has been verified on:
+
+will change
+
+>
+> >   server: 64C AMD virtual server
+> >   tasks: ~2000 processes with ~8000 threads, ~30 running
+> >   number of patched functions: 200
+> >
+> > - Before this patch
+> >   the maximum clone() latency during the livepatch transition exceeded
+> >   500 ms.
+> >
+> > - After this patch
+> >   the maximum clone() latency during the livepatch transition is below
+> >   20 ms, which is within the range expected by the redis side.
+> >
+> > Link: https://github.com/redis/redis [0]
+> > Link: https://lore.kernel.org/all/20250227024733.16989-1-laoar.shao@gma=
+il.com/ [1]
+> > Link: https://lore.kernel.org/all/Z8CRXxfI24E9_IHC@pathway.suse.cz/ [2]
+> > Link: https://lore.kernel.org/all/20250213013603.i6uxtjvc3qxlsqwc@jpoim=
+boe/ [3]
+> > Suggested-by: Josh Poimboeuf <jpoimboe@kernel.org>
+> > Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
+>
+> > --- a/kernel/livepatch/transition.c
+> > +++ b/kernel/livepatch/transition.c
+> > @@ -681,17 +707,25 @@ void klp_copy_process(struct task_struct *child)
+> >        * the thread flag was copied in setup_thread_stack earlier. Brin=
+g
+> >        * the task flag up to date with the parent here.
+> >        *
+>
+> I would add here something like:
+>
+> <proposal>
+>          * Note that a _running_ task can get migrated only by itself.
+>          * It can be migrated by another context only under "rq" lock.
+>          * So that the disabled preemption is enough to see consistent
+>          * values here. And no extra memory barriers are needed.
+> </proposal>
+
+will add it.
+
+>
+> See below why.
+>
+> > -      * The operation is serialized against all klp_*_transition()
+> > -      * operations by the tasklist_lock. The only exceptions are
+> > -      * klp_update_patch_state(current) and __klp_sched_try_switch(), =
+but we
+> > -      * cannot race with them because we are current.
+> > +      * Disabling preemption explicitly is only needed on CONFIG_PREEM=
+PT_RT:
+> > +      * there tasklist_lock is a sleeping lock, so write_lock_irq() do=
+esn't
+> > +      * disables preemption. Without it we could be preempted between =
+the two
+> > +      * reads below and the RCU pass could switch us, tearing the
+> > +      * flag/patch_state pair. On !CONFIG_PREEMPT_RT the spinning
+> > +      * tasklist_lock already disables preemption, so this is a no-op.
+>
+> My first reaction was that this did not make much sense. The disabled
+> preemption is not enough to serialize a code against rcu_read_lock
+> in general.
+>
+> I had to consult this with Gemini ;-)
+>
+> Of course, I missed the basic premise. The task can be migrated by
+> another context only when it is not running... It was not mentioned
+> anywhere in this patch and the touched code.
+>
+> Also I was curious whether we might need some memory barriers here.
+> Then I realized that they are provided by the "rq" lock.
+>
+> This is why I suggest to add the comment above.
+
+Thanks for the detailed explanation.
+
+--=20
+Regards
+Yafang
