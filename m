@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848755;
-	b=NVE/hpENFaEFm/6/N8BeVzuv2TcexhMNBM8wCsrdcrLYMGvMfSrwE9RmVp4YNl8Ugdkk
-	 xOsmwn3GHXG0zxMZlOfLdNDKFwXnJlVwOC/iscTf2TPYs7wIAGfCsqgqpX3etxEIWyMU3
-	 s6n5G9bKkOH1P++eXvI8BnwklOTFwmxbKsnE1m5E6KTch0iHZAdk2AcBlP8zHtARJMNAd
-	 aCjRHmOo4w72Bd51/pU1xPW86DXScfwPdg5Ttu12IDjDw0LdDPbNThPbH5xxjo6OXatHO
-	 BIPWlqYwKUbYh9toFeC1VG/kNrXX1S6PrDUv31truE5eM/UmrJR/LXGK80XVYH4p74Q==
+	t=1796848759;
+	b=1R2KiPMhpSWVCh6OkLEK4A1XZAKahDJelq4Y6GIZIpWieDouBFYno89iHjomQZW0Hh/e
+	 8dljYKbJ0Th1PnIHb/x0em1NmYfEnCbvr6ohZmBFpaG+z2xKFmT8cgIvbPo3qzFaUSxNO
+	 FrgG1vDD7wOKNLxy+RZlREirJ8kODwIQLcuhqhHsGSWFSfBygBR4yDUZHGOA14IecQxQm
+	 JF8wXC67XHMkazOkwG5bCYEDra3N3JjAbWAxmi0Sx+1g90BB984Ql3w3FprJmBoaXvWeK
+	 Le+IIWexw6pcf16AZZ7YOhpIW3SOrvqOr3GXcU4GdQV3SrjBAj6s/GOOTDBH2VXvvtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848759;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1Tw7/icUR0xklH1x8xl+xG0sa2jfQ5JG3KllZG2mer4=;
-	b=N7ZJ6cMZhU9XF2UmE9WQfV9dEdAmwSlhfngi0QlQ3GpM8ohUZh4DsmX2ERVpyHw1DwEn
-	 lvjPbqgaDdqVjATOiloAggBhBkfLbL0AU3nLltJjMelLxgdze7CVAkSRE7fqe4LWvAM0B
-	 ijBP2/woFXfOdlcbOabF746DgUdDFAtfg7q0GRwCCUk0JxcmK74c8+GmUeZgq96fiF1cT
-	 8MF46aCecH5U07JPp3jrzHOrTwc+wU3izeW36Fr9vYsJJLwy7GCg8tkeevEXx38NSPQ9O
-	 khk3WaqfYflIjCz46qb6D+RAbanzkF11SISYkZ5M57HOvcyi8VyheHR5zITcDTUqCtQ==
+	bh=bWgJJCmDAPinlTsIAl1QyuI1+6whJxQr77yEXwvMuuM=;
+	b=OdiIy/0NuR2VN9r3iK6v/yAKYznqcYk89TOgRLdCUQXo6/ild3jzbuMQ59EvoPTqyesl
+	 QQeBLUWSytdSgjpRkEHqSnu3bk5hHQJoE9EogIjB74E+L+llkWZzMPr6MJ83gVgSQg90R
+	 VBfNnMomKEfgqLwtFl4d+P2UzMoEZvAUjuMH5u9BA/AHWb/gsexQBOIQtiG3Uls8gA6ts
+	 mMo2QVeBwUZelV4BjVdG+gpYkqNRvA+XzV+sI3XHQVtFAdUWGpyFS88HLC/Ir97G8Wz/v
+	 hbxc4s8rX1/UXCiJztqxJ2d/3jMBrE72Oac0QSDbl5YFBqZsL1ln9hPXnRp3fhfruqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIzo5IDF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwLyJjG6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA542606A33E;
-	Wed,  9 Dec 2026 20:39:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA92C606A33F;
+	Wed,  9 Dec 2026 20:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIzo5IDF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46821F00A07;
-	Wed,  9 Dec 2026 20:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwLyJjG6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9E21F00936;
+	Wed,  9 Dec 2026 20:39:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796848754;
-	bh=1Tw7/icUR0xklH1x8xl+xG0sa2jfQ5JG3KllZG2mer4=;
+	s=k20260515; t=1796848759;
+	bh=bWgJJCmDAPinlTsIAl1QyuI1+6whJxQr77yEXwvMuuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OIzo5IDFjDkP7K3TS1ME35D6ZsmFvUDzgG6hhajAy4R73PKN/1qmo7zx/B+n12Kgd
-	 kiBOIPSPne8a381rkwuTv1jFvhBv7KdywRe+LlwZMYkcpAszfrftNn89EkLxKVAzDg
-	 NjXOoFPgXRF/7wG4ic0Tlvd0LvS0setlVgKPUTv1MAcTdiqe1r3jt7us4r3Dil/4w3
-	 iKe2fAOrBgi8u+aaNQSI0Dy1ITaXu4bLJuGK8+ZgBijx85GNHOygqu3giLtsDffSgN
-	 AoTWetptbDMQSo7A7Iu5T9luZ32Ei02lA/JZA8uyBQzSq4QmtTD5wMS1rAIcm+w5os
-	 cj57PH8Cw2aLw==
+	b=TwLyJjG6nodiRfXLW5QGpbW6utIhTNbgBfIPVbP3Ix5rVkKjqrApTPF+XglIuGsBO
+	 YOpPR+QiSKqWKB6xsmXMFp9rExMZd6x5mqecaQ+fQvqpbtFoe3Zsgj2mteu7420HGW
+	 B1576n+d5G4dVgkgC3kxIG+CobY4PvKY9TlV9/XUDKefnxaT051f+lMiE2nk4ogqm9
+	 Ht0me2IChVH+lB97sIM+R+DMnkUT/0lnB2wZeNjFrwKkiuBQy9zXuK0AXob530Baaa
+	 mL8zLt86p+ZBGx1XbSWrYNgJIkWdAkI79DjCTe6U5HPb34dse0esU2K/3GJvVGNuop
+	 8J9S0oLZw55IQ==
 From: Song Liu <song@kernel.org>
 To: live-patching@vger.kernel.org
 Cc: jpoimboe@kernel.org,
@@ -49,9 +49,9 @@ Cc: jpoimboe@kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	linux-kernel@vger.kernel.org,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v2 1/3] kallsyms: Add kallsyms_on_each_prefix_symbol()
-Date: Wed,  9 Dec 2026 12:39:04 -0800
-Message-ID: <20261209203906.800579-2-song@kernel.org>
+Subject: [PATCH v2 2/3] livepatch: Check split-off parts of functions in the stack check
+Date: Wed,  9 Dec 2026 12:39:05 -0800
+Message-ID: <20261209203906.800579-3-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261209203906.800579-1-song@kernel.org>
 References: <20261209203906.800579-1-song@kernel.org>
@@ -66,214 +66,507 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Livepatch needs every vmlinux symbol whose name starts with "<func>.",
-for each function it patches, to find the parts the compiler split off
-the function, such as "<func>.cold" and "<func>.__part.<N>".  The
-numbers in the names can't be guessed, so kallsyms_lookup_name() can't
-find them.  kallsyms_on_each_symbol() can, but it expands every symbol
-name.  On an x86_64 kernel with about 300,000 symbols, that adds about
-60 ms to enabling a livepatch.
+Compilers can move some of a function's code into separate symbols:
 
-kallsyms_seqs_of_names lists the symbols sorted by name, so all the
-names that start with a given prefix sort together.  Add
-kallsyms_on_each_prefix_symbol(), which finds the first of them with a
-binary search, as kallsyms_lookup_names() does for a full name, and
-calls a function for each of them.
+ - With CONFIG_AUTOFDO_CLANG=y, Clang's machine function splitter
+   (-fsplit-machine-functions, or the corresponding linker option with
+   ThinLTO) moves the blocks that the AutoFDO profile says are cold into
+   "<func>.cold".
 
-Test it in the kallsyms selftest against kallsyms_on_each_symbol(),
-with a few fixed prefixes and with prefixes of random symbol names.
+ - With CONFIG_PROPELLER_CLANG=y, Clang's basic block sections put the
+   clusters of blocks after the first one into "<func>.__part.<N>", and
+   the blocks that the Propeller profile doesn't list into
+   "<func>.cold".  Since commit 2566fa7b2f24 ("kconfig: Remove the
+   architecture specific config for Propeller"), this isn't limited to
+   x86 anymore.
+
+ - On x86, GCC moves the blocks it predicts never run, such as ones that
+   call a __cold function, into "<func>.cold", or "<func>.cold.<N>"
+   with GCC 8.  An x86_64 defconfig kernel built with GCC 15 has
+   thousands of them.
+
+The function enters these parts with a jump, not a call.  When a task
+sleeps in a call made from one of them, or is preempted there, no return
+address on its stack points into <func> itself.
+
+klp_check_stack_func() only checks [func, func + size), and the size
+from kallsyms covers the first part only, so the stack check misses such
+a task:
+
+ - When patching, a task in a part of the old function is switched even
+   though it is still running the old function.  It finishes the old
+   code after it was marked patched.
+
+ - When disabling a livepatch, or replacing it atomically, a task in a
+   part of the new function, in the livepatch module, is switched.  The
+   transition completes, the livepatch module can be removed, and the
+   task later returns into freed memory.
+
+When the object is loaded, record the address and size of every part
+of the old functions.  Do the same for the new functions, by their own
+symbol names, in the object they live in, normally the livepatch module.
+Check those ranges in klp_check_stack_func() as well.
+
+The parts can't be looked up one name at a time, because Propeller skips
+the numbers of clusters that end up empty.  In vmlinux, list the symbols
+that start with "<func>." with kallsyms_on_each_prefix_symbol(), which
+doesn't have to expand every symbol name.  A module's symbols aren't
+sorted by name, so walk them, once for all the functions in the module.
+
+Kallsyms doesn't say which function a part belongs to, so when a static
+function name isn't unique within the object, record the parts of every
+function with that name.  That can make a transition wait longer than
+needed, but it never misses a task.
+
+__klp_sched_try_switch() runs the stack check without klp_mutex, and a
+patched module can be removed during a transition, which frees its
+ranges.  So keep the ranges of each function in a single struct
+klp_parts, published with rcu_assign_pointer().  The stack check runs
+with preemption disabled and reads it with rcu_dereference_sched(), and
+the struct is freed with kfree_rcu().
+
+The ranges are freed together with the rest of what
+klp_init_object_loaded() sets up, in klp_free_object_loaded().  When
+klp_module_coming() fails, call klp_free_object_loaded() for the object
+that failed as well, instead of only clearing obj->mod, so that they
+don't leak.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/kallsyms.h   |  8 ++++
- kernel/kallsyms.c          | 42 +++++++++++++++++++
- kernel/kallsyms_selftest.c | 86 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 136 insertions(+)
+ include/linux/livepatch.h     |  26 ++++
+ kernel/livepatch/core.c       | 262 +++++++++++++++++++++++++++++++++-
+ kernel/livepatch/transition.c |  23 +++
+ 3 files changed, 309 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/kallsyms.h b/include/linux/kallsyms.h
-index d5dd54c53ace..fcba5c5c4593 100644
---- a/include/linux/kallsyms.h
-+++ b/include/linux/kallsyms.h
-@@ -73,6 +73,8 @@ int kallsyms_on_each_symbol(int (*fn)(void *, const char *, unsigned long),
- 			    void *data);
- int kallsyms_on_each_match_symbol(int (*fn)(void *, unsigned long),
- 				  const char *name, void *data);
-+int kallsyms_on_each_prefix_symbol(int (*fn)(void *, const char *, unsigned long),
-+				   const char *prefix, void *data);
+diff --git a/include/linux/livepatch.h b/include/linux/livepatch.h
+index 5f74f79c22b4..9f6c244a7fb7 100644
+--- a/include/linux/livepatch.h
++++ b/include/linux/livepatch.h
+@@ -23,6 +23,28 @@
+ #define KLP_TRANSITION_UNPATCHED	 0
+ #define KLP_TRANSITION_PATCHED		 1
  
- /* Lookup the address for a symbol. Returns 0 if not found. */
- unsigned long kallsyms_lookup_name(const char *name);
-@@ -164,6 +166,12 @@ static inline int kallsyms_on_each_match_symbol(int (*fn)(void *, unsigned long)
- {
- 	return -EOPNOTSUPP;
- }
-+
-+static inline int kallsyms_on_each_prefix_symbol(int (*fn)(void *, const char *, unsigned long),
-+						 const char *prefix, void *data)
-+{
-+	return -EOPNOTSUPP;
-+}
- #endif /*CONFIG_KALLSYMS*/
- 
- static inline void print_ip_sym(const char *loglvl, unsigned long ip)
-diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
-index aec2f06858af..c263bd252906 100644
---- a/kernel/kallsyms.c
-+++ b/kernel/kallsyms.c
-@@ -280,6 +280,48 @@ int kallsyms_on_each_match_symbol(int (*fn)(void *, unsigned long),
- 	return ret;
- }
- 
-+/*
-+ * Call @fn for each symbol in vmlinux whose name starts with @prefix.  Stop
-+ * when @fn returns non-zero, and return that value.
++/**
++ * struct klp_part - a part split off a function, such as "<func>.cold"
++ * @addr:	start address
++ * @size:	size
 + */
-+int kallsyms_on_each_prefix_symbol(int (*fn)(void *, const char *, unsigned long),
-+				   const char *prefix, void *data)
-+{
-+	char namebuf[KSYM_NAME_LEN];
-+	size_t len = strlen(prefix);
-+	unsigned int low, mid, high, seq;
-+	int ret;
-+
-+	/* Find the first name that doesn't sort before @prefix. */
-+	low = 0;
-+	high = kallsyms_num_syms;
-+	while (low < high) {
-+		mid = low + (high - low) / 2;
-+		seq = get_symbol_seq(mid);
-+		kallsyms_expand_symbol(get_symbol_offset(seq), namebuf,
-+				       ARRAY_SIZE(namebuf));
-+		if (strcmp(namebuf, prefix) < 0)
-+			low = mid + 1;
-+		else
-+			high = mid;
-+	}
-+
-+	/* The names that start with @prefix all sort together from there. */
-+	for (; low < kallsyms_num_syms; low++) {
-+		seq = get_symbol_seq(low);
-+		kallsyms_expand_symbol(get_symbol_offset(seq), namebuf,
-+				       ARRAY_SIZE(namebuf));
-+		if (strncmp(namebuf, prefix, len))
-+			break;
-+		ret = fn(data, namebuf, kallsyms_sym_address(seq));
-+		if (ret)
-+			return ret;
-+		cond_resched();
-+	}
-+
-+	return 0;
-+}
-+
- static unsigned long get_symbol_pos(unsigned long addr,
- 				    unsigned long *symbolsize,
- 				    unsigned long *offset)
-diff --git a/kernel/kallsyms_selftest.c b/kernel/kallsyms_selftest.c
-index 8f6c4e9b3a1c..43d24f5836ef 100644
---- a/kernel/kallsyms_selftest.c
-+++ b/kernel/kallsyms_selftest.c
-@@ -407,6 +407,90 @@ static int test_kallsyms_basic_function(void)
- 	return -ESRCH;
- }
- 
-+struct test_prefix_stat {
-+	const char *prefix;
-+	size_t len;
-+	int cnt;
-+	bool mismatch;
++struct klp_part {
++	unsigned long addr;
++	unsigned long size;
 +};
 +
-+static int count_prefix(void *data, const char *name, unsigned long addr)
-+{
-+	struct test_prefix_stat *stat = data;
++/**
++ * struct klp_parts - the parts split off a function
++ * @rcu:	for freeing after an RCU grace period
++ * @nr:		number of entries in @part
++ * @part:	the parts
++ */
++struct klp_parts {
++	struct rcu_head rcu;
++	unsigned int nr;
++	struct klp_part part[] __counted_by(nr);
++};
 +
-+	if (!strncmp(name, stat->prefix, stat->len))
-+		stat->cnt++;
+ /**
+  * struct klp_func - function structure for live patching
+  * @old_name:	name of the function to be patched
+@@ -36,6 +58,8 @@
+  * @obj:	back pointer to the owning object
+  * @old_size:	size of the old function
+  * @new_size:	size of the new function
++ * @old_parts:	parts split off the old function, or NULL
++ * @new_parts:	parts split off the new function, or NULL
+  * @nop:        temporary patch to use the original code again; dyn. allocated
+  * @patched:	the func has been added to the klp_ops list
+  * @transition:	the func is currently being applied or reverted
+@@ -75,6 +99,8 @@ struct klp_func {
+ 	struct list_head stack_node;
+ 	struct klp_object *obj;
+ 	unsigned long old_size, new_size;
++	struct klp_parts __rcu *old_parts;
++	struct klp_parts __rcu *new_parts;
+ 	bool nop;
+ 	bool patched;
+ 	bool transition;
+diff --git a/kernel/livepatch/core.c b/kernel/livepatch/core.c
+index 517fe427ff92..533abccdbf2a 100644
+--- a/kernel/livepatch/core.c
++++ b/kernel/livepatch/core.c
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/kernel.h>
++#include <linux/ctype.h>
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/list.h>
+@@ -193,6 +194,260 @@ static int klp_find_object_symbol(const char *objname, const char *name,
+ 	return -EINVAL;
+ }
+ 
++/*
++ * Compilers can move some of a function's code into separate symbols:
++ *
++ *   <func>.cold	  On x86, GCC moves the blocks it predicts never run here.
++ *			  With CONFIG_AUTOFDO_CLANG, Clang's machine function
++ *			  splitter moves the blocks the profile says are cold.
++ *			  With CONFIG_PROPELLER_CLANG, Clang moves the blocks
++ *			  the profile doesn't list.
++ *   <func>.cold.<N>	  The same, from GCC 8.
++ *   <func>.__part.<N>	  With CONFIG_PROPELLER_CLANG, the clusters of blocks
++ *			  after the first one.
++ *
++ * The function enters these parts with a jump, not a call, so a task sleeping
++ * in a call made from one of them has no return address inside the function
++ * itself.  The stack check has to cover the parts too.
++ *
++ * Kallsyms doesn't say which function a part belongs to.  When a static
++ * function name isn't unique, every part with that name is recorded.  That
++ * can only make a transition wait longer than needed, never miss a task.
++ */
++
++/* Return the length of the name of the function @name is a part of, or 0. */
++static size_t klp_part_func_len(const char *name)
++{
++	size_t len = strlen(name);
++	const char *p = name + len;
++
++	if (len > 5 && !strcmp(p - 5, ".cold"))
++		return len - 5;
++
++	while (p > name && isdigit(p[-1]))
++		p--;
++	if (p == name + len)
++		return 0;
++
++	if (p - name > 6 && !strncmp(p - 6, ".cold.", 6))
++		return p - name - 6;
++	if (p - name > 8 && !strncmp(p - 8, ".__part.", 8))
++		return p - name - 8;
 +
 +	return 0;
 +}
 +
-+static int match_prefix(void *data, const char *name, unsigned long addr)
-+{
-+	struct test_prefix_stat *stat = data;
++/* A function whose parts are looked up, and the parts found so far. */
++struct klp_parts_target {
++	const char *objname;		/* NULL for vmlinux */
++	const char *name;
++	char *name_buf;			/* name, if allocated here */
++	size_t len;
++	bool walked;
++	struct klp_parts *parts;
++	struct klp_parts __rcu **slot;
++};
 +
-+	if (strncmp(name, stat->prefix, stat->len))
-+		stat->mismatch = true;
-+	stat->cnt++;
++struct klp_parts_walk {
++	struct klp_parts_target *targets;
++	unsigned int nr;
++	const char *objname;		/* the module being walked */
++	int ret;
++};
++
++static bool klp_same_object(const char *a, const char *b)
++{
++	return a == b || (a && b && !strcmp(a, b));
++}
++
++static int klp_add_part(struct klp_parts_target *t, unsigned long addr)
++{
++	unsigned int nr = t->parts ? t->parts->nr : 0;
++	struct klp_parts *parts;
++
++	parts = krealloc(t->parts, struct_size(parts, part, nr + 1), GFP_KERNEL);
++	if (!parts)
++		return -ENOMEM;
++	parts->nr = nr + 1;
++	parts->part[nr].addr = addr;
++	t->parts = parts;
++	return 0;
++}
++
++/* Called for each vmlinux symbol whose name starts with "<t->name>.". */
++static int klp_vmlinux_parts_callback(void *data, const char *name,
++				      unsigned long addr)
++{
++	struct klp_parts_target *t = data;
++
++	if (klp_part_func_len(name) != t->len)
++		return 0;
++
++	return klp_add_part(t, addr);
++}
++
++/* Called for each symbol of a module, for all the targets in that module. */
++static int klp_module_parts_callback(void *data, const char *name,
++				     unsigned long addr)
++{
++	struct klp_parts_walk *walk = data;
++	size_t len = klp_part_func_len(name);
++	struct klp_parts_target *t;
++	unsigned int i;
++
++	if (!len)
++		return 0;
++
++	for (i = 0; i < walk->nr; i++) {
++		t = &walk->targets[i];
++
++		if (t->len != len || strncmp(t->name, name, len) ||
++		    !klp_same_object(t->objname, walk->objname))
++			continue;
++
++		walk->ret = klp_add_part(t, addr);
++		if (walk->ret)
++			return 1;
++	}
 +
 +	return 0;
 +}
 +
 +/*
-+ * kallsyms_on_each_prefix_symbol() has to find exactly the symbols that
-+ * kallsyms_on_each_symbol() finds with that prefix.
++ * Find the parts of the old and the new function of each func in @obj.  The
++ * new function is looked up by its own symbol name, which needn't be the old
++ * name, in the object it lives in, normally the livepatch module.
++ *
++ * The names of the parts have to be listed, not guessed, because Propeller
++ * skips the numbers of clusters that end up empty.  In vmlinux, kallsyms lists
++ * the names that start with "<func>.".  A module's symbols aren't sorted, so
++ * they are walked, once for all the functions that live in the module.
 + */
-+static int test_one_prefix(const char *prefix)
++static int klp_find_parts(struct klp_object *obj)
 +{
-+	struct test_prefix_stat all = {
-+		.prefix = prefix,
-+		.len = strlen(prefix),
-+	};
-+	struct test_prefix_stat found = all;
++	struct klp_parts_walk walk = {};
++	struct klp_parts_target *t;
++	char name[KSYM_NAME_LEN];
++	struct klp_func *func;
++	unsigned int i, j;
++	char *modname;
++	int ret = 0;
 +
-+	kallsyms_on_each_symbol(count_prefix, &all);
-+	kallsyms_on_each_prefix_symbol(match_prefix, prefix, &found);
-+	if (found.mismatch || found.cnt != all.cnt) {
-+		pr_info("kallsyms_on_each_prefix_symbol() for \"%s\" failed: count=%d, expect %d%s\n",
-+			prefix, found.cnt, all.cnt,
-+			found.mismatch ? ", found other names" : "");
-+		return -ESRCH;
++	klp_for_each_func(obj, func)
++		walk.nr += 2;
++
++	walk.targets = kcalloc(walk.nr, sizeof(*walk.targets), GFP_KERNEL);
++	if (!walk.targets)
++		return -ENOMEM;
++
++	t = walk.targets;
++	klp_for_each_func(obj, func) {
++		t->objname = obj->name;
++		t->name = func->old_name;
++		t->slot = &func->old_parts;
++		t++;
++
++		t->slot = &func->new_parts;
++		if (func->nop) {
++			/* A nop's new function is the old one. */
++			t->objname = obj->name;
++			t->name = func->old_name;
++		} else {
++			if (!kallsyms_lookup((unsigned long)func->new_func, NULL,
++					     NULL, &modname, name)) {
++				pr_err("kallsyms lookup failed for '%s' replacement\n",
++				       func->old_name);
++				ret = -ENOENT;
++				goto out;
++			}
++			t->name_buf = kstrdup(name, GFP_KERNEL);
++			if (!t->name_buf) {
++				ret = -ENOMEM;
++				goto out;
++			}
++			t->objname = modname;
++			t->name = t->name_buf;
++		}
++		t++;
 +	}
 +
-+	return 0;
++	for (i = 0; i < walk.nr; i++)
++		walk.targets[i].len = strlen(walk.targets[i].name);
++
++	for (i = 0; i < walk.nr; i++) {
++		t = &walk.targets[i];
++
++		if (!t->objname) {
++			/* No symbol is that long, so there are no parts. */
++			if (snprintf(name, sizeof(name), "%s.", t->name) >=
++			    sizeof(name))
++				continue;
++			ret = kallsyms_on_each_prefix_symbol(klp_vmlinux_parts_callback,
++							     name, t);
++		} else if (!t->walked) {
++			walk.objname = t->objname;
++			module_kallsyms_on_each_symbol(walk.objname,
++						       klp_module_parts_callback,
++						       &walk);
++			ret = walk.ret;
++
++			for (j = i; j < walk.nr; j++) {
++				if (klp_same_object(walk.targets[j].objname,
++						    walk.objname))
++					walk.targets[j].walked = true;
++			}
++		}
++		if (ret)
++			goto out;
++	}
++
++	for (i = 0; i < walk.nr; i++) {
++		t = &walk.targets[i];
++
++		for (j = 0; t->parts && j < t->parts->nr; j++) {
++			if (!kallsyms_lookup_size_offset(t->parts->part[j].addr,
++							 &t->parts->part[j].size,
++							 NULL)) {
++				pr_err("kallsyms size lookup failed for a part of '%s'\n",
++				       t->name);
++				ret = -ENOENT;
++				goto out;
++			}
++		}
++	}
++
++	for (i = 0; i < walk.nr; i++) {
++		t = &walk.targets[i];
++
++		/* Pairs with rcu_dereference_sched() in klp_check_stack_func(). */
++		rcu_assign_pointer(*t->slot, t->parts);
++		t->parts = NULL;
++	}
++out:
++	for (i = 0; i < walk.nr; i++) {
++		kfree(walk.targets[i].parts);
++		kfree(walk.targets[i].name_buf);
++	}
++	kfree(walk.targets);
++	return ret;
 +}
 +
-+static int test_kallsyms_prefix(void)
++/*
++ * When a patched module is removed during a transition, a task may still be
++ * checking its stack against the parts in klp_check_stack_func(), called from
++ * __klp_sched_try_switch() without klp_mutex.  It does so with preemption
++ * disabled, so free them after an RCU grace period.
++ */
++static void klp_free_parts(struct klp_func *func)
 +{
-+	static const char * const prefixes[] = {
-+		"",
-+		"kallsyms_test_",
-+		"kallsyms_test_func",
-+		"kallsyms_test_func_weak",
-+		"4",	/* no symbol name starts with a number */
-+	};
-+	char namebuf[KSYM_NAME_LEN];
-+	unsigned long addr;
-+	int i, nr_failed = 0;
++	struct klp_parts *old_parts, *new_parts;
 +
-+	for (i = 0; i < ARRAY_SIZE(prefixes); i++) {
-+		if (test_one_prefix(prefixes[i]))
-+			nr_failed++;
-+	}
-+
-+	/* Random symbol names, cut at random lengths. */
-+	for (i = 0; i < 32; i++) {
-+		addr = kallsyms_sym_address(get_random_u32_below(kallsyms_num_syms));
-+		if (!is_ksym_addr(addr) || lookup_symbol_name(addr, namebuf))
-+			continue;
-+
-+		namebuf[get_random_u32_inclusive(1, strlen(namebuf))] = 0;
-+		if (test_one_prefix(namebuf))
-+			nr_failed++;
-+	}
-+
-+	return nr_failed ? -ESRCH : 0;
++	old_parts = rcu_replace_pointer(func->old_parts, NULL, true);
++	new_parts = rcu_replace_pointer(func->new_parts, NULL, true);
++	kfree_rcu(old_parts, rcu);
++	kfree_rcu(new_parts, rcu);
 +}
 +
- static int test_entry(void *p)
- {
- 	int ret;
-@@ -417,6 +501,8 @@ static int test_entry(void *p)
+ static int klp_resolve_symbols(Elf_Shdr *sechdrs, const char *strtab,
+ 			       unsigned int symndx, Elf_Shdr *relasec,
+ 			       const char *sec_objname)
+@@ -671,6 +926,8 @@ static void klp_kobj_release_func(struct kobject *kobj)
+ 	func = container_of(kobj, struct klp_func, kobj);
+ 	obj = func->obj;
  
- 	pr_info("start\n");
- 	ret = test_kallsyms_basic_function();
-+	if (!ret)
-+		ret = test_kallsyms_prefix();
- 	if (ret) {
- 		pr_info("abort\n");
- 		return 0;
++	klp_free_parts(func);
++
+ 	if (func->nop)
+ 		klp_free_func_nop(func);
+ 	kobject_put(&obj->kobj);
+@@ -703,6 +960,7 @@ static void klp_free_object_loaded(struct klp_object *obj)
+ 
+ 	klp_for_each_func(obj, func) {
+ 		func->old_func = NULL;
++		klp_free_parts(func);
+ 
+ 		if (func->nop)
+ 			func->new_func = NULL;
+@@ -911,7 +1169,7 @@ static int klp_init_object_loaded(struct klp_patch *patch,
+ 		}
+ 	}
+ 
+-	return 0;
++	return klp_find_parts(obj);
+ }
+ 
+ static int klp_init_object(struct klp_patch *patch, struct klp_object *obj)
+@@ -1350,7 +1608,7 @@ int klp_module_coming(struct module *mod)
+ 	pr_warn("patch '%s' failed for module '%s', refusing to load module '%s'\n",
+ 		patch->mod->name, obj->mod->name, obj->mod->name);
+ 	mod->klp_alive = false;
+-	obj->mod = NULL;
++	klp_free_object_loaded(obj);
+ 	klp_cleanup_module_patches_limited(mod, patch);
+ 	mutex_unlock(&klp_mutex);
+ 
+diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
+index 2351a19ac2a9..0c9ae1b13963 100644
+--- a/kernel/livepatch/transition.c
++++ b/kernel/livepatch/transition.c
+@@ -198,6 +198,22 @@ void klp_update_patch_state(struct task_struct *task)
+ 	preempt_enable_notrace();
+ }
+ 
++static bool klp_addr_in_parts(unsigned long addr, struct klp_parts *parts)
++{
++	unsigned int i;
++
++	if (!parts)
++		return false;
++
++	for (i = 0; i < parts->nr; i++) {
++		if (addr >= parts->part[i].addr &&
++		    addr < parts->part[i].addr + parts->part[i].size)
++			return true;
++	}
++
++	return false;
++}
++
+ /*
+  * Determine whether the given stack trace includes any references to a
+  * to-be-patched or to-be-unpatched function.
+@@ -206,6 +222,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 				unsigned int nr_entries)
+ {
+ 	unsigned long func_addr, func_size, address;
++	struct klp_parts *parts;
+ 	struct klp_ops *ops;
+ 	int i;
+ 
+@@ -216,6 +233,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 		  */
+ 		func_addr = (unsigned long)func->new_func;
+ 		func_size = func->new_size;
++		parts = rcu_dereference_sched(func->new_parts);
+ 	} else {
+ 		/*
+ 		 * Check for the to-be-patched function
+@@ -227,6 +245,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 			/* original function */
+ 			func_addr = (unsigned long)func->old_func;
+ 			func_size = func->old_size;
++			parts = rcu_dereference_sched(func->old_parts);
+ 		} else {
+ 			/* previously patched function */
+ 			struct klp_func *prev;
+@@ -234,6 +253,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 			prev = list_next_entry(func, stack_node);
+ 			func_addr = (unsigned long)prev->new_func;
+ 			func_size = prev->new_size;
++			parts = rcu_dereference_sched(prev->new_parts);
+ 		}
+ 	}
+ 
+@@ -242,6 +262,9 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 
+ 		if (address >= func_addr && address < func_addr + func_size)
+ 			return -EAGAIN;
++
++		if (klp_addr_in_parts(address, parts))
++			return -EAGAIN;
+ 	}
+ 
+ 	return 0;
 -- 
 2.53.1-Meta
 
