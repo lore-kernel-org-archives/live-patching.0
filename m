@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851377;
-	b=bbKCN9tfZPqh4rh7xAE9esWmpz4/FYmK5SHKsxFz8zbPUR7kUcuf/CumEHOZEJeSbzPM
-	 Y6moWsv4jh/OpPaUFxSyQPybPR+/aXFVTUJfoNsASJ/dJoJrM7zGkCTTKZ3RyaBxTBKfd
-	 6Q+gHvpMoZ3Y10MS5GJdDbHZj3usXgv7F/VMb/BAqQkQWXZDVnJqKCUdAfPdP5FhTjrg3
-	 oUqY6OAHxI/dVRDoUjqSxPxspIqBkmB3AFO43XhSFVsJaTsIC9+mQjX9mzD67DCUM5AK/
-	 FrNdst7laQFxnLbRTnhUL2DHiVD1lZ20EYLROJcXnFg4hYDYQ9y1deiQmIxALyftrnQ==
+	t=1796851378;
+	b=Y4RzJU3Ez5XP8XMa+1C2AW+rygq0SEiM2ZlpO7b3Xvu8k47LEpU5Q+s4StFqEBMZ0EKI
+	 50rA6Ug+kR3CGGRTQnVQP5MhjD0+c17lvPMTVegr5rmqvp1+nsoOZR59FG46hHr+bKUUb
+	 PuhFEX7NYmXoiEwWrpnM2B/SpWNma0eWc++seSqGnGY0VLhrk73nGbd73qlkYmHH5Zx+Q
+	 c7xlzOOZCbgI6RQEhAs4Z1p5xASfuzxEfDkVCzY4DIUZ92qVxGcSiQEKzKM28dhFCyRL9
+	 kuGXMU5IHBrUjRZbVQ4EEEOo0eRpPiXmcuFpzoXc+kw67tKWqrD4gLezmUEUji45Bsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851378;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KH6avziDVevINJ61fotx9g7HdQIVMsq7S8LGbdOfNrU=;
-	b=26HJt/CHzOBcZ+R38yWnvDw0CAOL1GCznC4outagf+oVhEE0TRCxrMfUKv2E58RDcNui
-	 NjMwWpdDrrBv9YZgzDbcla7cTrwIuW1ipTuLf+zKS6+u0vMWY5o3+bWGP2vhQ7+SFdR7a
-	 RELuEuw/njfxY3nQNnkoC8JT6Ws16dstINlg0uazWXJe0Ht5sLaXbunDuHKPr+13369dn
-	 iQFj6xSz25j1xHuJPm2u68LzI6Ff9S3vCoJGogDdC88QshxEsH7t9qmcu5p7P+2TzRJV7
-	 Nj7+V3q8AXYHLe+y3BKhNvlHlU5bEOdzQWBISFNQRh+KU3w+bwB5XXThJHkgTaxqi/Q==
+	bh=Uh6LkoARUx70QY9m5H8PNnsk8BvFpXTPn6XWO/F9YcQ=;
+	b=jb1hdGO0V5e3bBNS2j4eJWlC+wbk7uNkLX8NEQVXDmICiHMZspm9CA8sSjMQnv6k+cCA
+	 jz6s2L9V7VfRqy4ZCHw4xE5WF1hDRwRuJFAynGNGru6v7o42zZHbCYT7rzIpHGkmvWTQE
+	 erV+xVB0nQUTm63cJvGHL2FRTwLJXuUefqt+DWtGkvpWBAkIKvL9wmGGrztZPBTW+UD2K
+	 gpKzteiW8ljVoIYkt1QnFQz98dqtQgMwPLJZ25ifp4Ej+DuadCg/Jz2M0yje1wVfHVOrP
+	 4uQiXy3yKGxzdLSZyqzc277wyjPizh3Um0ifD0Z9h+JgW+Ve5f/oOdWc4fzsnAUQhRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMsCybHV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="at7YO/LH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC38606A31D;
-	Wed,  9 Dec 2026 21:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F90606A31D;
+	Wed,  9 Dec 2026 21:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMsCybHV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4AA11F00936;
-	Wed,  9 Dec 2026 21:22:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at7YO/LH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027421F00936;
+	Wed,  9 Dec 2026 21:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851377;
-	bh=KH6avziDVevINJ61fotx9g7HdQIVMsq7S8LGbdOfNrU=;
+	s=k20260515; t=1796851378;
+	bh=Uh6LkoARUx70QY9m5H8PNnsk8BvFpXTPn6XWO/F9YcQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RMsCybHVklUm1h6PbFxplNO8hvOqFXAV+wkMJNF+Pl/Zs/P5n5IcNRjLZFOuKxYui
-	 1+wQAt+qjmagkCLnl7CtHvQLvKMwLbyqYQfIQ4SQZGGuWBAfahX+ya+6X3j8bk3Jtr
-	 727+ja7ktTSCBFOjuW2p8r1PJol5KLDNwe2qrsx2AB7t4iLI5yEHa6L07Yra/bkQ3V
-	 ETD8rCb62yhwwf1s3SagO932lfBsPrpmJtCorMzTJJA6IznjD4ZhZ7KvLsLnfZ3DBz
-	 7lw8qyqdXnDA6JNuBjifLyeA7nLB0oHCrfUdLMFttCY3SOuT8FGOKL7BF6MlFIBSu0
-	 Q5lMm11QBqM7Q==
-Message-ID: <sashiko-outbox-259719@kernel.org>
+	b=at7YO/LHPVpoY2pNqR+I7zhJFEqBZlIPBPKPgWn+cQg8msDsLld33DkT3LXkntjcT
+	 09AB6prPO/Ah8pS1RUrf9f8MSWvzmqDwVRvbIVrnDHi5sRsxKK5kBiGsqVYbnWO48y
+	 Rw7ZpONhm0Cx4gxVEvPK/jQ14xPsW9UoBhAM10CYODGCkdZuL75DqFjp5Rx9hGNMhZ
+	 aOwWv7OOzBJpfyHMOJmmGd6A3RZPfADBg/n6UFPlWrE4bqLeR/ZLsxhajJP1DSWsuj
+	 Nu0pfawrBPwu4OpJgkFAnlAYi0bYacg2BBpQLHLdz8ic3pLOMtUNTNZYmiyfWRruKt
+	 9E7Q+J7lBzWAQ==
+Message-ID: <sashiko-outbox-259720@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 05/31] bpf: Make the bpf_mem_alloc fast path helpers
+Subject: Re: [PATCH v4 06/31] u64_stats: Make the update helpers used by BPF
  __always_inline
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, "Alexei
- Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, bpf@vger.kernel.org, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, x86@kernel.org
-In-Reply-To: <20261208212023.2149318-6-song@kernel.org>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, "Ingo
+ Molnar" <mingo@redhat.com>, "Will Deacon" <will@kernel.org>, "Boqun Feng" <boqun@kernel.org>, bpf@vger.kernel.org
+In-Reply-To: <20261208212023.2149318-7-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-6-song@kernel.org>
+ <20261208212023.2149318-7-song@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -65,63 +62,66 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:22:56 +0000
+Date: Wed, 09 Dec 2026 21:22:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: mips local_add_return() remains plain __inline__ in
-  notrace memalloc
+- [Low] u64_stats: 32-bit seqcount write helpers call plain inline KCSAN
+  stubs
 --
 
-commit ee2f5ea1bd6fa20d026406ac93dd1856a7341441
+commit 90666bb3e9ef93855c35e96bba519517653d2dc9
 Author: Song Liu <song@kernel.org>
 
-bpf: Make the bpf_mem_alloc fast path helpers __always_inline
+u64_stats: Make the update helpers used by BPF __always_inline
 
-This commit marks local_dec(), local_add_return() on x86, and the llist
-addition helpers as __always_inline so the bpf_mem_alloc fast paths remain
-untraced when notrace is removed from inline.
+This commit converts the u64_stats update helpers used by notrace BPF code
+and the 32-bit seqcount write helpers they call from inline to
+__always_inline, so they remain untraced if inline stops implying notrace.
 
-> diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
-> index 9aa06aa2644de..3272f2f647715 100644
-> --- a/arch/x86/include/asm/local.h
-> +++ b/arch/x86/include/asm/local.h
+> diff --git a/include/linux/seqlock.h b/include/linux/seqlock.h
+> index f865491c4f2c2..b220a3002ea68 100644
+> --- a/include/linux/seqlock.h
+> +++ b/include/linux/seqlock.h
 
 [ ... ]
 
-> @@ -103,7 +103,7 @@ static inline bool local_add_negative(long i, local_t=
- *l)
->   *
->   * Atomically adds @i to @l and returns @i + @l
->   */
-> -static inline long local_add_return(long i, local_t *l)
-> +static __always_inline long local_add_return(long i, local_t *l)
+> @@ -426,7 +426,7 @@ do {									\
+>  	do_raw_write_seqcount_begin(seqprop_ptr(s));			\
+>  } while (0)
+> =20
+> -static inline void do_raw_write_seqcount_begin(seqcount_t *s)
+> +static __always_inline void do_raw_write_seqcount_begin(seqcount_t *s)
 >  {
->  	long __i =3D i;
->  	asm volatile(_ASM_XADD "%0, %1"
+>  	kcsan_nestable_atomic_begin();
+>  	s->sequence++;
+> @@ -447,7 +447,7 @@ do {									\
+>  		preempt_enable();					\
+>  } while (0)
+> =20
+> -static inline void do_raw_write_seqcount_end(seqcount_t *s)
+> +static __always_inline void do_raw_write_seqcount_end(seqcount_t *s)
+>  {
+>  	smp_wmb();
+>  	s->sequence++;
 
-[Severity: Medium]
-Should local_add_return() in arch/mips/include/asm/local.h also be marked
-__always_inline?
+[Severity: Low]
+Do kcsan_nestable_atomic_begin() and kcsan_nestable_atomic_end() in
+include/linux/kcsan-checks.h also need __always_inline?
 
-On MIPS, local_inc_return() expands to local_add_return(), which stays
-plain static __inline__ across the series even though commit "arm, mips,
-sh: Make the atomic helpers __always_inline" updates
-arch/mips/include/asm/atomic.h.
+When CONFIG_KCSAN=3Dn, both stubs are plain static inline.  Under
+CONFIG_DEBUG_SECTION_MISMATCH (-fno-inline-functions-called-once), GCC can
+emit empty static inline stubs out of line, as seen in 9ac50f7311dc
+("context_tracking: Always inline ct_{nmi,irq}_{enter,exit}()").
 
-Because local_add_return() has a runtime kernel_uses_llsc branch and
-several call sites in kernel/bpf/memalloc.c, the compiler can emit it out
-of line (especially under CONFIG_CC_OPTIMIZE_FOR_SIZE).
+Because kernel/bpf/syscall.c and kernel/bpf/trampoline.c each call the
+u64_stats update helpers once, an out-of-line copy on a 32-bit kernel
+becomes traceable once commit "compiler_types: Move notrace from inline to
+__always_inline" lands.
 
-Once commit "compiler_types: Move notrace from inline to __always_inline"
-drops notrace from inline, an out-of-line copy gets _mcount and bypasses
-__within_notrace_func().  That lets ftrace or BPF kprobes attach inside
-unit_alloc(), risking free-list corruption or an LL/SC livelock.
-
-Marking local_add_return() and its sibling helpers in
-arch/mips/include/asm/local.h as __always_inline before removing notrace
-from inline would avoid this.
+Attaching a BPF fentry program to that stub would then cause infinite
+recursion in bpf_prog_inc_misses_counter() or __update_prog_stats().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208212023.2149=
-318-1-song@kernel.org?part=3D5
+318-1-song@kernel.org?part=3D6
