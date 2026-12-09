@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851381;
-	b=3uAaguQzYysE2LMIS2L3zj0ppOaIK318/7X6D9DefHsg/KrTLNkbr/QP5G27lMjTsfjs
-	 A9jTN8bMu631U15YtefOoq/Bga42CtxSLvG14lFsm6WpPi3q5Oa89wkOJ9+qakMWuymWo
-	 ruaRrktchkNsRPJGjO6zLY21iZbDiQOP9JDg4a9vDGnfWPkhKXcb0PzVLm+wOobYOosvS
-	 w178eZUJzHpDL8nG7BgMRMWyjr/bVstf2OW1u5L++Ae2ZS/OTq77QC40jqrfMscd5Na7z
-	 AME/0Lgo5RNXA9JUz352VOvXXGEzlHjjweSxzaw3XLtO5Uc3KeW0oBds99EqGQhA+yw==
+	t=1796851383;
+	b=IhLnaLObW2rGby9PY3hWWbqob8jVNTG9QNIbWfQExE66Ha/I1DrJ0SgV9VTIh/cEFd4f
+	 KeqPRGojYExo8QIsdo5jjl2E/RsMPQm5T6ys3CfPcF9KiEEggPgyKdWS9kkzxHyjBuOiT
+	 2NeRFWY3xxDtLY+v7XmTsJAK09F+GJ/WwkQqkyJl+/ObsusHIu0SXXGVhIsi0jHx62QTW
+	 /CRxToTOKMq8hD8melRX8jdJ6gseJf52CTpTS2CAj5RxhGWQPKn63vzg751Ag2G6PTLsB
+	 MciAyESCnR7bJTDBtVSoA0J6+xRljzPRc+LfFh8CtJOM3ikVaJ/W2i610rpHL3AkCww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851383;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qfr0Jii9EUJMDbmY4KlKkAo1zD+n2apAND+0rpqveXA=;
-	b=UJkj5wqWk9pIQuV5kWwGaihmYwUPm7DlfTAf9ir0VcqiW7y1DZNWi+A1yYtDZa5REgXh
-	 0QnuxiiLvZAGinOyFmKS1ubJ8nhmqA6EppUD+LwPKKpTQgjDY/jx1hHtWDvZS9a7oB+Ke
-	 bCkhKfBWH2AX/ZyZfef6xkAWuHWxbXdpSv8TVLpTu2D+RFbj0lJ59w6V4pHGh6zpMjRWk
-	 wgoOK91z8DAqMPnxdx9V9DB6DSVa4zXZBKBklXSxnls3S113jDHT16rmUUgswU5rncc5P
-	 eaVmmuKudnb1BtSZVytzHKdg88iebwxoL4M6SGXGM1vSVHkBV0zxnxYhaJ7ksxil5MA==
+	bh=ovEh+n3ABJTAR1ZDvCeysX4bp5il8WR0TKNrlJZ/t38=;
+	b=zDzjYiNvVeFFsWm/7FvFyD6Zg8OXVzqEuUadDq4zWkDTVuxETSBIFDCY+BaPuo+1yYME
+	 Blegj/tBPO8utKCfvzEUZ/8qhN6jxv3T/NEXLxhJmxGiMrLHwsnD0NZsC1kStPhpvBO8t
+	 9Aj+eWWHIrRt/fGefsHem6ELhTGz1RglkL8hkGItlYTLOhJjXZ02lQwza2IxtIQtHUxgf
+	 sgFl1eGS4lu8Gf2G4lvWen0fGTtjZop1Gje1nVSwFkIeQclDttPXPF7gB6vhbxfroADp5
+	 YnxkWNFrAFZxUDx1dKJg1Cp3zOg7I5qnnlNWYDpeQ/zrSR0ku5Kwq+MWLcQXmxRNY9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/RvIxmb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bOuD4/gu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87D2606A31A;
-	Wed,  9 Dec 2026 21:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB0D606A31A;
+	Wed,  9 Dec 2026 21:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/RvIxmb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA361F00A1B;
-	Wed,  9 Dec 2026 21:22:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOuD4/gu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1186C1F00A04;
+	Wed,  9 Dec 2026 21:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851380;
-	bh=qfr0Jii9EUJMDbmY4KlKkAo1zD+n2apAND+0rpqveXA=;
+	s=k20260515; t=1796851382;
+	bh=ovEh+n3ABJTAR1ZDvCeysX4bp5il8WR0TKNrlJZ/t38=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O/RvIxmb42lcQlp19weAXtMHNffCkfROQZgiv2lpH3LwxHbzvwb/x+6QyzPNNXfv9
-	 zMjzraLP02m17jIaiK9SGAKDvyep7goDklX0ekr28XGclVR6hyyAOFt3pRFG4DwinL
-	 1Zf153IRMZWuZmAP9HBRuFW+QZKE35ASqxypMgglFxBojKhHO67owYhfLMan7a9grq
-	 bP1ILjvhVqcOE7LbBwavlGZMcD+6hUOq6Y6tfMGpW6QFDfmVHEXfwyVeXr8VtV3OAR
-	 JYJk9wEE14TSV3Y0+PFfCNHiCqmZ+KHzV+ETPsyqkVYVahVAkGX3BifNvxFIMNJ2Kg
-	 zFCxBIiNq3zlA==
-Message-ID: <sashiko-outbox-259732@kernel.org>
+	b=bOuD4/gum4W84u/qtnbLeJFH9KL7U4pM1qm33WM34lsH4hiVxvsUVBN1i2KNK6VfI
+	 R7SXPG/0s+efoOMw1Y5VLFAc+YjwOW8SErjA0f8hz+11LLb16XPgHgT+GnZG3iohnl
+	 m8RKPhoUXg9463HOdSzP5+jubiLLfAJxDOQYKqJOig3xX6Iv+Ohsg2k7ouOhLi4xAT
+	 oj1kCN14aHXp5bSOlM7KMdyv6kbsznbQMvQygezBO/Ct71nV7zZUIfbPiKfoCKNo5d
+	 3LvS+Wd0GSe5MaPW4ETLeG2UlA1sT37b6lCLpI/0N2N3yaCmJ4BwSFhouJIe6rU8uB
+	 J71r9Y5vLk1Nw==
+Message-ID: <sashiko-outbox-259742@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 18/31] irqflags: Make the arch irqflags helpers
+Subject: Re: [PATCH v4 28/31] arm64: Make the stack unwinder helpers
  __always_inline
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, "Russell
- King" <linux@armlinux.org.uk>, "Guo Ren" <guoren@kernel.org>, "Huacai Chen" <chenhuacai@kernel.org>, "WANG
- Xuerui" <kernel@xen0n.name>, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>, "Madhavan
- Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman" <mpe@ellerman.id.au>, "Nicholas
- Piggin" <npiggin@gmail.com>, "Christophe Leroy" <chleroy@kernel.org>, "Paul
- Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
- Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Chris
- Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Arnd
- Bergmann" <arnd@arndb.de>
-In-Reply-To: <20261208212023.2149318-19-song@kernel.org>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>
+In-Reply-To: <20261208212023.2149318-29-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-19-song@kernel.org>
+ <20261208212023.2149318-29-song@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -70,58 +62,35 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:22:58 +0000
+Date: Wed, 09 Dec 2026 21:23:00 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] powerpc: msr_check_and_clear() left plain inline despite
-  notrace caller
+- [Low] arm64: commit message contradicts
+  arch_bpf_unwind_consume_entry() linkage
 --
 
-commit 2ca860b25c3c6b5ec97a887b5fdbfce59c5b7a0e
+commit 7a728427318932303ee36048b012d0aff4c1f790
 Author: Song Liu <song@kernel.org>
 
-irqflags: Make the arch irqflags helpers __always_inline
+arm64: Make the stack unwinder helpers __always_inline
 
-This commit converts the architecture irqflags helpers (and powerpc's
-__hard_irq_enable(), __hard_irq_disable(), and wrtee()) from static
-inline to static __always_inline so out-of-line copies cannot be traced
-once inline no longer implies notrace.
+This commit marks the stack unwinder helper functions in
+arch/arm64/include/asm/stacktrace.h and
+arch/arm64/include/asm/stacktrace/common.h as __always_inline so the
+compiler does not emit out-of-line copies.
 
-> diff --git a/arch/powerpc/include/asm/reg.h b/arch/powerpc/include/asm/re=
-g.h
-> index 541a493e13bfc..48a6358ff0104 100644
-> --- a/arch/powerpc/include/asm/reg.h
-> +++ b/arch/powerpc/include/asm/reg.h
-> @@ -1417,7 +1417,7 @@ static inline void mtmsr_isync(unsigned long val)
->  #define wrtspr(rn)	asm volatile("mtspr " __stringify(rn) ",2" : : : "mem=
-ory")
->  #define wrtspr_sync(rn)	asm volatile("mtspr " __stringify(rn) ",2; sync"=
- : : : "memory")
-> =20
-> -static inline void wrtee(unsigned long val)
-> +static __always_inline void wrtee(unsigned long val)
->  {
->  	if (__builtin_constant_p(val))
->  		asm volatile("wrteei %0" : : "i" ((val & MSR_EE) ? 1 : 0) : "memory");
+> Make these helpers __always_inline, which implies notrace, as the
+> helpers in stacktrace.c already are.
 
-[Severity: Medium]
-As reported by bot+bpf-ci@kernel.org on v3 [1], should msr_check_and_clear()
-just below wrtee() also be converted to static __always_inline?
-
-restore_math() in arch/powerpc/kernel/process.c is notrace and calls
-msr_check_and_clear() on Book3S-64 exception exit while hard IRQs are
-disabled and soft-IRQ state is unreconciled (__msr_check_and_clear() is
-already notrace for this reason).
-
-Once inline no longer implies notrace, an out-of-line copy of
-msr_check_and_clear() can be traced from restore_math(), letting ftrace
-callbacks that call local_irq_save()/local_irq_restore() trigger soft-IRQ
-state warnings.
-
-[1] https://lore.kernel.org/r/26e0cda240be5b175f113ccbe299c7e04bdeb8037d73c=
-9918d60cacad9ac30ea@mail.kernel.org
+[Severity: Low]
+Is this accurate for all unwinder helpers in
+arch/arm64/kernel/stacktrace.c?  arch_bpf_unwind_consume_entry(), which
+noinstr arch_bpf_stack_walk() passes to kunwind_stack_walk(), is still a
+plain static bool rather than static __always_inline bool.  Either
+arch_bpf_unwind_consume_entry() should also be marked __always_inline or
+this statement should be narrowed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208212023.2149=
-318-1-song@kernel.org?part=3D18
+318-1-song@kernel.org?part=3D28
