@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848750;
-	b=TZFJN6bXKKNHgtw4x1z4r9tEq8XyQ0LHWhu30jSZbFg22YkP0TdU9j+iuAkmBozcgU4D
-	 v84Wdr99WjBKPwr8JZ6hexhRr2GCPFgpAnWvwuoCBDeWETZ8Yj10EvBlLYUu705OxPVbd
-	 L4zNKYNptuFZjkknZqy4GFgEZq6Plcn67n9yr4tNbyChgtJEPawhoztee7E7iqpNls1nC
-	 JWmXDTk7sNi32nLZT19UKCSjyw0WAOEfxIVIl3TwOSwx7rNRfslAGapa1PD94Ik4wT3tU
-	 RLnBwgmnOYfBGRgQU721Cwl9ts12j5U9rr7MPetoiuwOfzUM2u9vnoKLsEMKDlIqmrw==
+	t=1796848755;
+	b=NVE/hpENFaEFm/6/N8BeVzuv2TcexhMNBM8wCsrdcrLYMGvMfSrwE9RmVp4YNl8Ugdkk
+	 xOsmwn3GHXG0zxMZlOfLdNDKFwXnJlVwOC/iscTf2TPYs7wIAGfCsqgqpX3etxEIWyMU3
+	 s6n5G9bKkOH1P++eXvI8BnwklOTFwmxbKsnE1m5E6KTch0iHZAdk2AcBlP8zHtARJMNAd
+	 aCjRHmOo4w72Bd51/pU1xPW86DXScfwPdg5Ttu12IDjDw0LdDPbNThPbH5xxjo6OXatHO
+	 BIPWlqYwKUbYh9toFeC1VG/kNrXX1S6PrDUv31truE5eM/UmrJR/LXGK80XVYH4p74Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7o526hFG1jOcS//LpB5X5ElV5eWDsRaQHDyrRPsq+LA=;
-	b=SnHAtgvAEqY6Mmg6DL07+c6cEKL89+9OCbmLGGNq2NiiUWH0HQPpLO7/g0IgjsLMQRzI
-	 f5NiyRG7imZckftWUY+1eDYC+6Is3IFwl41NFZ0O4mLOQSHWsh8wCnJO8BXEjEGezMSuE
-	 3oNf509XpfG5LqfniATfVuqAxW9DrBRyN+C5tc3oc5qpG2IbBeihIE54hlkRWHokxoq5O
-	 LM14IcZJOS6hJmKMNOV3WmDWjQJAgh0q14+hiVuy5hrRy7EEzQFLbldIfxGce/vDZ2gN7
-	 PJUIWoLKGqJ+gCdJWVb8qofYk54B6ZVpMAO1dDB+vgVth2x4ZhggBHvhmT7FmR4hXdw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=1Tw7/icUR0xklH1x8xl+xG0sa2jfQ5JG3KllZG2mer4=;
+	b=N7ZJ6cMZhU9XF2UmE9WQfV9dEdAmwSlhfngi0QlQ3GpM8ohUZh4DsmX2ERVpyHw1DwEn
+	 lvjPbqgaDdqVjATOiloAggBhBkfLbL0AU3nLltJjMelLxgdze7CVAkSRE7fqe4LWvAM0B
+	 ijBP2/woFXfOdlcbOabF746DgUdDFAtfg7q0GRwCCUk0JxcmK74c8+GmUeZgq96fiF1cT
+	 8MF46aCecH5U07JPp3jrzHOrTwc+wU3izeW36Fr9vYsJJLwy7GCg8tkeevEXx38NSPQ9O
+	 khk3WaqfYflIjCz46qb6D+RAbanzkF11SISYkZ5M57HOvcyi8VyheHR5zITcDTUqCtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkR92oNV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIzo5IDF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6EE606A33E;
-	Wed,  9 Dec 2026 20:39:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA542606A33E;
+	Wed,  9 Dec 2026 20:39:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkR92oNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2301F0092B;
-	Wed,  9 Dec 2026 20:39:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIzo5IDF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46821F00A07;
+	Wed,  9 Dec 2026 20:39:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796848749;
-	bh=7o526hFG1jOcS//LpB5X5ElV5eWDsRaQHDyrRPsq+LA=;
-	h=From:To:Cc:Subject:Date;
-	b=fkR92oNVGtX3hUrrg0NpmiQ5sHygB9UczaGN1J0jvbyNscAOR3AueximRP46quol4
-	 ZR2PZxE21Q6Hq/2ALgU9oY71rjzF6wPyPK5QkagpgPNDWjnvV63KBsk7Dj4Ca3X4MW
-	 vgoDpdB1J1DY0QSwP3YVFirac+kaxQ4gXbMPuICkXBdhlA8G4tzrfTwT3+p3d4fZln
-	 9lFMO/VJYs3pQ+wsevUeBqyqduY/Oo78fZ8vHJIf0fsJhjvoW+i5XThF7GOLxetWQX
-	 0krtO3s7xa73fFJYg+ya6LZX2YD81UpiojutXUb3H527/o/UovkVdNst1THGYzBk/9
-	 webMo3Ank6GXw==
+	s=k20260515; t=1796848754;
+	bh=1Tw7/icUR0xklH1x8xl+xG0sa2jfQ5JG3KllZG2mer4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OIzo5IDFjDkP7K3TS1ME35D6ZsmFvUDzgG6hhajAy4R73PKN/1qmo7zx/B+n12Kgd
+	 kiBOIPSPne8a381rkwuTv1jFvhBv7KdywRe+LlwZMYkcpAszfrftNn89EkLxKVAzDg
+	 NjXOoFPgXRF/7wG4ic0Tlvd0LvS0setlVgKPUTv1MAcTdiqe1r3jt7us4r3Dil/4w3
+	 iKe2fAOrBgi8u+aaNQSI0Dy1ITaXu4bLJuGK8+ZgBijx85GNHOygqu3giLtsDffSgN
+	 AoTWetptbDMQSo7A7Iu5T9luZ32Ei02lA/JZA8uyBQzSq4QmtTD5wMS1rAIcm+w5os
+	 cj57PH8Cw2aLw==
 From: Song Liu <song@kernel.org>
 To: live-patching@vger.kernel.org
 Cc: jpoimboe@kernel.org,
@@ -49,10 +49,12 @@ Cc: jpoimboe@kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	linux-kernel@vger.kernel.org,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
-Date: Wed,  9 Dec 2026 12:39:03 -0800
-Message-ID: <20261209203906.800579-1-song@kernel.org>
+Subject: [PATCH v2 1/3] kallsyms: Add kallsyms_on_each_prefix_symbol()
+Date: Wed,  9 Dec 2026 12:39:04 -0800
+Message-ID: <20261209203906.800579-2-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261209203906.800579-1-song@kernel.org>
+References: <20261209203906.800579-1-song@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -64,87 +66,214 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Compilers can move part of a function into a separate symbol, which the
-function enters with a jump: "<func>.cold" with CONFIG_AUTOFDO_CLANG and
-with GCC on x86, and "<func>.__part.<N>" and "<func>.cold" with
-CONFIG_PROPELLER_CLANG.  The livepatch stack check only covers the
-function's own symbol, so it misses a task sleeping in a call made from
-one of these parts.  When unpatching, the livepatch module can then be
-removed while such a task still has a return address into it.
+Livepatch needs every vmlinux symbol whose name starts with "<func>.",
+for each function it patches, to find the parts the compiler split off
+the function, such as "<func>.cold" and "<func>.__part.<N>".  The
+numbers in the names can't be guessed, so kallsyms_lookup_name() can't
+find them.  kallsyms_on_each_symbol() can, but it expands every symbol
+name.  On an x86_64 kernel with about 300,000 symbols, that adds about
+60 ms to enabling a livepatch.
 
-The unwinder reports the right return addresses.  What's missing is
-that the stack check doesn't know those addresses belong to the
-function.
+kallsyms_seqs_of_names lists the symbols sorted by name, so all the
+names that start with a given prefix sort together.  Add
+kallsyms_on_each_prefix_symbol(), which finds the first of them with a
+binary search, as kallsyms_lookup_names() does for a full name, and
+calls a function for each of them.
 
-Patch 1 adds kallsyms_on_each_prefix_symbol(), which lists the vmlinux
-symbols whose names start with a given prefix, using the list of
-symbols sorted by name that kallsyms already has.  Patch 2 makes the
-stack check cover the parts of both the old and the new function, and
-uses patch 1 to find the parts in vmlinux without expanding every
-symbol name.  Patch 3 adds selftests for the .cold parts of the old and
-the new function.  They use GCC's __cold to create .cold parts without
-a profile, so they need x86_64 and GCC 14 or newer.
+Test it in the kallsyms selftest against kallsyms_on_each_symbol(),
+with a few fixed prefixes and with prefixes of random symbol names.
 
-Besides the selftests, I tested:
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Song Liu <song@kernel.org>
+---
+ include/linux/kallsyms.h   |  8 ++++
+ kernel/kallsyms.c          | 42 +++++++++++++++++++
+ kernel/kallsyms_selftest.c | 86 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 136 insertions(+)
 
- - A task sleeping in "<func>.__part.1", with the test modules built by
-   Clang with -fbasic-block-sections=list and a hand-written cluster
-   list.  This isn't in the selftests yet, because objtool only knows
-   about one split-off part per function and warns about such modules.
-
- - The vmlinux lookup against a walk of all symbols, in a test-only
-   build.  For all 11,534 functions with parts in an x86_64 GCC 15
-   debug kernel, both found the same 11,661 parts.
-
- - The cost of enabling a livepatch.  Finding the parts with patch 1
-   doesn't measurably slow it down.  Walking all vmlinux symbols
-   instead adds about 58 ms on an x86_64 Clang kernel with 300,000
-   symbols.
-
-Changes in v2:
-
- - Also handle GCC 8's "<func>.cold.<N>" (Sashiko) and Propeller's
-   "<func>.__part.<N>".  Propeller skips the numbers of clusters that
-   end up empty, so the parts are found by name prefix rather than
-   looked up one by one.  Patch 1 is new for this.
-
- - Keep the ranges of each function in a single struct klp_parts,
-   published with rcu_assign_pointer() and freed with kfree_rcu().  The
-   stack check in __klp_sched_try_switch() runs without klp_mutex, and
-   could see a freed or half-published array (Sashiko).
-
- - selftests: Fail instead of skipping when a test module is missing,
-   and don't leave the target module's init waiting forever when
-   block_transition is cleared early (Sashiko).  Use noinline __noclone
-   instead of __noipa, which older kernels don't have.  Say that the
-   test needs x86_64.
-
-v1: https://lore.kernel.org/r/20261208012153.999193-1-song@kernel.org
-
-Song Liu (3):
-  kallsyms: Add kallsyms_on_each_prefix_symbol()
-  livepatch: Check split-off parts of functions in the stack check
-  selftests/livepatch: Test functions with .cold parts
-
- include/linux/kallsyms.h                      |   8 +
- include/linux/livepatch.h                     |  26 ++
- kernel/kallsyms.c                             |  42 +++
- kernel/kallsyms_selftest.c                    |  86 ++++++
- kernel/livepatch/core.c                       | 262 +++++++++++++++++-
- kernel/livepatch/transition.c                 |  23 ++
- tools/testing/selftests/livepatch/Makefile    |   3 +-
- tools/testing/selftests/livepatch/README      |   3 +
- .../testing/selftests/livepatch/test-cold.sh  | 146 ++++++++++
- .../selftests/livepatch/test_modules/Makefile |   2 +
- .../test_modules/test_klp_cold_mod.c          |  87 ++++++
- .../test_modules/test_klp_cold_patch.c        |  74 +++++
- 12 files changed, 759 insertions(+), 3 deletions(-)
- create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
-
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+diff --git a/include/linux/kallsyms.h b/include/linux/kallsyms.h
+index d5dd54c53ace..fcba5c5c4593 100644
+--- a/include/linux/kallsyms.h
++++ b/include/linux/kallsyms.h
+@@ -73,6 +73,8 @@ int kallsyms_on_each_symbol(int (*fn)(void *, const char *, unsigned long),
+ 			    void *data);
+ int kallsyms_on_each_match_symbol(int (*fn)(void *, unsigned long),
+ 				  const char *name, void *data);
++int kallsyms_on_each_prefix_symbol(int (*fn)(void *, const char *, unsigned long),
++				   const char *prefix, void *data);
+ 
+ /* Lookup the address for a symbol. Returns 0 if not found. */
+ unsigned long kallsyms_lookup_name(const char *name);
+@@ -164,6 +166,12 @@ static inline int kallsyms_on_each_match_symbol(int (*fn)(void *, unsigned long)
+ {
+ 	return -EOPNOTSUPP;
+ }
++
++static inline int kallsyms_on_each_prefix_symbol(int (*fn)(void *, const char *, unsigned long),
++						 const char *prefix, void *data)
++{
++	return -EOPNOTSUPP;
++}
+ #endif /*CONFIG_KALLSYMS*/
+ 
+ static inline void print_ip_sym(const char *loglvl, unsigned long ip)
+diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
+index aec2f06858af..c263bd252906 100644
+--- a/kernel/kallsyms.c
++++ b/kernel/kallsyms.c
+@@ -280,6 +280,48 @@ int kallsyms_on_each_match_symbol(int (*fn)(void *, unsigned long),
+ 	return ret;
+ }
+ 
++/*
++ * Call @fn for each symbol in vmlinux whose name starts with @prefix.  Stop
++ * when @fn returns non-zero, and return that value.
++ */
++int kallsyms_on_each_prefix_symbol(int (*fn)(void *, const char *, unsigned long),
++				   const char *prefix, void *data)
++{
++	char namebuf[KSYM_NAME_LEN];
++	size_t len = strlen(prefix);
++	unsigned int low, mid, high, seq;
++	int ret;
++
++	/* Find the first name that doesn't sort before @prefix. */
++	low = 0;
++	high = kallsyms_num_syms;
++	while (low < high) {
++		mid = low + (high - low) / 2;
++		seq = get_symbol_seq(mid);
++		kallsyms_expand_symbol(get_symbol_offset(seq), namebuf,
++				       ARRAY_SIZE(namebuf));
++		if (strcmp(namebuf, prefix) < 0)
++			low = mid + 1;
++		else
++			high = mid;
++	}
++
++	/* The names that start with @prefix all sort together from there. */
++	for (; low < kallsyms_num_syms; low++) {
++		seq = get_symbol_seq(low);
++		kallsyms_expand_symbol(get_symbol_offset(seq), namebuf,
++				       ARRAY_SIZE(namebuf));
++		if (strncmp(namebuf, prefix, len))
++			break;
++		ret = fn(data, namebuf, kallsyms_sym_address(seq));
++		if (ret)
++			return ret;
++		cond_resched();
++	}
++
++	return 0;
++}
++
+ static unsigned long get_symbol_pos(unsigned long addr,
+ 				    unsigned long *symbolsize,
+ 				    unsigned long *offset)
+diff --git a/kernel/kallsyms_selftest.c b/kernel/kallsyms_selftest.c
+index 8f6c4e9b3a1c..43d24f5836ef 100644
+--- a/kernel/kallsyms_selftest.c
++++ b/kernel/kallsyms_selftest.c
+@@ -407,6 +407,90 @@ static int test_kallsyms_basic_function(void)
+ 	return -ESRCH;
+ }
+ 
++struct test_prefix_stat {
++	const char *prefix;
++	size_t len;
++	int cnt;
++	bool mismatch;
++};
++
++static int count_prefix(void *data, const char *name, unsigned long addr)
++{
++	struct test_prefix_stat *stat = data;
++
++	if (!strncmp(name, stat->prefix, stat->len))
++		stat->cnt++;
++
++	return 0;
++}
++
++static int match_prefix(void *data, const char *name, unsigned long addr)
++{
++	struct test_prefix_stat *stat = data;
++
++	if (strncmp(name, stat->prefix, stat->len))
++		stat->mismatch = true;
++	stat->cnt++;
++
++	return 0;
++}
++
++/*
++ * kallsyms_on_each_prefix_symbol() has to find exactly the symbols that
++ * kallsyms_on_each_symbol() finds with that prefix.
++ */
++static int test_one_prefix(const char *prefix)
++{
++	struct test_prefix_stat all = {
++		.prefix = prefix,
++		.len = strlen(prefix),
++	};
++	struct test_prefix_stat found = all;
++
++	kallsyms_on_each_symbol(count_prefix, &all);
++	kallsyms_on_each_prefix_symbol(match_prefix, prefix, &found);
++	if (found.mismatch || found.cnt != all.cnt) {
++		pr_info("kallsyms_on_each_prefix_symbol() for \"%s\" failed: count=%d, expect %d%s\n",
++			prefix, found.cnt, all.cnt,
++			found.mismatch ? ", found other names" : "");
++		return -ESRCH;
++	}
++
++	return 0;
++}
++
++static int test_kallsyms_prefix(void)
++{
++	static const char * const prefixes[] = {
++		"",
++		"kallsyms_test_",
++		"kallsyms_test_func",
++		"kallsyms_test_func_weak",
++		"4",	/* no symbol name starts with a number */
++	};
++	char namebuf[KSYM_NAME_LEN];
++	unsigned long addr;
++	int i, nr_failed = 0;
++
++	for (i = 0; i < ARRAY_SIZE(prefixes); i++) {
++		if (test_one_prefix(prefixes[i]))
++			nr_failed++;
++	}
++
++	/* Random symbol names, cut at random lengths. */
++	for (i = 0; i < 32; i++) {
++		addr = kallsyms_sym_address(get_random_u32_below(kallsyms_num_syms));
++		if (!is_ksym_addr(addr) || lookup_symbol_name(addr, namebuf))
++			continue;
++
++		namebuf[get_random_u32_inclusive(1, strlen(namebuf))] = 0;
++		if (test_one_prefix(namebuf))
++			nr_failed++;
++	}
++
++	return nr_failed ? -ESRCH : 0;
++}
++
+ static int test_entry(void *p)
+ {
+ 	int ret;
+@@ -417,6 +501,8 @@ static int test_entry(void *p)
+ 
+ 	pr_info("start\n");
+ 	ret = test_kallsyms_basic_function();
++	if (!ret)
++		ret = test_kallsyms_prefix();
+ 	if (ret) {
+ 		pr_info("abort\n");
+ 		return 0;
 -- 
 2.53.1-Meta
 
