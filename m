@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941812;
-	b=1xk0e/j6fWr6ZIi/zRVPmmCRJ19OHG3jOT46GAIT4IkiCfFuu/wmBGy+mb6fgzk5GjjD
-	 Y2icJxwvNKL5NpQalwcnHXtxyLFfZrIb4NBnhgybqEGC1fdRQV8tlrWlyTPf5/UnwLt6Q
-	 S9l3oASTasY1eglH8aruVN2OQ4o1D8oVR+gxVzVX3im0PZlOIQELmv3ljo6d9vSDkN3R8
-	 1rV/EwCC+lupl1zXxpQgF+wuGzNGzuq64dZO2xxK38lfdAMRy3OY4IzoZbXO7Xg/HpkA3
-	 t3LmyPFhYBTHcAw9SehnrUXFVPI1OEyClUVLtANs17T8kKtMVtMXGmMBGSfFK67dXLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941812;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=pHN1QMTBwpp29e1E3MsUWe/26hWJFS/iRAzgptSjkzw=;
-	b=PLXGTthqhKP5iAiF2xgy9fVEREJvjxeYEdfbzMBfbyhkXFAxc4xz+O9GpO2HFw2Xy4pj
-	 zZnbFJbbytQIfE1s4knu0pJ4YvRfH2pXG8qJ7oOnAcElskbAAElmU7KxK13dqw9aBHJU5
-	 mWBmayRHUwZVjtTzTIY9ObrsYXY+V/w1BW0cBSVH5zvz9r9keqvZVR/D9NwctL/T9ljzv
-	 kSedsH6TqzSQ5hnpQMNmn4EbPq+zKfTej9LD/NKI+PXr/o8Bso/ic30u/5mWnuJQM19EG
-	 9ladVFH+CuCoO1+LJCF7903R9Qju0jISb71IkollRpQrBeiS0uvgCVVKBaOkpe165Qw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WBpCNMNM;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796945017;
+	b=yRx9Yf5k5dVY41n1KvpK0B5g7C0/9+j+q71xhKKoSJ79fk/uVFmLCZYnJlW8lNX810JN
+	 5A0iTLqqv1iIhex2zJn185MdEO2dAAVXLafS0RqKHGv6vQOJjWq4xafAhfCdtnRe0QVUg
+	 2jtGTWublZBcQmVOVf62VUTwJq/5SZIMqxWhdcQhrcF4FXjAboCx8aZQ0amK1VYVyEAId
+	 uAFH89Z8AOHgW+VT6wMZKr6thDndStKn5iAmOIIkc5Zyo5i+jIuqFwWDWCcd57SNTmDfR
+	 Ll90oqawI/pRNtfxrm5vp9/ZOadysTGC9wGK7s9quGtqxcqLfHBL/7mIRf/jGWgK6bg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945017;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+	b=qARqmqYWGVjmA9SXEj2mSkBjS6RepSnIDWzIfj6ycuxZnOGnLOjQQOcXS2whhZgSfsqj
+	 v31RRNv1B5mhLrHBeyDKpboU6sQscm1pnXPOb8qj8IOogc3pozE+G8OSkVMsXuLNmh8K3
+	 GjpvoTZN8f0hHgfV3lcTDl9eOCpibIwbqeCvFIRsaly1v8egJ2n0cNu8hZ3eSKJuHp/9x
+	 k93Pqq/4OnRsvcyf/FP0ta3F+nXIXBFP30bccIlKrL8LQeItaG0s3LdKdlYHUNSCz6+JC
+	 XfX0md9zY7VHR6fBZ+lsWEvHMzT89685N/HqbiYfTPorX482aUVuPy35frFOxspvKUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W+AloT72;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.46
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37C8606A684
-	for <live-patching@vger.kernel.org>; Thu, 10 Dec 2026 22:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37C8606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD7B606A31D
+	for <live-patching@vger.kernel.org>; Thu, 10 Dec 2026 23:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD7B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WBpCNMNM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796941810;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pHN1QMTBwpp29e1E3MsUWe/26hWJFS/iRAzgptSjkzw=;
-	b=WBpCNMNMjG+SVKH38xg/VzdzuBNUS+47PdYX27h7Iq16XuSgJJ/Bxg0i0vmaLWciH1hmgf
-	vfp60MVwss7VEwRIBrbQq7qKMu//k72ClSExcaEJ+NGFmubV7WVa2yO3X+iFJcYjuEme0I
-	S+1PBKR3aMmOc6JM+s4yoBvK7a1bLaA=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-396-1kQzNPddMlC8fTFZKD6N0w-1; Thu,
- 10 Dec 2026 22:30:04 +0000
-X-MC-Unique: 1kQzNPddMlC8fTFZKD6N0w-1
-X-Mimecast-MFC-AGG-ID: 1kQzNPddMlC8fTFZKD6N0w_1796941803
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 02D841956042;
-	Thu, 10 Dec 2026 22:30:03 +0000 (UTC)
-Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A50E6410;
-	Thu, 10 Dec 2026 22:30:01 +0000 (UTC)
-Date: Thu, 10 Dec 2026 17:29:59 -0500
-From: Joe Lawrence <joe.lawrence@redhat.com>
-To: live-patching@vger.kernel.org, bpf@vger.kernel.org, jpoimboe@kernel.org
-Cc: Seke Kazuru <kazuruuni@gmail.com>, mbenes@kernel.org, pmladek@suse.com,
-	song@kernel.org, peterz@infradead.org
-Subject: Re: [PATCH] objtool/klp: Add test for computed-goto jump tables
-Message-ID: <axsn54AB-b0064ap@redhat.com>
-References: <aw3hwnJKWXXF8KUE@redhat.com>
- <20261201151430.1712-1-kazuruuni@gmail.com>
- <sashiko-outbox-243568@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W+AloT72
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7cc3eb09dd2so162546137.2
+        for <live-patching@vger.kernel.org>; Thu, 10 Dec 2026 15:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796945015; cv=none;
+        d=google.com; s=arc-20260327;
+        b=m0/YiEwj2jEZJFcZOVCNK+VxOBD2Irx4dgn3gvK+ZTlTI3l4127GSYQMdY1IbdWCUr
+         iyElij1P7lkDeK/mf7cKppgT9G6p7YEWjdqS53VTwkObnRkU+ys7liukq5JzSIaExjt/
+         3X+tHzWf6eE7Qo2hVAtxpL4wk+JEsJZ5WAtvJOYocBfY0pKjoWTGSKumo3aCV41nj0Pj
+         Kd3tS+/ySLPDfXLEJkECvJIwii3w4hW0MYcYMoaE90csIwH+ejzEL4lMdezPLJOXKLZf
+         foyx3vP14IXjvXW4BrFm1ZG9B6OF1AkTvFqCxUmPylVEO0FXcfT9KMFAuADwElvvfEOK
+         Y1Tw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+        fh=OUwy4w1hOwDreBb5Ul58Yvjh/dxyE8tbVl2QFWC6JaQ=;
+        b=l1wH+DQXNLjiQ5VT9AA6pxAW01tUHoGaMupae5zEqMvnhrJnO3S7XLLu5QimRp0Gda
+         d+6kXcNnpJuxJVTQcXePmsbqVuhSI3qsfsdBU0v8FgAb0bP5+a2KUueAsaNvVZs0TRI0
+         iErlC59FXy88I77gcunMRbrrWyPMFCmvYjY/8qmfCERamWt3HsnW8/DjlfFprHU4DF3C
+         43k+BAClaEDbllGBf1s/dma8w8ThuCQRj8hAYS1sgciznO7eqL0ItLmzBmR4ytzpUui3
+         RjjeYcYJxF+ifkSkcXDYE+caqxA8W634/qsudH53ZEpQH407C6P7yI4+S4jtWuvHceIv
+         kMyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796945015; x=1797549815; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+        b=W+AloT72woxQFjHt5T8VZilkbJzEGPBtBEmiSaZsvUjYXP3bpAHYiIFm/3dPyYyYUg
+         ZQD4kePAAqAvWoOnO6qsPN0XpwE89LGFspM++ebMqaaIqJ/pitZQY1gLjeYN5lvbJzBd
+         3dYgd25nmQPdbhNbhjS6DDMJiJOU+xGTS8w4VsnZZ7UdOLfVqFFIUiw+vdGZ8qUkLM6w
+         nimTX0WpNLc75HDTTE6/2YcxXfIM0Z4bDqcyhYXGnzzI/6rna6c9Q1RI0lenjUdzfVoO
+         jAJZBqqzWbEc52kT703j5syJcwEJDOm6xnLhIZXgTQ0AbQCGP0vcqzZ0045lWhIzn0F0
+         M4nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796945015; x=1797549815;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+        b=JAwCd78xH5DDvBwLaBnuU/qNK/MhMaWPtP56IC7fsGlEgWBkNLqqh8kbhxTyro60Al
+         E5Vi5LYKdxLRVpDupgMwGROjI+Rfs1ZydbIvL7Bx0g91c6Rgg66eQlpF3hX4BmWx5bZh
+         r9u/cTe+zK2/SZqsZ6iw0Uuia1GGMW+vRJS88hARn4aZNNNdm4RnlZXYnDUTQkfS/o4O
+         XLrNbg6lT1nySxtNdc2Z9A0Asod9Af8KE5jbztKbUNYoDcC1HcYt5ONGVVJP02AR0gjC
+         DaFu8Q4F+okXwoQlQH6k93cQzI8TDo+6uUlt894HeHqnHZ5NCc25UDzwZNEAh88vu9z8
+         J4kQ==
+X-Gm-Message-State: AB4q+uH3sMkXb0yttK40IJd/m+uTW3aLqlkMq9goNqMBrDudhJiM171u
+	4y2PjNNUojt9cWFX72VyLA2T2tyfsrbxnIV30xAQ8ffvSUBl7vb0ENENO6tYbJdMR87stJlSLlM
+	OgT0P1oDAy/8qbwT+5lCiiVFjPRywJoQLGE5c4EwGnkA/9anPknBMvrge8ok=
+X-Gm-Gg: AZFdTZeEF3m+x5nUY/74ySVErVHQUi+5ck7v9Xg1Mvqc58OGN+UpugWb7PRnYySMhNs
+	0WLSUtcAKe7V+0tU6GiR13/Gn8eA0dkmqwVVnFYZei9u0hRoXcjpkl98yXW7dklTE/YDY/MUwZD
+	kr2omP4p486Ly/SytTC/DOyfWFAfX1aVSH8FqWjUXRIwcYIMods5MAcpj8/6tJnUsLHDyiYZoUZ
+	dyyIgVrbFnTlKLyXwPWnu3qxgqK8RAwCCcnBz0bnTLYaL8A1Q9IymfjM30Js5DhWzoCtN3w9KlQ
+	rID/clsTvj4+HYRhX6LiZ9ctvtF2/YpJpf4aBoeI/nXVlbUrhuLo4zLMgQFF1iHCJHV4G3KPNBb
+	kczn0qs6jCwhdh+w6s6sztE5rZa4MCuyWeUM0VFP1y6wL6yPeV6c4fh3oAWFwoaReNND5Si3U41
+	K5ga6OQcALVHtX
+X-Received: by 2002:a05:6102:951:b0:7d2:7dcd:7c99 with SMTP id
+ ada2fe7eead31-7db73067cd9mr693945137.7.1796945014986; Thu, 10 Dec 2026
+ 15:23:34 -0800 (PST)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -78,87 +104,87 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-243568@kernel.org>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+References: <20261209203906.800579-1-song@kernel.org> <20261209203906.800579-4-song@kernel.org>
+In-Reply-To: <20261209203906.800579-4-song@kernel.org>
+From: Dylan Hatch <dylanbhatch@google.com>
+Date: Thu, 10 Dec 2026 15:23:23 -0800
+X-Gm-Features: Aa3M54pyCulNYQ0VF2W2FN8qvXUuL51bjuNwxwklypCZFUXjSzdIT19kssQlTwU
+Message-ID: <CADBMgpzoLCG_A-DrT4A9Y2C24Z+VcCDOW_tGoN327fUDtBe02g@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] selftests/livepatch: Test functions with .cold parts
+To: Song Liu <song@kernel.org>
+Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, mbenes@suse.cz, 
+	pmladek@suse.com, joe.lawrence@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 03:22:51PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] objtool/klp: test-computed-goto-table.sh fails due to
->   correlated jump tables
-> --
-> 
-> commit 97b09a5c42cefb33596dc72561fccb7f73672b2a
-> Author: Seke Kazuru <kazuruuni@gmail.com>
-> 
-> objtool/klp: Add test for computed-goto jump tables
-> 
-> This commit adds a livepatch diff test and fixture covering static local
-> computed-goto jump tables when label offsets move or remain unchanged.
-> 
-> Link: https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com/
-> 
-> > diff --git a/tools/objtool/tests/generic/test-computed-goto-table.sh b/tools/objtool/tests/generic/test-computed-goto-table.sh
-> > new file mode 100755
-> > index 0000000000000..46789654c9910
-> > --- /dev/null
-> > +++ b/tools/objtool/tests/generic/test-computed-goto-table.sh
-> > @@ -0,0 +1,137 @@
-> 
-> [ ... ]
-> 
-> > +	run_diff
-> > +
-> > +	assert_patched interp
-> > +	assert_not_patched other
-> > +
-> > +	# The table is the patch's own copy, pointing into the new interp
-> > +	# (klp diff names it by the function symbol, interp + <offset>).
-> > +	assert_no_klp_sym "$table"
-> > +	assert_symbol "$table"
-> 
-> [ ... ]
-> 
-> > +# Labels move: rejected as "changed data" today.  Unconditional, so the test
-> > +# can never skip as a whole.
-> > +check
-> > +check -DANNOTATE
-> > +
-> > +# Labels stay: the silent case.  Built last, since a compiler which moves a
-> > +# label anyway can only skip it.
-> > +check -DSAME_SIZE
-> > +check -DANNOTATE -DSAME_SIZE
-> > +
-> > +# The same in a module: the state it shares is the module's.
-> > +MODULE=klp_test_mod check -DANNOTATE -DSAME_SIZE
-> > +
-> > +pass "computed-goto table carried with its function, whether or not its labels move"
-> 
-> [Severity: Medium]
-> Should test-computed-goto-table.sh use xfail or be paired with the
-> corresponding tools/objtool/klp-diff.c fix so it does not break the
-> objtool test suite?
-> 
-> Without a change in dont_correlate() / is_uncorrelated_static_local() to
-> leave static local computed-goto jump tables uncorrelated, correlate_symbols()
-> pairs orig.o's and patched.o's jumptable symbols.  In the segments where
-> labels move, mark_changed_functions() rejects the table with "changed
-> data", causing run_diff to fail; in the -DSAME_SIZE segments, klp diff
-> emits a .klp.sym reference to the original kernel's table, causing
-> assert_no_klp_sym "$table" to fail.  As a result, running
-> "make -C tools/objtool tests" fails unconditionally on every run.
-> 
+Hi Song,
 
-Right.  Let's not fiddle with w/XFAIL when we can just tack it to the
-end of the patch(set) that solves $SUBJECT.
+On Wed, Dec 9, 2026 at 12:39=E2=80=AFPM Song Liu <song@kernel.org> wrote:
+>
+> Add tests for the stack check with functions split into a hot and a
+> .cold part, as Clang does with CONFIG_AUTOFDO_CLANG=3Dy:
+>
+>  - A task sleeps in a call made from the .cold part of the function
+>    being patched.  The patching transition must wait for it.
+>
+>  - A task sleeps in a call made from the .cold part of the new function,
+>    in the livepatch module.  The unpatching transition must wait for it.
+>
+> Clang only splits functions when it has a profile, so the test modules
+> rely on GCC, which on x86 moves the paths that call a __cold function
+> into a .cold part.  The kernel's __cold is empty with GCC older than 14
+> when CONFIG_FUNCTION_ALIGNMENT is set, which is always the case on
+> x86_64.  So the tests need the modules to be built for x86_64 with GCC
+> 14 or newer, and are skipped when the functions have no .cold part.
 
-Josh -- what do you think of the original problem and Seke's proposed
-solutions [1].
+Is there a way we can still test .cold Clang with
+-fbasic-block-sections=3Dlist=3D? With only the block (c 0) in the hot
+cluster, we push the rest into a <func>.cold symbol that objtool
+already tracks via func->cfunc. Since __noclone is empty on Clang,
+test_klp_cold_func() would also need to be non-static.
 
-[1] https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com/
+Something like:
 
---
-Joe
+--- /dev/null
++++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
+@@ -0,0 +1,5 @@
++v1
++f test_klp_cold_func
++c 0
++f livepatch_test_klp_cold_func
++c 0
+--- a/tools/testing/selftests/livepatch/test_modules/Makefile
++++ b/tools/testing/selftests/livepatch/test_modules/Makefile
+@@ -16,6 +16,12 @@ obj-m +=3D test_klp_atomic_replace.o \
+  test_klp_state3.o \
+  test_klp_syscall.o
 
++ifdef CONFIG_CC_IS_CLANG
++CFLAGS_COLD :=3D $(call
+cc-option,-fbasic-block-sections=3Dlist=3D$(TESTMODS_DIR)/test_klp_cold.bb)
++CFLAGS_test_klp_cold_mod.o +=3D $(CFLAGS_COLD)
++CFLAGS_test_klp_cold_patch.o +=3D $(CFLAGS_COLD)
++endif
++
+ # Ensure that KDIR exists, otherwise skip the compilation
+ modules:
+ ifneq ("$(wildcard $(KDIR))", "")
+--- a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
++++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
+@@ -42,8 +42,9 @@ static noinline __cold void test_klp_cold_wait(bool *bloc=
+k,
+  * test_klp_cold_func.constprop.0.  "return 1" keeps the call above from
+  * becoming a tail call.
+  */
+-static noinline __noclone int test_klp_cold_func(bool *block,
+- struct completion *started)
++int test_klp_cold_func(bool *block, struct completion *started);
++noinline __noclone int test_klp_cold_func(bool *block,
++  struct completion *started)
+ {
+  if (READ_ONCE(*block)) {
+  test_klp_cold_wait(block, started);
+
+Thanks,
+Dylan
