@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993108;
-	b=v4zcw4dv/9em2+TNX+0zuXtzFUHjstBUv9XEYIsNmmr8U94uu+aTKE7C0MzbaTrrpice
-	 vqDVkR0di5bd/HmRY+5dY0rTNoMImnQSu1B9B/JgLJIpH3ASWssub0IB6lhyWrlC9xTLx
-	 WQ34PqxdYATl6/fwBGKlwAJpFvTMrMxQf7baI0l+yxZEn5Aj7xIS7HExP7b+/YxQkfowX
-	 Z351F6QBjTvoBrOO0WrGds/JCzhuWctIey7b9+dpcLUya5u25WAYd1drVCOdWvTqYeS5/
-	 lC4D/G/cYml0IiOW1Es1+KJy3TQ1TDaib3+HyC92b3LNz++OC5fXD1zY4RQNIy+NVBA==
+	t=1797004790;
+	b=Fp4k70RGaMcGgy3JtT8AlS3JuhAOgvJyE7oYaYDUT+lEb4hnnUglO+FL+/KiruuyCc7b
+	 i7aiziVaccllhesfTh+rRefRm5MXXhfckWdOi3Xqx4EggtbGBBoE1OdWs5E6Zga42ieZt
+	 CR9zjj0LwX23AeJ0pSlIOYcxYzZiLDCtQ8awgTXICFFxxZrQOJo/GsXnypbwmNpSaE36q
+	 ZTjHmeWHKVpXcjxPwiuK+GG8U7PY4EXp3kYM7A+HZPHXJ7iW3YHMXfXx/PkAlySihmJRL
+	 nVIDwJVrz92lgnIKOc/PWrwuoXYfowMoIP/UeXT4HRSty+107SPuXqATZCx5W2FuedQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993108;
-	h=Received:DKIM-Signature:Date:From:X-X-Sender:To:cc:Subject:
-	 In-Reply-To:Message-ID:References:User-Agent:MIME-Version:
-	 Content-Type;
-	bh=axMBHqXTndXJm8ntE+JtnujT4aSYR+43LM4+IFcim/w=;
-	b=fFG7Y7UYq7A8RTZkSmCmG8hq0oppYKvVe+QgN7XZUsT/kgXDcxdF/yd1ErkyLXFeYp/7
-	 cZjoFV90skOArfZcydOvieYN2chEatC5w08WiMD5TEUB3IxND7KTVYNYg3H88MepFH5YN
-	 DKa+4uyCmawsS+bhq/LgH5gqJfX46XYhmZMR0ouDt4pT9vaujsUwC6c/KwGUjn4F3FAh7
-	 +csX8u/8JdDhSdsoaRcz2WfRrvj89YU/vY8/c3gfLs5VM+wOM+9tTMi0+qXsOVPAntxEA
-	 cF8dXaFmLCXSxurJXgjOwQiWv7dBR+V1TI+49qQGgcqNkaYFjHZcw3x6T+4FTpNpHoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aPr1NGP5g6Ts+sYBtVWPgQIuVYhEShnM9ovoHLxc0BM=;
+	b=xvVyKGo9n2d3ehEreiKZlcDzGjwgZi2cVqCcWqsVlfy+179zdJkVqzAtK4aCdXyOznOL
+	 3+fqm2IYWrgUUtAcLw+gqn4ByKCfRlaNqyE2Q9bmXn2tLIxALfV+emfRD71FvRIs0xX1/
+	 wJIz2dXSckurQFJHWAOEaa4yRLAfWKPXHK6O2Fj3Xbs4UZtHVlMMdVB21yIFkQJnZ8Xww
+	 Fv7i06QBrnTS1inOjGNnMyHOUBVHsfPm+IHP0z/gAQfhBvk0ri/5L24E0x8SZ7KMP81k5
+	 6AuOQZcuflNPBB8zCQvOnVdBf9n1Tu87MxzjGkBZ16r4ZGX/C86NuaXke0gqOB8S4UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5ne36j2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcx52jCp;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FC2606A325;
-	Fri, 11 Dec 2026 12:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DD1606A329
+	for <live-patching@vger.kernel.org>; Fri, 11 Dec 2026 15:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1DD1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5ne36j2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC79C1F00A04;
-	Fri, 11 Dec 2026 12:45:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796993107;
-	bh=axMBHqXTndXJm8ntE+JtnujT4aSYR+43LM4+IFcim/w=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=a5ne36j2erT6O7hmWqoxosYGacZashbxMP8zb6OCwRViQy4BP3lwvYx/Gq1+wHGLv
-	 Z2dRf0PILU7g851SQYA4StNbZcWi9EQXzDA7fsMbLvOfToxvlHt2/7ulzhVQencFti
-	 Q2ZwXwhU9DjaV3D3Ha/UYX7cwovdr4cyx6bRc0vC5031G6GQRC6xDTBT9eaZzvyuEP
-	 SjlMRg95t1NWH/1Uj/BSzlQ/Z+YZRx5fOJ6ICLfdMdWBj/3wY690zM2OSUWRvUAxQA
-	 crtaSEspaYjENl+VJKJi4GB6Tz3TbWYNAoWE5e2WmTQJDo+UoXugyKUzw0g7KOQasx
-	 uqLdyQ5u6++Ew==
-Date: Fri, 11 Dec 2026 13:45:05 +0100 (CET)
-From: Miroslav Benes <mbenes@kernel.org>
-X-X-Sender: mbenes@pobox.suse.cz
-To: Song Liu <song@kernel.org>
-cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, pmladek@suse.com, 
-    joe.lawrence@redhat.com, Dylan Hatch <dylanbhatch@google.com>, 
-    Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
-In-Reply-To: <20261209203906.800579-1-song@kernel.org>
-Message-ID: <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz>
-References: <20261209203906.800579-1-song@kernel.org>
-User-Agent: Alpine 2.21 (LSU 202 2017-01-01)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcx52jCp
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so738578a91.1
+        for <live-patching@vger.kernel.org>; Fri, 11 Dec 2026 07:59:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797004789; x=1797609589; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aPr1NGP5g6Ts+sYBtVWPgQIuVYhEShnM9ovoHLxc0BM=;
+        b=vcx52jCp9Z38LLEVezYeW5FRQqW3RJoJBgj0616vmgsZwV+o17GuSCPPadzSVcKtEY
+         /IDPWOdvfQeSlVs0i5eE7FcDsjv1YH2dVV+7jyaFra7+eTTtAGK+VBlNYwLajotQljXu
+         Jtvks+ET8cGo/rt6QQ28xxMfDPWct50j3EtmvxO8wbzD9avferbJJDfEv0yQK32IHPxp
+         61b8zn6Crq+yOrkFCWrwlHSzX8EtEpf+Vf5Z9CRAtNeiG2KNMyZqoobhINDxgvSeDMwd
+         sLiISx1YGRWbeXNZTCTHb5HRQkmrdAKfjsIjxeAokGu/HIWbTE62hLewqV99ZRtHIMOO
+         tm/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797004789; x=1797609589;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aPr1NGP5g6Ts+sYBtVWPgQIuVYhEShnM9ovoHLxc0BM=;
+        b=kjy+Z2WdLdG16Ee+PgFVWJJ1Eh2s7Pryi7P0a5HmELv1Bs9bWbQblc86eE3646/92Z
+         Va3VGIG/V6rp9b7LLyqzb20AuFw3+x2lyW4eRNd/eRgLXGnAbnq1wJ3Vt/hXMbha163b
+         AjjOF+1HF/UHca5zHP/Y341pBXIF+rKNyXOTBu+VEl2crWaj8PJFjP0lCb3eqait9lHN
+         FLXDyRv0E3r2AkdCtD7VBK2qsmoZcLNQ7rn/W+JI2tuhVUj7N1rOI2TNtawSKl0cqlPW
+         EDmcLQV1q09coI3sWircGTXLL6c8xS+t1z0vFNE6C2kBHYghhkZ9KGWhLQv0U3tyTRQQ
+         5UuA==
+X-Gm-Message-State: AB4q+uGC5C3XThKRPpsrI7E3cV+m1vACWXbCoYLCtgMmu6Vsnf+tePe5
+	7O7yHSkfHn47UuzFfAflvLKUSrhmyueK+e41Bx+ck9HZTRrQj3Vxpm+0
+X-Gm-Gg: AZFdTZfc9q+32blw02ySq95nTRWzmWtYQ9PqVtTOl2pbLK/QuhYeGrtkO3H89w/Ujg6
+	fCYYjNlfFwqacex1wfVl+MYNlvzA1g1hQTleCbf+C3mL3rRTomcFdmP3X5yCRkF1v1P6TBydPBm
+	KJ8F7RWHTxYlwpJcr6MHaGjGUOo6zs2zb1UAoTeBDtRGGjfYG+w8yRaXVtSn8hvtsYak5GJc9+C
+	Z9DPYW+muSjT14N4FRPpojLVxoq4H1pl2+LL8lAie3IWdEqqtTx9ZKPecNGVeSHSknNE/ufybyh
+	vOGGCs6kp+Q6M+TzQkZciYjUZJwkAGQ9+WJukBfI3s98A3WgDBcqFO1IzTGY2Uge34ASvdLfvGZ
+	5g2oP19Pta6p7l/EEdDPOuJYTfIlN3248XJiRuRUdcPOYSJfdco7V6cSPb6LaUqj4Bbzsa3QwMH
+	iWrvRmCmLaH73ciYv+i2Zby6ABoRXfjobUMZyCqVUuJwjyDjTLCgSp7X5eBLxNWdhtVJ+OnFYYJ
+	m8pPKkvb0E18HerKS7t1S21GYAtebGdqpjhgxkJeHKu9vbtInPaWb+71TiekiKqsJlOOFrAr7iG
+	sxdcEPqZAwhARZxlaKJA1QbCRnA6kP9GL7KoDVfNDnRut48Y/fdI/dI6HKlcNJis8nDyfZVqN57
+	FiibFzRq9NA==
+X-Received: by 2002:a17:90b:57c8:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b8ba1c739fmr2716976a91.3.1797004789051;
+        Fri, 11 Dec 2026 07:59:49 -0800 (PST)
+Received: from yafangs-Air ([240e:46c:2210:543:740a:5877:815a:700a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm2166014a91.2.2026.12.11.07.59.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 07:59:48 -0800 (PST)
+From: Yafang Shao <laoar.shao@gmail.com>
+To: jpoimboe@kernel.org,
+	mbenes@suse.cz,
+	pmladek@suse.com,
+	joe.lawrence@redhat.com,
+	song@kernel.org
+Cc: live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yafang Shao <laoar.shao@gmail.com>
+Subject: [PATCH v4 0/2] livepatch: Reduce tasklist_lock contention
+Date: Fri, 11 Dec 2026 23:59:21 +0800
+Message-ID: <20261211155923.77140-1-laoar.shao@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -61,55 +98,41 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Patch #1 fixes a pre-existing issue on PREEMPT_RT, which patch #2 relies on
+Patch #2 reduces the lock contention in the livepatch transition
 
-On Wed, 9 Dec 2026, Song Liu wrote:
+Changes:
 
-> Compilers can move part of a function into a separate symbol, which the
-> function enters with a jump: "<func>.cold" with CONFIG_AUTOFDO_CLANG and
-> with GCC on x86, and "<func>.__part.<N>" and "<func>.cold" with
-> CONFIG_PROPELLER_CLANG.  The livepatch stack check only covers the
-> function's own symbol, so it misses a task sleeping in a call made from
-> one of these parts.  When unpatching, the livepatch module can then be
-> removed while such a task still has a return address into it.
-> 
-> The unwinder reports the right return addresses.  What's missing is
-> that the stack check doesn't know those addresses belong to the
-> function.
+- Patch #1: move the preemption disabling from klp_check_stack() into
+  klp_try_switch_task() and use preempt_disable_nested() there, only
+  for the current task (Petr)
+- Patch #2: improve the commit logs and convert
+  preempt_disable_nested() into preempt_disable() (Petr)
 
-...
+v3: https://lore.kernel.org/live-patching/20261126072829.97792-1-laoar.shao@gmail.com/
 
->  include/linux/kallsyms.h                      |   8 +
->  include/linux/livepatch.h                     |  26 ++
->  kernel/kallsyms.c                             |  42 +++
->  kernel/kallsyms_selftest.c                    |  86 ++++++
->  kernel/livepatch/core.c                       | 262 +++++++++++++++++-
->  kernel/livepatch/transition.c                 |  23 ++
->  tools/testing/selftests/livepatch/Makefile    |   3 +-
->  tools/testing/selftests/livepatch/README      |   3 +
->  .../testing/selftests/livepatch/test-cold.sh  | 146 ++++++++++
->  .../selftests/livepatch/test_modules/Makefile |   2 +
->  .../test_modules/test_klp_cold_mod.c          |  87 ++++++
->  .../test_modules/test_klp_cold_patch.c        |  74 +++++
->  12 files changed, 759 insertions(+), 3 deletions(-)
->  create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
->  create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
->  create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
+v2->v3:
+- fix a pre-existing issue on RT (sashiko-bot)
 
-this is a lot and before we (I) dive into it I have a question about the 
-approach. It reminds me of a patch I submitted 5 years ago (uhm, almost 
-precisely) 
-https://lore.kernel.org/live-patching/20211210124449.21537-1-mbenes@suse.cz/ 
+v2: https://lore.kernel.org/live-patching/20261123024119.16154-1-laoar.shao@gmail.com/
 
-I have never got to finish it because there was no real pressure. Could 
-something like this be used to solve your problem? Moreover, the situation 
-today is much better. We have klp-build which can generate the input 
-automatically. Especially given that objtool has the information about 
-parent/child links already. If everything is wired together properly, it 
-might work and perhaps not so many changes would be needed. Maybe I am 
-missing something though. It is Friday afternoon here after all.
+v1->v2:
+- improve further by skipping the second pass if the first pass fail
+  (Josh)
+- fix race between klp_try_complete_transition() and
+  klp_copy_process() (sashiko-bot)
 
-Regards,
-Miroslav
+v1: https://lore.kernel.org/live-patching/20261117130848.65142-1-laoar.shao@gmail.com/
+
+Yafang Shao (2):
+  livepatch: Disable preemption when checking current's stack
+  livepatch: Avoid blocking tasklist_lock too long during transition
+
+ kernel/livepatch/transition.c | 65 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 56 insertions(+), 9 deletions(-)
+
+-- 
+2.52.0
+
