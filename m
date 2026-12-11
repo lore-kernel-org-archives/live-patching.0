@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973957;
-	b=MzHYkzcAsJwGBtio+jVF1h0n4Gmmv9JBaCOMpevEzRePH1a4lf+QuCqM3mAtmgfk7r/q
-	 GMSCpW2ZW5aMmUDJjOfaqnAybDerAEPrP8l9VhOfreMX9+H89O+fSyx0OsH16TFWLRxQy
-	 J6OVOhTv9wocLtDwRAeevlGzhFdpS7ByLYdn30Ner+quZ05GZ47617PcJLk0H2diWH5hA
-	 qbrvhjBObyojqwYar9YNxMhKsCr/h1vgazue5dVod2tGQBCkiRNgjR8n+iV2CrP6xQUdR
-	 B6Lx5+t2LqPckfukPiAwWsDX19UzExQPrcr2s92wj9C1mVPolk3zsaexgJl7MMbUXbg==
+	t=1796974409;
+	b=WCaRoseX5VBJ+GQv0Ez9+BwFUxn458iNZEDd+5q3N+aviho7VshDQMm25bvPDAdYpUKa
+	 RmrLAXdA+6EaALVPYTCSAFIrx1uuSn4b6kI2UhrxiX04e0XP8YnYtiIM+ohNg7u9tc8GC
+	 x3nyUa+H9cubbWUQbvE5a38WuzAP8+ORnr+e4RqvxgXZ0FVnDtoeUwVwuLgfGkFkophtA
+	 pxP0BHLu14mtzoMqZdLG0zIt38HCUFrohX7dfRO4xASTMzyRbwAwq3oOYm1MsmtI5Nylh
+	 T0IroL1IPqwE/4AmF0muJAN6aCxEhWhvNm3a0Xl0e1mvOioskXj4MeUmiHzXQ7qldHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974409;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7NHrQlwftWRlhhuBAuaVTN/aoirDvs/wcQ5/RnKi7dE=;
-	b=rXg8URcVtRHGZdsiufpWXu5sfPL5JZk8x8eOQpu9vKld1ANvvc0/2PTCIFlG7RERzS04
-	 /9NTfeeIojhU+EP/cL9MIM22Yx+KEYekUCHHY4oFeSszREs2LHEy2bePPKgHTDmfMNQdU
-	 LLMSZvaG2Ih7Sq6BUbBX9596QbeQ/reGp0DUzs5lsmX2mKycmJkh3G+fawsOgge/M6HHe
-	 l5UDuRORlfwYiWtdbTERsymLynmFeCsHUKkrSjIJCd2mUD7rHwvSfk5ncJP1jGLdQQ/04
-	 2KCnBDaVsYUVtyl+Sd0j9pfprZeEaxuxUBT9A3TsiXctXR4K/ZRo6bsG31shYg8QZFw==
+	bh=W8EldMYLX+vYOH21Rq32FAn2oYz6qBOj104lNrU+VHw=;
+	b=ujhrd7G3AJf+7TqGc1QUdcBMeWWHP9g1m8PigCDz3OenNNZoTnpAgBYrJT2uXqwUr3F3
+	 CqUdVtFamoNF6EfRqsedvIPUGpZRNtzixDSM3l8sl8Tz0NToG7rstN38WRbNbsYbIerQf
+	 vybWpqSZM/9tLURTCZf+8VD/O+LzcrJd5uAOCw3D8AvQfHdGBguHXJEkAxiPChs33XspT
+	 MhUCY3Xj2TTobIEyc3n9BeDP+HVkhxSSh1XlByiji3zkLrtrpexUabQOfLQTune5sohaI
+	 TkZ2sbsG15JES00U7aS7zVT1KbIilYZmS6fqHFQQwoSoY7LB1fcM9i5sbda8TvfPVvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRkbywG4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4YfQXEz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830C2606A32D;
-	Fri, 11 Dec 2026 07:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD4D606A31D;
+	Fri, 11 Dec 2026 07:33:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRkbywG4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697231F0092B;
-	Fri, 11 Dec 2026 07:25:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4YfQXEz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6E21F0092B;
+	Fri, 11 Dec 2026 07:33:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973957;
-	bh=7NHrQlwftWRlhhuBAuaVTN/aoirDvs/wcQ5/RnKi7dE=;
+	s=k20260515; t=1796974409;
+	bh=W8EldMYLX+vYOH21Rq32FAn2oYz6qBOj104lNrU+VHw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cRkbywG4rTue73Qen42Ta1Eq5/aluHq0GYEAGJc4SlGGxnr4n/2apAKtYG/5CSlqG
-	 2oPbwN2+bSWS48Y/n0PePQD9WbjaMAAKlj4R1U5yfP0lzCuJcLRJnQEQQ44sobISPI
-	 l4UzXSqo5v+0KcZ18Q4wMveew2xrWOfY2Ltfswd4mSyFAKr9qMRYQib8RXLStZXHnQ
-	 IBkxoDEspXC/QPW4CEiFk1BMHdAAxQsfQz29u6nv0KZrZKgoMYOI4ZEkktSqTx8zB/
-	 G07WlpD+dn7EDTLO/iO3VdtI9/KS5cESdsEIz941eF0cRU91TJk9vo5AO11DkYjroY
-	 eWZRBEGtg9RPw==
-Message-ID: <sashiko-outbox-262774@kernel.org>
+	b=S4YfQXEzXyqviU4d0kKgWqtIKCcixlmJ5PbUvsTshW0Hw8W+Mp01ahVMrw7E7cn+1
+	 oxt2IoUtD5gm2pAjvhiNkQdhPBpBLECEwM2Qn8RBLcEdEb1uE0EsMgiihEu+znFxKe
+	 v01EVVotEsxnfp4qWIDA3oKhCDzw6Q8x2r7NEEfVV8taWCGyJFcOxF9Oio1n5DWSEX
+	 Ygurr/D069bWDMHYRn02K/V/hd5K0C+AxWFDvMAgl1iEi3k2hLzXZMtRJMxv4uYjLF
+	 EPn977cuXbXwLeE5FkEyQUyFwdqUgtzhDaPj0pFV25t15SFXtQptkQ1RqJRhSJwJot
+	 dJG/XmEKehcbQ==
+Message-ID: <sashiko-outbox-262792@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/3] module/kallsyms: include empty names in
- is_ignored_kernel_symbol()
+Subject: Re: [PATCH v4 3/3] module/kallsyms: enable indexed text lookup for
+ livepatch modules
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stanislaw Gruszka" <stf_xl@wp.pl>, linux-modules@vger.kernel.org, "Sami
  Tolvanen" <samitolvanen@google.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
@@ -53,9 +53,9 @@ Cc: linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, "Daniel
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Jordan
  Rome" <linux@jordanrome.com>, "Viktor Malik" <vmalik@redhat.com>, "Petr
  Mladek" <pmladek@suse.com>
-In-Reply-To: <20261211071623.20407-2-stf_xl@wp.pl>
+In-Reply-To: <20261211071623.20407-4-stf_xl@wp.pl>
 References: <20261211071623.20407-1-stf_xl@wp.pl>
- <20261211071623.20407-2-stf_xl@wp.pl>
+ <20261211071623.20407-4-stf_xl@wp.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -67,62 +67,72 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:25:55 +0000
+Date: Fri, 11 Dec 2026 07:33:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] module/kallsyms: is_ignored_kernel_symbol() mirrors miss
-  empty-name check
+- [Low] module/kallsyms: symbol_classify() missing SHN_LORESERVE check
 --
 
-commit 1c13071e120d48eb5e64f820fbce5eba3c560e72
+commit a54c2f6783ec451facedb2b5ac1eadc2f95f887d
 Author: Stanislaw Gruszka <stf_xl@wp.pl>
 
-module/kallsyms: include empty names in is_ignored_kernel_symbol()
+module/kallsyms: enable indexed text lookup for livepatch modules
 
-This commit moves the empty symbol name check into
-is_ignored_kernel_symbol() and removes the duplicate checks in
-find_kallsyms_symbol() and modpost's is_valid_name().
+This commit removes the early livepatch return from symbol_classify() so
+that eligible livepatch core text symbols are indexed for binary search
+while preserving all other livepatch symbols.
 
-> diff --git a/include/linux/module_symbol.h b/include/linux/module_symbol.h
-> index 698d3db2b37e1..b93ef616a3f14 100644
-> --- a/include/linux/module_symbol.h
-> +++ b/include/linux/module_symbol.h
-> @@ -8,11 +8,13 @@ enum ksym_flags {
->  };
-> =20
->  /*
-> - * Ignore local labels (.L*, L0*) and mapping symbols ($*). These symbol=
-s are
-> - * not useful for the kernel, for example, they should not appear in kal=
-lsyms.
-> + * Ignore empty names, local labels (.L*, L0*) and mapping symbols ($*).
-> + * These symbols are not useful for the kernel and should not appear in =
-kallsyms.
->   */
->  static inline bool is_ignored_kernel_symbol(const char *str)
+> diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
+> index 12239bdd519b2..ccf71ac44d1c8 100644
+> --- a/kernel/module/kallsyms.c
+> +++ b/kernel/module/kallsyms.c
+> @@ -89,17 +89,19 @@ static enum symbol_class symbol_classify(struct modul=
+e *mod,
 >  {
-> +	if (!str[0])
-> +		return true;
->  	if (str[0] =3D=3D '.' && str[1] =3D=3D 'L')
->  		return true;
->  	if (str[0] =3D=3D 'L' && str[1] =3D=3D '0')
+>  	const Elf_Shdr *sec;
+>  	enum mod_mem_type type;
+> +	enum symbol_class lp_or_ignored =3D
+> +		is_livepatch_module(mod) ? SYM_CORE_OTHER : SYM_IGNORED;
+> =20
+> -	if (symnum =3D=3D 0 || is_livepatch_module(mod))
+> +	if (symnum =3D=3D 0)
+>  		return SYM_CORE_OTHER;
+> =20
+>  	if (src->st_shndx =3D=3D SHN_UNDEF ||
+>  	    src->st_shndx >=3D info->hdr->e_shnum ||
+>  	    !src->st_name)
+> -		return SYM_IGNORED;
+> +		return lp_or_ignored;
 
 [Severity: Low]
-Should the two in-tree mirrors of is_ignored_kernel_symbol() in
-scripts/faddr2line and tools/perf/util/symbol.h also be updated to reject
-empty names?
+Should symbol_classify() also exclude reserved ELF section indices
+(src->st_shndx >=3D SHN_LORESERVE), as elf_type() does?
 
-In scripts/faddr2line, __faddr2line() mirrors is_ignored_kernel_symbol()
-with a regex that misses an empty cur_sym_name.  An unnamed symbol after
-a target symbol in readelf output then truncates sym_size, or fails with
-"bad symbol size" when a zero-sized target symbol shares its address.
+elf_validity_cache_sechdrs() does not reject e_shnum >=3D SHN_LORESERVE.
+A livepatch module with e_shnum > SHN_LIVEPATCH and a core text section
+at index SHN_LIVEPATCH now classifies SHN_LIVEPATCH symbols as
+SYM_CORE_TEXT and inserts them into mod->core_kallsyms.text_idxtab.
 
-In tools/perf/util/symbol.h, is_ignored_kernel_symbol() also lacks the
-!str[0] check, so dso__load_sym_internal() (when a nonzero st_name points
-to '\0') and machine__process_ksymbol() (when a ksymbol event carries an
-empty name) still accept empty kernel symbol names.
+copy_module_elf() aliases mod->klp_info->sechdrs[symndx].sh_addr to
+mod->core_kallsyms.symtab, so deferred relocation later writes
+sym->st_value without synchronization while RCU readers search
+text_idxtab:
+
+CPU0                              CPU1
+klp_module_coming()
+  ...
+  klp_resolve_symbols()
+    sym->st_value =3D addr;
+                                  module_address_lookup()
+                                    bsearch_text_symbol()
+                                      kallsyms_symbol_value()  <-- data race
+
+Because bsearch_text_symbol() assumes text_idxtab stays sorted and
+updates *bestval and *nextval without bounds clamping, an unresolved or
+concurrently mutated SHN_LIVEPATCH entry corrupts kallsyms lookup
+results and symbol size calculations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211071623.2040=
-7-1-stf_xl@wp.pl?part=3D1
+7-1-stf_xl@wp.pl?part=3D3
