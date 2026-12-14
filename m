@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233356;
-	b=EXeUHrUVZqHuW0UTH+vwmVGmdt8p4IW9BZJcCyvb+/LlyIcYvYMd8YHYa3a7zT5RUjdq
-	 YTgx3Jl0LJ8Qa/2t7xj/peXGs5O1Pb9iKGIWmyJraNXA3BPr2v5xKIKb4Pc7FukjS6idk
-	 kk1N0+W+Pkf6gtifuGh9JYIJ1q3UkL85vnkUg/axpxaKarGD+KRo12weXBuQQJCPQ8aS5
-	 ZszeUNJ3N/ASBmIlnnXaN7/x/n88kOxf77M8HU5kEboMUUVy8Dq69asQbKrUlVNDQLeuq
-	 1uVucDxObh5WzQS+Ef1ks52DFCQaDYJj4UDXriYQ2UTfUt6d2Gfdigi1rm5rIrpFBoQ==
+	t=1797233358;
+	b=Ll75WCmh+isNO1dCOIdTAkt6/G6K9j4pulM2NiAZLPcww5yRvFX31SG+H/ZtPBwwAmIv
+	 R0wWIzhxdeQB0ikOnfR5cJ74YvOY1Q0LqV7ocfN/JEHP+rME4Si0Kdrxu4N3+4TaTv5Bw
+	 40ZhRRaKgzhDoCaw8nyaNeb0r6a86kVZEawHUnAjspbZKUs477MELrTWSMGpG4Ai0z/0c
+	 IeQDxj7Kjg4naFfbS1EdDe/bucbl79WAYCB3uiCy+Pm2yotjYvDiuxlpL2a/BADMM1P7H
+	 pqGG2AqPgO5kb9Ka660C4pBC39K25KICLTWEaxl99cRx6eUw/7Xi9NQvcwNUeX4dvVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mAzZz5rpPeqFVs+aeG1c64GJjqWOwo/JFVOrXEoVUEo=;
-	b=q1Bhg2WdE68aIqzDI0O2a4T/fB7PoFsl7RbthhuciS0+BGB2hPE0vHT1XGq88mKTa+YA
-	 qSmo94rCU/Q+8AZAgvL15PRjD+cF9OzGOHZ/QlklgSSoYak+h/UOjqxIJLDED1v2cd/rs
-	 W07p23EAjlofG/5d54m167Jdr+BdqxMFVMJoFmpaQySb9h42sCKfKyzB5r028ciTlCPu4
-	 /vPcCyBTsPpSc5Ji5d5tVEHJ6G9wRoyadWzNz7adPCVDSBCsGxFHHif3P5SHwbVIwP6xi
-	 rjaKuBt38hrfsvcqJ5IyXq3pcsztjYVDuPYwlViQuPbX9aubg6m73sE6Q/SGQGRMSDg==
+	bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=;
+	b=zM4WkUfGrpua7qeiCKO6dbmGFnCxtsf/0yWaffDCt4S4hUQQWXdWxGGqOoUT+o8qIM0G
+	 O99z5sHh90OKzKZRd1T4VJi0oSe4Vk0sbP9B9JaCDvTblEKGCYWaWd/7gxk8S03R8+gvO
+	 nYLi8tF7+aE2jgGZOAQEan2KSQOI9F49ZplpC2rWAQafzPzlfRZjdZK03W65tkVPD7PBa
+	 MKeEIUpKQHFUAO5nQF4805L/b7xyXjTwsgbTPmto7836q/PSbKCDYiFakSUwih40R1Tsy
+	 N+KqD0iN9Z3yh+fiUKLmFl8LYohMSmaS6hbGO9ii24UYHOGTNCXi9FVl27u0VlSso5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdZ42olh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bma7WBaT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9CB606C39E;
-	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB91606B306;
+	Mon, 14 Dec 2026 07:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdZ42olh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8711F01567;
-	Mon, 14 Dec 2026 07:29:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bma7WBaT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CFC1F01569;
+	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233356;
-	bh=mAzZz5rpPeqFVs+aeG1c64GJjqWOwo/JFVOrXEoVUEo=;
+	s=k20260515; t=1797233357;
+	bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QdZ42olhiRqCXjbBsUQubb/brVcbBdDwvm23z5cmeUWFSgaMlAMVAK0yvvd7WeKhH
-	 Eqg9jGzhaOt/XrwrCotP/BtkeXyHeIzKit5lXo8aeSPp2jXcaVn//cRNgZtUCiIawU
-	 LofM4UcaQX17lOorORJDx2STQT6nBU66bt41AbY+s3MH8CpOjT45XcaW5SGibjbK1+
-	 EKoyg5hcwqQupVtjV2/QKVLKY9m3nSQdKl9Ue4my3/0RVGqMv1BevJ2jDzNd+s7q2z
-	 Whoyml8ihTy+TexDsw2kQPfLGnMAEvq2ldiUYJG2cqg2Egd4IsTiUVPGYvqgLmYyBQ
-	 makzWhPEYA38w==
+	b=Bma7WBaTtbzho3/JyDZhJkNDQ0AzE6VFE95ZdXiTCyrVDL6P+aXyOI4VDvO9zHdL5
+	 3r8hMxu2qcSFBg8esdXuuCai9SouMJL4/M/XL6OLsrH6006v7QdJGiRKRymvwgrQ+5
+	 4VHnTvapG4jyfILMfPbs9IEYjsE3AxfcgAZAHmdzgSb34+JxMgtNAROIQdfMwY6qPX
+	 muL2OJyAnzm2uNvF/9oI8neZYeQxkIg/zSR3L5VqNJmXahkWdq8+J8H9+6fkLMnCEJ
+	 DzwhcKeMbWWv3GBhrUxg12jmHT6RJglIN1hgzZXIjvzO0npzv8N2O5liRCrwPwtjQG
+	 QAgGHINbUAinw==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 08/22] arm64: Remove unnecessary empty alternatives
-Date: Sun, 13 Dec 2026 23:28:23 -0800
-Message-ID: <6d230fab226e2f47e8227006eaa6d145a822b041.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 10/22] objtool: Allow setting --mnop without --mcount
+Date: Sun, 13 Dec 2026 23:28:25 -0800
+Message-ID: <f207d747dab11661afbfbb4821b73ded09e50e7f.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,43 +71,33 @@ List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072823.GvzjHRDlSIeLCgmK4-GoTf5DwlfkK926-wi826dr-_c@z>
+Message-ID: <20261214072825.vHq-EEYdDW7Gqh9BHaySkY629rZ6BDwZ9JwudF8zXkk@z>
 
-The code in arch/arm64/mm/cache.S creates three empty alternatives, all
-from calling the dcache_by_myline_op_nosync asm macro.  If \op == cvau,
-it creates an empty alternative for ARM64_WORKAROUND_4311569.
+Instead of returning an error for --mnop without --mcount, just silently
+ignore it.  This will help simplify kbuild's handling of objtool args.
 
-Since orig_len == 0, the alternative patching code mostly ignores it,
-though it does do an unnecessary clean_dcache_range_nopatch().  It also
-triggers an objtool error ("empty alternative entry").
-
-Clean it up by moving the .ifnc check outside the alternative emit.
-
+Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/arm64/include/asm/assembler.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/objtool/builtin-check.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
-index 020670814bda6..7793a3482a0de 100644
---- a/arch/arm64/include/asm/assembler.h
-+++ b/arch/arm64/include/asm/assembler.h
-@@ -369,13 +369,13 @@ alternative_else_nop_endif
- 	add	\start, \start, \linesz
- 	cmp	\start, \end
- 	b.lo	.Ldcache_op\@
--alternative_if ARM64_WORKAROUND_4311569
- 	.ifnc	\op, cvau
-+alternative_if ARM64_WORKAROUND_4311569
- 	mov	\start, \tmp
- 	mov	\tmp, xzr
- 	cbnz	\start, .Ldcache_op\@
--	.endif
- alternative_else_nop_endif
-+	.endif
+diff --git a/tools/objtool/builtin-check.c b/tools/objtool/builtin-check.c
+index 75b11dc85010e..b89c7dc7983f3 100644
+--- a/tools/objtool/builtin-check.c
++++ b/tools/objtool/builtin-check.c
+@@ -145,11 +145,6 @@ int cmd_parse_options(int argc, const char **argv, const char * const usage[])
  
- 	_cond_uaccess_extable .Ldcache_op\@, \fixup
- 	.endm
+ static bool opts_valid(void)
+ {
+-	if (opts.mnop && !opts.mcount) {
+-		ERROR("--mnop requires --mcount");
+-		return false;
+-	}
+-
+ 	if (opts.noinstr && !opts.link) {
+ 		ERROR("--noinstr requires --link");
+ 		return false;
 -- 
 2.56.1
 
