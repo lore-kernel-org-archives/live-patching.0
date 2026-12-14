@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277450;
-	b=wKfPDcGVxCymeIQk4Cp7YKVNU0IyRAVMNUpUV/kdUx68TDXOqqf4YywI05FYM2D0bgLl
-	 bYD5D4ayyTJ0avg6OELp7LwpX/j4608RmGgxfLUBb6GgyQ05Sw2AwMBXiZWPOzqBK1wSC
-	 gr2x5EPHUHJcNfzKpsa9TMxiWdFj/b0weO6mPyWKiT044wcZg1DmiNbTc1GCusZkkb/FP
-	 WEqmZkGHPilV3W7e/SsrcQIKibn2aWAnqqgmGsJdWObg34svxpSfSN+Zl+BovPn+yx3eS
-	 6DcdMGIwhJAkNucy6RmtsLBR18XzJe7nV9X7FoKC6WJLxvUBW+iA8BZzGAe1dJM1JkA==
+	t=1797277675;
+	b=KCM5vEITfRxmUT19DFW4TdsLMZO+Qke6hrYXZVroF+05zeOxRI4BSuXpB9F0+JXdZk03
+	 7EjO9fOVyirWWJK2Ttq0tO8V7qxINuGNFy4iEHYlF16GLgqXhrVf414YJybOd0Agj8Kfe
+	 DygKZcJeevpeiZ3rN5CY6x3nAe6dRiIsMEKkp/oqDDzgQhwngFWIWgb8E9JX0uzi2m/J0
+	 cV8YkX1oN3SeHKnLUaPHphCXoVYqVfr6+wiaQTjERw5vCSsSFVdWSnX0g0sbfJSMQDT5g
+	 W9lZyZVGKFg5egPpp6qjn+dtrrtQj8UjxXf7OH3CU+wuqKzFpCgYzA7sit9nuXKHJpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277675;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IyfMbehwvy1JWHjUFYE5W8jarlBmzEucWyreZGspluM=;
-	b=Zz3HXUb8MYKiQ+NakP26737bMGfbpjw7Id5wpiCHrv09bVfbzKXgl4frPkOoyKY3VLnT
-	 JDqQ7RDhL8UtfwlqEy1fvB9uDev6EygHXprvJyJhPC8NjOl5/UmERLMOoPR7n6Gu5M3VP
-	 E2MUGdLaKYqXs/SrvRogeEGz88DWqY52d165WcWwtdObFxKXRI1/l44GQ44S6Fn5uBJYt
-	 z903u+5XxJVtcZp4fSIhNBMoCQYQZ4JNVqDQsDSxi8ic+9nqkOBpouFHCcBNOoq3w79N7
-	 q9AKdR6uNpR3EkmC8yAEKOopMhx2dugMFlSlQKMUt826QnsiBNGm0ktdqI+LvSZxZZw==
+	bh=eOJcztRr4ascW9zdtrzGnA2LpCVLs2tPjXCJfd2+0IA=;
+	b=w6RWNtl1Yuu1brefeZ6CGylghBja7bZWYaLXcYsgVSidUiFQ+pUyqfqE4vi3/QunjVMN
+	 lyG/4d9Y6QGtDjDxp7yG2/L798s74ikr+E7tlxJs1RpuLLhW2eyClwXVOUXH4UyR3N6pw
+	 ExYWniqEPetUgwrQ5uvAVG3MUZWGoDY/dA4fItXSUtdEY6ne3ygzFe3pb/QAHZ8AvH1/q
+	 Xk6+a/d9mV1BRWwAqWIz2wE0YkbF3MWRn+UnRkJAon1dFkXdAF4PhIS2DTnwG4addk6XS
+	 ou/uEL5saJthYq7f6P4PyiXZUPB/KT7uOwq4M87WvPSBOcRt6ZISWUiLcJLDFzuSc/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHiuMEJH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F99P+yQO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9FB606A31D
-	for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 19:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBB7606A31D
+	for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 19:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHiuMEJH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6FFD1F00936;
-	Mon, 14 Dec 2026 19:44:09 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F99P+yQO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26FAE1F00936;
+	Mon, 14 Dec 2026 19:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277450;
-	bh=IyfMbehwvy1JWHjUFYE5W8jarlBmzEucWyreZGspluM=;
+	s=k20260515; t=1797277675;
+	bh=eOJcztRr4ascW9zdtrzGnA2LpCVLs2tPjXCJfd2+0IA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gHiuMEJHl5Z/A+W4sIOp0SSQd3eeH2la1rIV+tKpWQGV2C5j4FUkp4Q6pCBj1WG9p
-	 H8HsQe97Xu2OKyMGsxILNsT67QMYOIeGazVEUKxbRv4PH1huFU5kRNVCaXMPot2MYf
-	 nsBaxwVLDKFMvw/iB9GEEJk0wjDV+i1OdYpuGptw06HreMV9Q5D0F0hqX3YUqKXQzy
-	 k9xj3xy/Z0V/4XYu9xJnFCc5ijJTAesSWvOn0o9nUBu1VRd1nd3iBlTUCSiehip5kj
-	 e9YyzaSwToDBeEZWZEc5qfKJftOenS5KsunZLchtxNkFas6lElHHktNjIMhLtjyWMx
-	 5LENDHo3XpzYQ==
-Message-ID: <sashiko-outbox-269373@kernel.org>
+	b=F99P+yQOCTOu6JADpHBekRt++iaPpjw90XTYZ8Iq/CB0wlHR4PyTFBqC4CiidML+O
+	 GDgSf8PIEo3YKj5MVhympSGAkyAzwtJ4c05Y3n5CpUjSHCWvLMyTfyCNYMJewxdZID
+	 Kkat82O9gGSPf0tDY1xJUMtWJD0Q449XdEF8xr8mRTYYRQ2E04ytdvXT8BubzUax0t
+	 Z5S1J1MMi9Byab49YqswhfxtfGZ/Cco+rZywcj9q7ml0aEiab5nFx17YN/RHWRm0ax
+	 ACGLPRDPG/yMOeIdc4L1N9A4UzjnKtHxYxNZQyfIUYckf+pggTqwZlG22SY5BItFer
+	 wEzZxmEbEgNRQ==
+Message-ID: <sashiko-outbox-269379@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] objtool/klp: Add test for ThinLTO-promoted .cold
- subfunctions
+Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?S2lyeWwgU2h1dHNlbWF1IChNZXRhKQ==?= <kas@kernel.org>, "Josh
  Poimboeuf" <jpoimboe@kernel.org>, "Song Liu" <song@kernel.org>
 Cc: "Peter Zijlstra" <peterz@infradead.org>, "Joe Lawrence" <joe.lawrence@redhat.com>, "Nathan
  Chancellor" <nathan@kernel.org>, "Nick Desaulniers" <ndesaulniers@google.com>, "Bill
  Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>, live-patching@vger.kernel.org, kernel-team@meta.com
-In-Reply-To: <20261214193703.143922-3-kas@kernel.org>
+In-Reply-To: <20261214193703.143922-2-kas@kernel.org>
 References: <20261214193703.143922-1-kas@kernel.org>
- <20261214193703.143922-3-kas@kernel.org>
+ <20261214193703.143922-2-kas@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -64,64 +63,80 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:44:09 +0000
+Date: Mon, 14 Dec 2026 19:47:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] objtool/tests: build_thinlto() hardcodes renamed lld plugin
-  option
+- [Medium] objtool/klp: demangled_name_len() strips .cold suffix on
+  ThinLTO functions
 --
 
-commit 5dfe9a8926b8347cbb2a3ae7cedfed89b8ce89f0
+commit b3b06791305c6a03be3e92407dce01065ca81b0a
 Author: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-objtool/klp: Add test for ThinLTO-promoted .cold subfunctions
+objtool/klp: Demangle Clang .cold subfunction names
 
-This commit adds a test verifying that a ThinLTO-promoted function split
-into hot and .cold parts correlates across differing translation unit
-hashes and is not cloned.
+This commit marks Clang .cold subfunctions as STT_FUNC before calling
+demangle_name() in elf_add_symbol() so that ThinLTO .llvm.<hash> suffixes
+are stripped from their demangled names.
 
-> diff --git a/tools/objtool/tests/generic/test-thinlto-cold.sh b/tools/obj=
-tool/tests/generic/test-thinlto-cold.sh
-> new file mode 100755
-> index 0000000000000..0560c37de2375
-> --- /dev/null
-> +++ b/tools/objtool/tests/generic/test-thinlto-cold.sh
-> @@ -0,0 +1,83 @@
+> diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+> index a791f4ea6ec19..9bbdcd87d6d11 100644
+> --- a/tools/objtool/elf.c
+> +++ b/tools/objtool/elf.c
+> @@ -538,6 +538,23 @@ static int elf_add_symbol(struct elf *elf, struct sy=
+mbol *sym)
+>  		entry =3D &sym->sec->symbol_list;
+>  	list_add(&sym->list, entry);
+> =20
+> +	if (strstarts(sym->name, ".klp.sym"))
+> +		sym->klp =3D 1;
+> +
+> +	if (!sym->klp && !is_sec_sym(sym) && strstr(sym->name, ".cold")) {
+> +		sym->cold =3D 1;
+> +
+> +		/*
+> +		 * Clang doesn't mark cold subfunctions as STT_FUNC, which
+> +		 * breaks several objtool assumptions.  Fake it.
+> +		 *
+> +		 * Do this before demangling: demangle_name() only handles
+> +		 * functions and objects, so an STT_NOTYPE foo.llvm.<hash>.cold
+> +		 * would keep its TU-specific hash in the demangled name.
+> +		 */
+> +		sym->type =3D STT_FUNC;
+> +	}
+> +
+>  	sym->demangled_name =3D demangle_name(sym);
 
-[ ... ]
+[Severity: Medium]
+Does demangling foo.llvm.<hash>.cold here drop the .cold suffix and make
+it collide with its parent foo.llvm.<hash>?
 
-> +build_thinlto()		# $1 output object, $2 extra flags
-> +{
-> +	local t
-> +	for t in "" -DTU_B; do
-> +		$THIN_CC -flto=3Dthin -O2 -ffunction-sections -fdata-sections $FTRACE_=
-CFLAGS \
-> +			-gline-tables-only -fsplit-machine-functions \
-> +			-fprofile-sample-use=3D"$workdir/sample.prof" -fprofile-sample-accura=
-te \
-> +			$2 $t -c "$FIXTURES_DIR/thinlto_cold.c" \
-> +			-o "$workdir/tu$t.o" 2>/dev/null || return 1
-> +	done
-> +	"$THIN_LD" -r --lto-sample-profile=3D"$workdir/sample.prof" \
-> +		-plugin-opt=3D-split-machine-functions \
-> +		"$workdir/tu.o" "$workdir/tu-DTU_B.o" -o "$1" 2>/dev/null || return 1
-> +	record_mcount "$1"
-> +}
+demangled_name_len() truncates at ".llvm." and returns everything before
+it, so both foo.llvm.<hash> and foo.llvm.<hash>.cold now get STT_FUNC and
+demangled_name "foo".  By contrast, non-promoted foo.cold keeps "foo.cold".
 
-[Severity: Low]
-Will hardcoding -plugin-opt=3D-split-machine-functions cause this test to
-silently skip on newer LLVM/lld toolchains?
+If a split static function is unpromoted in orig (foo and foo.cold) and
+ThinLTO-promoted in patched (foo.llvm.<hash> and foo.llvm.<hash>.cold),
+find_twin() via same_file() rejects the global promoted parent and matches
+orig foo to patched foo.llvm.<hash>.cold instead.
 
-Upstream LLVM renamed that plugin option to -function-splitting=3Dall, so
-newer ld.lld versions reject -plugin-opt=3D-split-machine-functions and
-build_thinlto() fails into probe_skip.
+Because calculate_checksums() and create_klp_sections() skip cold
+subfunctions, the modified parent function is silently omitted from
+.init.klp_funcs.
 
-Commit 2b358510d5cc ("kbuild: AutoFDO: Update split machine function
-argument for upstream rename") updated scripts/Makefile.autofdo to probe
--plugin-opt=3D-function-splitting=3Dall with a fallback to the old flag.
-Doing the same here would keep the test running on newer toolchains.
+Even when both sides are promoted, find_twin() and find_twin_positional()
+do not separate cold subfunctions from parents, so modifying or
+resplitting a promoted function can fail correlation or cross-pair hot and
+cold symbols.
+
+Also, llvm_suffix() returns ".llvm.<hash>.cold" for cold subfunctions,
+which never matches the ".llvm.<hash>" entry in suffix_map during
+find_twin_suffixed().
+
+Preserving ".cold" in demangle_name() so foo.llvm.<hash>.cold demangles to
+"foo.cold" would keep cold subfunctions distinct from their parents.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214193703.1439=
-22-1-kas@kernel.org?part=3D2
+22-1-kas@kernel.org?part=3D1
