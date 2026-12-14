@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233359;
-	b=Ve0AXuLO5W8x8vb7SoioSHOIqdZ+KQVQNupZ2b3x4kHtcnaV9326TFy25zMtw96DAghN
-	 lJdU5QxVpz8FzAVNjGrXjG1p3OPSYPhYCAPsDbs0Y/P3Tf+6rbzAvLvwWfbjvOS66cS6n
-	 WHN6aNvn63DR3Sd9p9mG7NniAq0Kk/D2lKx48ke/sSb7BlQO9p8QeCWUu05fDw1LRiQSD
-	 dna8Gf2dnJ+mEPnFvlQmKjaFyuTJJqzREDWlb993Tf6cQoSjnKBFmd3+cG3x+VSDtGq0W
-	 KM9AG814NOwypxpIfwiuZdiYXDHVYAzdSxj8lBl6LoJZavWq++z/3zvi9jgddeXXP3Q==
+	t=1797233365;
+	b=mi94DRC5T38zseQBr+Ak+4yNoYK2rLKtxyVp/J2og3GesYjvPkbtMvuRabxQSQa7SAWj
+	 cUp+jpWgpb1mFB1DcHQY263/z2pDOOTmNZwyBhTCA8ll6RUSo4ETwjDHdJvqFKZUojVpv
+	 sSHGeRc5uEnz9OmBZdlx1/bZ1StwAGF+cBcJ/ub5MfDGZ2JfY8EMpuwkrEJLxSAWtMbWH
+	 g6z06nwg3SJa753Zf/KBqVZ1l/ahJduRHp7tcoJaxE31X5dlncVJLpdh2qYprBCHh+hiq
+	 kbXgXYgJyJ5oWV60L/rxAkkV48y9LUp6f32Iq4tU12oudGGtgLaVnSx3J7tSElO+04A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lzHnyXeeb5l2IstmFU5hAZdARr0Ww0gfnyNUH0UAG0M=;
-	b=raxZ86hMSLe2EbIwM71DVXv277COfl2q1giq6n7f1RH/EpS8rcr70Q30CrMOUr0i1782
-	 PjbeIpbHeNHdscpc3SVKR2hMuwmlXDva+VdkzU8BvHghSQm7d8AzWbUE5X9bElqMjiGFL
-	 vAwuExj9KBqt5AG6RvGL/p5eDXDKm6dpyzVPkKqOccDXX0dxcma5qFmcl53y46S+E+Eom
-	 s8qLaNTLbldNqrdyLQucfeBFA6zmmfiYNaSNRmAaE1yRGfdW5Istfb4J+4JjgziEdaQD+
-	 FLJ1l3rgOQZxOuqQC/3UweJT3kmiptAmU3jY/4SzYVIEOKF1G5zd8PGQTPBYv0BVJWA==
+	bh=Cqngn2W6CRWMqznKrSRambPyAb7kQO/7Mn/6JvjwWOo=;
+	b=fTflxxFJnOuCnF1gC5pOXzi2PH+XD5EUc4cDAuGPM/7T2X3yyeHA8OOfrnTC4R+emLEk
+	 ag65yrWNbsLtWk0HAygmlN8USbEgYwhuVYeyvZ6Tv5ERGUNYMfe+RwIvtZKSegljLUvaH
+	 r0BZ1/D7MIE/yj92EwDuSUHU5u5lEnNnqJBRQi6sgurVzrM5PJezQIVNRUL+SatwI7QgC
+	 +92CWDqQujSGkng9JnJbIYBuE01bcGFdF9SGSgfcixKPoi6GoVVfltthacLTy4fRdHs3l
+	 OZg4iv4j7G4bdwTJbtStOlLb6k3KKJbE/pRUgXlLU8mo+T8SCcuk/SZOqzhGB9PnT2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsXNomsA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVbKbY4E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBF8606B333;
-	Mon, 14 Dec 2026 07:29:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EEC606B333;
+	Mon, 14 Dec 2026 07:29:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsXNomsA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1ED1F01566;
-	Mon, 14 Dec 2026 07:29:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVbKbY4E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782001F01564;
+	Mon, 14 Dec 2026 07:29:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233359;
-	bh=lzHnyXeeb5l2IstmFU5hAZdARr0Ww0gfnyNUH0UAG0M=;
+	s=k20260515; t=1797233365;
+	bh=Cqngn2W6CRWMqznKrSRambPyAb7kQO/7Mn/6JvjwWOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MsXNomsAZC1ZynywVF6xNNpEz3M0sQ1rH4I4adrPEeE4OOjRi9IX2hg+6FSJTcM0u
-	 hU3bRd9UlVzpod5wqZWHSAzrpA+i0iBOdniIpHqOCTDd9EUWxiXD27pUN2Udqzv6No
-	 uT8GZBYG0f7bJKv9/AE8zC9KKdAyC200j0c0nc5BdPertrs4VozwSy9cvBbn643gpm
-	 M0FqMoPDNG/mZYO5ofDtjsic8yfKbWf804comI8uw94KLuH6uqWJDTx489vP+S/nbh
-	 S2Tkh02KmL/PZE70FeRWWG9oMuTZqcX6bJ7ec2uOvawKy9y8C73jW+JHt6HAi3xptU
-	 REzP29sSsunLg==
+	b=kVbKbY4ERwX4huSshKFuEbW4PFua8UNECoBQ6MEluJij3xRjtnicfkaLM8cy6rC4U
+	 2H3qjElm4EK2MAE5Sn2nKXx7igQzqOGJ7bDE5sx/9kxRWhg54w5r88YBa5MXRwkW3L
+	 Cm0N2PPKwdq0FVd8UlWRHmmECA/H3dUz/buA/zOeA+FiTbnNaKicZnvVTnOT5jqNdp
+	 ZOjjVa53OSGsBttYEZ2bg7NmLef9bkG4BFuayjx/KLgdW15M+WzbvORT0Q9dk6NaHS
+	 mx1Klb3MLgdWGZKp68TaC5Etoxv+YtJlzcmq02Hy78+EF5zssnh5WrozhbzHb+hHsC
+	 XRW+XhmvJPm6w==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 13/22] objtool: Refactor elf_add_data() to use a growable data buffer
-Date: Sun, 13 Dec 2026 23:28:28 -0800
-Message-ID: <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 21/22] klp-build: Support cross-compilation
+Date: Sun, 13 Dec 2026 23:28:36 -0800
+Message-ID: <7d948a61ef2f091df6aa00e78fc88043cd18a569.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,240 +71,64 @@ List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072828.2nYBHPIEl-1cAupsfjv2DwmWlexR1Z2ws_Besb4dNVg@z>
+Message-ID: <20261214072836.oIvkpwe9gZiXcc010DeZ4FtfKQHprCQ4on3IuZex6Gk@z>
 
-Instead of calling elf_newdata() for each new piece of data with its own
-separate buffer, keep it all in the same growable buffer so the
-section's entire data can be accessed if needed.
+Add support for cross-compilation.  The user must export ARCH, and
+either CROSS_COMPILE or LLVM as needed.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/elf.c                 | 123 ++++++++++++++--------------
- tools/objtool/include/objtool/elf.h |  13 ++-
- 2 files changed, 71 insertions(+), 65 deletions(-)
+ scripts/livepatch/klp-build | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-index a791f4ea6ec19..8bf225d70d918 100644
---- a/tools/objtool/elf.c
-+++ b/tools/objtool/elf.c
-@@ -1147,9 +1147,6 @@ static int read_relocs(struct elf *elf)
- 
- 		rsec->base->rsec = rsec;
- 
--		/* nr_alloc_relocs=0: libelf owns d_buf */
--		rsec->nr_alloc_relocs = 0;
--
- 		rsec->relocs = calloc(sec_num_entries(rsec), sizeof(*reloc));
- 		if (!rsec->relocs) {
- 			ERROR_GLIBC("calloc");
-@@ -1408,7 +1405,7 @@ unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char
- 
- void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
- {
--	unsigned long offset;
-+	unsigned long offset, size_old, size_new, alloc_size_old, alloc_size_new;
- 	Elf_Scn *s;
- 
- 	if (!sec->sh.sh_addralign) {
-@@ -1422,30 +1419,55 @@ void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_
- 		return NULL;
- 	}
- 
--	sec->data = elf_newdata(s);
- 	if (!sec->data) {
--		ERROR_ELF("elf_newdata");
--		return NULL;
-+		sec->data = elf_newdata(s);
-+		if (!sec->data) {
-+			ERROR_ELF("elf_newdata");
-+			return NULL;
-+		}
-+
-+		sec->data->d_align = sec->sh.sh_addralign;
- 	}
- 
--	sec->data->d_buf = calloc(1, size);
--	if (!sec->data->d_buf) {
--		ERROR_GLIBC("calloc");
--		return NULL;
-+	size_old = sec->data->d_size;
-+	offset = ALIGN(size_old, sec->sh.sh_addralign);
-+	size_new = offset + size;
-+
-+	if (!sec->data_overallocated)
-+		alloc_size_old = size_old;
-+	else
-+		alloc_size_old = max(64UL, roundup_pow_of_two(size_old ? : 1));
-+
-+	alloc_size_new = max(64UL, roundup_pow_of_two(size_new ? : 1));
-+
-+	if (alloc_size_new > alloc_size_old) {
-+		void *orig_buf = sec->data->d_buf;
-+
-+		sec->data->d_buf = calloc(1, alloc_size_new);
-+		if (!sec->data->d_buf) {
-+			ERROR_GLIBC("calloc");
-+			return NULL;
-+		}
-+
-+		if (size_old)
-+			memcpy(sec->data->d_buf, orig_buf, size_old);
-+
-+		if (orig_buf && sec->data_owned)
-+			free(orig_buf);
-+
-+		sec->data_owned = 1;
-+		sec->data_overallocated = 1;
- 	}
- 
- 	if (data)
--		memcpy(sec->data->d_buf, data, size);
--
--	sec->data->d_size = size;
--	sec->data->d_align = sec->sh.sh_addralign;
--
--	offset = ALIGN(sec_size(sec), sec->sh.sh_addralign);
--	sec->sh.sh_size = offset + size;
-+		memcpy(sec->data->d_buf + offset, data, size);
-+	else
-+		memset(sec->data->d_buf + offset, 0, size);
- 
-+	sec->data->d_size = size_new;
-+	sec->sh.sh_size = size_new;
- 	mark_sec_changed(elf, sec, true);
--
--	return sec->data->d_buf;
-+	return sec->data->d_buf + offset;
+diff --git a/scripts/livepatch/klp-build b/scripts/livepatch/klp-build
+index a303a15c4d2e7..5c453e683b2cc 100755
+--- a/scripts/livepatch/klp-build
++++ b/scripts/livepatch/klp-build
+@@ -448,6 +448,25 @@ validate_patches() {
+ 	revert_patches
  }
  
- struct section *elf_create_section(struct elf *elf, const char *name,
-@@ -1496,6 +1518,8 @@ struct section *elf_create_section(struct elf *elf, const char *name,
- 			ERROR_GLIBC("calloc");
- 			return NULL;
- 		}
++cross_compile_init() {
++	if [[ -v LLVM && -n "$LLVM" ]]; then
++		local prefix=""
++		local suffix=""
 +
-+		sec->data_owned = 1;
- 	}
- 
- 	if (!gelf_getshdr(s, &sec->sh)) {
-@@ -1546,60 +1570,33 @@ static int elf_alloc_reloc(struct elf *elf, struct section *rsec)
- 	struct reloc *old_relocs, *old_relocs_end, *new_relocs;
- 	unsigned int nr_relocs_old = sec_num_entries(rsec);
- 	unsigned int nr_relocs_new = nr_relocs_old + 1;
--	unsigned long nr_alloc;
-+	unsigned long nr_alloc_old = 0, nr_alloc_new;
- 	struct symbol *sym;
- 
--	if (!rsec->data) {
--		rsec->data = elf_newdata(elf_getscn(elf->elf, rsec->idx));
--		if (!rsec->data) {
--			ERROR_ELF("elf_newdata");
--			return -1;
--		}
-+	if (!elf_add_data(elf, rsec, NULL, elf_rela_size(elf)))
-+		return -1;
- 
--		rsec->data->d_align = 1;
--		rsec->data->d_type = ELF_T_RELA;
--		rsec->data->d_buf = NULL;
--	}
-+	rsec->data->d_type = ELF_T_RELA;
- 
--	rsec->data->d_size = nr_relocs_new * elf_rela_size(elf);
--	rsec->sh.sh_size   = rsec->data->d_size;
-+	if (rsec->relocs_overallocated)
-+		nr_alloc_old = max(64UL, roundup_pow_of_two(nr_relocs_old ? : 1));
++		if [[ "$LLVM" == */ ]]; then
++			# LLVM=/path/to/bin/
++			prefix="$LLVM"
++		elif [[ "$LLVM" == -* ]]; then
++			# LLVM=-14
++			suffix="$LLVM"
++		fi
++
++		OBJCOPY="${prefix}llvm-objcopy${suffix}"
 +	else
-+		nr_alloc_old = nr_relocs_old;
- 
--	nr_alloc = max(64UL, roundup_pow_of_two(nr_relocs_new));
--	if (nr_alloc <= rsec->nr_alloc_relocs)
-+	nr_alloc_new = max(64UL, roundup_pow_of_two(nr_relocs_new ? : 1));
++		OBJCOPY="${CROSS_COMPILE:-}objcopy"
++	fi
++}
 +
-+	if (nr_alloc_old == nr_alloc_new)
- 		return 0;
+ do_init() {
+ 	# We're not yet smart enough to handle anything other than in-tree
+ 	# builds in pwd.
+@@ -478,6 +497,7 @@ do_init() {
+ 	validate_config
+ 	set_module_name
+ 	set_kernelversion
++	cross_compile_init
+ }
  
--	if (rsec->data->d_buf && !rsec->nr_alloc_relocs) {
--		void *orig_buf = rsec->data->d_buf;
--
--		/*
--		 * The original d_buf is owned by libelf so it can't be
--		 * realloced.
--		 */
--		rsec->data->d_buf = malloc(nr_alloc * elf_rela_size(elf));
--		if (!rsec->data->d_buf) {
--			ERROR_GLIBC("malloc");
--			return -1;
--		}
--		memcpy(rsec->data->d_buf, orig_buf,
--		       nr_relocs_old * elf_rela_size(elf));
--	} else {
--		rsec->data->d_buf = realloc(rsec->data->d_buf,
--					    nr_alloc * elf_rela_size(elf));
--		if (!rsec->data->d_buf) {
--			ERROR_GLIBC("realloc");
--			return -1;
--		}
--	}
--
--	rsec->nr_alloc_relocs = nr_alloc;
--
--	old_relocs = rsec->relocs;
--	new_relocs = calloc(nr_alloc, sizeof(struct reloc));
-+	new_relocs = calloc(nr_alloc_new, sizeof(struct reloc));
- 	if (!new_relocs) {
- 		ERROR_GLIBC("calloc");
- 		return -1;
- 	}
+ # Refresh the patch hunk headers, specifically the line numbers and counts.
+@@ -894,7 +914,7 @@ build_patch_module() {
+ 	cp -f "$kmod_file" "$kmod_file.orig"
  
-+	rsec->relocs_overallocated = 1;
-+
-+	old_relocs = rsec->relocs;
- 	if (!old_relocs)
- 		goto done;
+ 	# Work around issue where slight .config change makes corrupt BTF
+-	objcopy --remove-section=.BTF "$kmod_file"
++	"$OBJCOPY" --remove-section=.BTF "$kmod_file"
  
-@@ -1644,6 +1641,7 @@ static int elf_alloc_reloc(struct elf *elf, struct section *rsec)
- 	}
- 
- 	free(old_relocs);
-+
- done:
- 	rsec->relocs = new_relocs;
- 	return 0;
-@@ -1673,7 +1671,6 @@ struct section *elf_create_rela_section(struct elf *elf, struct section *sec,
- 	if (nr_relocs) {
- 		rsec->data->d_type = ELF_T_RELA;
- 
--		rsec->nr_alloc_relocs = nr_relocs;
- 		rsec->relocs = calloc(nr_relocs, sizeof(struct reloc));
- 		if (!rsec->relocs) {
- 			ERROR_GLIBC("calloc");
-diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-index f7e6a652ee788..092c7c8baaa04 100644
---- a/tools/objtool/include/objtool/elf.h
-+++ b/tools/objtool/include/objtool/elf.h
-@@ -58,9 +58,18 @@ struct section {
- 	Elf_Data *data;
- 	const char *name;
- 	int idx;
--	bool _changed, text, rodata, noinstr, init, truncate;
-+	u32 _changed			: 1,
-+	    text			: 1,
-+	    rodata			: 1,
-+	    noinstr			: 1,
-+	    init			: 1,
-+	    truncate			: 1,
-+	    data_owned			: 1,
-+	    data_overallocated		: 1,
-+	    relocs_overallocated	: 1;
-+	    /* 23 bit hole */
-+
- 	struct reloc *relocs;
--	unsigned long nr_alloc_relocs;
- 	struct section *twin;
- };
- 
+ 	# Fix (and work around) linker wreckage for klp syms / relocs
+ 	"$OBJTOOL" klp post-link "$kmod_file" || die "objtool klp post-link failed"
 -- 
 2.56.1
 
