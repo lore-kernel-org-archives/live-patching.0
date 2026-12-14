@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233345;
-	b=f9rENKwK+HYz81nmS4xiA+ryQ4w4fR+araLbODrdOkXXsD1eIV8ijpYcWER2EVoEXX6d
-	 KYFeDg73BWSBfxQj3IWCIhXpNMW9kBIAbx1b/T+rR7gsvisW8CnZQoONQ0l7XrrshV3Ym
-	 w/GALMAVZBLYNJVmlTwFy59Qi+jjDCpDs/ZIBEtS44NNTV9v626xnWhvx7t/+4TMKk4PQ
-	 5ADgBjWKRcfP+wZSRXUU6F782xQ7pr2a2nA3WlLTJ21XfdFmcUbbWADPF/l3Eb4xUls64
-	 P+RBEDXCO8PHVb0turUbss8pKrGxPJ33qT+OEC0lWWHhddq22aFInzdiyVa3vb+Xhmw==
+	t=1797233347;
+	b=FWoHDDFH03aRzkJ9jTQa4zRpPO+kuT8CP0/1NsBmdQJwQlLMUxgHWJUGrcmNb/WcdteT
+	 BDGnkygdOg6tV4ljEU1Hkd9i7gR3dHgtiTu0PKgvZTMkJfPGcKAS5KDu/kXVOK65rguYo
+	 0TjG0QXOPV364CpZcWo+HQkVgGEUhHE/y7k+lnm5m9kMp+JxFoaUTxXsHrN+o+Eum2zpD
+	 FhwvaWjObww60Oq3IyX+io3QMR1eF+lqxEiMXaQ4hdNeWx4urFI1s7xQs/0botD4p+r0p
+	 tY0u72k6WLJ1sNa76llN2XzGPUYrnegUEx/Rr4duJZHoDxaSkOLqbgdjJmCirpIxq7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
-	b=hfvBRoCsdzoKyIDxDo1FovVRb613q4gj9H8KKtg78E0EXXdU5hi8IcqujNd0IiOL5DVC
-	 62D4jnnnT0+5BcptDbjzBEgjQPY6IMkUS2S9cGaEYQpbTpjL6NbJ0zuRjc12xYfcjO6lU
-	 wXnubh/9NhZG7WiYl7G1v8Uz3f+dQ/6kxg2V0JF61I2xnfEcyH4tkpzK2ifHbYr8amhn6
-	 EXsfyngaDetKzwveO0oagJwL9zGPhKrfHlad405gr9+ptrAaS/1O1/S9FlzhEcivoaDJD
-	 VKciMC5Gi+3f3khMWShDngsC4Y9e4AdZ7w7YJ1vNPlwpu3wgfYGb0PuwCza0e0q5LvA==
+	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
+	b=SsF06ND4zCzWG/hWpnA0Mq/1JCTHjP/aDGTBPCy4uSAcHqGEueM9kFQCtIlGIiKNeJ6M
+	 MGXPfTOv3aWBPTCK74c+NwrgDg/JZm2cu+oJNOU02hVgr8RHvIicM9MKmNVvNuiEQ/bKD
+	 iZWw1D7uPUQ7IJyigFHC0j6NuhkIFWBIwGObPpwCTdzqDvoDn9N2zlM4UfWn+JENVRNsG
+	 nBDZHK+34Op5KDR/hhgbtGI1OTW8j8mOPjf2pnetQyph/Yrhc6cWUEaa/E9LvR3RHsfIH
+	 D1/mU5S4J0+cK1AAyD1Z/Us/EhbA3CtA+UZlKusr/y/Fsz9jpC7ErZdToHqe2B0kxbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEDfgssN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuOYVUYu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D21560A3814;
-	Mon, 14 Dec 2026 07:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305D760A3833;
+	Mon, 14 Dec 2026 07:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEDfgssN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1B81F01824;
-	Mon, 14 Dec 2026 07:29:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuOYVUYu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751821F0156E;
+	Mon, 14 Dec 2026 07:29:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233344;
-	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
+	s=k20260515; t=1797233347;
+	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YEDfgssN0LT74CzqZJDk3Vt/rqpM2AKODu52j8IWAMFr5i8nzssIgWXU+vtsltq8C
-	 MC5rtiV283ic9yfRrAK3BIH9jCQdq5+LLnE1VJZCdF8VRtNVzSX3A3gqS0YhcBEUUk
-	 vdT64ZkT0RDNJHcodYEeWFE0SBb2fld3xpowMI9nZfE/6aW8/AfIfO96y7ZbrYSAaR
-	 df1OVg/5IhtYKqSD5DOQnaaMepVrBwizmaDcFem72rLm9BVKnb8xgk0pZNUnJK8C88
-	 VYbVTlzZPPokJug9hCgP7EQCXCDidZtjVSjQBh7DX20HXb2s/GOHD7JGi5ZsObp2FL
-	 LRS9JLPoTlADQ==
+	b=LuOYVUYu/QP8hp4hkjAkvGSgph5LclB7mKjXojIERGR5RZXgGtJOMLPpNKFU5WXY8
+	 t9g7/ED4BPBmStA1hYD2SQKuN4EHxhcHfSGizSGhynzBBL0yj2AKY71FSmN5juHTpM
+	 Ho7LXdj9LSb3jsB4xH8xP4kZF/7ME05Z+2Cx8DRLNNZRrfQgBCYel49fseMfldRK7g
+	 6OULstVJBYVcG+EHuJKfvhnOHeBOxbCy/jYZZeBMRSJEqypBEREwisravy6FVrC+a5
+	 KfISm/yPo2byY+YkVCnd0gnbmaeBc3TP+U59SkQ0kQ6kSou7A4Bl5Nh++6nJgPchQW
+	 Q5/IWRMbvXLIA==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 15/22] objtool: Prevent kCFI hashes from being decoded as instructions
-Date: Sun, 13 Dec 2026 23:28:07 -0800
-Message-ID: <9fbf28099385484207d2b92d6d2a53b63a1bfaa3.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 18/22] objtool/klp: Don't correlate arm64 mapping symbols
+Date: Sun, 13 Dec 2026 23:28:10 -0800
+Message-ID: <ed576313f93a6eee0d55ff02318f5f08568b0d50.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -72,102 +72,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On arm64 with CONFIG_CFI=y, Clang places a 4-byte kCFI type hash
-immediately before each address-taken function entry.  Since these
-hashes are in the text section, objtool tries to decode them, leading to
-unpredictable results (e.g., ""unannotated intra-function call").
+ARM64 ELF files contain mapping symbols ($d, $x, $a, etc.) which mark
+transitions between code and data.  There are thousands of them per
+object file, all sharing the same few names.
 
-arm64 toolchains use mapping symbols to annotate boundaries between code
-and data.  Use those to just mark such "instructions" as NOP so objtool
-ignores them.
+They aren't "real" symbols so there's no need to correlate them.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/check.c               | 14 ++++++++++++++
- tools/objtool/include/objtool/elf.h | 23 +++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
+ tools/objtool/klp-diff.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 59cf39ced21fe..16bd06c3cd571 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -437,6 +437,8 @@ static int decode_instructions(struct objtool_file *file)
- 
- 	for_each_sec(file->elf, sec) {
- 		struct instruction *insns = NULL;
-+		struct symbol *map_sym;
-+		bool is_data = false;
- 		u8 prev_len = 0;
- 		u8 idx = 0;
- 
-@@ -463,6 +465,8 @@ static int decode_instructions(struct objtool_file *file)
- 		if (!strcmp(sec->name, ".init.text") && !opts.module)
- 			sec->init = true;
- 
-+		map_sym = list_first_entry(&sec->symbol_list, struct symbol, list);
-+
- 		for (offset = 0; offset < sec_size(sec); offset += insn->len) {
- 			if (!insns || idx == INSN_CHUNK_MAX) {
- 				insns = calloc(INSN_CHUNK_SIZE, sizeof(*insn));
-@@ -487,6 +491,16 @@ static int decode_instructions(struct objtool_file *file)
- 
- 			prev_len = insn->len;
- 
-+			/* Use mapping symbols to skip data in text sections */
-+			sec_for_each_sym_from(sec, map_sym) {
-+				if (map_sym->offset > offset)
-+					break;
-+				if (is_mapping_sym(map_sym))
-+					is_data = is_data_mapping_sym(map_sym);
-+			}
-+			if (is_data)
-+				insn->type = INSN_NOP;
-+
- 			/*
- 			 * By default, "ud2" is a dead end unless otherwise
- 			 * annotated, because GCC 7 inserts it for certain
-diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-index 34572d8fccc6b..6dfb695ec2df9 100644
---- a/tools/objtool/include/objtool/elf.h
-+++ b/tools/objtool/include/objtool/elf.h
-@@ -297,6 +297,26 @@ static inline bool is_notype_sym(struct symbol *sym)
- 	return sym->type == STT_NOTYPE;
- }
- 
-+/*
-+ * ARM64 mapping symbols ($d, $x, $a, __pi_$d, etc) which mark transitions
-+ * between code and data.
-+ */
-+static inline bool is_mapping_sym(struct symbol *sym)
-+{
-+	return is_notype_sym(sym) && strchr(sym->name, '$');
-+}
-+
-+static inline bool is_data_mapping_sym(struct symbol *sym)
-+{
-+	const char *dollar;
-+
-+	if (!is_notype_sym(sym))
-+		return false;
-+
-+	dollar = strchr(sym->name, '$');
-+	return dollar && dollar[1] == 'd';
-+}
-+
- static inline bool is_global_sym(struct symbol *sym)
- {
- 	return sym->bind == STB_GLOBAL;
-@@ -509,6 +529,9 @@ static inline void set_sym_next_reloc(struct reloc *reloc, struct reloc *next)
- #define sec_for_each_sym(sec, sym)					\
- 	list_for_each_entry(sym, &sec->symbol_list, list)
- 
-+#define sec_for_each_sym_from(sec, sym)					\
-+	list_for_each_entry_from(sym, &sec->symbol_list, list)
-+
- #define sec_prev_sym(sym)						\
- 	sym->sec && sym->list.prev != &sym->sec->symbol_list ?		\
- 	list_prev_entry(sym, list) : NULL
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 6c15222864a73..54dedc4f34f53 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -547,6 +547,7 @@ static bool dont_correlate(struct symbol *sym)
+ 	       is_prefix_func(sym) ||
+ 	       is_uncorrelated_static_local(sym) ||
+ 	       is_local_label(sym) ||
++	       is_mapping_sym(sym) ||
+ 	       is_string_sec(sym->sec) ||
+ 	       is_anonymous_rodata(sym) ||
+ 	       is_initcall_sym(sym) ||
 -- 
 2.56.1
 
