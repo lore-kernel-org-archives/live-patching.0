@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233357;
-	b=g/ncU6eAkhZW+E6XOW1UxPmvtu4v0Z5DxusB5Jg96/kRVdgZY4cDcY4NxwDpuHhnvT1n
-	 DSb1d19ziCp4XbbMC1ZBfkQqBgHbIFy48kHvKCUPKm5qoPW0poo8Plnx02Y76JA9DrX9L
-	 bftFrySQjLfCuR+b1ll4iOmsHF8XI1hRnkcaNewOIFCoLfpFd5LTzUwIryMH7gJziNEHk
-	 TVzbVfOGEHedpx3SdibCKXf9jsZCxCaIzQ2EsAZkfmXhzjabKJ+NSsROdI3h1elp7tmh2
-	 yFRrlDqVUAcMx0KXw5S+btoCuQXysKv8iy66mrCFFk8lJSchfnnYj0KZgC42bAyTZ+Q==
+	t=1797233363;
+	b=zIBSwaaBQUq011P3MhueRKOJXMijYpyNTl3DDXvj+CdG/blQOreL/jbxLclxz6UQ58nr
+	 EoHAJ/OIq4kFS6nQPrMthZR8IxucuOnLZ26mnTPqfxYi7eig6OSMBqcLPhwbX/g8wgeds
+	 rmW98xmFk5s/ZO9wpFhsl8bYl5nD0DTBpCsdFfn/fui73qckkIPcFNoNKCYhQ8f0hQceZ
+	 26C12URZnl/g4oR41C5LbzMDbQSbDLLPoQyEd6z9MdkcIj8N0pBvxHf5ShLs9BucQ3HJY
+	 S+LseKXYUKUx/id+r0BMU8SVEGaSNPpseKhfGF8z6dEHl98DuwAQHweMlfQE7QFIZtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vH4t7itht61TSBwb1KYFkQHrxjmxljyuXwYgQTskgJc=;
-	b=zcpUNMljVizwJWqEgY0Nw2YtWvIcY8+6ngY273KSVmWBM3dxEkBvX7jJ67xBrOY0rjFq
-	 qoBPDe/Oll+jyXG3ayO+1z35lGFgHeY0CswO6xg8430DYJU34iUtpQtwyX2G/XefaDA6u
-	 85OEZlxJZK0RUmBxE3wfbiCD0YNLe8alr0U6VtY12waUDyLWx5wWdz+8mCNvyqYqjONGT
-	 c1y0He96GJKBFfwjhAWU2h8pW/5tZtUhV8tiVeWDurCabJQqHXE8aNEfVRzz0xLglJ6F0
-	 nhwC4j84+T14wH1IaHxOYVS3BjU5GsXx2LOtNZWFd9IHBwZeDE1volk/+JNw8ErhKAA==
+	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
+	b=fpu8KDv6nQYbXkWpH9nO1CledeCpdm18ko3tV4rOo42T0h8Wk9Bzm4OfYg/YyjAQxN5P
+	 oQxyWcOuQDXoFeJHvxZkRP9UdUHWkZQmX9mcFRydogO0Va835hUVYNzh9fkXdqJlaJXd7
+	 htUMSAGveMjEyLTYmi4GgK7l8amr3iaAxxXQ++DU+JlKxJ2PHzxOedE8gaeQMgp0wkDG/
+	 VCWYOtu7ZCGArj9FmP1CMah1Oly/88lNtw8UWneYnpFkKJVR61fZqBRxqvZjiAcpUtNjq
+	 ikynWKymgUnxHfOJeMih/EIsCD4BO/gfZqRmjfzfySo63brAQQmHnuztMJkQ7hlJTpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkba3BD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfDYcbTI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A11606A6AE;
-	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372D060A3829;
+	Mon, 14 Dec 2026 07:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkba3BD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521621F01565;
-	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfDYcbTI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C131F01564;
+	Mon, 14 Dec 2026 07:29:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233356;
-	bh=vH4t7itht61TSBwb1KYFkQHrxjmxljyuXwYgQTskgJc=;
+	s=k20260515; t=1797233363;
+	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rkba3BD0UTF0Egz5JsXe5wbP0y6WSyJNW5srWMO5qhUbU0boLbm1JYp8lmvOr5slB
-	 +UEOWAdkX0LFDT1HlUwkDU+Gt7jzCAuXI/7/vM7o6PPFVGGg5Bi+3959Lo/lcr8IFc
-	 AtXTgVKb3uBwUo59RoZO5aodBk9u0Sr1GGpP4m6iPoDTrmvN6o1MsSCEKJLYFOEYWJ
-	 SoemzsjE4k+nMfwocfnt0zvlvxI0WbYAjEt5vDgcUw7tr5/FwRZ0wDM5uNPGVeE+5q
-	 eACTOgw8kQQlgG2swxSXGYw5ZG3heXs30fF00LRLF+ZGZ5hlQmAjFtoLWKfLUmNsQy
-	 KLZrQd1Nn/qKQ==
+	b=OfDYcbTIL2I3QDobrhkvAi7dMb2ucesbpxuJnMA/m0dwmUhb+HkMNpyXaevzwPgYv
+	 yYQOwwfYkFQqL9wgMd5YKwgdj+4Kbz00seqxFhviFBZ1qmIyQkJ4APWEBhYGDJw99P
+	 nMDBvet4JE77bQUpmnoik01EeuAaS4tPPOaJPGMRwMCxHVT83S8CiT2NLY9CBt70ei
+	 0btpkCLbuyYywqxai35OfhgiUk1gp8CKCRx69leRmecVAc1nzp7lnf96r4R0siIET7
+	 glOJ2IISUjvn0k8NtGHRWx4o1g17BdJTIySJmh29cYN951sUmK8Y02BJqOtGpgThwQ
+	 /SWZx1EhJT58A==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Date: Sun, 13 Dec 2026 23:28:24 -0800
-Message-ID: <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 18/22] objtool/klp: Don't correlate arm64 mapping symbols
+Date: Sun, 13 Dec 2026 23:28:33 -0800
+Message-ID: <ed576313f93a6eee0d55ff02318f5f08568b0d50.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,83 +71,32 @@ List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072824.-eKzR9v5PtVeRRopVxFd7ESS5Re68dZIPobKowDXB_Q@z>
+Message-ID: <20261214072833.1x8en9gSznoI-89HBzcDZGChBdsspPzNWYkzgy_kv0E@z>
 
-Data embedded in .text pollutes i-cache and confuses objtool and other
-tools that try to disassemble it.  Move it to .rodata.
+ARM64 ELF files contain mapping symbols ($d, $x, $a, etc.) which mark
+transitions between code and data.  There are thousands of them per
+object file, all sharing the same few names.
 
+They aren't "real" symbols so there's no need to correlate them.
+
+Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ tools/objtool/klp-diff.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/crypto/arm64/sha2-armv8.pl b/lib/crypto/arm64/sha2-armv8.pl
-index 35ec9ae99fe16..e0ee2d5367e72 100644
---- a/lib/crypto/arm64/sha2-armv8.pl
-+++ b/lib/crypto/arm64/sha2-armv8.pl
-@@ -207,12 +207,13 @@ $func:
- ___
- $code.=<<___	if ($SZ==4);
- #ifndef	__KERNEL__
-+	adrp	x17,.LOPENSSL_armcap_P
-+	add	x17,x17,:lo12:.LOPENSSL_armcap_P
- # ifdef	__ILP32__
--	ldrsw	x16,.LOPENSSL_armcap_P
-+	ldrsw	x16,[x17]
- # else
--	ldr	x16,.LOPENSSL_armcap_P
-+	ldr	x16,[x17]
- # endif
--	adr	x17,.LOPENSSL_armcap_P
- 	add	x16,x16,x17
- 	ldr	w16,[x16]
- 	tst	w16,#ARMV8_SHA256
-@@ -237,7 +238,8 @@ $code.=<<___;
- 	ldp	$E,$F,[$ctx,#4*$SZ]
- 	add	$num,$inp,$num,lsl#`log(16*$SZ)/log(2)`	// end of input
- 	ldp	$G,$H,[$ctx,#6*$SZ]
--	adr	$Ktbl,.LK$BITS
-+	adrp	$Ktbl,.LK$BITS
-+	add	$Ktbl,$Ktbl,:lo12:.LK$BITS
- 	stp	$ctx,$num,[x29,#96]
- 
- .Loop:
-@@ -286,6 +288,7 @@ $code.=<<___;
- 	ret
- .size	$func,.-$func
- 
-+.pushsection .rodata
- .align	6
- .type	.LK$BITS,%object
- .LK$BITS:
-@@ -365,6 +368,7 @@ $code.=<<___;
- #endif
- .asciz	"SHA$BITS block transform for ARMv8, CRYPTOGAMS by <appro\@openssl.org>"
- .align	2
-+.popsection
- ___
- 
- if ($SZ==4) {
-@@ -385,7 +389,8 @@ sha256_block_armv8:
- 	add		x29,sp,#0
- 
- 	ld1.32		{$ABCD,$EFGH},[$ctx]
--	adr		$Ktbl,.LK256
-+	adrp		$Ktbl,.LK256
-+	add		$Ktbl,$Ktbl,:lo12:.LK256
- 
- .Loop_hw:
- 	ld1		{@MSG[0]-@MSG[3]},[$inp],#64
-@@ -648,7 +653,8 @@ sha256_block_neon:
- 	mov	x29, sp
- 	sub	sp,sp,#16*4
- 
--	adr	$Ktbl,.LK256
-+	adrp	$Ktbl,.LK256
-+	add	$Ktbl,$Ktbl,:lo12:.LK256
- 	add	$num,$inp,$num,lsl#6	// len to point at the end of inp
- 
- 	ld1.8	{@X[0]},[$inp], #16
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 6c15222864a73..54dedc4f34f53 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -547,6 +547,7 @@ static bool dont_correlate(struct symbol *sym)
+ 	       is_prefix_func(sym) ||
+ 	       is_uncorrelated_static_local(sym) ||
+ 	       is_local_label(sym) ||
++	       is_mapping_sym(sym) ||
+ 	       is_string_sec(sym->sec) ||
+ 	       is_anonymous_rodata(sym) ||
+ 	       is_initcall_sym(sym) ||
 -- 
 2.56.1
 
