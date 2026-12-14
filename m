@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234361;
-	b=HaHTNm8G5tvXXINNmSIZPeUlIEDa2vyOufTvk5zHmHRifxEMz5Rz20gUo2mQzUIsBNFg
-	 yvnpsL+lVFZsLYVRzKwrN9CQmxmDbQd6J4d/wJGartX2Gvl6ObMVGt2CxBThBjXnvT8er
-	 R5mgsPNslMeSlI2LMI2fdj/fVcnFKOIJcK7SYwYgKUEYWk0bFU49+9xSffcd5ezkh88VC
-	 /R9qK9tcbrb0mE5QfHHZlQsz/wllBMq2L6Ax+9EknoOlHPT0ztyHgE2VzD7cae/+K1R3O
-	 WaTBmZqdFZ4OuFa2m/lNzj1ebzhPOxvDdIcOgHI58rmdwn/RPgADutdN0yvElshKX7w==
+	t=1797234408;
+	b=um/5ngmTnO1nKcmayCxr3WD3pTijSlYamsC4YynJgjkJmT0Ds1NfH0BcVkFZE3YFDK4S
+	 Az73gvWkiiFPTSWSldexBiAATTfkB751PpdudyXNQDT8N6dEBKRDWGejxiY6y+bBpT11V
+	 EBzBle8S0nGaaojG4GcyVk7FlLU22WSTVdwCUZ+RIXp3T7x9UxEYk+WB/wWSbKzwsTlJv
+	 9N3m5ixzLD2nAqpy7Pi5i3hmI1EXlP2n4phY95T9iTOci3LpO1gIp7T52tvK2gBiuwS6Q
+	 yNa4EfVwoTiR6I2tTbaFAmYMWO0usqwypmW5TqyZ2JDsdpGBo3bkJ0QBMQl8TTxS5Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234408;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=u0PLFLqtEzFQNfn5BcRywpg1uhwGtS26GdBNjhFlh/c=;
-	b=SB85ckZbVOTyP1sijzYbL4cQsOfEXVs6MjVZSD8EPCEV4lB+m1BgQPIBxFJ1Y5mc7sbY
-	 51GdiJGYISC9VNqoTTfEMptOwHgPI/f2cGhvqIWLPaHFfio8ztzJvueBocxsGA17Immuh
-	 eiBIuK+B0P9eOSKMaJJt9s3t3E/vvt7vNBX46St9WffHk/lvwfB+Kt2z269MkXFeGj4V+
-	 mRHpF/2vKIC3lqAQd8URa2ciu/Zm6WSRbqNQEe62unjPl+wQHsXcqTDDVLBycFNmgjknY
-	 QNVNuk5S5HUJF0V683iGc0F5DCiDx6lh0713I/CNYHz7I9pcXUm5AXX6gA0uBRA4t7g==
+	bh=UmN6wwWNEwBlroMJ+xbMbt2c2u7tRhexGp6X6WIiHFg=;
+	b=sDDGLfeFnsOY//u644APVOrMWkhPi4V5Gq3GB0qJXb37Vx6Ka+KT7SLdl4xAy6Vj2Rj1
+	 YUz5Q3zbiH2eR9o6+ZKnr5+nJMyuJy5jaf0IgpjSJnd5o07BG4kbyvhdPqipZeni/f2e6
+	 u9xpX3cRKetgsQ5NwjdSeNjD/WNa671z7SMN6mRc0bwgr78Z9EeHIYTl1QhqcPMFr0ZJm
+	 z1OcpRh/eEHkxlLu2hHXZH8MttP8ytCc0zjpBuAHrTNUhk7LStxTVKy+ZuCZYPy/pBzq/
+	 CygesbVyq/zo4Wnn1SFNsq5M3qVI3rIWmwaY34yVUqr++7JvTcfQsYu9Hgs/m0za5/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhIu9gZW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I00pf9tT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3507D606A31D
-	for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 07:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F6F606A327
+	for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 07:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhIu9gZW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9C51F00936;
-	Mon, 14 Dec 2026 07:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I00pf9tT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F741F01563;
+	Mon, 14 Dec 2026 07:46:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234360;
-	bh=u0PLFLqtEzFQNfn5BcRywpg1uhwGtS26GdBNjhFlh/c=;
+	s=k20260515; t=1797234407;
+	bh=UmN6wwWNEwBlroMJ+xbMbt2c2u7tRhexGp6X6WIiHFg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JhIu9gZWHCLbOy/ZWpHYam4uXTSwXVDJZ5IcWM3hDB0+o9mLpwChj5puK2alEyNc3
-	 z30/1vwbihtZPg1AnFVzuyNqsgDtx/qK9+KSXom+iSDeAc7NAu/QNuvGZqOVzVP7Yy
-	 iRPNcWnSnu8Z1YtmK3zJKx0i+YpRPemJZE/VNyRVRFN0jXxC7wQAPL295HF2JXZJUe
-	 CkP3EvDP8P/+msFkR01uUwz/rwROIRfNyor/xF5ItxeI4JYZSIC9On2/wzzKi0rM2u
-	 Fa9tjfQCznrXRccdbGfc6zoCoTbHqGLMXr2FQQOmESCDOIuabOKcS4nk/sEd7qCztY
-	 7dEYWA5mZ4J5g==
-Message-ID: <sashiko-outbox-268019@kernel.org>
+	b=I00pf9tTB3cIAVg9Nrqmsypl391oUdhFlJ4xwQnPv70b3nYEN9nhKOr3bY7/fYnRS
+	 IMOBuYRs0DcAmacukFaBcapWMYpYzaPee7vB1LiUFxZTBWga9lM7GbXZK1wZfTWMJg
+	 0mFaFcZMK9lI549M2mxMskj6ce42eiF775cGbtqDaNjmss3cGXfQD0Ml0gN60ObCCh
+	 GCXRnNoXTGV/z4rqgQqM3RakALS3OgzTTUDdmXDrj6/lBU4pc7PH41XUtWkxj1d5zP
+	 J+huLhtsH1EgZbRB1eZZBtigIsagieTiT1TbZsqE3UlwTHtRtpPeirIQSxsfD2YFCg
+	 CVTUNyl2PFbwQ==
+Message-ID: <sashiko-outbox-268020@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 17/22] objtool/klp: Filter arm64 mapping symbols in
- find_symbol_by_offset()
+Subject: Re: [PATCH v5 11/22] kbuild: Only run objtool if there is at least
+ one command
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josh Poimboeuf" <jpoimboe@kernel.org>, x86@kernel.org
 Cc: live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>, "Joe
@@ -52,9 +52,9 @@ Cc: live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>, "Joe
  Rutland" <mark.rutland@arm.com>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Miroslav
  Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
-In-Reply-To: <20261214072832.cRkL2SFVKg-GjU1jF4UOpBL9vxD_68Adv6KJHUkA_cU@z>
+In-Reply-To: <eda9e547b876abe260cc16638e22987b0ccf5bb1.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
- <20261214072832.cRkL2SFVKg-GjU1jF4UOpBL9vxD_68Adv6KJHUkA_cU@z>
+ <eda9e547b876abe260cc16638e22987b0ccf5bb1.1797232818.git.jpoimboe@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -66,66 +66,71 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:45:59 +0000
+Date: Mon, 14 Dec 2026 07:46:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] objtool: find_symbol_by_offset() can still return mapping
-  symbol via alias
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] kbuild: objtool-cmds-y +=3D OBJTOOL_ARGS breaks option-only and
+  glob args
+- [Low] objtool: stale objtool-args-$(CONFIG_*) reference in
+  klp-test-design.txt
 --
 
-commit 8efe4ab4175199edf959d17ca65449f0cbbb63bf
+commit 4410c99b6aed016f1fb8dad02f9f28cd12d0046d
 Author: Josh Poimboeuf <jpoimboe@kernel.org>
 
-objtool/klp: Filter arm64 mapping symbols in find_symbol_by_offset()
+kbuild: Only run objtool if there is at least one command
 
-This commit filters out arm64 mapping symbols ($x/$d) in
-find_symbol_by_offset(), matching the existing section symbol filter.
+This commit splits objtool-args-y into objtool-cmds-y and objtool-opts-y
+and gates objtool execution on objtool-cmds-y being non-empty.
 
-> diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-> index 2b8d3ab869017..0eed690cb2b55 100644
-> --- a/tools/objtool/elf.c
-> +++ b/tools/objtool/elf.c
-> @@ -160,7 +160,7 @@ struct symbol *find_symbol_by_offset(struct section *=
-sec, unsigned long offset)
->  	struct symbol *sym;
-> =20
->  	__sym_for_each(sym, tree, offset, offset) {
-> -		if (sym->offset =3D=3D offset && !is_sec_sym(sym))
-> +		if (sym->offset =3D=3D offset && !is_sec_sym(sym) && !is_mapping_sym(s=
-ym))
->  			return sym->alias;
->  	}
+> diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+> index 19e96b30a122f..4b00769f6c4a6 100644
+> --- a/scripts/Makefile.lib
+> +++ b/scripts/Makefile.lib
+> @@ -186,30 +186,34 @@ ifdef CONFIG_OBJTOOL
+
+[ ... ]
+
+> +objtool-cmds-$(CONFIG_HAVE_UACCESS_VALIDATION)		+=3D --uaccess
+> +objtool-cmds-y						+=3D $(OBJTOOL_ARGS)
 
 [Severity: Medium]
-Can find_symbol_by_offset() still return a mapping symbol through
-sym->alias?
+Does adding $(OBJTOOL_ARGS) to objtool-cmds-y break option-only and glob
+OBJTOOL_ARGS?
 
-In elf_add_symbol(), alias assignment does not skip mapping symbols:
+tools/objtool/builtin-check.c:cmd_parse_options() already reads OBJTOOL_ARGS
+from the environment without shell expansion, and objtool.txt documents
+option-only usage like OBJTOOL_ARGS=3D"--verbose".
 
-tools/objtool/elf.c:elf_add_symbol() {
-    ...
-	__sym_for_each(iter, &sym->sec->symbol_tree, sym->offset, sym->offset) {
-		if (!is_undef_sym(iter) && iter->offset =3D=3D sym->offset &&
-		    iter->type =3D=3D sym->type && iter->len =3D=3D sym->len)
-			iter->alias =3D sym;
-	}
-    ...
-}
+Because objtool-enabled tests $(objtool-cmds-y) without $(strip ...),
+option-only or whitespace-only values enable objtool on CONFIG_OBJTOOL=3Dy
+builds with no Kconfig commands (such as arm64 with CONFIG_KLP_BUILD=3Dy),
+causing opts_valid() to fail with "At least one action required".
 
-Arm64 mapping symbols ($x/$d) are zero-length STT_NOTYPE symbols.  When a
-co-located local label such as SYM_INNER_LABEL(..., SYM_L_LOCAL) precedes
-a mapping symbol in .symtab, elf_add_symbol() overwrites that label's
-alias to point to the mapping symbol.
+Expanding $(OBJTOOL_ARGS) unquoted in cmd_objtool also parses the options
+twice, subjects glob patterns like OBJTOOL_ARGS=3D"-d *" to shell expansion,
+and records debug flags in .cmd files so toggling them forces rebuilds.
 
-find_symbol_by_offset() then matches the local label, passes
-!is_mapping_sym(sym), and returns the mapping symbol via sym->alias.
-Callers such as find_call_destination() then record and hash the mapping
-symbol instead of the real call target.
+Additionally, scripts/Makefile.vmlinux_o clears objtool-cmds-y when
+delay-objtool is not y, dropping $(OBJTOOL_ARGS) for vmlinux.o, and adding
+$(OBJTOOL_ARGS) here is not mentioned in the commit message.
 
-Should elf_add_symbol() exclude mapping symbols when assigning aliases so
-sym->alias never points to one?
+> +
+> +# objtool options
+>  ifdef CONFIG_CALL_PADDING
+> -objtool-args-$(CONFIG_CFI)				+=3D --cfi
+> -objtool-args-$(CONFIG_FINEIBT)				+=3D --fineibt
+> +objtool-opts-$(CONFIG_CFI)				+=3D --cfi
+> +objtool-opts-$(CONFIG_FINEIBT)				+=3D --fineibt
+>  endif
+
+[Severity: Low]
+Should tools/objtool/Documentation/klp-test-design.txt also be updated?
+It still references the objtool-args-$(CONFIG_*) lines in
+scripts/Makefile.lib, which are replaced by objtool-cmds-$(CONFIG_*) and
+objtool-opts-$(CONFIG_*).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214072816.XbWx=
-uiTPT6KIgKqRhNS3Q4mYbDc81yiiaeErsvNEWxU@z?part=3D17
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797232818.gi=
+t.jpoimboe@kernel.org?part=3D11
