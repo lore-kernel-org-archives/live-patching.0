@@ -1,54 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017738;
-	b=aE4NIeCALYrav3ihlQPZMVeX9t41B8EE5IeNBQhvD2dIqn02HJH9DPb4j5nKEoRvKKdt
-	 h9Hb6XpbIjq4nK+bB2ncfpe3owTyRqErNMgV29u7MwxunmugRGFF6rHABKgsEc/uCDlPI
-	 1mKUTREfIEHiVNWmKx2aL7d3JMJeYGB28ICJZ6cfKpI/MTCzdCRy2kDqEZislUPcG3akv
-	 s+6MlLKhFakPTWsehB2vxV5finiVG5dv+AIKJgbG+h0gjwArVwJ7cWJIJi+WhKU9CLlDE
-	 61lG3vt5HWIZVjZQz/5lqS6Z0VeYNL08qcfq4z8JqhSpHSwWKpBHyaoB73S+EFWZDmw==
+	t=1797233334;
+	b=dqH/xBF+x5VZEEKAuTt7UGwMkSouomjoivcV2H1JvWxuNt/LlKAMw5N8gyt15klSe7Lu
+	 ahIjTZNdgl0CR4gAyQpKWW7lahBkktvv/Hpm5NnJwgmfBFCsYbL2Dosf/iUGXyCaRCw9S
+	 Ktcs8QnFcG9bwMYLJpjy4+0+gtuJeVuG6As+bvkjMBIAFLQPNqQIgwjk6OSKbl0eest1V
+	 VqrRMz8IvTT2otgwLBiW6naLt34Ji9DT57A8tmrI3H19n3NTY3JOnxfB3UBfrGfzo74EI
+	 0VXiFErn8KfrfTL7rGRLoNeBvGzdTMFamwPRUaIdUe0eukCiZFW8oUpGU9LseZbVQoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017738;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mXeWe0EnrbFMa/G4KQJpQASC0hGtd5qNfEIBM54DtJM=;
-	b=LuONEOPcvdyuILYtuutehSlKeuV4SNLryzRQ+Bf2cnrhxKbbXOkWurD46KibfrH5PvBo
-	 FbhWNKcBpmqe4jCdT3269vpv+4tPDMeC9WWMcFdOMCvcg2Q8I4BpdRkm3XKQ6G17sQ4LK
-	 XwXhanl4v8dG7h1tlrFTXo9cR+yDCUiMfPa9SI8zqyQ2dSvvYFsEOl5+p0FyfdgMQmyMg
-	 B2dbb/9njikEYyj4P8JmPHMP/SC8zoPXvqfGZmeHGJSRsMIJgD+tp/RVSuea2RZGmIQMy
-	 1XxmxfX3VW8vLpass6hMekV/wTsRkiO3DQu1pJnw2M286yXL3vM0e2bbgQ8oNYocyAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233334;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AjXBAz+TJYvs2FZpISyB2g4Ap6HHhv8uwAKb1pTX+lI=;
+	b=qHN9d9efwANcGeUPUGabwln/Hz5JiHgbu9y1cuU0oj1Gi31pCOk51CPQUfk1vyJ3ZsR6
+	 8mHtM0Axpekj5rha/HoN7SHj5AaYr6j+iZi9NCkEg/hQvukUXiHzRvq/SmiG9jASnvX3I
+	 jgt05qTxfCf6juuVVQ5kC5LLbxNQ3GilOpCHkawNe+gC+oxf1ErytNpk7oyxEaqlBS/qT
+	 Gvet71IfkkgIR5dRJBIg3C9VKL07OH2t4+eAOHgeKbVMviL9uCdjMkFCDFqRsZJ/qou4j
+	 hKzE21v1Z/RopQ1xxRJd8dXfn30OkcibQd9Y6xJySKNZUb+viOA0yhtSirztCBbmXqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D21v0Mqr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f+/slNVv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AE8606A32D
-	for <live-patching@vger.kernel.org>; Fri, 11 Dec 2026 19:35:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05158606A31D;
+	Mon, 14 Dec 2026 07:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D21v0Mqr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9421F01565
-	for <live-patching@vger.kernel.org>; Fri, 11 Dec 2026 19:35:37 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+/slNVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E801F00936;
+	Mon, 14 Dec 2026 07:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017737;
-	bh=mXeWe0EnrbFMa/G4KQJpQASC0hGtd5qNfEIBM54DtJM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D21v0MqrIklJRxkFf8taSnctMohclUy+3iLMSryZedBmKqcCVBmEi1dJxNrmNvdbT
-	 YzSlSMxxoLfGc8jBM184FOcLMOw7UIGrVJC/VW1qXsOxCStWbNFq7UHgLlj2Ylz9RT
-	 VlDBHRbOMRpoQtrw3QJtbe1wskIYKxpmMrS48UUlF2c3lccn7jmVooQ63tttPEs77d
-	 XLgHRhjaWYmSr6LjC6dnDMYTD49oA43eep01KQNLEZ7EIQW4C8Qka2dErJeSXlxBeO
-	 1sFvsAcscpy76LLhqLNFI1fj2OuTd4BB5tgdu8EW0IW/t8WwuvC/VMFQ9EBFNA3bgz
-	 LQezqDsy3Tnhg==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-949589c1495so115816585a.3
-        for <live-patching@vger.kernel.org>; Fri, 11 Dec 2026 11:35:37 -0800 (PST)
-X-Gm-Message-State: APuU4Z8K/B9wEOzKc04fqhHbDA7Rt3qnxvhmXHhQuEEP9cCJxpOIETH5
-	sWefiQaEzlKHORC0++FLNC9cBZd23bD5nCmOiVMA2heC7/87tgOfljdX0ZOPdNkLcRdZfpImoOf
-	a0Ycg/nH/Sdnttb7DL0M8xWpFQN/XoXU=
-X-Received: by 2002:a05:620a:2a01:b0:949:698f:8bea with SMTP id
- af79cd13be357-94ae6d7cc1fmr600526785a.34.1797017737184; Fri, 11 Dec 2026
- 11:35:37 -0800 (PST)
+	s=k20260515; t=1797233333;
+	bh=AjXBAz+TJYvs2FZpISyB2g4Ap6HHhv8uwAKb1pTX+lI=;
+	h=From:To:Cc:Subject:Date;
+	b=f+/slNVvKU8LlBr9midrRL6PwMYx9JQCi/RqjGQo6AFhju7SYmEJGytD8KIn8AC5u
+	 ZraTnKCKzZi9kWpKXOf/QDNORNjLMDaAzo27VNZDu4+NYHjGDpKCgQLHza6kJVHZfT
+	 JNWljglj2VaGzyBjdFLd9UDJqqIqlvxOZzW2xWCzmP9D4JRxqsIMVT7bIQ/3dK7qaH
+	 CFFzj2Lqyd4zwYvhizxG2HMdLWPG5w5psvV89V4Yx1jOeCpTh3ml2Q8JqVylTA56UR
+	 t7h5F0TTzc+wKgJIpPUKAaPgT6Z8qMTdO/oUNVXac+MLuCXLOo199IvN0TNIB62yfc
+	 3IQ+8D3MoW7ZQ==
+From: Josh Poimboeuf <jpoimboe@kernel.org>
+To: x86@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>,
+	Petr Mladek <pmladek@suse.com>
+Subject: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+Date: Sun, 13 Dec 2026 23:27:52 -0800
+Message-ID: <cover.1797232818.git.jpoimboe@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -58,50 +68,118 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209203906.800579-1-song@kernel.org> <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz>
-In-Reply-To: <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz>
-From: Song Liu <song@kernel.org>
-Date: Fri, 11 Dec 2026 11:35:24 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oLPd1ZspuSTrYS2316Bgh5DYWLIJ55Qv-Bbax63DzhSo5shSy8MEZUxwo
-Message-ID: <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
-To: Miroslav Benes <mbenes@kernel.org>
-Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, pmladek@suse.com, 
-	joe.lawrence@redhat.com, Dylan Hatch <dylanbhatch@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Miroslav,
+This is basically just a rebase of v4.  I hope to merge this set soon if
+there are no objections.
 
-On Fri, Dec 11, 2026 at 4:45=E2=80=AFAM Miroslav Benes <mbenes@kernel.org> =
-wrote:
-[...]
->
-> this is a lot and before we (I) dive into it I have a question about the
-> approach. It reminds me of a patch I submitted 5 years ago (uhm, almost
-> precisely)
-> https://lore.kernel.org/live-patching/20211210124449.21537-1-mbenes@suse.=
-cz/
+----
 
-This does look like a potential fix for the problem. I am not sure whether
-the final solution will be simpler than this set though. This is because th=
-is
-set contains the logic that matches <func> to <func>.cold (and more);
-while the earlier set didn't have this logic. OTOH, I think it is better to
-do the <func> to <func>.xxx matching at build time.
+Port objtool and the klp-build tooling (for building livepatch modules)
+to arm64.
 
-Thanks,
-Song
+Note this doesn't bring all the objtool bells and whistles to arm64, nor
+any of the CFG reverse engineering.  This only adds the bare minimum
+needed for 'objtool --checksum'.
 
-> I have never got to finish it because there was no real pressure. Could
-> something like this be used to solve your problem? Moreover, the situatio=
-n
-> today is much better. We have klp-build which can generate the input
-> automatically. Especially given that objtool has the information about
-> parent/child links already. If everything is wired together properly, it
-> might work and perhaps not so many changes would be needed. Maybe I am
-> missing something though. It is Friday afternoon here after all.
+And note that objtool still doesn't get enabled at all for normal arm64
+kernel builds, so this doesn't affect any users other than those running
+klp-build directly.
 
-[...]
+Based on tip/master.
+
+v5:
+- Rebase
+- Fix abs_and_addressable test
+
+v4: https://lore.kernel.org/cover.1786230311.git.jpoimboe@kernel.org
+- Replace "objtool: Allow empty alternatives" with "arm64: Remove unnecessary empty alternatives" [Peter]
+- Add "objtool/klp: Fix .kcfi_traps special section extraction" [Joe]
+- Fix vmlinux.o objtool options leaking in from Makefile.lib [Sashiko]
+- Tighten jump-to-end-of-function check [Sashiko]
+- Drop unneeded linux/kconfig.h include [Sashiko]
+- Fix bisectability issue with is_mapping_sym()/is_data_mapping_sym() [Sashiko]
+- Add missing ALLOW_ERROR_INJECTION() to arm64 syscall macro [Sashiko]
+
+v3: https://lore.kernel.org/cover.1778642120.git.jpoimboe@kernel.org
+- Too many changes to list.  Did a lot of testing and fixed a bunch of
+  issues (many of which have already been merged in tip/objtool/core).
+
+v2: https://lore.kernel.org/cover.1773787568.git.jpoimboe@kernel.org
+- patches 1-2 were merged, rebase on tip/master
+- improve commit message for "objtool: Extricate checksum calculation from validate_branch()"
+- add review tags
+
+v1: https://lore.kernel.org/cover.1772681234.git.jpoimboe@kernel.org
+
+Josh Poimboeuf (22):
+  klp-build: Reject patches to init/*.c
+  objtool/klp: Fix abs_and_addressable test for arm64
+  arm64: Annotate intra-function calls
+  arm64: Fix EFI linking with -fdata-sections
+  arm64: Rename TRAMP_VALIAS -> TRAMP_VALIAS_ASM in asm-offsets
+  arm64: vdso: Discard .discard.* sections
+  arm64: Annotate special section entries
+  arm64: Remove unnecessary empty alternatives
+  crypto: arm64: Move data to .rodata
+  objtool: Allow setting --mnop without --mcount
+  kbuild: Only run objtool if there is at least one command
+  objtool: Ignore jumps to the end of the function for checksum runs
+  objtool: Refactor elf_add_data() to use a growable data buffer
+  objtool: Reuse string references
+  objtool: Prevent kCFI hashes from being decoded as instructions
+  objtool/klp: Add arm64 support for prefix/PFE detection
+  objtool/klp: Filter arm64 mapping symbols in find_symbol_by_offset()
+  objtool/klp: Don't correlate arm64 mapping symbols
+  objtool/klp: Clone inline alternative replacements
+  objtool/klp: Introduce objtool for arm64
+  klp-build: Support cross-compilation
+  klp-build: Add arm64 syscall patching macro
+
+ arch/arm64/Kconfig                            |   2 +
+ arch/arm64/include/asm/alternative-macros.h   |  27 ++-
+ arch/arm64/include/asm/asm-bug.h              |   2 +
+ arch/arm64/include/asm/asm-extable.h          |  21 +-
+ arch/arm64/include/asm/assembler.h            |   4 +-
+ arch/arm64/include/asm/jump_label.h           |   2 +
+ arch/arm64/kernel/asm-offsets.c               |   7 +-
+ arch/arm64/kernel/entry.S                     |  10 +-
+ arch/arm64/kernel/proton-pack.c               |  12 +-
+ arch/arm64/kernel/vdso/vdso.lds.S             |   1 +
+ arch/arm64/kernel/vmlinux.lds.S               |   2 +-
+ arch/x86/boot/startup/Makefile                |   2 +-
+ include/linux/annotate.h                      |  14 +-
+ include/linux/livepatch_helpers.h             |  20 ++
+ include/linux/objtool_types.h                 |   1 +
+ lib/crypto/arm64/sha2-armv8.pl                |  18 +-
+ scripts/Makefile.build                        |   4 +-
+ scripts/Makefile.lib                          |  52 ++--
+ scripts/Makefile.vmlinux_o                    |  18 +-
+ scripts/livepatch/klp-build                   |  24 +-
+ tools/include/linux/objtool_types.h           |   1 +
+ tools/objtool/Makefile                        |   4 +
+ tools/objtool/arch/arm64/Build                |   2 +
+ tools/objtool/arch/arm64/decode.c             | 177 ++++++++++++++
+ .../arch/arm64/include/arch/cfi_regs.h        |  11 +
+ tools/objtool/arch/arm64/include/arch/elf.h   |  15 ++
+ .../objtool/arch/arm64/include/arch/special.h |  21 ++
+ tools/objtool/arch/arm64/special.c            |  30 +++
+ tools/objtool/arch/x86/include/arch/elf.h     |   2 +
+ tools/objtool/builtin-check.c                 |   5 -
+ tools/objtool/check.c                         |  52 ++--
+ tools/objtool/elf.c                           | 175 ++++++++------
+ tools/objtool/include/objtool/elf.h           |  47 +++-
+ tools/objtool/klp-diff.c                      | 228 ++++++++++++++++--
+ tools/objtool/klp-symid.c                     |   2 +-
+ .../generic/fixtures/abs_and_addressable.c    |  11 +-
+ 36 files changed, 832 insertions(+), 194 deletions(-)
+ create mode 100644 tools/objtool/arch/arm64/Build
+ create mode 100644 tools/objtool/arch/arm64/decode.c
+ create mode 100644 tools/objtool/arch/arm64/include/arch/cfi_regs.h
+ create mode 100644 tools/objtool/arch/arm64/include/arch/elf.h
+ create mode 100644 tools/objtool/arch/arm64/include/arch/special.h
+ create mode 100644 tools/objtool/arch/arm64/special.c
+
+-- 
+2.56.1
+
