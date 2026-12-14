@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797233336;
-	b=yp3YX+cYRPgdQ2JYtvDsZEYl2LO81dwDKvVm/H4UQAhBo9BkF7yTTmzdtDAUFaS+qwkE
-	 oEjzDTrxEW2kxbR6O1JvcoCXdcgNEU3B6b0Ib9o9c81bo8rURrZcqg//iP7MXA2z+u2Kl
-	 thS3sGQfwORMWltC5+itWmyl+EHRrBgB2HNvAGsHGRsipxliLBzONva4uriJFAMJlHTbv
-	 ehtKYzLsNQrCKJAWe3ZHuKaS3GKY9SmPD6CvYWMpTFaxnBlle/8cFP1cJdB2BdHgWlt/A
-	 DnPgoYK6xUF24ORwZ+53IBE9TSHSvoRbd8Ar+YPgC0E7WHKh0rjf4wd22jsUyg3yJww==
+	b=ff6lcftGpW7tUd9YfyEPTKrVtaOkQC1rgj0eaV/7tkr095/1u9rhQpw6Udho0OZsB6CC
+	 GDe5ecvMmUl5ClQV7FqR7uEyr218jAu6yflJ/AFz1OUW2tBgEcyhPusVBIG2pkRYdvlpp
+	 bL+2GsFSxc9Zl2CR9xssOdG+VseZMXnJsDME6taso+BQ0UQCBntKEgzc2SBkoODdjysqU
+	 wd54+u2zhoBi1xO3A8zvD47soRClL1JOrkuGxiGtMx2EDkeUJNeSEoft3GI5nbiA08YuM
+	 KBnUfFJSzQm54NKtPk5YYLO0XmPap1+m4yI+dzu8dLDD2vylAqa1t3RiYZrDGLdbzlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797233336;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QJ1kffS4qOn8uOV9rgsEGvJhtFa0aT+EA2Cbn602rPY=;
-	b=K8OwWFcaw0hej6VZnxhm2OFg2DP+68MuqKcTKvP5/vDey3RdUUNYY54hYjMM3i5u4zKS
-	 1/Znx5M+fI6XFu+j5VzJnmFG0Lrh2u8WeYWZEfwoPhs2J3yjl0LdnYHmt4JWzBMONYYJ1
-	 fRCDRbOlP6NEPyiuaeflhFYXcII01pINot+WFGTeQtLUJMbxG3+q2QRL2FTKPKMUytXrn
-	 JUi4YLOcEXDjNxEHL8N1ZG1iUhyGb4zI2FDUaDfjczohYKw5gX8FVmfbw52dOA8QWpoEJ
-	 0+9G47/NmfDToMyueRM+147UH1NqE5g3bhAGWzqTw2it2cPhYK9kckLXFdo20F24cmQ==
+	bh=udO2g5iieN/47pKr/Nl846aC/A+1EJxpCvWGuqHW6wk=;
+	b=bl0aBi+8jC/CAy2p7MdNw0OhJWjNncGrura/mTtdT4nkYqmYj6KZoiY74kP3heQs0vHb
+	 FYZxohWidhVTCKUA+GNof0ZrXhmJ7msv3JkQ5Ypxma8j4Q6AZhbp1mdSNUFRQVCRQH4L5
+	 ZRhVFH/LpKs/G6g+UmvBo+KEujMp9SZK1vJOD+/c0eC9HjggkfVOcrlKfQD+9c2rA3+Vk
+	 jeVq+vP/Pc7hFZN4EyRnqG4C4ykuwnaNH1QfHUoG4+2Am9RumqEvzJKpsior16p4plraJ
+	 DUDIKrgzMPFxxUKZuzrz6v3ZEgBxqE5kiZOyL73cb+VxpuzKDtruoc6xITsWkm8iIwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kzz/yUoB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bt/DN5DM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5644E606A686;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7292606A32D;
 	Mon, 14 Dec 2026 07:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kzz/yUoB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71CB51F00936;
-	Mon, 14 Dec 2026 07:28:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt/DN5DM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23FF21F0156B;
+	Mon, 14 Dec 2026 07:28:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797233336;
-	bh=QJ1kffS4qOn8uOV9rgsEGvJhtFa0aT+EA2Cbn602rPY=;
+	bh=udO2g5iieN/47pKr/Nl846aC/A+1EJxpCvWGuqHW6wk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kzz/yUoBoARqQEP7jCmGrvaducv12M+4Rc0wec+vRhYrEOsjalVzUBCf9LwdMW+iS
-	 lslSqhr3wVU/md5ZmJEt8cUmI6GGiJ8RXNz+UrAFfJ/kzlol83ZHvVOXFynx0JK3cX
-	 2S1h2EvIZ5/2bJ4zaUBxHeVDjr4yzYDRv+b5FY+gOivVQm7VQ2edsm8pbmQy4kToTO
-	 1hu5AdmZfR7jPx8/SdRsPHyU/UWCwRTMTAgM5WtIIBw+xTIlcQyUBZodUqBZ8OrjF0
-	 pr+3WNrm3vyZi2MnksdOPJ4hcHwaCHkEfA03l5js11okiejPW8hp2eZw8v7w1k/BB1
-	 CRs5xwOTQl4Dw==
+	b=Bt/DN5DMPtVHxF3d4a0+/2ZapN5ArRSF7sYO9CF8rUXhwTu7mHk9UoIztWzvNj6yD
+	 dAFGk9hUOoMhT8Otks4djLehCmATn32JNub9zk5mZe8eVDI3uPbG3BqqfD0VE/ck5v
+	 tyJ/PU8pd2SpVsd/8CtC2Jm1b3VCYODvDrxxFnW074eOB+dkW8vn1znELFbrU4wImQ
+	 JovDkFIIF3/oSGAJox38oDQGgI8KlQNe7VN1VKZ0hTecXQMc+j85ih7OFKmN0j3DXx
+	 82yrI/yhkYmPZ6r0H5JQafGceTWHkAXxGmd9aCI+Ts4O/PkVeTs9h0nzDOtC6Sy6Ai
+	 3pIsQALBHi1mQ==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 03/22] arm64: Annotate intra-function calls
-Date: Sun, 13 Dec 2026 23:27:55 -0800
-Message-ID: <4524f0abe3c37b32aac63dad33ee0ada42e12475.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 04/22] arm64: Fix EFI linking with -fdata-sections
+Date: Sun, 13 Dec 2026 23:27:56 -0800
+Message-ID: <edcc0886152239b174458a34789321e0413940d6.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -72,67 +72,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In preparation for enabling objtool on arm64, annotate intra-function
-calls.
+When building with -fdata-sections, the .init.bss section gets split up
+into a bunch of .init.bss.<var> sections.  Make sure they get linked
+into .init.data.
 
 Acked-by: Song Liu <song@kernel.org>
 Reviewed-by: Miroslav Benes <mbenes@suse.cz>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/arm64/kernel/entry.S       |  2 ++
- arch/arm64/kernel/proton-pack.c | 12 +++++++-----
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ arch/arm64/kernel/vmlinux.lds.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kernel/entry.S b/arch/arm64/kernel/entry.S
-index 8d17f61d1b5b2..7bfdc8dbfc79d 100644
---- a/arch/arm64/kernel/entry.S
-+++ b/arch/arm64/kernel/entry.S
-@@ -10,6 +10,7 @@
- #include <linux/arm-smccc.h>
- #include <linux/init.h>
- #include <linux/linkage.h>
-+#include <linux/annotate.h>
- 
- #include <asm/alternative.h>
- #include <asm/assembler.h>
-@@ -717,6 +718,7 @@ alternative_else_nop_endif
- 	 * entry onto the return stack and using a RET instruction to
- 	 * enter the full-fat kernel vectors.
- 	 */
-+	ANNOTATE_INTRA_FUNCTION_CALL
- 	bl	2f
- 	b	.
- 2:
-diff --git a/arch/arm64/kernel/proton-pack.c b/arch/arm64/kernel/proton-pack.c
-index 3bcf86154d95c..26a6beb781051 100644
---- a/arch/arm64/kernel/proton-pack.c
-+++ b/arch/arm64/kernel/proton-pack.c
-@@ -25,6 +25,7 @@
- #include <linux/prctl.h>
- #include <linux/sched/task_stack.h>
- #include <linux/sysfs.h>
-+#include <linux/annotate.h>
- 
- #include <asm/debug-monitors.h>
- #include <asm/insn.h>
-@@ -246,11 +247,12 @@ static noinstr void qcom_link_stack_sanitisation(void)
- {
- 	u64 tmp;
- 
--	asm volatile("mov	%0, x30		\n"
--		     ".rept	16		\n"
--		     "bl	. + 4		\n"
--		     ".endr			\n"
--		     "mov	x30, %0		\n"
-+	asm volatile("mov	%0, x30			\n"
-+		     ".rept	16			\n"
-+		     ANNOTATE_INTRA_FUNCTION_CALL "	\n"
-+		     "bl	. + 4			\n"
-+		     ".endr				\n"
-+		     "mov	x30, %0			\n"
- 		     : "=&r" (tmp));
- }
- 
+diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
+index c95243a8b24ec..402e3d3fd0b4a 100644
+--- a/arch/arm64/kernel/vmlinux.lds.S
++++ b/arch/arm64/kernel/vmlinux.lds.S
+@@ -289,7 +289,7 @@ SECTIONS
+ 		INIT_CALLS
+ 		CON_INITCALL
+ 		INIT_RAM_FS
+-		*(.init.altinstructions .init.bss)	/* from the EFI stub */
++		*(.init.altinstructions .init.bss .init.bss.*)	/* from the EFI stub */
+ 	}
+ 	.exit.data : {
+ 		EXIT_DATA
 -- 
 2.56.1
 
