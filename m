@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234909;
-	b=3DE0fSqsg/EqM/scgyTpI6qpUYdhaxp/ULriNrR1s4qOrN8Q1YxaWTjjelGHHVr7L9vx
-	 cahGwFowDh17xuemPp3g2VqbzbsQ2mdDonajNTKgLz2AZpr/EV0VKyaL8aw1mjmbnhEPB
-	 +Fp8H43HLwC09XR3Zj6shA8N0g90vjQXKEAYmwsYEzElT9IhrRpZTtsKqpzmZ0kwPlkvS
-	 4S1Uhts5/4T7xMLy0koQZhVUNg3Y06vnqpaNHGe0QSjXf8mcSSHnYTuM7z3LuxUNfierG
-	 NU4oXG8ZZV6zxoXJa8+C5Yn6uZkdO/HBb2dWVmmhfA2M10EcsL0lYnh7P7+2h0pB93g==
+	t=1797234915;
+	b=xMqC8tEEH7Y3JPMhZFRR4IfN5oX0ekfiiSbf8UY3r+JmU+LS6Wlht4fL+vRJKKEnSfAi
+	 dM4W/YiqCRCZCjb+/ShleTQjEWYxRYlf4UlGSh5VQQxR5EgMSGFw5a+i23wu+wjqq3v/l
+	 tDKjeTQl8gahLZ1WIce8pHdtBPDcxyEEW78iOz9j9zVnIREtCltAPepgE+6xGPAngnMR2
+	 9TgW8nqLX1FWcsVBGuB7KOJ81hNNenseQmYbpusqr5rTc5JRaQFqFDTK+zEoMgapyovV1
+	 8SkpKVSLpIPYeoxcpcFFG3Nh16u6MBciqyDjQcQ/taPX30u6mlq2V2+T7UyupB8eFnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234915;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cuMwyRjo5YdK763fpq2ZkXmHzvGFRWG3siw4h+URRX8=;
-	b=tuvYdVBB7IXc8TwsVylAawZqc2irnJsTAFci1YmxPsYvnyzqjegC8iSXcTGyysRLA+oc
-	 tl/Q7ZNCYVDSArJA3Kz1vzsuWtNlbpS5rvXeFG+Z/srmXrFV+PmlFM0/2sA3xGDAwE3Cp
-	 U218H+T4niOor0oplPnTgUV/pp9xWDMPgsmVPhv4H5nq4ISx9jHeTnNotYxJN9IY3pdsA
-	 1L2zqJccDOPktF5dKuPVGo3a/KKyqOZsqSU5sabybAQvZkTQx44cCoylQY5E23ms41yTG
-	 aIozLVNUX264Y7a21DzXR9rAcB+1C2gwr9l/Pl5UHnXSxV7OzoE4BrhOGeTbXv9II2g==
+	bh=PoJGhqVFd+SbiY2WbQcYlrpkdUHDsFqkNYC4VDA1Z+g=;
+	b=ioCsSkV/kOCq56OozwPYRFNrpv0FCtTDqjsQVXPVQ3MPWtkPEFt2Ews0Lk8762hn/1uN
+	 80pBERmfRJr2bYcgitRcXpM/6jlF2jdYJ2ayXYXvdGxkYPU1kfeecmvNMBuGYcVxD5azQ
+	 ecng/RplWp/wBLjghh/4Ot7QGwGrnh6bur0GW+HzmXKGJ76WutsiqjxXRwkko+yDdiCDF
+	 1hV9BLImCJSLopQJoe+OleK7SWiK6tWkz8S6izIEmhtBzFy8SDJpFc8wBT806jn67Ioi9
+	 Wge/F9G3CaLQOLLj1ryfSXLNU3xfFbcnH5cY3XvAbwMk5cKU/gh5VtyWfP331ag4YCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0xl9hqT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5QXtwST;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02598606A31D
-	for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 07:55:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0F2606A31D
+	for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 07:55:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0xl9hqT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39C1F1F01564;
-	Mon, 14 Dec 2026 07:55:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5QXtwST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DC861F00936;
+	Mon, 14 Dec 2026 07:55:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234908;
-	bh=cuMwyRjo5YdK763fpq2ZkXmHzvGFRWG3siw4h+URRX8=;
+	s=k20260515; t=1797234914;
+	bh=PoJGhqVFd+SbiY2WbQcYlrpkdUHDsFqkNYC4VDA1Z+g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E0xl9hqTK8m1Y0X1uMRIl/X72GOhsZyO96UEryg0EPYSH+yjsX7Sxsm5RbpbjkB6Q
-	 EYyWxFYcROZTsUP6gaVSzKnTSQbLSax9LevbwVQXq6OZs8x6HNvsq90AGoxoJb45bf
-	 n/tyeRN3WTOwAjlAzesZNM62hANOw1ddQIFj+9rR2cj+v4FpYUGeJOGUzs98LLsxEs
-	 XYR8rPEITvh46OW7q0DvLrQDGGIAjXeAirXboIUNRRF0PDkfiVQqXyblAVnPaueMe0
-	 yBY5oKNQyKu5FlX9ODY/HuWT+skci+4VIywIwUicwREJX+2BwTI6exwCZ+CF1M0cpw
-	 3HQ6c4BOS4NMg==
-Message-ID: <sashiko-outbox-268040@kernel.org>
+	b=N5QXtwSTnoPk2AE5/0oR9AOdqbmNnwoLk4wWeUSJUj2TGc1V7pL1GZfLl+DgSYkdk
+	 D7h5RtQ6lp/tRQ+keAAYFZUjg7qw7YBgti6qcs3cUdq50+x8hGzVr6VN5tHA69J2HD
+	 1i3wGksrNj5GGqfqgU0PBU4GqJPdkkzBYgJDBaz8AyhlTiyuRMB4+yt7xQUDXvVuSP
+	 0LQs+xD/j3NOtxWZ8c36tWqe8UrnuQBFdJ5haXmOS6tlax+KbQ7FeewOw+E3DzRkZq
+	 8p/WSmfvb6fBUQfGCg5Gj3FW0AGC3a3WUS9sKWnfW09KIUF/FIre+rXGwTGOUvTj69
+	 hwN+vxbylX/cw==
+Message-ID: <sashiko-outbox-268041@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 16/22] objtool/klp: Add arm64 support for prefix/PFE
- detection
+Subject: Re: [PATCH v5 20/22] objtool/klp: Introduce objtool for arm64
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josh Poimboeuf" <jpoimboe@kernel.org>, x86@kernel.org
 Cc: live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>, "Joe
@@ -52,9 +51,9 @@ Cc: live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>, "Joe
  Rutland" <mark.rutland@arm.com>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Miroslav
  Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
-In-Reply-To: <20261214072831.DM-thPcBoa4lZ6IT3x1QN3N2mt9K5n3iZ9rSpoeebyk@z>
+In-Reply-To: <c493962ac97a361fb48bf1cfa700b6f9bf02c1c8.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
- <20261214072831.DM-thPcBoa4lZ6IT3x1QN3N2mt9K5n3iZ9rSpoeebyk@z>
+ <c493962ac97a361fb48bf1cfa700b6f9bf02c1c8.1797232818.git.jpoimboe@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -66,320 +65,247 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:55:07 +0000
+Date: Mon, 14 Dec 2026 07:55:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] objtool/klp: mark_traceable_functions() ignores
-  __patchable_function_entries
-- [Medium] objtool/klp: global pfe_offset in convert_pfe_reloc() drops
-  mixed-BTI entries
-- [Medium] objtool/klp: inaccurate kCFI $d and CALL_OPS prefix detection
-  in func_pfx_size()
-- [Medium] objtool/klp: convert_reloc_secsym_to_sym() fails
-  out-of-bounds section relocs
-- [Medium] objtool/klp: convert_reloc_secsym_to_sym() regresses x86_64
-  PC32 decode
-- [Medium] objtool/klp: clone_sym_relocs() drops relocations in cloned
-  function prefix
-- [Low] objtool/klp: create_fake_symbols() fails or OOB-reads empty PFE
+- [Medium] objtool/klp: mark_traceable_functions() ignores arm64 PFE
   sections
-- [Low] objtool/klp: read_pfe_offset() misses R_NONE and fails on
-  symbolless PFE
+- [Medium] objtool/klp: single pfe_offset breaks mixed BTI functions on
+  arm64
+- [Medium] objtool/arm64: ALTERNATIVE_CB callbacks omitted from function
+  checksums
+- [Medium] objtool/klp: ARCH_HAS_INLINE_ALTS fails to preserve arm64 alt
+  offsets
+- [Low] objtool/arm64: arch_decode_instruction() omits e_machine
+  validation
+- [Low] objtool/arm64: arch_reloc_size() and arch_pc_relative_reloc()
+  omit relocs
+- [Low] objtool/arm64: get_alt_entry() over-reads 2-byte
+  alt_instr.cpucap as u32
 --
 
-commit 615d6b17090d7cfb36643fae34f5db730ac957af
+commit dff5100b7b6d4a3c1c4d00b12bf803507ce48782
 Author: Josh Poimboeuf <jpoimboe@kernel.org>
 
-objtool/klp: Add arm64 support for prefix/PFE detection
+objtool/klp: Introduce objtool for arm64
 
-This commit adds arm64 support in objtool klp diff for detecting function
-prefix areas (for kCFI and ftrace call ops) and handling
-__patchable_function_entries sections.
+This commit adds basic arm64 support to objtool for the "objtool klp"
+subcommands, enabling HAVE_KLP_BUILD and HAVE_OBJTOOL on arm64.
 
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index b5010ac738dd9..6c15222864a73 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
+> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+> index 9b08b2457a555..13405fe6ecee6 100644
+> --- a/arch/arm64/Kconfig
+> +++ b/arch/arm64/Kconfig
+> @@ -212,9 +212,11 @@ config ARM64
+>  	select HAVE_HW_BREAKPOINT if PERF_EVENTS
+>  	select HAVE_IOREMAP_PROT
+>  	select HAVE_IRQ_TIME_ACCOUNTING
+> +	select HAVE_KLP_BUILD
+>  	select HAVE_LIVEPATCH
+>  	select HAVE_MOD_ARCH_SPECIFIC
+>  	select HAVE_NMI
+> +	select HAVE_OBJTOOL
+>  	select HAVE_PERF_EVENTS
+>  	select HAVE_PERF_EVENTS_NMI if ARM64_PSEUDO_NMI
+>  	select HAVE_PERF_REGS
+
+[Severity: Medium]
+Does objtool klp diff fail on every changed function on arm64 because
+mark_traceable_functions() only scans __mcount_loc?
+
+Livepatch-capable arm64 builds use FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENT=
+RY
+and emit __patchable_function_entries instead of __mcount_loc.
+mark_traceable_functions() returns early and leaves sym->traceable unset,
+causing validate_traceable_functions() to abort on every changed function.
+
+Handling __patchable_function_entries in mark_traceable_functions() also
+needs read_pfe_offset(e.orig) (currently only called on e.patched) and
+adjusting targets by -elf->pfe_offset for CONFIG_DYNAMIC_FTRACE_WITH_CALL_O=
+PS.
+Separately, tools/objtool/tests/lib.sh only sets FTRACE_CFLAGS for x86.
+
+[Severity: Medium]
+Can a single file-wide elf->pfe_offset drop __patchable_function_entries
+records on arm64 when CONFIG_ARM64_BTI_KERNEL is enabled without
+CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS?
+
+Under that configuration (for example with CONFIG_CFI=3Dy), indirect-call
+targets start with BTI C (PFE offset +4), while other static functions omit
+BTI C (offset +0).
+
+read_pfe_offset() records only the first matching offset, so
+convert_pfe_reloc() fails find_func_by_offset() for functions with the other
+offset and silently drops their __patchable_function_entries entries.
 
 [ ... ]
 
-> +static int read_pfe_offset(struct elf *elf)
+> diff --git a/tools/objtool/arch/arm64/decode.c b/tools/objtool/arch/arm64=
+/decode.c
+> new file mode 100644
+> index 0000000000000..47658c76e1af0
+> --- /dev/null
+> +++ b/tools/objtool/arch/arm64/decode.c
+
+[ ... ]
+
+> +int arch_decode_instruction(struct objtool_file *file, const struct sect=
+ion *sec,
+> +			    unsigned long offset, unsigned int maxlen,
+> +			    struct instruction *insn)
 > +{
-> +	bool has_pfe =3D false;
-> +	struct section *sec;
+> +	u32 ins;
 > +
-> +	if (__is_defined(ARCH_HAS_PREFIX_SYMBOLS))
-> +		return 0;
-> +
-> +	for_each_sec(elf, sec) {
-> +		struct reloc *reloc;
-> +
-> +		if (strcmp(sec->name, "__patchable_function_entries"))
-> +			continue;
-> +		if (!sec->rsec)
-> +			continue;
-> +
-> +		has_pfe =3D true;
-> +
-> +		for_each_reloc(sec->rsec, reloc) {
-> +			unsigned long target =3D reloc->sym->offset + reloc_addend(reloc);
-> +			struct symbol *func;
-> +
-> +			/* arm64 func */
-> +			func =3D find_func_containing(reloc->sym->sec, target);
-> +			if (func) {
-> +				elf->pfe_offset =3D target - func->offset;
-> +				return 0;
-> +			}
-> +
-> +			/* arm64 CALL_OPS */
-> +			func =3D find_func_by_offset(reloc->sym->sec, target + 8);
-> +			if (func) {
-> +				elf->pfe_offset =3D -8;
-> +				return 0;
-> +			}
-> +		}
-> +	}
-> +
-> +	if (has_pfe) {
-> +		ERROR("can't find __patchable_function_entries offset");
+> +	if (maxlen < 4) {
+> +		ERROR_INSN(insn, "can't decode instruction");
 > +		return -1;
 > +	}
-> +
-> +	return 0;
-> +}
 
 [Severity: Low]
-Can read_pfe_offset() misdetect elf->pfe_offset if an R_NONE relocation
-appears before valid entries?  Unlike convert_reloc_sym(), this loop does n=
-ot
-skip reloc_type(reloc) =3D=3D R_NONE, so a disabled relocation referencing =
-offset
-0 can match find_func_containing() and lock elf->pfe_offset to 0 on BTI (+4)
-or CALL_OPS (-8) builds.
+Should arch_decode_instruction() verify that file->elf->ehdr.e_machine is
+EM_AARCH64, as x86 and loongarch do?
 
-Also, because has_pfe is set whenever sec->rsec is non-NULL, an object whose
-__patchable_function_entries only contains symbolless entries (such as remo=
-ved
-weak functions or syscall -ENOSYS stubs) causes cmd_klp_diff() to fail with=
- -1
-before mark_changed_functions(), even when no functions changed.
+Without that check, an arm64 objtool silently mis-decodes foreign ELF objec=
+ts
+as 4-byte AArch64 instructions, which breaks the cross-build preflight check
+in tools/objtool/tests/lib.sh:klp_preflight().
 
 [ ... ]
 
-> +static unsigned long func_pfx_size(struct elf *elf, struct symbol *func)
+> +bool arch_pc_relative_reloc(struct reloc *reloc)
 > +{
-> +	if (__is_defined(ARCH_HAS_PREFIX_SYMBOLS))
-> +		return 0;
-> +
-> +	/* arm64 kCFI $d data mapping symbol */
-> +	if (func->offset >=3D 4 &&
-> +	    find_data_mapping_sym(func->sec, func->offset - 4))
+> +	switch (reloc_type(reloc)) {
+> +	case R_AARCH64_PREL64:
+> +	case R_AARCH64_PREL32:
+> +	case R_AARCH64_PREL16:
+> +	case R_AARCH64_LD_PREL_LO19:
+> +	case R_AARCH64_ADR_PREL_LO21:
+> +	case R_AARCH64_ADR_PREL_PG_HI21:
+> +	case R_AARCH64_ADR_PREL_PG_HI21_NC:
+> +	case R_AARCH64_JUMP26:
+> +	case R_AARCH64_CALL26:
+> +	case R_AARCH64_CONDBR19:
+> +	case R_AARCH64_TSTBR14:
+> +		return true;
+> +	default:
+> +		return false;
+> +	}
+> +}
+
+[ ... ]
+
+> +unsigned int arch_reloc_size(struct reloc *reloc)
+> +{
+> +	switch (reloc_type(reloc)) {
+> +	case R_AARCH64_ABS64:
+> +	case R_AARCH64_PREL64:
+> +		return 8;
+> +	case R_AARCH64_PREL16:
+> +		return 2;
+> +	default:
 > +		return 4;
-> +
-> +	/* arm64 CALL_OPS (mutually exclusive with kCFI) */
-> +	if (elf->pfe_offset < 0 && func->offset >=3D -elf->pfe_offset)
-> +		return -elf->pfe_offset;
-> +
-> +	return 0;
+> +	}
 > +}
-
-[Severity: Medium]
-Can find_data_mapping_sym(func->sec, func->offset - 4) miss a kCFI type hash
-in a multi-function text section?  Under AAELF64 mapping symbol rules, $d a=
-nd
-$x mark persistent state transitions rather than per-word annotations, so i=
-f a
-preceding function ends with an inline literal pool already in $d state, no
-new $d symbol is emitted at func->offset - 4.  Omitting the 4-byte kCFI hash
-causes a runtime kCFI trap on indirect calls to the livepatched function.
-
-Conversely, without CONFIG_CFI, a preceding function ending with a 4-byte $d
-literal pool at func->offset - 4 falsely matches and gets copied as a prefi=
-x.
-
-In the CALL_OPS branch, returning -elf->pfe_offset whenever func->offset >=
-=3D 8
-does not check whether func actually has a __patchable_function_entries ent=
-ry,
-so cloned notrace functions copy 8 preceding bytes from the section as a bo=
-gus
-prefix.
-
-[ ... ]
-
-> @@ -348,6 +441,9 @@ static bool is_special_section(struct section *sec)
->  		"__ex_table",
->  		"__jump_table",
->  		"__mcount_loc",
-> +#ifndef ARCH_HAS_PREFIX_SYMBOLS
-> +		"__patchable_function_entries",
-> +#endif
 
 [Severity: Low]
-Does adding __patchable_function_entries to specials[] expose empty or
-relocation-less PFE sections to create_fake_symbols()?  While
-read_pfe_offset() skips sections with !sec->rsec, create_fake_symbols()
-aborts with an error when sec->rsec is NULL.  If sec->rsec exists with zero
-entries and sh_entsize =3D=3D 0, create_fake_symbols() also passes the
-zero-element calloc() buffer sec->rsec->relocs to arch_reloc_size(), causing
-an out-of-bounds read or NULL pointer dereference.
+Is R_AARCH64_ABS16 missing from the 2-byte case in arch_reloc_size()?
+
+Returning 4 instead of 2 causes create_fake_symbols() in
+tools/objtool/klp-diff.c to reject any unannotated special section using
+R_AARCH64_ABS16.  In addition, arch_pc_relative_reloc() omits
+R_AARCH64_MOVW_PREL_G0..G3 (including the _NC variants) and R_AARCH64_PLT32.
 
 [ ... ]
 
-> @@ -950,17 +1046,22 @@ static struct symbol *__clone_symbol(struct elf *e=
-lf, struct symbol *patched_sym
->  			void *data =3D NULL;
->  			size_t size;
-> =20
-> +			/* Clone (non-x86) function prefix area */
-> +			pfx_size =3D is_func_sym(patched_sym) ? func_pfx_size(elf, patched_sy=
-m) : 0;
-> +
->  			/* bss doesn't have data */
->  			if (patched_sym->sec->data && patched_sym->sec->data->d_buf)
-> -				data =3D patched_sym->sec->data->d_buf + patched_sym->offset;
-> +				data =3D patched_sym->sec->data->d_buf + patched_sym->offset - pfx_s=
-ize;
-> =20
->  			if (is_sec_sym(patched_sym))
->  				size =3D sec_size(patched_sym->sec);
->  			else
-> -				size =3D patched_sym->len;
-> +				size =3D patched_sym->len + pfx_size;
-> =20
->  			if (!elf_add_data(elf, out_sec, data, size))
->  				return NULL;
-> +
-> +			offset +=3D pfx_size;
->  		}
->  	}
+> diff --git a/tools/objtool/arch/arm64/include/arch/elf.h b/tools/objtool/=
+arch/arm64/include/arch/elf.h
+> new file mode 100644
+> index 0000000000000..418b90885c501
+> --- /dev/null
+> +++ b/tools/objtool/arch/arm64/include/arch/elf.h
+
+[ ... ]
+
+> +#define ARCH_HAS_INLINE_ALTS 1
 
 [Severity: Medium]
-Does clone_sym_relocs() drop relocations inside the cloned function prefix?
-__clone_symbol() copies the raw bytes from patched_sym->offset - pfx_size,
-but clone_sym_relocs() still only clones relocations in [patched_sym->offse=
-t,
-patched_sym->offset + patched_sym->len).  On arm64 with CONFIG_CFI,
-SYM_TYPED_FUNC_START assembly functions emit an R_AARCH64_ABS32 relocation =
-to
-__kcfi_typeid_<name> at func->offset - 4, so dropping it leaves the cloned
-4-byte kCFI hash zeroed and triggers a runtime kCFI trap on indirect calls.
+Does enabling ARCH_HAS_INLINE_ALTS fail to preserve the relative offset
+between a cloned function and its inline alternative replacement block?
+
+In tools/objtool/klp-diff.c:clone_symbol(), clone_sym_relocs() runs before
+clone_inline_alternatives(), so a same-section relocation target can be
+emitted between patched_sym and its inline alternatives.
+
+In clone_inline_alternatives(), sec_for_each_sym_continue() also breaks on
+the next real function in shared sections (such as .sched.text) where
+.subsection 1 follows all functions, and setting next->unalign =3D 1 drops =
+any
+padding or literal-pool gap before the alternative block.
+
+Because arch/arm64/kernel/alternative.c:get_alt_insn() adjusts PC-relative
+branches using the replacement's offset, shifting the block causes runtime
+alternative patching to rewrite branches to wrong targets.
 
 [ ... ]
 
-> @@ -1276,21 +1377,41 @@ static int convert_reloc_sym_to_secsym(struct elf=
- *elf, struct reloc *reloc)
->  	return 0;
->  }
-> =20
+> diff --git a/tools/objtool/arch/arm64/include/arch/special.h b/tools/objt=
+ool/arch/arm64/include/arch/special.h
+> new file mode 100644
+> index 0000000000000..8ae804a83ea49
+> --- /dev/null
+> +++ b/tools/objtool/arch/arm64/include/arch/special.h
+
+[ ... ]
+
+> +#define ALT_ENTRY_SIZE 12
+> +#define ALT_ORIG_OFFSET 0
+> +#define ALT_NEW_OFFSET 4
+> +#define ALT_FEATURE_OFFSET 8
+> +#define ALT_ORIG_LEN_OFFSET 10
+> +#define ALT_NEW_LEN_OFFSET 11
+
+[Severity: Low]
+Will get_alt_entry() in tools/objtool/special.c over-read arm64's 2-byte
+alt_instr.cpucap field as a 4-byte unsigned int?
+
+get_alt_entry() copies sizeof(alt->feature) bytes from offset +
+entry->feature without width or endianness handling, pulling orig_len and
+alt_len into alt->feature.  disas_alt_name() then misinterprets those upper
+bytes as alternative flags, and big-endian hosts byte-swap cpucap.
+
+[ ... ]
+
+> diff --git a/tools/objtool/arch/arm64/special.c b/tools/objtool/arch/arm6=
+4/special.c
+> new file mode 100644
+> index 0000000000000..5a6424a59e1c5
+> --- /dev/null
+> +++ b/tools/objtool/arch/arm64/special.c
+> @@ -0,0 +1,30 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +#include <objtool/special.h>
+> +
 > +/*
-> + * __patchable_function_entries relocs point to the patchable entry NOPs,
-> + * which are at 'pfe_offset' bytes from the function symbol.
-> + *
-> + * Some entries (e.g., removed weak functions, syscall -ENOSYS stubs) do=
-n't
-> + * have a corresponding function symbol.  Skip those with a return value=
- of 1.
+> + * On arm64 a zero-length replacement means the alternative has a callba=
+ck,
+> + * whose address is stored in the replacement offset.  It must be preser=
+ved.
 > + */
-> +static int convert_pfe_reloc(struct elf *elf, struct reloc *reloc)
+> +bool arch_alt_ignore_new_reloc(struct section *sec, unsigned long offset)
 > +{
-> +	struct symbol *func;
-> +
-> +	func =3D find_func_by_offset(reloc->sym->sec,
-> +				   reloc->sym->offset +
-> +				   reloc_addend(reloc) - elf->pfe_offset);
-> +	if (!func)
-> +		return 1;
-> +
-> +	reloc->sym =3D func;
-> +	set_reloc_sym(elf, reloc, func->idx);
-> +	set_reloc_addend(elf, reloc, elf->pfe_offset);
-> +	return 0;
+> +	return false;
 > +}
 
 [Severity: Medium]
-Will subtracting a single global elf->pfe_offset drop PFE entries on arm64
-builds with CONFIG_ARM64_BTI_KERNEL and CONFIG_DYNAMIC_FTRACE_WITH_ARGS
-(without CALL_OPS, such as when CONFIG_CFI is enabled)?
+Are ALTERNATIVE_CB callback symbols omitted from function checksums on arm6=
+4?
 
-In those objects, functions with a leading BTI C have their PFE relocation =
-at
-func + 4 while non-BTI functions have it at func + 0 in the same file.
-Because read_pfe_offset() locks elf->pfe_offset to the first matching entry,
-any cloned function with the other layout misses find_func_by_offset() and
-its __patchable_function_entries entry is silently dropped, leaving the
-livepatched function untraceable.  For non-negative offsets, using
-find_func_containing() and setting the addend to target - func->offset would
-handle both layouts.
-
->  /* Return -1 error, 0 success, 1 skip */
->  static int convert_reloc_secsym_to_sym(struct elf *elf, struct reloc *re=
-loc)
->  {
->  	struct symbol *sym =3D reloc->sym;
->  	struct section *sec =3D sym->sec;
-> =20
-> +	if (!strcmp(reloc->sec->name, ".rela__patchable_function_entries"))
-> +		return convert_pfe_reloc(elf, reloc);
-> +
->  	if (!is_sec_sym(sym))
->  		return 0;
-> =20
-> -	/* If the symbol has a dedicated section, it's easy to find */
-> -	sym =3D find_symbol_by_offset(sec, 0);
-> -	if (sym && sym->len =3D=3D sec_size(sec))
-> -		goto found_sym;
-> -
-> -	/* No dedicated section; find the symbol manually */
->  	sym =3D find_symbol_containing_inclusive(sec, arch_adjusted_addend(relo=
-c));
-
-[Severity: Medium]
-Does removing the dedicated-section fast path regress out-of-bounds addends
-against single-symbol sections?  Under -ffunction-sections -fdata-sections,
-compiler optimizations that emit a negative or past-end addend (such as
-arr - 1) previously resolved directly to the sole symbol in the section.
-With find_symbol_containing_inclusive(), those addends return NULL, aborting
-cmd_klp_diff() with -1 on .data/.bss/.text sections or leaving an uncorrela=
-ted
-STT_SECTION symbol on .rodata sections and breaking pointer identity.
-
-[Severity: Medium]
-Does removing this fast path also introduce an x86_64 build-time performance
-regression?  Previously, dedicated single-symbol sections resolved in O(1)
-without calling arch_adjusted_addend().  Now every R_X86_64_PC32
-section-symbol relocation in cloned text sections calls arch_adjusted_adden=
-d()
--> scan_for_insn(), linearly decoding instructions from offset 0 of
-reloc->sec->base on every relocation, which becomes quadratic in merged
-vmlinux.o text sections.
-
-[ ... ]
-
-> @@ -2297,6 +2436,9 @@ int cmd_klp_diff(int argc, const char **argv)
->  	if (read_sym_checksums(e.patched))
->  		return -1;
-> =20
-> +	if (read_pfe_offset(e.patched))
-> +		return -1;
-> +
->  	if (correlate_symbols(&e))
->  		return -1;
-
-[Severity: Medium]
-Does validate_traceable_functions() still abort on every changed arm64
-function?  mark_traceable_functions(e->orig) only inspects __mcount_loc, but
-arm64 livepatch builds select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY and
-emit __patchable_function_entries instead, leaving traceable =3D=3D 0 for e=
-very
-function in e->orig and failing with "no ftrace call site, can't patch".
-
-In addition, read_pfe_offset() is only called on e.patched and not e.orig,
-which mark_traceable_functions() will need when scanning all
-__patchable_function_entries sections with negative CALL_OPS offsets.
+When alt->new_len is 0, get_alt_entry() in tools/objtool/special.c skips the
+replacement relocation and checksum_update_insn() skips the synthetic fake
+NOP.  Changing only an ALTERNATIVE_CB callback symbol therefore yields the
+same checksum and is silently missed by objtool klp diff.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214072816.XbWx=
-uiTPT6KIgKqRhNS3Q4mYbDc81yiiaeErsvNEWxU@z?part=3D16
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797232818.gi=
+t.jpoimboe@kernel.org?part=3D20
