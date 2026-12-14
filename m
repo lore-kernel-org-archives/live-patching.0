@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237917;
-	b=2oo8nEI0zgChaTA3b0q4Xg4WoIJKskA39lZBYrZ2d5AcUA4sHErqdoSYKSBmOUq4MvwY
-	 y0Bn+R+IuuVt2sFbpmMNwE94RzGPHd8xZXYq2reFrZ/ENCDHIIgoXtobueRwyNcIB511p
-	 9C/hUeBxcS3Y0/FuVsTJ4igAnRKDEvmGWKuiidGwxmA+jZgmYGkcXkQV4zmS2G1LETeRN
-	 w/xKMwkBGXCCY1kYaymsoBzUSFT+LenFkoDxvcp1YVe6e3kD80a5ktmQ07PHJnrCiVJyD
-	 t7Ne76zEOG0KeWYMOH9Cqtk0OOj8/JtY6A7lkq0rQcXJwbvW9H2xI8BrcTWVUyAZS1w==
+	t=1797245904;
+	b=A9/egczl/SLv0gsB3JfTWQ3UB2tgz73fvwfqEzAUoDeSr/MW49z/cKv0oFH3sbIYbPDy
+	 g8Nl92Eg16BIJes8cmtxW4loWbwg863XjvXpjOaKVNFFmORoLtfLP1HcgMtcF1YEa9/Ae
+	 MOS+/vSPoq0FvYN1vBmsr+iNEu7DLRAGP+4pf8TNcJWurs/1Om9Twy811WvCXah1FRDln
+	 e4Drya1LVUzDDtzQzV8v5dD5nLreTv9XogPqDyr/HuvbABJbUtIYPWmOwyNwx4n0DCEXa
+	 znGAODWM5EILsttCBQweVb0S200Aos8Ocq6834PYL1mLeZRgcA8LeNseuOG9em2DOsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237917;
-	h=Received:DKIM-Signature:Date:From:X-X-Sender:To:cc:Subject:
-	 In-Reply-To:Message-ID:References:User-Agent:MIME-Version:
-	 Content-Type;
-	bh=zLCcz+ZM8xfGS5W0TEv1j1p1Xh19n95XVoz1rToosL8=;
-	b=v/aRb3SdFrSsV2bNCtz0Htwd+xsc48zZMI1qHx+k6Za959VVStLxjFmAsJXle6H1U3Lp
-	 j3sIjO/yzhfzuARIm2uywRoWItLgyU4cVmEnHhCtELxRgGq5+otsKgP42HwsHQ2Mj+t0+
-	 oHLIaT2spF2ccjpbiPty8964UpsdISDJpzoRocvRLrfLMYavyO57OXXT45lyzAT5qixNz
-	 Svi92Sgi2n8Eagg+cMl2wnHVT1G82v0zNelP4nFs2kvLxlFBcF5nAe+1W+01QhmobNTd8
-	 r+mwCRVrjEXG66MhknxlZeAcUu57SZrfxzhlDhch/xC5AvbgqPpojblyUm/Pfp/8u+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245904;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=80WiByFl8fxsqdo/BSqsMohR0/BnEaFP3f+naJnif4c=;
+	b=tguSA5gTAMoyRoTE2M3A8SWKB8PqF5U3S+mSiMIXRy0gu79/CMRlGMqE3UIYW/Bea5gx
+	 ldXezpvCfEI1ck4QZ/M5Il/yr1fWBiiXSQqQ+IELkCQBxRhz/UE4vASPiMslra5uw2q1A
+	 r4zB9H/FMoNtCj/NXEhUTUQ3UxdodQQcCpxXkWfznUJao72SQLJBPjG/llMd3FMgycPWJ
+	 AbT9hXrcgr4QBwDPQ+TrDU4G+21A+LJQ9Ptb3vl7TbkU3jTvkExt/JrwOc+J6yQEBE/lI
+	 97BbXwNfhU4xHgRJfmnNEW9EhfOr9m5VVG29Z2wljWl4aPpF984HPqLsCEQZxbAB1aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbOygIDn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRVcLCml;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D455606A33C;
-	Mon, 14 Dec 2026 08:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD8A606A329;
+	Mon, 14 Dec 2026 10:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbOygIDn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE331F01568;
-	Mon, 14 Dec 2026 08:45:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRVcLCml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57011F00936;
+	Mon, 14 Dec 2026 10:58:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237917;
-	bh=zLCcz+ZM8xfGS5W0TEv1j1p1Xh19n95XVoz1rToosL8=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=HbOygIDnaLBYKqjZAppvkFpvCMzFzPbYjYep5727KvHcDso4Ezm/gfmBcGVMrqG/6
-	 qPodjz5YmBQjvPohdRvEWvkYRGO32t4rB/QrWyKI4UgRAoSvosutDJw8HWTAQZuNYd
-	 lD9/sDNhF/OLofPbz/zIauPm+DR43coTQjU6Z8Cylf+DVMrVlBcM3aQMIDMoMwCbpU
-	 WXvRinPYZ4SmT88Bir0Br/xEB7GfsVY9ahaddktczFjvNI9VYCY83YQEnehs78ZmrF
-	 IMN64bgvcjSlPB7G+kwhBbGTN6YRIbW0XvhHGvctffSSCq8kt7RGvrEoH7ldp9aNiA
-	 k183DQcwckhpw==
-Date: Mon, 14 Dec 2026 09:45:15 +0100 (CET)
-From: Miroslav Benes <mbenes@kernel.org>
-X-X-Sender: mbenes@pobox.suse.cz
-To: Song Liu <song@kernel.org>
-cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, pmladek@suse.com, 
-    joe.lawrence@redhat.com, Dylan Hatch <dylanbhatch@google.com>, 
-    Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
-In-Reply-To: <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
-Message-ID: <alpine.LSU.2.21.2612140944200.17696@pobox.suse.cz>
-References: <20261209203906.800579-1-song@kernel.org> <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz> <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
-User-Agent: Alpine 2.21 (LSU 202 2017-01-01)
+	s=k20260515; t=1797245904;
+	bh=80WiByFl8fxsqdo/BSqsMohR0/BnEaFP3f+naJnif4c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CRVcLCmllsBuIq1KAwhHwlKz42BnaL/Rk6TFuHOKpiUEUmBjldfVXqSd1ITB9+DrU
+	 /OgnXU0XLSd9TZ2YxTx5xFq0vmxFGfFVKvGeLJEOsLGUdv5Htyf/HCrraQux94qMzy
+	 3lvQZ8wS4hlPQDIl1T+MVj9Wh7AwaT/goQDN1mk2DQWdOPKdS42XgPX40D0BJOXVjL
+	 VBs9Q7K/0EyIQPoFmAyYZKKE3lLPlsQG+YvMwau1AhOoAfop1YTq7XPgfWIaSzoPE7
+	 S/6v70Wl6e0VsBJmKvhDsIB5YZsLesd83SYTffp7G/4JN/Dr5aaBtLrcEZI5nGS/U1
+	 R0Nd4ij20g8EA==
+Date: Mon, 14 Dec 2026 10:58:17 +0000
+From: Will Deacon <will@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
+Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+Message-ID: <ax_LyYftvekbzc5t@willie-the-truck>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -61,41 +65,22 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="-2146828000-942693459-1797237915=:17696"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
+> This is basically just a rebase of v4.  I hope to merge this set soon if
+> there are no objections.
 
----2146828000-942693459-1797237915=:17696
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+No, that's not how this works. Lack of objections just means nobody has
+had a chance to look at this, or they don't care enough to review it
+ahead of everything else.
 
-On Fri, 11 Dec 2026, Song Liu wrote:
+The most likely reviewer for this would be Ard, but you didn't even cc
+him.
 
-> Hi Miroslav,
->=20
-> On Fri, Dec 11, 2026 at 4:45=E2=80=AFAM Miroslav Benes <mbenes@kernel.org=
-> wrote:
-> [...]
-> >
-> > this is a lot and before we (I) dive into it I have a question about th=
-e
-> > approach. It reminds me of a patch I submitted 5 years ago (uhm, almost
-> > precisely)
-> > https://lore.kernel.org/live-patching/20211210124449.21537-1-mbenes@sus=
-e.cz/
->=20
-> This does look like a potential fix for the problem. I am not sure whethe=
-r
-> the final solution will be simpler than this set though. This is because =
-this
-> set contains the logic that matches <func> to <func>.cold (and more);
-> while the earlier set didn't have this logic. OTOH, I think it is better =
-to
-> do the <func> to <func>.xxx matching at build time.
+The arm64 stuff needs to be reviewed before it gets merged, at which
+point it will go via the arm64 tree.
 
-Ok, so if you want to try it and work on it, feel free to take the patch=20
-over for sure. I am curious about the result.
-
-Miroslav
----2146828000-942693459-1797237915=:17696--
+Will
