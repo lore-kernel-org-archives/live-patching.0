@@ -1,93 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363212;
-	b=s+d/D4G1jhk6LZjYX8MH8O+2n4BkJoutcEEx4QKAoRpIM8n7Foz1WXSb9AHeRHWKx8mK
-	 ZD41MRn2Ic0acgmX62jqjAJpHEnjC5BmgEQvRR7KrxAxiSwYUdamncb6H7wTiWU9fLEaj
-	 g9LwMTyhjRgVqHveB6GcSjD5RAFPvwyVw8vQGJueuQzlby4d6qBJUfc7+5C8lXyGccRRm
-	 JUwCZYVatm/vdWKm9lu2LHOysei+bmEMBbGPYnQ6Q+f5mIYy0dV8mNoYEh4Y4Rva1wMZj
-	 /+bjbpl9eDCjo4foSXPrbe6gNffwYIIWeOsWMbElm3H1O/XOMtwwkV1y4BIYlk6+Xvw==
+	t=1797363842;
+	b=M90M0Bn18hx9RWGD1g34waxnp/kkbPtdJGW6+J7ih8tui6/PqW9x3G85iit/YLjtgWBi
+	 SFItWRecj0+E4YryBOGvOzdtnPlcTOnOBsDB04LJ4D9nNv2Y1n1Id+bQE+KXMWNvqlGpJ
+	 l+hM6HOT5oxQZ/prA+HfT1rZ08ZDrGs7OJDUgT3Cn0x+aSZvt/ugWRsI6S0/B2E4Amb0v
+	 ME6Sq+C7R58y6Rw48R0sZpL4HZoq8ellcKff1rzdNf+VLfft+diDT66JEVorTCSERc4au
+	 K9Y7w/Ai3XrpdUL51GzZB2Nff5Ea8NfDbGRChd78VNtIHG39NatrgmNMZg/O99giRWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363212;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Vw2EiEH4Rv3c7rszyzeshisNcITYYVEjQoskHDzMvHI=;
-	b=E3clFzmFKsuLQbvFFpbTu5UNE6S0rfp8pQaA3YPsyeYR2d3zdrqXPfJFRfKkYYayp2ca
-	 HaXZqJvTMYngEiU9COE2kHlecb4Lv7EROEtpIz4O3QUlYqkDRxNIK0ujIo4QWgcnEuurc
-	 CIgSGx0pJdVXDxYxr5SKRJ0B+3D3Ti6I2xSsOUstoXzltxyDjY3l6e17q4B2rmkf1fz2N
-	 5a/Go1EXdReQQQ1vNr5Mq++HlIIkGcFceKNggVg1IJs7Ho3ob642AllfG+04JFieQvvMj
-	 sKX+u4afAaAd/zn44VDA+Y8A9aDGe2PVvWhRKaA3Jl3LpjY4lVEOEmi4gezQqLTOuZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363842;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cdoCE+FbiNwdK/E1RlrAkldsJB2Ps0+9IKqg/irDcRg=;
+	b=Rjorw503NlFvd9xOJ4waNhT+08A3H2/2AaZhMoSYp9lnkyOU3smLSA6guyRKJJFDoKNg
+	 IbyK93xPpPZPI550XNK9C1RcM0NxklYE+qOpoWZCwZ4aKtAlQlD2ZkYCT6YFIYxJG4pBz
+	 Q46tNHHb2wyU3TU6gfHzmONLbSntWIoPVRAYxlwoFxwnR70sOiR0B6KDL+MBhGb3fPqjv
+	 rkzjw4Q+V/FU6Wg4m347sDSs9iYL7rvyJJ3/E2eleamwFE9vUtiwNFWlN3sc/Qpu0P9ZY
+	 5vKk1CvMBQVBuCOc1eG6OkL9B3te2Yi3o9wlQmkkB1MY10pC3YszttgwLg86gRosW+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIYGn+kj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3kpi8nE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECA8606A337
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 19:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068E3606A327
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 19:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIYGn+kj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60E21F0156B;
-	Tue, 15 Dec 2026 19:33:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3kpi8nE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695FF1F00936;
+	Tue, 15 Dec 2026 19:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363212;
-	bh=Vw2EiEH4Rv3c7rszyzeshisNcITYYVEjQoskHDzMvHI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LIYGn+kjNle3tfRiBj6sSitczKLKizLPTmzj3DN91Rtq5g9v/9GWCqUDfV+YN+fJL
-	 zOg3KZKYKYr46HpjmejvB5f1eUpdGQb9M9rEApwRoYs0Yaasat64xuAXJNOpiAxuvD
-	 LWL6ZQnlBNBTv/UAuOsef+Qr1U0tmEQGEtUJu44UaODcONh7bHOk0C1ABHNlsRxU4u
-	 ObbgcOOFJFS5ccvXpsTeQUa+48jP6CO20+6OYa0pywHEIVQjASBoXUVMU9OWuKn5pt
-	 UoYSqR3ZldcmqxJxLDdunfrG1R80N/dGz47pzAY/6jegB2q+vxUU6/H+VVS5pdVXlr
-	 QuqR2DZ08kYxg==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 4293B1980047;
-	Tue, 15 Dec 2026 14:33:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 14:33:30 -0500
-X-ME-Sender: <xms:CJYha9XbzEW65xgWqcVUyUZzgWUmAfv1fUTxM1_vi0VFhfgt9XMpcQ>
-    <xme:CJYha6RDwTGuLY1gBBnJ66MyESXEqvJPRM_qrR-QOOF05qJBG0WVqWjn0LyCzi0Wp
-    9BbqVswcHT27G74AcGEL63O_mn2VWvlN-DXTxNkzZoktAnvraEY2Vh9>
-X-ME-Received: <xmr:CJYha9QHLd-S2TNEJLDGC6nNC3VI24mWGeyBqQQ85qX2_ljEVg3og-vmrg>
-X-ME-Proxy-Cause: dmFkZTGacPaL8m4wx82fIFhYwgeW5SKx4RO9Jv3JND0CxJTlZLGH3dtV50W3EVXOil6hMR
-    UdpV6KxwngJe7i/YXdiKsraQVHwie0sBS4q11pc04uEXq+GH8keGb4IKffCLwK++7e2OyL
-    kDAdpoXX4kQ8RldKAc1QVuV5JkJvtivbGGL8+UFKXhN1A03avUxOSGY04IXAd1xx4hwyyK
-    2J5oFezRDSDxevla+YpvoOHplv1WlefF3dRmCH7FBa2L8X+UPHRNfzMBVaRqPSVTf1dRNF
-    ev4ubOGtulJubia2LAwn5K1UtIYlTi4U1HjlD7NzdCHr7OvaeUJ/BtlV2AOBZPSMVV0CWw
-    TKlP7rRx1cn8Z7awRoF3W2AMsJBqP8we25MU9OOFXlL0FxZ6VW03TtKBCMPrfEJyRoRZ+h
-    m4sIFdHu+/iV7l8T5Bpc8TvIF2NIHtRETJmCKBVguXKgZ+puGOtDcbGwNeZlBf5hH0W4ga
-    Okd3Z01WbIs9FrfQlNnPZy1LtALr0BQ1axoGRuETXZFT3RSJcJpWrFx4100kyCedTqTVBo
-    G43uVft9U/l9bnX8QmplWqh5nUJ1AMWoQE1hLzSOMKWtU+UfnsOHfysZogj1+/2pGcfkdN
-    7tVuGKqG3iY8tvIeU6IeCHXGOVRLJreqVNIymZKx6B7GjOnDPMb7Dpn6DJGA
-X-ME-Proxy: <xmx:CJYha6fAaig6Ui7ujAACxT8VZgmpHfIGGfjfBtJzLmZjLZ4V6qzeqQ>
-    <xmx:CJYha7de9VGT92senqL1kJ0OVyUmoUowZF1_N9MYl6FkncW954tAHQ>
-    <xmx:CJYha2YFxouoq8mnBKcLrjL8-O8UfZLllaksa0aSjhYHsufSjjVPCg>
-    <xmx:CJYha354nPkWJAQThQdfgWZByMbDeNtHsS53Z7a0zg9D9A51-4raaw>
-    <xmx:CJYha8fAJtIO-5iYxwqnsqxV2I1Ul5F2IhLArz-BeIp001xbeq2v2ibx>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 14:33:28 -0500 (EST)
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>
-Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: [PATCH v2 3/3] objtool/klp: Add test for ThinLTO-promoted .cold subfunctions
-Date: Tue, 15 Dec 2026 11:33:12 -0800
-Message-ID: <20261215193314.676198-4-kas@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215193314.676198-1-kas@kernel.org>
+	s=k20260515; t=1797363841;
+	bh=cdoCE+FbiNwdK/E1RlrAkldsJB2Ps0+9IKqg/irDcRg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S3kpi8nEo+91F48gxfj82PFPb5f8OSog1M2Y78QkVp6byCGDSJyEpHoMKRcw/lKTJ
+	 Oe2OTt+QDgxPXFEtggkGD0aWmMEWtd05z3+U5gaFtuofcGgi7ufoRZAzmI6gBRsMmE
+	 d3D061vDGg+rZWnmN2yBIi2m5h74orggqad5mMzhhTXQBS7/ZvZfC5kNia0STlWwVV
+	 FPUcDZ8oI1EkNrJemqkRUnNBY7EQ4xha7U4346IH7spbQIc8Z9YrD3urwGiWPZi3XO
+	 H2HdKa1rGMopKq+q7F6hxB2muKyqbNt2pbP022+zOSBHLe0pr9pkpPVd5ZQdi9PCd2
+	 7R32I/zYPpFyQ==
+Message-ID: <sashiko-outbox-271368@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] objtool/klp: Keep what follows the .llvm suffix
+ in demangle_name()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?S2lyeWwgU2h1dHNlbWF1IChNZXRhKQ==?= <kas@kernel.org>, "Josh
+ Poimboeuf" <jpoimboe@kernel.org>, "Song Liu" <song@kernel.org>, "Nick
+ Desaulniers" <ndesaulniers@google.com>
+Cc: "Peter Zijlstra" <peterz@infradead.org>, "Joe Lawrence" <joe.lawrence@redhat.com>, "Nathan
+ Chancellor" <nathan@kernel.org>, "Bill Wendling" <morbo@google.com>, "Justin
+ Stitt" <justinstitt@google.com>, live-patching@vger.kernel.org, kernel-team@meta.com
+In-Reply-To: <20261215193314.676198-2-kas@kernel.org>
 References: <20261215193314.676198-1-kas@kernel.org>
+ <20261215193314.676198-2-kas@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -97,271 +65,190 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 19:44:01 +0000
 
-Test a ThinLTO-promoted function that clang split into a hot part and a
-cold subfunction, in three cases:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] objtool/elf: missing _GNU_SOURCE for asprintf() in
+  demangle_name()
+- [Medium] objtool/klp: suffix_map keys include tails after .llvm.<hash>
+- [Low] objtool/elf: demangled_name_len() skips numeric stripping on
+  .llvm tail
+- [Low] objtool/elf: str_hash_demangled() silently truncates names at
+  SYM_NAME_LEN
+--
 
-- Only the translation unit's hash moved.  Neither part is cloned, and
-  the cold subfunction correlates.
-- The function changed and is no longer split in the patched build.  It
-  is listed for patching.
-- The function changed and is promoted only in the patched build.  It is
-  listed for patching, and the cold subfunction correlates.
+commit c1af7615eea313d6737a7f4beb2d701eeab75044
+Author: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-Clang splits the fixture only with a profile, so the test passes a
-sample profile and machine function splitting to the compiler and to
-the link, as an AutoFDO build does.
+objtool/klp: Keep what follows the .llvm suffix in demangle_name()
 
-Verified that the first and third cases fail without "objtool/klp:
-Demangle Clang .cold subfunction names".  The second and third fail
-without "objtool/klp: Keep what follows the .llvm suffix in
-demangle_name()".  The whole suite passes with gcc and clang.
+This commit updates demangled_name_len(), demangle_name(), and
+str_hash_demangled() to preserve any trailing suffix after .llvm.<hash>,
+and adjusts find_twin_suffixed() to reconstruct the patched name from the
+prefix before .llvm. instead of sym1->demangled_name.
 
-Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
----
- .../tests/generic/fixtures/thinlto_cold.c     |  73 +++++++++
- .../tests/generic/test-thinlto-cold.sh        | 151 ++++++++++++++++++
- 2 files changed, 224 insertions(+)
- create mode 100644 tools/objtool/tests/generic/fixtures/thinlto_cold.c
- create mode 100755 tools/objtool/tests/generic/test-thinlto-cold.sh
+Link: https://github.com/llvm/llvm-project/pull/237893 [1]
 
-diff --git a/tools/objtool/tests/generic/fixtures/thinlto_cold.c b/tools/objtool/tests/generic/fixtures/thinlto_cold.c
-new file mode 100644
-index 000000000000..21efd2de3348
---- /dev/null
-+++ b/tools/objtool/tests/generic/fixtures/thinlto_cold.c
-@@ -0,0 +1,73 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Two translation units (TU_B selects the second) linked with ThinLTO.
-+ * Importing bump() promotes the file-local helper(), renaming it
-+ * helper.llvm.<hash>.  The test splits helper() so its slow path lands in
-+ * helper.llvm.<hash>.cold.  The hash is content derived, so changing target()
-+ * alone changes it for both.
-+ *
-+ * Variants, each changing helper() in the patched build:
-+ *
-+ *   UNSPLIT        the slow path goes away, so helper() is no longer split
-+ *   LATE_PROMOTE   only the patched TU_B imports bump(), so only the patched
-+ *                  helper() is promoted
-+ *   CHANGE_HELPER  the fast path changes, so helper() stays split
-+ */
-+
-+#ifdef TU_B
-+
-+extern int bump(int x);
-+
-+int other_entry(int x)
-+{
-+#if !defined(PATCHED) && defined(LATE_PROMOTE)
-+	return x;
-+#else
-+	return bump(x) + bump(x + 1);
-+#endif
-+}
-+
-+#else
-+
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
-+
-+static int counter;
-+
-+static void __attribute__((cold, noinline)) slow_path(int x)
-+{
-+	__asm__ volatile("" :: "r"(x));
-+}
-+
-+static int __attribute__((noinline)) helper(int x)
-+{
-+#if defined(PATCHED) && defined(UNSPLIT)
-+	return counter + x + 1;
-+#else
-+	if (__builtin_expect(x < 0, 0)) {
-+		slow_path(x);
-+		counter += 3;
-+	}
-+#if defined(PATCHED) && defined(CHANGE_HELPER)
-+	return counter + x + 5;
-+#else
-+	return counter + x;
-+#endif
-+#endif
-+}
-+
-+int bump(int x)
-+{
-+	return helper(x);
-+}
-+
-+int target(int x)
-+{
-+#ifdef PATCHED
-+	return helper(x) + 2;
-+#else
-+	return helper(x) + 1;
-+#endif
-+}
-+
-+#endif
-diff --git a/tools/objtool/tests/generic/test-thinlto-cold.sh b/tools/objtool/tests/generic/test-thinlto-cold.sh
-new file mode 100755
-index 000000000000..34ed1b08d242
---- /dev/null
-+++ b/tools/objtool/tests/generic/test-thinlto-cold.sh
-@@ -0,0 +1,151 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# The cold part of a ThinLTO-promoted function must keep a name of its own,
-+# with no hash in it, so that both parts correlate.
-+#
-+# Clang splits helper() into helper.llvm.<hash> and helper.llvm.<hash>.cold
-+# and, unlike gcc, does not type the cold part as a function.  Three cases:
-+#
-+#   - Only the TU's hash moved.  If the cold part's demangled name keeps the
-+#     hash, the parent's checksum changes and the cold part looks new.  The
-+#     livepatch then carries functions the patch never touched, and if one of
-+#     them is notrace, klp diff rejects it.
-+#
-+#   - helper() changed and is no longer split, or changed and is promoted only
-+#     in the patched build.  If the cold part demangles to its parent's name,
-+#     the parent pairs with the cold part or with nothing, and is reported as
-+#     new.  It gets no klp_funcs entry and is silently not patched.
-+#
-+# -fsplit-machine-functions and the sample profile stand in for
-+# CONFIG_AUTOFDO_CLANG with CONFIG_LTO_CLANG_THIN; scripts/Makefile.autofdo
-+# passes them to the compiler and to the link.  -fprofile-sample-accurate is
-+# the fixture's own: with it, code the profile has no samples for is cold, so
-+# a profile of entry counts alone splits helper().  A profile with line
-+# offsets would tie the test to the fixture's layout.
-+
-+. "$(dirname "$0")/../lib.sh"
-+
-+setup
-+clang_only "ThinLTO requires clang"
-+
-+find_thinlto_toolchain ||
-+	probe_skip "no matching clang/lld pair for a ThinLTO link; set THIN_LD to one"
-+
-+# lld renamed -split-machine-functions to -function-splitting=all; try the new
-+# name first, as scripts/Makefile.autofdo does.
-+for opt in -function-splitting=all -split-machine-functions; do
-+	"$THIN_LD" -r "-plugin-opt=$opt" "$workdir/probe.o" \
-+		-o "$workdir/probe.elf" 2>/dev/null && THIN_SPLIT="$opt" && break
-+done
-+[ -n "${THIN_SPLIT:-}" ] ||
-+	probe_skip "$THIN_LD takes neither name of the machine function splitting option"
-+
-+build_thinlto()		# $1 output object, $2... extra flags
-+{
-+	local out="$1" t
-+	shift
-+
-+	# As in build_one(): a fresh object needs its checksums taken again.
-+	rm -f "$workdir/.checksummed"
-+
-+	for t in "" -DTU_B; do
-+		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS \
-+			-gline-tables-only -fsplit-machine-functions \
-+			-fprofile-sample-use="$workdir/sample.prof" -fprofile-sample-accurate \
-+			"$@" $t -c "$FIXTURES_DIR/thinlto_cold.c" \
-+			-o "$workdir/tu$t.o" 2>/dev/null || return 1
-+	done
-+	"$THIN_LD" -r --lto-sample-profile="$workdir/sample.prof" \
-+		"-plugin-opt=$THIN_SPLIT" \
-+		"$workdir/tu.o" "$workdir/tu-DTU_B.o" -o "$out" 2>/dev/null || return 1
-+	record_mcount "$out"
-+}
-+
-+# helper_sym <object> <suffix regex>: the helper symbol with that suffix
-+helper_sym() { in_symbols "$1" | awk -v re="^helper$2\$" '$NF ~ re { print $NF }'; }
-+
-+# check <variant flags>: build the pair and name helper()'s parts in it
-+check()
-+{
-+	cleanup
-+	setup
-+
-+	cat > "$workdir/sample.prof" <<-EOF
-+	helper:1000:1000
-+	bump:1000:1000
-+	target:1000:1000
-+	other_entry:1000:1000
-+	EOF
-+
-+	build_thinlto "$workdir/orig.o" "$@" ||
-+		probe_skip "ThinLTO build with a sample profile failed ($THIN_CC, $THIN_LD)"
-+	build_thinlto "$workdir/patched.o" "$@" -DPATCHED ||
-+		probe_skip "ThinLTO build with a sample profile failed ($THIN_CC, $THIN_LD)"
-+
-+	orig_cold="$(helper_sym orig.o '([.]llvm[.][0-9]+)?[.]cold')"
-+	patched_cold="$(helper_sym patched.o '[.]llvm[.][0-9]+[.]cold')"
-+	patched_helper="$(helper_sym patched.o '[.]llvm[.][0-9]+')"
-+
-+	[ -n "$orig_cold" ] ||
-+		probe_skip "$THIN_CC did not split helper() in orig.o"
-+	[ -n "$patched_helper" ] ||
-+		fail "helper() was not promoted in patched.o; the fixture tests nothing"
-+}
-+
-+orig_promoted() { [ "${orig_cold#helper.llvm.}" != "$orig_cold" ]; }
-+
-+no_correlation_warning()
-+{
-+	diff_log | grep -q 'no correlation' &&
-+		fail "$(diff_log | grep 'no correlation' | head -1)"
-+	return 0
-+}
-+
-+# The changed helper() is listed for patching and not taken for a new function.
-+helper_patched()
-+{
-+	assert_reloc_sym .init.klp_funcs "$patched_helper"
-+	diff_log | grep -q 'new function: helper' &&
-+		fail "$(diff_log | grep 'new function: helper' | head -1)"
-+	return 0
-+}
-+
-+# Only the hash moved: neither part of helper() is cloned, and the cold part
-+# finds its twin.
-+check
-+orig_promoted ||
-+	fail "helper() was not promoted in orig.o; the fixture tests nothing"
-+[ -n "$patched_cold" ] ||
-+	probe_skip "$THIN_CC did not split helper() in patched.o"
-+[ "${orig_cold%.cold}" != "${patched_cold%.cold}" ] ||
-+	probe_skip "$THIN_CC gave the same ThinLTO hash for both builds"
-+run_diff
-+# With the profile, target() may sit in .text.hot.target.
-+out_sections | grep -qE '[[:space:]]\.text\.(hot\.)?target[[:space:]]' ||
-+	fail "target was not cloned"
-+out_sections | grep -q 'helper\.llvm\.' &&
-+	fail "helper was cloned: $(diff_log | grep helper | head -2)"
-+no_correlation_warning
-+
-+# helper() changed and lost its cold part.
-+check -DUNSPLIT
-+orig_promoted ||
-+	fail "helper() was not promoted in orig.o; the fixture tests nothing"
-+[ -z "$patched_cold" ] ||
-+	fail "helper() is still split in patched.o; the fixture tests nothing"
-+run_diff
-+helper_patched
-+
-+# helper() changed and was promoted only in the patched build.  Both parts
-+# find their twins.
-+check -DLATE_PROMOTE -DCHANGE_HELPER
-+orig_promoted &&
-+	fail "helper() was promoted in orig.o; the fixture tests nothing"
-+[ -n "$patched_cold" ] ||
-+	probe_skip "$THIN_CC did not split helper() in patched.o"
-+run_diff
-+helper_patched
-+no_correlation_warning
-+
-+pass "ThinLTO-promoted function and its .cold part correlated"
--- 
-2.54.0
+> diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+> index a791f4ea6ec19..7e0194efa05f7 100644
+> --- a/tools/objtool/elf.c
+> +++ b/tools/objtool/elf.c
+> @@ -26,11 +26,20 @@
+>  #include <objtool/klp.h>
+>  #include <objtool/warn.h>
+> =20
+> -static ssize_t demangled_name_len(const char *name);
+> +static ssize_t demangled_name_len(const char *name, const char **tail);
+> =20
+>  u32 str_hash_demangled(const char *str)
+>  {
+> -	return jhash(str, demangled_name_len(str), 0);
+> +	char buf[SYM_NAME_LEN];
+> +	const char *tail;
+> +	ssize_t len;
+> +
+> +	len =3D demangled_name_len(str, &tail);
+> +	if (!strlen(tail))
+> +		return jhash(str, len, 0);
+> +
+> +	snprintf(buf, sizeof(buf), "%.*s%s", (int)len, str, tail);
+> +	return jhash(buf, strlen(buf), 0);
+>  }
 
+[Severity: Low]
+Can snprintf() silently truncate long symbol names here?
+
+demangle_name() allocates the full name with asprintf() and
+elf_add_symbol() hashes it via str_hash(sym->demangled_name), while
+str_hash_demangled() caps the buffer at SYM_NAME_LEN (512 bytes).
+
+For a demangled name with a tail of 512 bytes or more, the hashes
+disagree and lookups such as for_each_sym_by_name() miss the symbol.
+If snprintf() returns a negative error, buf is also not guaranteed to be
+NUL-terminated before strlen(buf).
+
+[ ... ]
+
+> @@ -443,17 +452,23 @@ static int read_sections(struct elf *elf)
+>  }
+> =20
+>  /*
+> - * Returns desired length of the demangled name.
+> + * Returns desired length of the demangled name, and in @tail what follo=
+ws
+> + * a .llvm.<hash> suffix, which the demangled name keeps.
+>   * If name doesn't need demangling, return strlen(name).
+>   */
+> -static ssize_t demangled_name_len(const char *name)
+> +static ssize_t demangled_name_len(const char *name, const char **tail)
+>  {
+>  	ssize_t idx;
+>  	const char *p;
+> =20
+> +	*tail =3D "";
+> +
+>  	p =3D strstr(name, ".llvm.");
+> -	if (p)
+> +	if (p) {
+> +		*tail =3D p + strlen(".llvm.");
+> +		*tail +=3D strspn(*tail, "0123456789");
+>  		return p - name;
+> +	}
+> =20
+>  	if (!strstarts(name, "__UNIQUE_ID_") && !strchr(name, '.'))
+>  		return strlen(name);
+
+[Severity: Low]
+Should the trailing digit, dot, and underscore stripping also apply to
+*tail?
+
+Non-.llvm. symbols strip trailing numeric suffixes in the loop below (so
+foo.1 becomes foo and foo.cold.0 becomes foo.cold), whereas returning
+early here keeps *tail verbatim.
+
+A ThinLTO-promoted symbol such as foo.llvm.<hash>.1 or
+foo.llvm.<hash>.cold.0 now demangles to foo.1 or foo.cold.0 and fails to
+correlate with non-promoted or renumbered builds.
+
+> @@ -483,23 +498,24 @@ static ssize_t demangled_name_len(const char *name)
+>   * to remove both trailing numbers, also remove trailing '_'.
+>   *
+>   * For symbols with llvm suffix, i.e., foo.llvm.<hash>, remove the
+> - * .llvm.<hash> part.
+> + * .llvm.<hash> part.  Keep what follows it: the cold subfunction
+> + * foo.llvm.<hash>.cold demangles to foo.cold, not to its parent's name.
+>   */
+>  static const char *demangle_name(struct symbol *sym)
+>  {
+> +	const char *tail;
+>  	char *str;
+>  	ssize_t len;
+> =20
+>  	if (!is_func_sym(sym) && !is_object_sym(sym))
+>  		return sym->name;
+> =20
+> -	len =3D demangled_name_len(sym->name);
+> +	len =3D demangled_name_len(sym->name, &tail);
+>  	if (len =3D=3D strlen(sym->name))
+>  		return sym->name;
+> =20
+> -	str =3D strndup(sym->name, len);
+> -	if (!str) {
+> -		ERROR_GLIBC("strdup");
+> +	if (asprintf(&str, "%.*s%s", (int)len, sym->name, tail) < 0) {
+> +		ERROR_GLIBC("asprintf");
+>  		return NULL;
+>  	}
+
+[Severity: Medium]
+Does this break the objtool build on glibc hosts due to missing
+_GNU_SOURCE?
+
+tools/objtool/elf.c includes <stdio.h> without defining _GNU_SOURCE, and
+tools/objtool/Makefile builds with -std=3Dgnu11 and -Werror without
+-D_GNU_SOURCE.
+
+On glibc (2.42 and earlier), asprintf() is only declared under
+_GNU_SOURCE, causing an implicit-function-declaration build error.
+Adding #define _GNU_SOURCE at the top of elf.c (as in check.c and
+klp-diff.c) would avoid this.
+
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index 95d0d86666d7a..7e9e300fb9855 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
+> @@ -734,8 +734,8 @@ static struct symbol *find_twin_suffixed(struct elf *=
+elf, struct symbol *sym1)
+>  	if (!patched_suffix)
+>  		return NULL;
+> =20
+> -	if (snprintf_check(name, SYM_NAME_LEN, "%s%s",
+> -			   sym1->demangled_name, patched_suffix))
+> +	if (snprintf_check(name, SYM_NAME_LEN, "%.*s%s",
+> +			   (int)(suffix - sym1->name), sym1->name, patched_suffix))
+>  		return NULL;
+> =20
+>  	for_each_sym_by_name(elf, name, sym2) {
+
+[Severity: Medium]
+Does find_twin_suffixed() still miss suffix_map entries for symbols with
+a tail after .llvm.<hash>?
+
+llvm_suffix() returns strstr(name, ".llvm."), which includes any trailing
+suffix such as .cold, and both update_suffix_map() and
+find_twin_suffixed() key suffix_map on that full string.
+
+When normal symbols populate suffix_map with .llvm.12345 -> .llvm.67890,
+an ambiguous promoted .cold subfunction (zero checksum because
+calculate_checksums() skips cold functions) looks up .llvm.12345.cold
+and misses.  The reverse happens if .cold subfunctions correlate first.
+
+Correlation then falls back to find_twin_positional() or leaves the
+symbol uncorrelated so mark_changed_functions() pulls it in as a new
+function.  Keying suffix_map on just .llvm.<hash> and reassembling
+prefix, patched hash, and tail in find_twin_suffixed() would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215193314.6761=
+98-1-kas@kernel.org?part=3D1
