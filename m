@@ -1,87 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360965;
-	b=p9fAdQ+nEQj99lhH9dEdq3Phqf0t/JG2fgNKZux2a+mFERAnHOSEORszF4Dcq7382e5b
-	 FZnrflHOIgWaZcXyaEQhwCqQbPxMBtmKqDJmVEOtbVM6bEXwUYAwnaAiIVCq43ZEAZ49s
-	 u2MlE4I+9ai0w30x0sL0a8ujVpuuH1xjuXFjl0tCteT1KstxoVCsSwQrQJO8sIm4FY0Jx
-	 KBKPQMYgk8KwvbRWTXESPjOvV57f7M+o0TLcJUfIHPcrUmYojVpCUlNcz3FVbC8zeqUGU
-	 15TD7jmPheoPOQAN1/HXq9+OBzLGZx0fX9x3IswRf/RRmkHq52M/LueUTBvpS97aoLw==
+	t=1797361143;
+	b=CcmrXNq1UEhyIFOfCnF1vNcJVdZ0nLga052xYm9DM13TO0Sg9MpqKK0CvjIuJ8aWpmXV
+	 c+gE7B+6hl2c/PhTigWXOeZNgz3Tn8CmE57aStX2w/TytMRySYJO25vtv6POEP7BZVtmd
+	 D07jC0ut4HKs3W7XdecmfNukHRFRTMb6t0ucuoq6mo+VYHQ8/C53013kXtnkjtc49SZoi
+	 B/0LtGpWWhpkP3L3TJ936RFaF01Tdd/ozfptq5gUCytMqlTjLEP4BxzVZO+PHro6IW+eJ
+	 Ra8GuTNTUy9nHZDv6n/RBn1O9YD+qO6zVJ0emqI153v590xWptvWSNIc0jVB+0eUoig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360965;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=WgVJE7DcAVFsQwD/Ghg0LSArPF5ceEXAoaTGWscup/k=;
-	b=SsxHKNDQ8evY3jDhYmk8hAXoaLNHcMcNI7Cm+oeNZutkpl42wV+bJmw5Pm8sdOFy3oNz
-	 cF9nQJtUBoqVnyDYRqJ9kBGYcFkCzWk/pKMEncynw3X0X8NSv/obi6vDVxfzoJi1ef/Ug
-	 G8shgQenr5Zf0cDfKwKFmEZo76g1Ge5d/hauovCp921jfJ1n604yPFQJUUn4fEb/XDi++
-	 Z9L0ARYb6tdUBeldtIwraEE6BB20o5e2zCXCtynvBtg9SDAEO1a3058k25cdTpdviy3E0
-	 2c129xvm79uc8l79jQpSTjrslRm3+6GeLA+iywCNo3rSarM2nOTintlmcG6jbduX6jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361143;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=W2BjayVUqznk5B2XfxGSUoDofe/Zi8w8XNw8J4C6kA4=;
+	b=rYuziZtIHhLdWDvKrdDgoQCcPmIB5jT/51Fwn6KEXUBVI7sxV7LaNNAtf4CnZMJh/bUj
+	 4toIZt4XNnRZ1pI6azU4CJ6A7zgYnGizNEx/mbAFLJHFrjqoeYbubKD4D2z1pFUyYR7fT
+	 mBsuHMXXBFCvG4oBjf19D/PYYNosPT8YTHOdTwZNunrBZLlAYO/ASi0dBG1UtJOURYu6D
+	 bqlAca3fW2j3Dq1WnpT66GwQgSVZ1ADURGh4RACNpS59X/lAIcbiOmveb7eJEmO6sKfOA
+	 M1Bl+1gndeqYyZKoTJ73CFkEApF4WfBYRpBQ/WU8NEBXQcachemBVtq/KA6QKupZs6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoTLzWVB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFlCJbAg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693F9606A326
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 18:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7AC606A31D;
+	Tue, 15 Dec 2026 18:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoTLzWVB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 141AD1F01565;
-	Tue, 15 Dec 2026 18:56:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFlCJbAg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520F41F00936;
+	Tue, 15 Dec 2026 18:59:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360965;
-	bh=WgVJE7DcAVFsQwD/Ghg0LSArPF5ceEXAoaTGWscup/k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WoTLzWVBdOTuE7d3pfs1myrhbID23gF4TU6MbaJb016HReQlBlpGordhx38HCtIvj
-	 v4ZRRYZLhHTqOOCc4Na1YvumxDLbxdobG5tXt4ZHiDAKiYtFM8AQnywMj30cPrqtm7
-	 BZNePPiLp0ZwltJnJFb8ItBa6aXJ+2Na79EqP3IX6MUqzptSy6kgV/hz/cNZymTCaz
-	 5Ppx8/OWWOGHG22+JHI4y//piWpRVRo+0A5A/aITS0yiciVB7a+Tz7eOih5TFichVf
-	 sopMFf1pzQ2KbR4jy7f8AfyGmrNbVCAmqKNZcp2254VJ86ng7jxs52A0c/wpQ++qWo
-	 B+wXhRV9qFrwQ==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.ams.internal (Postfix) with ESMTP id F2FAF198004A;
-	Tue, 15 Dec 2026 13:55:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 13:56:02 -0500
-X-ME-Sender: <xms:P40ha8oaVSYQXS1Dgn-cAbrKWu7FKCn0gthAb_96nNbmUPPCo5uxzw>
-    <xme:P40haz03qePRKinhvjk0rHdIRK1AtQyPwQNLjrH0VOwcZ4xdb6fV-7dvTXyg-_ijQ
-    AV0kXPCjygJsuIKMZ9cR16ZPvCjpXUrD8xufgIpv56SySrioiPRjkPJ>
-X-ME-Received: <xmr:P40haxo9pK3dIDYhXU0D7bEuOKJ8UtcdLiRsaJijXYBiZYgPi3hCBNMYgw>
-X-ME-Proxy-Cause: dmFkZTEp6/U3V+uIDg/7GFrDtwFo3OI1QSshaTF5aP0sg2HA+5W7FX7Fug0j7cByAnDRoh
-    YyBISBbvuOH0rYqPU+iWEdsu5eBb6X9EzBIlhRxosUtDKta4Q1BoIvRZLR2Tmt+Le/J9i8
-    5ej5qwI93q5rJM15/JRRVtJ1stxXxZj1RKpT46jAH8dA3x3R5Tkqe2Ry6mU2jj5pexU3c6
-    8x6np4y7ii3RdVZXs66EuxKCjv1k1qAAeO4sOPtMSCRLIbc98CUaGJugxBCpmvHqL1R1FK
-    LEciKJ0HKbBUIdAWIfnslLlHEF9aD1RqHggFsQvX2/c8bjmlwGyGMMzfO41iXKhaCDPfFY
-    26LF6FUx5RU97Pbv/Vr4s5xK5bqQuRmAU1lk1b7hFa2M1eaV0wPw51oCUY0O3TrOiJWMyS
-    qbjWspnPCcxG2C5gs+kfJAZ+SVXR4okhUUM27H62BPMqAbBcLvuDyccXB2tIZs7sijydPR
-    YY/zr6mFTJavvJbbYv85KeE6ar6riU/bCwP3hR0cDCzd8XLYztWRbmJkMSCOf5cSvjR+su
-    PqJ6umgNnRXdP50NOjkyvTFB+pvKMqjQgmZxBVuILNKDhxQjNH9NnMiZm9VwtXxBYj7m04
-    c3rybnQtc03TP2TOd/9VcKFgjkyi8zIBndF9bjhKr/9R67AlAzuOZyGeBagw
-X-ME-Proxy: <xmx:P40ha9TjFtqJrUgzAb8GINmTddHtL5svbztxCFKTa6TOFiyMqPIj1w>
-    <xmx:P40haxrhRHi6G9KhVlr2n3v0BPI6-JSAgUWLtFbp3vXzjskFs6cikg>
-    <xmx:P40hazwUkZXNXE16IPDlkj3Gu5JVUSpNcV0OvOjXa42vOGu3mUtWSA>
-    <xmx:P40ha8DjGbFu8xgvUXYZJ7v2XaWodqLJ7et3zDZzdS49uU6fA0GmZg>
-    <xmx:P40haxK4mbPrzsSpuEJYiHYuR1iU2h3y4zU6ArLKyQ4oRAPx1TzPWWpW>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 13:55:58 -0500 (EST)
-Date: Tue, 15 Dec 2026 10:55:58 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, live-patching@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com, Yabin Cui <yabinc@google.com>, 
-	Rong Xu <xur@google.com>
-Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
-Message-ID: <ayGNGosxpsqG6Qck@shutemov.name>
-References: <20261214193703.143922-1-kas@kernel.org>
- <20261214193703.143922-2-kas@kernel.org>
- <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
+	s=k20260515; t=1797361143;
+	bh=W2BjayVUqznk5B2XfxGSUoDofe/Zi8w8XNw8J4C6kA4=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=ZFlCJbAg6jCrjN+WKnFw/quT0VigpcGF1/H+GSl1ArdcGeXyC+uO56iT4jyOb8b3D
+	 jPXvYHBpzDYocCvOp6VWxaawsSGAuqb1h1O3/d6u93h7B7bqts0Gdjzl9lE1kntD14
+	 DcExRSS3NiAZxzNc07MPkFJYg4XCsPpR82Bklc6zI4zIGWcptvsRXgIstbFdBwFRvj
+	 t0nqTTSbkd9rYrUuv+Wna2VpgXlKhRenU0+GRWpO0xd4B9dLRgK5YPwKk2bVY1NJ40
+	 AncdrACTcs+lZ4hjSfus/ZbhOcX87nxm9UFog/kuciM94aVZMpEtDZnnX8msZ2LkvC
+	 Qm4zLcH3iA7Xw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id F2B40CE0C3B; Tue, 15 Dec 2026 10:59:02 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:59:02 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	peterz@infradead.org, ojeda@kernel.org,
+	david.laight.linux@gmail.com, kernel-team@meta.com,
+	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
+Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
+ __always_inline
+Message-ID: <4b104298-2f63-42a3-8231-b982b0e36b60@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-17-song@kernel.org>
+ <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
+ <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
+ <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
+ <3b87cdba-5f41-48f1-b8d7-a9825026979c@paulmck-laptop>
+ <CAPhsuW5TVhuOSme0f+wbfoJPj0y3GdB_RgtMHpu38r_q7_aozw@mail.gmail.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -94,31 +74,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
+In-Reply-To: <CAPhsuW5TVhuOSme0f+wbfoJPj0y3GdB_RgtMHpu38r_q7_aozw@mail.gmail.com>
 
-On Mon, Dec 14, 2026 at 11:56:37AM -0800, Nick Desaulniers wrote:
-> On Mon, Dec 14, 2026 at 11:37 AM Kiryl Shutsemau (Meta) <kas@kernel.org> wrote:
-> >
-> > Clang does not mark cold subfunctions STT_FUNC.  elf_add_symbol() marks
+On Tue, Dec 15, 2026 at 09:54:53AM -0800, Song Liu wrote:
+> Hi Paul,
 > 
-> Oh, hey, we have a patch out for fixing that.
-> https://github.com/llvm/llvm-project/pull/237893
-> Please help review that; then we update this patch to have a version
-> check for fixed versions of clang and link to that PR from a git
-> trailer.
+> On Tue, Dec 15, 2026 at 9:27 AM Paul E. McKenney <paulmck@kernel.org> wrote:
+> >
+> [...]
+> > >
+> > > [1] https://lore.kernel.org/live-patching/20261214152708.56270e66@gandalf.local.home/
+> >
+> > Just to make sure we are in sync, these two patches are to go via RCU,
+> > correct?  If not, please point me in the right direction.
+> >
+> > https://lore.kernel.org/all/20261208212023.2149318-13-song@kernel.org/
+> > https://lore.kernel.org/all/20261208212023.2149318-17-song@kernel.org/
+> 
+> Yes, these patches should go via RCU.
 
-The version is in .comment, but there is nothing to gate on it.  objtool
-has to fake the type for every clang without your fix, and on one with
-it the fake-up does nothing.
+Thank you for the confirmation.  I have pulled them into my local -rcu
+tree for testing.  If that goes well, I will reassert my RB and let Joel
+and/or Boqun take things from there.
 
-Your fix does not make the objtool change unnecessary either.  With the
-cold part typed STT_FUNC, current objtool demangles foo.llvm.<hash>.cold
-to foo, its parent's name.  A changed function that loses its cold part
-in the patched build then finds no twin, is reported as new and does not
-get patched.  I checked this by retyping the symbols in a test object.
-
-v2 keeps the .cold, so the demangled name is foo.cold whichever type the
-symbol has.
-
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+							Thanx, Paul
