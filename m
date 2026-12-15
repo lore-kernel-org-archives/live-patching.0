@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345161;
-	b=b3w7I3dAGpepCzc7cWxacDaGUl0AXq+CGZl2p6KOxchy8D50u990OjqvmSqtclzeSyEn
-	 hxvLTHim9tB5UTduAKKHVTjMF3nKyQfGwDb9WqXpzjIxgMmtxXv8DaMSsIU71+wr1XOun
-	 yThYemxKUI3bzHoVMUmVKmpcUDv2SckBfuzejktBQW/ft/5BCvj/a9g/1TdvPdGKpnHx4
-	 vkxCHme4/KWIq/opJnhVWHHvlQ7ydgLaGLh5CBY7f4uopytbtaZD5LFw+CJUBezzZXLhi
-	 snO+zeYgNxjpptzABh0gH+jqYwpNk+gzhq5u8z5IIoTsh1neTIqAGWGsYTdu1AX+fqQ==
+	t=1797345230;
+	b=y6leVUVftwVYX7nVk/lmqXBMzkiMan3/mTlhBeBSYg/zN9xeeRtMzWTjLTMQN4HwyFHG
+	 jByI2sMHMCtWVMkAjyd8NUCIPRjQ13lE+3JKXSx4gxY2/1ctcDDgNM5kXoW+QagO8CBcM
+	 4c5HJHm91ns2lpsIm7si/EARWly/LFPajYLqyQ/DDlLEcMFqK13MouHM66cl1V9DSJuEO
+	 AcuWp0jry+4i4xNXA/0W1hWlQIi+1xAs7Ps3q38AUfsxIY2bu1N/r5YxNgjhDo89xCWNz
+	 j+eTZUGmiSy5kciMzTd+OkBTv1MjuyAIlhFgOxGseWYOxOojvpeq2ZZjCtQHA94DtBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345230;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gv36cDRYrj86zMjEDqygZ3k9TDEe5m81wfmNpQ2RBUE=;
-	b=MyGeombmcEX++jeFyf+VUgTqF10TwOQE8zm3PEXIgXYrb9zZMcMRy3EZM5LWBxdXAu1C
-	 +OsCoGESDHVJwY+qevaJOp0lmsgK3PCAa1US4tASgfaSKpOl+pnq00+RmTM9/+p1FCYYI
-	 bZzBpaiXqBkOnmdecFdlKoeHJL2d+hL4QbN62QlpzLXnKK5e0VY+ZP/vuMwIaxyrsDOpg
-	 f8gd4WmWp6QMaBv0nZ+GLgC5fa4Jws7IU+BKx/7XRl4DZZlxhP+cvg4u/URQ6bzLyVt+0
-	 oUEw9bR6F5CC+OfSr8JA7usgik8TYMukMm+wq6PoUbc34PLzxJWnX1YZW804w1iaB8A==
+	bh=UQvRn4FIR/12KbRfXavO0Q0W3cCPmyKVp0eWNnk56nE=;
+	b=LnqPJu3mLvasOlxIwPMjhokDSMbNUJMRwTivlIxNicY2a4gFaZ1MB3i7gyB+hI/UpYXn
+	 N67BOQUIydhRxjxqAGMcHBkBfuik1E5Tt+sLf0J0ana6RXgtQVb9dxxZSRQLrO3p/DBsH
+	 mK5e94U4G2ckDPn47mmVhFaCioCaDGOqnrddbIjMpSqleqv4Mn/MU3K88ZGGLN+0rfxYJ
+	 XelVLsoFhGJVn2XlxVp1qkEOdrxMgT5YCL3OqVRAUIXAuxs48O7EJFE1F0KBaL31UIoX9
+	 ktTYCLrmpU/46PwwcomQP2tW6VBb6+oKWgTdYKla/VIuHLvm/1A7T1fOx51BedgJOLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZKC2RzI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CU29cmWV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3BD606A33E
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B61606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZKC2RzI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788171F01573;
-	Tue, 15 Dec 2026 14:32:40 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CU29cmWV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77FA61F01564;
+	Tue, 15 Dec 2026 14:33:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345161;
-	bh=gv36cDRYrj86zMjEDqygZ3k9TDEe5m81wfmNpQ2RBUE=;
+	s=k20260515; t=1797345230;
+	bh=UQvRn4FIR/12KbRfXavO0Q0W3cCPmyKVp0eWNnk56nE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BZKC2RzIuHy9Z0V0KLOAYqQLLNtXK5GV6n2eK2aVUDgKcoj2hS8ZKDZ3p6UoWtle8
-	 DUSJK/KNoNmSbOR69yBxFBsK3hQ9JtI1bnmcNY7zBmnzWhkRc+Xv5n8SLnLNt5HRMB
-	 jiW2BxQxaAyj2wiBKS6gJg/7L/YtmyiGGqbr4XqKHS1lPYKq+4X3zKjBu/3hH7MTZb
-	 6p2RgPOUvKALvrlLStxmc03WFzBYqKc2LTWwbZIwuM+vXb4mo8RGGA8SVWiDqS8b0o
-	 QTASwClRUdcqul2j2k4BT/Zcc1xtiAgYtyN2W1RlXx9dY9VEOC9cl1wZDE101bF/B7
-	 lPLUEWNp+lZMA==
-Message-ID: <sashiko-outbox-270824@kernel.org>
+	b=CU29cmWVQMVAtFbnCFwtB9yojm1uYd43/5yAkOxP5GXp3gVj+pq4NAL/Q4mi+Y9aA
+	 ZSsjAWHWpE0KL1oElecpjk3uY41ge+xsstqYtpfM5jVTA1d0isVe3whI+ERKa+nl0r
+	 mPKnLE2KSZVlTEvfH/UF1pDJVD0L2QgQRFwD+hFksDvsuyIjptK17NVh8VPsyPWXZh
+	 2rSqo4LucydaQu0V/FP+LSip4jZcVX1OjpP4tBHDSGjZKc1bd6PF+byM7Zsu3DYnPv
+	 pJP1+DPllhWqdWquKb4VNA0vj8balNyhbegEO8GjFKx4lj1p1cVNT2DTIIS5X2PgGU
+	 vZpRejJl6XrEA==
+Message-ID: <sashiko-outbox-270828@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/19] objtool/LoongArch: Add
- arch_alt_ignore_new_reloc()
+Subject: Re: [PATCH v5 07/19] objtool/klp: Leave LoongArch 64-bit
+ PC-relative sequences alone
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "George Guo" <dongtai.guo@linux.dev>, chenhuacai@kernel.org, jpoimboe@kernel.org, peterz@infradead.org, jikos@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, song@kernel.org
 Cc: kernel@xen0n.name, puranjay@kernel.org, rostedt@goodmis.org, ardb@kernel.org, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, yangtiezhu@loongson.cn, jiaxun.yang@flygoat.com, wangrui@loongson.cn, liukexin@kylinos.cn, guodongtai@kylinos.cn, xry111@xry111.site, wangyuli@aosc.io, live-patching@vger.kernel.org
-In-Reply-To: <20261215141916.16384-11-dongtai.guo@linux.dev>
+In-Reply-To: <20261215141916.16384-8-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
- <20261215141916.16384-11-dongtai.guo@linux.dev>
+ <20261215141916.16384-8-dongtai.guo@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -61,94 +61,110 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:32:40 +0000
+Date: Tue, 15 Dec 2026 14:33:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] objtool/klp: should_keep_special_sym() misses
-  arch_alt_ignore_new_reloc()
-- [Low] objtool/LoongArch: nonexistent commit SHA f9aab77c454e in commit
-  message
+- [Medium] objtool/loongarch: missing R_LARCH_PCALA64_* fallbacks in
+  arch/elf.h
+- [Medium] objtool/loongarch: klp_is_pcala64_seq() lacks relocation and
+  target checks
 --
 
-commit b1dbd223fc79d74e28d1af8ebd74406b27b14fe4
+commit fc0e94e3ad27091db9768c399647f23397cd3760
 Author: George Guo <guodongtai@kylinos.cn>
 
-objtool/LoongArch: Add arch_alt_ignore_new_reloc()
+objtool/klp: Leave LoongArch 64-bit PC-relative sequences alone
 
-This commit implements arch_alt_ignore_new_reloc() for LoongArch to fix an
-undefined reference when building objtool with klp support and to ignore
-zero-length alternative replacement relocations.
+This commit detects 4-instruction LoongArch extreme code model PC-relative
+sequences and skips GOT conversion and pair validation for their relocation=
+s.
 
-> Since commit f9aab77c454e ("objtool/klp: Ignore replacement offset of
-> empty x86 alternatives"), klp-diff calls arch_alt_ignore_new_reloc() for
+> diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/l=
+oongarch/decode.c
+> index 8f49626f6acc6..eaf248a82979e 100644
+> --- a/tools/objtool/arch/loongarch/decode.c
+> +++ b/tools/objtool/arch/loongarch/decode.c
+> @@ -106,6 +106,43 @@ static bool klp_read_insn(struct section *sec, unsig=
+ned long offset,
 
-[Severity: Low]
-Commit f9aab77c454e does not exist in the repository; the commit with that
-subject is 636f230ce21e ("objtool/klp: Ignore replacement offset of empty
-x86 alternatives").
-
-> diff --git a/tools/objtool/arch/loongarch/special.c b/tools/objtool/arch/=
-loongarch/special.c
-> index aba774109437f..ad9ce70e1a4a3 100644
-> --- a/tools/objtool/arch/loongarch/special.c
-> +++ b/tools/objtool/arch/loongarch/special.c
-> @@ -1,8 +1,36 @@
 [ ... ]
-> +bool arch_alt_ignore_new_reloc(struct section *sec, unsigned long offset)
+
+> +static bool klp_is_pcala64_seq(struct section *sec, unsigned long hi_off=
+set)
 > +{
-> +	unsigned long entry_off;
+> +	union loongarch_instruction hi, lo, lo20, hi12;
+> +	unsigned int rt;
 > +
-> +	if (strcmp(sec->name, ".altinstructions"))
+> +	if (!klp_read_insn(sec, hi_offset, &hi) ||
+> +	    !klp_read_insn(sec, hi_offset + 4, &lo) ||
+> +	    !klp_read_insn(sec, hi_offset + 8, &lo20) ||
+> +	    !klp_read_insn(sec, hi_offset + 12, &hi12))
 > +		return false;
 > +
-> +	entry_off =3D offset - (offset % ALT_ENTRY_SIZE);
+> +	rt =3D lo.reg2i12_format.rd;
 > +
-> +	if (offset - entry_off !=3D ALT_NEW_OFFSET)
-> +		return false;
-> +
-> +	return !*(unsigned char *)(sec->data->d_buf + entry_off +
-> +				   ALT_NEW_LEN_OFFSET);
+> +	return hi.reg1i20_format.opcode =3D=3D pcalau12i_op &&
+> +	       lo.reg2i12_format.opcode =3D=3D addid_op &&
+> +	       lo.reg2i12_format.rj =3D=3D 0 &&
+> +	       rt !=3D hi.reg1i20_format.rd &&
+> +	       lo20.reg1i20_format.opcode =3D=3D lu32id_op &&
+> +	       lo20.reg1i20_format.rd =3D=3D rt &&
+> +	       hi12.reg2i12_format.opcode =3D=3D lu52id_op &&
+> +	       hi12.reg2i12_format.rj =3D=3D rt;
 > +}
 
 [Severity: Medium]
-Does should_keep_special_sym() also need to call
-arch_alt_ignore_new_reloc() for LoongArch empty alternatives?
+Can klp_is_pcala64_seq() falsely match a normal 32-bit pcalau12i when the
+compiler schedules an unrelocated 64-bit constant load (addi.d rt, $zero,
+si12; lu32i.d rt, si20; lu52i.d ru, rt, si12) right after it?
 
-Unlike x86's separate .altinstr_replacement section, LoongArch places
-replacements in .subsection 1 of the enclosing text section alongside
-STT_FUNC symbols.  should_keep_special_sym() inspects every relocation
-of an .altinstructions entry before clone_sym_relocs() runs:
+Because this only checks opcodes and registers, the R_LARCH_PCALA_HI20 is
+left unconverted and skipped by klp_pcala_feeder().  Its paired downstream
+R_LARCH_PCALA_LO12 then either fails the build or pairs with an earlier
+pcalau12i for the same target, silently leaving a broken livepatch.
 
-tools/objtool/klp-diff.c:should_keep_special_sym() {
-    ...
-	sym_for_each_reloc(elf, sym, reloc) {
-		if (convert_reloc_sym(elf, reloc))
-			continue;
+Should this also check rt !=3D 0 and verify that sec->rsec has
+R_LARCH_PCALA_HI20, R_LARCH_PCALA_LO12, R_LARCH_PCALA64_LO20, and
+R_LARCH_PCALA64_HI12 relocations to the same target via
+klp_pcala_same_target()?
 
-		if (!reloc->sym->clone || is_undef_sym(reloc->sym->clone))
-			continue;
-    ...
-		if (is_func_sym(reloc->sym) ||
-		    (annotate_insn && is_notype_sym(reloc->sym)))
-			return true;
-	}
-}
+[ ... ]
 
-If an unchanged function in a shared text section has a zero-length
-replacement at the start of .subsection 1 right after a patched function,
-convert_reloc_sym() -> find_symbol_containing_inclusive() falls back to
-offset - 1 and resolves it to the patched STT_FUNC symbol.
+> @@ -186,6 +226,25 @@ static bool klp_pcala_same_target(struct reloc *a, s=
+truct reloc *b)
+>  	return ta.undef =3D=3D tb.undef && ta.sec =3D=3D tb.sec && ta.offset =
+=3D=3D tb.offset;
+>  }
+> =20
+> +/* Is this reloc part of a full 64-bit sequence? */
+> +static bool klp_pcala64_member(struct section *text, struct reloc *reloc)
+> +{
+> +	unsigned long offset =3D reloc_offset(reloc);
+> +
+> +	switch (reloc_type(reloc)) {
+> +	case R_LARCH_PCALA_HI20:
+> +		return klp_is_pcala64_seq(text, offset);
+> +	case R_LARCH_PCALA_LO12:
+> +		return offset >=3D LOONGARCH_INSN_SIZE &&
+> +		       klp_is_pcala64_seq(text, offset - LOONGARCH_INSN_SIZE);
+> +	case R_LARCH_PCALA64_LO20:
+> +	case R_LARCH_PCALA64_HI12:
+> +		return true;
+> +	default:
+> +		return false;
+> +	}
+> +}
 
-should_keep_special_sym() then retains the unchanged function's
-.altinstructions entry with its ALT_ORIG_OFFSET relocation targeting
-unpatched vmlinux text.  Loading the livepatch module can fail relocation
-or run apply_alternatives() against live vmlinux text.
+[Severity: Medium]
+Does this break the objtool build on hosts with an older system elf.h (such
+as glibc prior to 2.36)?
 
-Skipping ignored replacement relocations via arch_alt_ignore_new_reloc()
-before convert_reloc_sym() in should_keep_special_sym() avoids retaining
-these unrelated entries.
+tools/objtool/arch/loongarch/include/arch/elf.h provides #ifndef fallbacks
+for the other R_LARCH_* constants used in this file, but jumps from
+R_LARCH_PCALA_LO12 (72) to R_LARCH_GOT_PC_HI20 (75) without defining
+R_LARCH_PCALA64_LO20 (73) or R_LARCH_PCALA64_HI12 (74).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215141916.1638=
-4-1-dongtai.guo@linux.dev?part=3D10
+4-1-dongtai.guo@linux.dev?part=3D7
