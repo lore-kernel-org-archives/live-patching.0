@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304091;
-	b=0rh1Zx/Sbzvy8ZGO/119EAptkDeY6OBphXwQtoozW/pd7tQU7koZIKc2mf1O7RRURzxG
-	 eOnpOOAlgA0mUgk5I2963H4w9lF/qOPwCgKzWivSEpqE/7uhODW7qpwwxZq4H4d2rzb2K
-	 bN98qlAj9MB2r+4bQ6g9w6O7N0blEYmKXQZqkd4t0LeAiXlmQJj3q6ZTGwzu4XmpPykmk
-	 3OF7qiXFwC45EZJmxiK3aJEoMxcSFGPajfexxhQ/kfrKoo/ytkKwnRhRMncp6WuVlwuK7
-	 V7xwClCqMpXd+MYyoPrGvIQQ5PS0FvsHzoC7I1Frap7JYlveuGGMr9mcXQmaGinykTg==
+	t=1797304329;
+	b=1ucGyUbPowEgaDTpYk2fsLwK0C7T1V0zPe4ieKYojoqVz0Oyl7X3RZywP4oTtPdSPdWG
+	 b3aYctGAAcrz8qLHLsJHrQDjNAdhwZMCqEDtSyR0gwwghcCDVUXPKAfU7H77Pv12J0dVE
+	 4TSFAmuNXJow57aSwdYxHbAQl8dNAfacSQ95r35aMhkiP3fCvZ35VfxPNUWNNXaEAMqJg
+	 iDI41e8DnI0U7QegNSF5tfXPtemnxjwEvjshw6B/DnVy3OXTnjXAR2A14TtnjKYy14l4g
+	 GrHGlrWsAFVQ5RhRVY3OeseN+okD+slVQ/MdwfkrioKmo9QfYHDJp8CwVxABngZIBhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304329;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BpZNOZ7smLL7u84mcFyuwLRnFu5caLICiGKvLI1fJeA=;
-	b=oXYvaYObBZPp5ipL3FVEY8HxUWE0WyDKlQCuCMCikN6paYdL2TT6mtZ/LDWflGPa4NtC
-	 M/hbwoIaTjCjg58YUdssglTkrn16RG3b9o/xz6QClc0ixDIlJsJ4Vudnib5MGhpLBD/kD
-	 0TegFemR5lm697GermNh+ocq5KMNBqDI6HIO7FHvFdtdm25zTa9OOb/dbt0ZzL2OauOtr
-	 nyiw4gigB2LvOVDsYNJMcf2OxCOwxAy6EYsjfJcOljBzLaEaFP0f/k1JPHJH8kRsZGSST
-	 oLImj2STSOsi5csvAq6e2C2d96uwKf/nOBzUiEIelcMox9MFuFrDn3nV4KIejyXL4DA==
+	bh=LyX5nGeVrX+exnsULi1Xb1XdH2YTVsbYmtzsDsTa5jM=;
+	b=xQXpPUNi4/bDHIcRQiAamrfBQdWWFu2a9ehcs3qQUOnT9v0MCuM7td5UAwUt0kaXXyET
+	 wRTn9O69jc5WX9HNlqz3Z0mIz7nBxN9FWtsqm6HCMiLm/gscVngQep3TvFB1NVKvURy6E
+	 IHOTTEfzZJ/WFgogUYuz4USN6Ox8rdCcuacJERgspE2DdftI1GMtCgTIXm6BC8qv41prt
+	 IyVpRWu+dGoUjS7P2pDoPAO6jsyygh+fjiKCj8P4VAsfhGthDXj0ypFlABY0XKvKs0uQc
+	 1rF3hJ6cSsV+5+Wbx9eTCdg5SZkM3CXwkxL5qdyCQDj02VHNQ8/zQd/x3xo+XyQ99tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7V+sBCf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMOSArRf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB51C606A31D
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 03:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66382606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 03:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7V+sBCf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A651F01564;
-	Tue, 15 Dec 2026 03:08:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMOSArRf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF0921F01564;
+	Tue, 15 Dec 2026 03:12:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304090;
-	bh=BpZNOZ7smLL7u84mcFyuwLRnFu5caLICiGKvLI1fJeA=;
+	s=k20260515; t=1797304329;
+	bh=LyX5nGeVrX+exnsULi1Xb1XdH2YTVsbYmtzsDsTa5jM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I7V+sBCfBFcMdCbI4qpCJA2NMIfY2tfvxwsekGw9YVWk1yaQYScKDTsMcP7sSjtJt
-	 35d2oCewctkN9+N684QGmeJ1lsPXdv5mpkgui/dSR34/OLPgeDs9STyg9T9PuJyErG
-	 +F+leOjQa7qxEz6E5UWmIounYRHQBojY1nNx56rrtGCS9dANBJzuX/QPCcE7EUXqb1
-	 E/XnMRxtoLfaqG4b3r589t5MwxgX3F/SP15phqmgqNMuNI3evgyXW3djtA/rDAFdsf
-	 +WdNWfHAHsd3ZxERC/l4sdl/xx6ApJAmTMubm8qF0ejcEj5v7YSWeqNI5KHbpKE8Xw
-	 Yr9ngnaZgn81g==
-Message-ID: <sashiko-outbox-269903@kernel.org>
+	b=OMOSArRfI3JFak2pIVrfzRzpCljmxflL7NRsjG8wi3vG4+Pmx/2IBb3C3rkSuOrjG
+	 X95SjzP/S+4Dmi/fAZwhSm7cPhC29YBxJ9oZsUij6uCDt9TSm1exjssyMBE/kgcNrN
+	 3lF1MnzUYtK4M9qTYT+pxJPeuPBmBG6zkwScB/FD0Wy1bwFYxlTZPWJxQxR3JM5mmz
+	 UwV9fc+TeEBUv0Hi6sHSTz76nMK17XzMGNjVR0K/btXQvfOF08WuMFqcX0RFpOTMpv
+	 ahhg7yG6N5b1D1WA4H8mIH9+ABcIy1XiHmoqPxu9Ruze5YpstRTzrU9saaz9Wpmhas
+	 YeS1aN68iic4Q==
+Message-ID: <sashiko-outbox-269905@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/4] livepatch: Allow user to specify functions to
- search for on a stack
+Subject: Re: [PATCH] objtool/klp: Find ftrace call sites in
+ __patchable_function_entries
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Song Liu" <song@kernel.org>, live-patching@vger.kernel.org
-Cc: jpoimboe@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, peterz@infradead.org, dylanbhatch@google.com, kernel-team@meta.com
-In-Reply-To: <20261215025125.3778187-2-song@kernel.org>
-References: <20261215025125.3778187-1-song@kernel.org>
- <20261215025125.3778187-2-song@kernel.org>
+To: "George Guo" <dongtai.guo@linux.dev>, jpoimboe@kernel.org, puranjay@kernel.org
+Cc: peterz@infradead.org, joe.lawrence@redhat.com, song@kernel.org, guodongtai@kylinos.cn, live-patching@vger.kernel.org
+In-Reply-To: <20261215025438.40243-1-dongtai.guo@linux.dev>
+References: <20261215025438.40243-1-dongtai.guo@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -61,172 +60,93 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:08:10 +0000
+Date: Tue, 15 Dec 2026 03:12:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] livepatch: klp_for_each_func_static() omits stack_only
-  sentinel check
-- [Medium] livepatch: klp_init_transition() skips prior stack_only funcs
-  unless replace
-- [Medium] livepatch: data race on stack_only func fields vs module
-  coming/going
+- [Medium] objtool/klp: mark_traceable_functions() breaks mixed arm64
+  BTI PFE offsets
+- [Medium] objtool/klp: validate_traceable_functions() uses patched
+  pfe_offset on orig
 --
 
-commit 60726b7a0760de50fb3526bacf0cab92b8911db3
-Author: Miroslav Benes <mbenes@suse.cz>
+commit 6c8b8ec93b9b094ff94639e783047b610816e873
+Author: George Guo <guodongtai@kylinos.cn>
 
-livepatch: Allow user to specify functions to search for on a stack
+objtool/klp: Find ftrace call sites in __patchable_function_entries
 
-This commit adds a stack_only flag to struct klp_func so a livepatch can
-specify code ranges to check on task stacks during transitions without
-patching them, and collects replaced patches' stack_only new_func ranges
-during atomic replace transitions.
+This commit extends mark_traceable_functions() to scan
+__patchable_function_entries sections in addition to __mcount_loc,
+subtracting e->patched->pfe_offset from each entry target so architectures
+using FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY can pass traceability
+validation.
 
-> diff --git a/kernel/livepatch/core.c b/kernel/livepatch/core.c
-> index 517fe427ff92d..78987861ccc65 100644
-> --- a/kernel/livepatch/core.c
-> +++ b/kernel/livepatch/core.c
-
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index ba7b8da8c1d41..e92ad3e455615 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
+> @@ -1238,22 +1238,42 @@ static int mark_changed_functions(struct elfs *e)
 [ ... ]
-
-> @@ -805,20 +831,30 @@ void klp_free_replaced_patches_async(struct klp_pat=
-ch *new_patch)
-> =20
->  static int klp_init_func(struct klp_object *obj, struct klp_func *func)
->  {
-> -	/*
-> -	 * NOPs get the address later. The patched module must be loaded,
-> -	 * see klp_init_object_loaded().
-> -	 */
-> -	if (!func->new_func && !func->nop)
-> -		return -EINVAL;
-> +	if (func->stack_only) {
-> +		/* Either of them may be missing, but not both. */
-> +		if (!func->old_name && !func->new_func)
-> +			return -EINVAL;
-> +	} else {
-
-[Severity: Medium]
-Can a static { .stack_only =3D true } entry bypass this validation check?
-
-klp_for_each_func_static() in include/linux/livepatch.h only tests
-func->old_name || func->new_func || func->old_sympos.  An incomplete
-stack_only entry with old_sympos =3D=3D 0 is treated as the array sentinel =
-in
-klp_init_patch_early(), silently dropping it and all subsequent entries in
-obj->funcs while klp_enable_patch() succeeds.  Adding || func->stack_only
-to klp_for_each_func_static() would prevent this.
-
-> diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-> index 2351a19ac2a9e..e68cfa5ac3f98 100644
-> --- a/kernel/livepatch/transition.c
-> +++ b/kernel/livepatch/transition.c
-
-[ ... ]
-
-> @@ -272,12 +305,25 @@ static int klp_check_stack(struct task_struct *task=
-, const char **oldname)
->  		klp_for_each_func(obj, func) {
->  			ret =3D klp_check_stack_func(func, entries, nr_entries);
->  			if (ret) {
-> -				*oldname =3D func->old_name;
-> +				*oldname =3D func->old_name ? : "stack_only function";
->  				return -EADDRINUSE;
->  			}
->  		}
->  	}
-> =20
-> +	if (klp_target_state !=3D KLP_TRANSITION_PATCHED)
-> +		return 0;
+> +	for_each_sec(elf, sec) {
+> +		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
+> +			continue;
 > +
-> +	for (i =3D 0; i < klp_nr_replaced_stack_only; i++) {
-> +		func =3D klp_replaced_stack_only[i];
-> +		ret =3D klp_check_stack_range((unsigned long)func->new_func,
-> +					    func->new_size, entries, nr_entries);
-> +		if (ret) {
-> +			*oldname =3D func->old_name ? : "stack_only function";
-> +			return -EADDRINUSE;
+> +		for_each_reloc(sec->rsec, reloc) {
+> +			unsigned long target =3D reloc->sym->offset + reloc_addend(reloc);
+> +			struct symbol *func;
+> =20
+> -		func =3D find_func_containing(reloc->sym->sec,
+> -					    reloc->sym->offset + reloc_addend(reloc));
+> -		if (func)
+> -			func->traceable =3D 1;
+> +			func =3D find_func_containing(reloc->sym->sec,
+> +						    target - pfe_offset);
+> +			if (func)
+> +				func->traceable =3D 1;
 > +		}
-> +	}
-> +
->  	return 0;
+>  	}
 >  }
 
 [Severity: Medium]
-Is there a data race on func->new_size when a target module loads during an
-atomic replace transition?
+Can subtracting a single object-wide pfe_offset break when an arm64 BTI
+object mixes functions with and without BTI C?
 
-klp_find_replaced_stack_only() collects stack_only entries even for
-unloaded target modules whose func->new_size is still 0.  While tasks
-context-switch and run klp_check_stack() without klp_mutex, loading that
-module populates func->new_size concurrently:
+With CONFIG_ARM64_BTI_KERNEL without CALL_OPS (for example CONFIG_CFI),
+global functions start with BTI C (entry at +4), while non-address-taken
+static functions omit it (entry at +0).  read_pfe_offset() latches the first
+entry it matches, setting pfe_offset to 4 for the whole object.
 
-CPU0                              CPU1
-__schedule()
-  __klp_sched_try_switch()
-    ...
-      klp_check_stack()
-                                  klp_module_coming()
-                                    mutex_lock(&klp_mutex)
-                                    klp_init_object_loaded()
-                                      kallsyms_lookup_size_offset()
-                                        /* writes func->new_size */
-        read func->new_size  <-- data race
+For a non-BTI static function, target - 4 underflows when func->offset is 0
+(under -ffunction-sections), so klp diff falsely rejects a valid traceable
+function.  In a multi-function section it lands in the preceding function,
+which can falsely mark a notrace neighbor as traceable.
 
-This can trigger KCSAN reports or cause a stale zero read to miss a stack
-match.  Initializing func->new_size once in klp_init_func() for non-nop
-new_func would avoid mutating it on module load.
+When pfe_offset >=3D 0, target already lies inside the function, so adjusti=
+ng
+target is only needed when pfe_offset < 0.
 
-A similar race affects stack_only functions of klp_transition_patch itself:
-klp_patch_object() and klp_cleanup_module_patches_limited() skip ftrace
-registration and unregistration for them, so klp_module_coming() and
-klp_module_going() update obj->patched and func->old_func, func->old_size,
-and func->new_size without synchronization against concurrent
-__klp_sched_try_switch() -> klp_check_stack_func() readers.
-
-[ ... ]
-
->  /*
->   * Initialize the global target patch state and all tasks to the initial=
- patch
->   * state, and initialize all function transition states to true in prepa=
-ration
->   * for patching or unpatching.
->   */
-> -void klp_init_transition(struct klp_patch *patch, int state)
-> +int klp_init_transition(struct klp_patch *patch, int state)
->  {
->  	struct task_struct *g, *task;
->  	unsigned int cpu;
->  	struct klp_object *obj;
->  	struct klp_func *func;
->  	int initial_state =3D !state;
-> +	int ret;
+> @@ -1266,7 +1286,7 @@ static int validate_traceable_functions(struct elfs=
+ *e)
+>  	struct symbol *patched_sym;
+>  	bool error =3D false;
 > =20
->  	WARN_ON_ONCE(klp_target_state !=3D KLP_TRANSITION_IDLE);
-> =20
-> +	if (patch->replace && state =3D=3D KLP_TRANSITION_PATCHED) {
-> +		ret =3D klp_init_replaced_stack_only(patch);
-> +		if (ret)
-> +			return ret;
-> +	}
+> -	mark_traceable_functions(e->orig);
+> +	mark_traceable_functions(e->orig, e->patched->pfe_offset);
 
 [Severity: Medium]
-Should prior enabled patches' stack_only new_func ranges also be checked
-for non-replace stacked livepatches?
+What happens here if e->patched has no __patchable_function_entries
+sections?
 
-Suppose an active patch P1 patches parent() and registers a stack_only
-new_func for its split .cold section, and a later non-replace patch P2
-patches parent() and child2() with an ABI change.  Because stack_only
-entries are not on ops->func_stack and P2's old_name only resolves symbols
-in the base object, gating collection on patch->replace leaves P1's .cold
-code unchecked.
+cmd_klp_diff() only calls read_pfe_offset() on e.patched, which leaves
+pfe_offset at 0 when no __patchable_function_entries section exists.  If a
+livepatch marks a file's only traceable function as notrace, e->orig still
+has CALL_OPS entries at func->offset - 8 while e->patched->pfe_offset is 0.
 
-A task sleeping in P1's .cold code can then transition to
-KLP_TRANSITION_PATCHED, jump back into P1's parent(), and call P2's
-child2() with the old ABI.
+mark_traceable_functions(e->orig, 0) then looks up target instead of
+target + 8, missing the original function and falsely failing with "no
+ftrace call site, can't patch".  Running read_pfe_offset() on e.orig would
+avoid relying on e->patched to describe e->orig's layout.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025125.3778=
-187-1-song@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025438.4024=
+3-1-dongtai.guo@linux.dev?part=3D1
