@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344415;
-	b=0XAkiigTw96qkFvxlg1oNeF0xSD9QgGvJIEXwIHCxH/C7qpwTigJaPXS1CF8+xw8prZT
-	 pd56dmRMp4N49HS4F2C7I6Stk9+06vzk+AglCf6CE9VIIH2TreYaIzIFkcbrucvYw7xyh
-	 13qc9JIN11UrunOUweouJxCxEOrUzMma2oycPekTVDO3aMyYILf7IYPazwAim8W0tJb0+
-	 baqJTmMEsnts/eLjGcwcLDgS7U0iWGXYKeDGoYLFcfIyFRqxjVZMIHU1qYfnH0IrkIdzf
-	 Ngmy15GbV0QTZbJmniNB/NbDN0Y5OzuwziZm60n4GF9/VO1mPUG9ybhHbha9K8MKlug==
+	t=1797344426;
+	b=fLcf4tx3maaVa0aBuPFk4DInvplPg1QeFPssPvbXEsx5+duDn0C1nPDzA4nC4g5utyAS
+	 5K9L2urvWViGm6rDOGij2DpiI5HGltzd9YmQm8qompfdaIXleDWxK06R5fmcknnJatzuh
+	 Eszu40kraHnJBbV8DqeB6AVjS9pUM9cmteYCau+PzeVejS3yJi0kyp5bgArB+dgnAdG7H
+	 jMSbXi5KxaXiv/EoNrPCbwpgHnzS6KE1eIzJ9xyyW3I/whXUwF6gjLqnZIDfU+davgGC2
+	 3R8LLMlVS/DqU11JL0uWLAxz5uKqrIQagPC0zxbyPF7pAkGM9TsIwtQ7lQ2Vt9Kta2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344426;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qWPgx2Gf4bgNEigs12GLMj0c05EGYN0t0XGDnrU7gWQ=;
-	b=tioFOIxScRpxevDbKQgmETjp6bf2i0JpkN+KgirZQOck07mjUsNk27VKAUTfW2oz90IN
-	 kVAsRQwZJOHytnTn5UALoN1jhd0iGhSdsfRjtUOlWl6b8iygq7uv5/bViOpt5KXaDULqu
-	 ol0MswLONDAr7/+nwqXsLcHUBq43murxc1JVvmZ6rdxywe3wQnOXUCz3H8bzCa3PwHMGb
-	 Fd3hRrj6Q5bcSiU9fhGbNd5bd7Oqn/CvM0P8bBdegzic1UVnsQLRbGXd8jKZCh3c3pBDA
-	 4IdYg0pTpx7yMnt09rg9qLS0W4BNUwWdg/X0DuHNcJPVxTrTGr0lW3jQVanrY5HvsEg==
+	bh=yoLagmsqBeQlwhvcJlrbLhfjATDyhUcwQCqnCTh/QNg=;
+	b=xjUinNiPaA3PvZq4FlXX2gZY0KdI+azEYmUzrshfv5qbshoH//c9LazUO4tgDrdIOlpN
+	 vH4OxuiN4sSOdNSuknNeajHdQVgcoU/aN5AOXczvxw1k88D/E36MQjekU1jCg5pN2EEwR
+	 0/pOjvefLsM1uclfjA1VQTGCBU1xqVmU5lI5OxNt/j7zSVKld/TJhrY8KfBLBnnfGVKMT
+	 xWDTqbkpUmIWEzTAlShFSLrtM0pIa0RBgI/5+h7vu0r4V7+z4DTD1qCXDCjF0X5/jiGD7
+	 P1PZE70+SFAoFMJvMWTSQDSHXFHDSPtutWCfMAYHA2uQ2aZp/2uOPBwlSKpkCtkCmrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="k0whi/dP";
-	arc=none smtp.remote-ip=91.218.175.193
-Received: from mta0.migadu.com (out-193.mta0.migadu.com [91.218.175.193])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n5a8nS94;
+	arc=none smtp.remote-ip=95.215.58.44
+Received: from mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6794606A329
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6794606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66001606A338
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66001606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k0whi/dP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n5a8nS94
 X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AvDiZ3K2LU6Pet1mCsPzQ1TZsi6SGfywX9zVCpk3ZkA=;
+DKIM-Signature: a=rsa-sha256; bh=0ZH6CMOBfbM7QtTGAzaDuqBQrpYZmVwErBquM+wQFc8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344413; v=1; x=1797949213;
- b=k0whi/dPsdu/w35TTcDBy+grhUIXylGe9t4qiMwOkA0hHGVT4gBPNYApRrAJznwx4uERZQtr
- zTHRUqxL2izxG4hSCGkzwvJX3Qno6gobKthxbvQBtaPHzXWWenjr2fqEbNOV6I3QfNKCu6m3Sca
- HxUw70FNCm6C3dPbNN10/vkY=
+ t=1797344423; v=1; x=1797949223;
+ b=n5a8nS94KzkxA7ZX7aOYvCdxPZz8ZerVtv2LzxKqe+XbG5CcH8yLJp+Mjm4kSxgh9ZgOGUbO
+ kf7Oqgw70A1Tm/t4PcLLAfBwwpg88PBRGvM4aN76cXaFiigCXUvs6osPxOdt348SUscM6+BJry4
+ wMCkmORhzh91f6nGodNKgFiY=
 X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 09d49f29ef4410eb;
-	Tue, 15 Dec 2026 14:20:08 +0000
-X-Mizu-Trace-ID: 09d49f29ef4410eb
+Received: by smtp.migadu.com with ESMTPS id 24a2b5ae354cd198;
+	Tue, 15 Dec 2026 14:20:20 +0000
+X-Mizu-Trace-ID: 24a2b5ae354cd198
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -73,9 +73,9 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 04/19] objtool/klp: Fold LoongArch paired ADD/SUB relocations into PCREL
-Date: Tue, 15 Dec 2026 06:19:01 -0800
-Message-ID: <20261215141916.16384-5-dongtai.guo@linux.dev>
+Subject: [PATCH v5 05/19] objtool/klp: Keep LoongArch tablejump annotation table entries
+Date: Tue, 15 Dec 2026 06:19:02 -0800
+Message-ID: <20261215141916.16384-6-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -92,173 +92,88 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-On LoongArch, the "key - ." field of a __jump_table entry can come out
-as two relocations at the same offset, R_LARCH_ADD64 plus
-R_LARCH_SUB64.  clang's integrated assembler emits this pair when the
-key symbol is not defined in the same translation unit (for example
-__tracepoint_netif_rx); GAS, and clang for locally-defined keys,
-produce a single R_LARCH_64_PCREL instead, which is why GCC builds do
-not hit this.  objtool's elf_create_reloc() allows only one relocation
-per offset, so cloning such an entry fails with:
+With -mannotate-tablejump, LoongArch compilers emit a
+.discard.tablejump_annotate section.  Each entry is a pair of 8-byte
+words: the address of a jump instruction and the address of its jump
+table.  objtool reads these pairs to find switch jump tables when
+decoding.
 
-  vmlinux.o: error: objtool: __jump_table_23683+0x8: duplicate reloc
+klp-diff creates one fake symbol per 8-byte word and clones a word only
+if should_keep_special_sym() accepts it.  The default rule keeps a word
+only if it references a function that was cloned into the output
+module.  The instruction-side word references the function and is
+kept.  The table-side word references the jump table via its .rodata
+section symbol, which is not a function symbol, so it is dropped.
 
-When the SUB half points at the relocation's own position (the
-"sym - ." pattern), the pair means the same thing as one PC-relative
-relocation.  Add arch_normalize_paired_reloc() which rewrites the ADD
-half to R_LARCH_32_PCREL/R_LARCH_64_PCREL and skips the SUB half.  The
-LoongArch module loader supports both forms.
+The cloned annotate section then holds only instruction-side words,
+compacted together.  The pairing is destroyed.  Parsing the malformed
+section crashes objtool on the patch module and no .ko is produced:
 
-Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
+  Building patch module: livepatch-shadow-newpid.ko
+  livepatch-shadow-newpid.o: error: SIGSEGV: objtool crash!
+
+Keep all .discard.tablejump_annotate words whose referenced symbol has
+been cloned.
+
+Reproduced with the shadow-newpid test, which patches
+proc_pid_status().  That function contains two switch jump tables.
+
+Before, klp-diff clones only the instruction-side words:
+
+  DEBUG: vmlinux.o: _discard_tablejump_annotate_57441 [+DATA]
+  DEBUG: vmlinux.o:         .discard.tablejump_annotate+0x0: proc_pid_status+0xc70 [FUNC GLOBAL]
+  DEBUG: vmlinux.o: _discard_tablejump_annotate_57443 [+DATA]
+  DEBUG: vmlinux.o:         .discard.tablejump_annotate+0x8: proc_pid_status+0xd2c [FUNC GLOBAL]
+
+After, the full pairs are kept, including the .rodata table words:
+
+  DEBUG: vmlinux.o: _discard_tablejump_annotate_57441 [+DATA]
+  DEBUG: vmlinux.o:         .discard.tablejump_annotate+0x0: proc_pid_status+0xc70 [FUNC GLOBAL]
+  DEBUG: vmlinux.o: _discard_tablejump_annotate_57442 [+DATA]
+  DEBUG: vmlinux.o:         .discard.tablejump_annotate+0x8: .rodata.proc_pid_status+0x0 [SECTION]
+  DEBUG: vmlinux.o: _discard_tablejump_annotate_57443 [+DATA]
+  DEBUG: vmlinux.o:         .discard.tablejump_annotate+0x10: proc_pid_status+0xd2c [FUNC GLOBAL]
+  DEBUG: vmlinux.o: _discard_tablejump_annotate_57444 [+DATA]
+  DEBUG: vmlinux.o:         .discard.tablejump_annotate+0x18: .rodata.proc_pid_status+0x80 [SECTION]
+
+and the patch module builds.
+
+Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
+Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/arch/loongarch/decode.c         | 62 +++++++++++++++++++
- .../objtool/arch/loongarch/include/arch/elf.h | 18 ++++++
- tools/objtool/klp-diff.c                      | 13 ++++
- 3 files changed, 93 insertions(+)
+ tools/objtool/klp-diff.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/loongarch/decode.c
-index bde8c7f54a2f..e2cdc6f2637d 100644
---- a/tools/objtool/arch/loongarch/decode.c
-+++ b/tools/objtool/arch/loongarch/decode.c
-@@ -34,6 +34,68 @@ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
- 	return reloc_addend(reloc);
- }
- 
-+/*
-+ * A cross-section difference like the "key - ." field of a __jump_table
-+ * entry may come out as a paired R_LARCH_ADD plus R_LARCH_SUB relocation
-+ * at the same offset: clang's integrated assembler does this when the
-+ * symbol is not defined in the same translation unit (GAS, and clang for
-+ * locally-defined symbols, emit a single PCREL instead).  objtool allows
-+ * only one relocation per offset, so the pair breaks cloning.
-+ *
-+ * When the SUB half points at the reloc's own position ("sym - ."), the
-+ * pair means the same as a single PC-relative relocation, which the
-+ * module loader also supports: rewrite the ADD half to R_LARCH_*_PCREL
-+ * and tell the caller to skip the SUB half.
-+ *
-+ * Return 1 to skip the reloc, 0 to proceed, -1 on error.
-+ */
-+int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc)
-+{
-+	struct section *rsec = reloc->sec;
-+	unsigned int sub_type, pcrel_type;
-+	struct reloc *sub, *add;
-+
-+	switch (reloc_type(reloc)) {
-+	case R_LARCH_ADD32:
-+		sub_type = R_LARCH_SUB32;
-+		pcrel_type = R_LARCH_32_PCREL;
-+		break;
-+	case R_LARCH_ADD64:
-+		sub_type = R_LARCH_SUB64;
-+		pcrel_type = R_LARCH_64_PCREL;
-+		break;
-+	case R_LARCH_SUB32:
-+	case R_LARCH_SUB64:
-+		/*
-+		 * Skip only if the paired ADD (the preceding reloc) has
-+		 * been rewritten to PCREL; otherwise leave the pair
-+		 * intact so a failed conversion stays loud.
-+		 */
-+		add = reloc_idx(reloc) ? reloc - 1 : NULL;
-+		if (add && reloc_offset(add) == reloc_offset(reloc) &&
-+		    (reloc_type(add) == R_LARCH_32_PCREL ||
-+		     reloc_type(add) == R_LARCH_64_PCREL))
-+			return 1;
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+
-+	/* The paired SUB reloc immediately follows the ADD */
-+	sub = rsec_next_reloc(rsec, reloc);
-+	if (!sub || reloc_offset(sub) != reloc_offset(reloc) ||
-+	    reloc_type(sub) != sub_type)
-+		return 0;
-+
-+	/* Only a "sym - ." difference is PC-relative */
-+	if (sub->sym->sec != rsec->base ||
-+	    sub->sym->offset + reloc_addend(sub) != reloc_offset(sub))
-+		return 0;
-+
-+	set_reloc_type(elf, reloc, pcrel_type);
-+	return 0;
-+}
-+
- bool arch_pc_relative_reloc(struct reloc *reloc)
- {
- 	return false;
-diff --git a/tools/objtool/arch/loongarch/include/arch/elf.h b/tools/objtool/arch/loongarch/include/arch/elf.h
-index ec79062c9554..0103f27fccfc 100644
---- a/tools/objtool/arch/loongarch/include/arch/elf.h
-+++ b/tools/objtool/arch/loongarch/include/arch/elf.h
-@@ -15,6 +15,18 @@
- #ifndef R_LARCH_64
- #define R_LARCH_64		2
- #endif
-+#ifndef R_LARCH_ADD32
-+#define R_LARCH_ADD32		50
-+#endif
-+#ifndef R_LARCH_ADD64
-+#define R_LARCH_ADD64		51
-+#endif
-+#ifndef R_LARCH_SUB32
-+#define R_LARCH_SUB32		55
-+#endif
-+#ifndef R_LARCH_SUB64
-+#define R_LARCH_SUB64		56
-+#endif
- #ifndef R_LARCH_32_PCREL
- #define R_LARCH_32_PCREL	99
- #endif
-@@ -34,4 +46,10 @@
- #define R_TEXT32		R_LARCH_32_PCREL
- #define R_TEXT64		R_LARCH_32_PCREL
- 
-+#define ARCH_HAS_PAIRED_RELOCS	1
-+
-+struct elf;
-+struct reloc;
-+int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc);
-+
- #endif /* _OBJTOOL_ARCH_ELF_H */
 diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index c8efe4128fd5..38beb2ff47fe 100644
+index 38beb2ff47fe..408609e701fb 100644
 --- a/tools/objtool/klp-diff.c
 +++ b/tools/objtool/klp-diff.c
-@@ -1563,6 +1563,13 @@ static bool is_uncorrelated_section(struct section *sec)
- 	       strstarts(sec->name, ".data..Lanon.");		/* Clang */
- }
- 
-+#ifndef ARCH_HAS_PAIRED_RELOCS
-+static inline int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc)
-+{
-+	return 0;
-+}
-+#endif
-+
- /*
-  * Convert a relocation symbol reference to the needed format: either a section
-  * symbol or the underlying symbol itself.  Return -1 error, 0 success, 1 skip.
-@@ -1570,10 +1577,16 @@ static bool is_uncorrelated_section(struct section *sec)
- static int convert_reloc_sym(struct elf *elf, struct reloc *reloc)
+@@ -2090,6 +2090,7 @@ entsize:
+ static bool should_keep_special_sym(struct elf *elf, struct symbol *sym)
  {
- 	struct section *sec = reloc->sym->sec;
-+	int ret;
+ 	bool annotate_insn = !strcmp(sym->sec->name, ".discard.annotate_insn");
++	bool tablejump_annotate = !strcmp(sym->sec->name, ".discard.tablejump_annotate");
+ 	struct reloc *reloc;
  
- 	if (reloc_type(reloc) == R_NONE)
- 		return 1;
+ 	if (is_sec_sym(sym) || !sym->sec->rsec)
+@@ -2102,6 +2103,16 @@ static bool should_keep_special_sym(struct elf *elf, struct symbol *sym)
+ 		if (!reloc->sym->clone || is_undef_sym(reloc->sym->clone))
+ 			continue;
  
-+	/* Fold paired ADD/SUB relocs (LoongArch) into a single PCREL */
-+	ret = arch_normalize_paired_reloc(elf, reloc);
-+	if (ret)
-+		return ret;
++		/*
++		 * .discard.tablejump_annotate (LoongArch -mannotate-tablejump)
++		 * holds pairs of words: a jump instruction and its jump table.
++		 * The table word references the table via its .rodata section
++		 * symbol, which the is_func_sym() rule below would drop,
++		 * breaking the pairing.  Keep both words of each entry.
++		 */
++		if (tablejump_annotate)
++			return true;
 +
- 	if (is_uncorrelated_section(sec))
- 		return convert_reloc_sym_to_secsym(elf, reloc);
- 
+ 		/*
+ 		 * Keep special section references to cloned functions.
+ 		 * In some cases annotate_insn can also reference cloned alt
 -- 
 2.53.0
 
