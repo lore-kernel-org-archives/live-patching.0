@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319819;
-	b=p1YlGqnIUX9aYJFio+ETWB/uq8aLuc/VJ7bDCmBjtmvAFYyVFqTD+TEVoBEn4DVpPB86
-	 /ELujUXVUJBW8qXkeIHq7MZzcX5pOY4Ps940xawijASCcaYnQvt20DQRc0DC+nXMnSYzR
-	 07OyqWOncdJaSbht1muXIjmpDteEl7ErgI+BP6QL1BDMelzjiBB5SoQmGrQypTHMWRiY8
-	 wyE885jy/tilA7DZ6osFmY6dUXQoCzv/yb1lQ+AkMQilOpJKUYm2964yAbbj3YxXcHaA/
-	 RtpLx0ahMNLHJQx7mUo84JqNGCBo5st9AYDNPQg1SrJbf4uHYNqXzfgJisgBIgeISAg==
+	t=1797330782;
+	b=tu67jpuF4vEaAM/miFGTPXKhmUDmK1fhZTltjSjHfKMOoKIZ8oxsN8DsLgcjnnLSvkeC
+	 NMTk7V5RbxfE6Ow27L2+9GhJoqs2Dw1pggmumzi+cz0ad+MqNFkIhc5Rppwiq7P9w0CDf
+	 /ZNS0D3kKjCD0lnayXwSsitru963AiZjFbs2WVOXIuE/3CR2KxtnOabDXB8rAc164w1l9
+	 miwbNQ/CKyT+yaVZc9zX+T5cQfnRjfFR5adfJ10eKoIpLpjn5Fwkv+A5bvKkLKlsJegrx
+	 g4ouH+I0n+LmYXQMYzwb199EO9FzAQfr6gtL2bB0CV14jyVQ+6wCfxj28sIR3aL2WUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330782;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
 	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=2vEnH2b430ddfTf2uMxk0jQZ/vzxnrfovRIyHCowLh0=;
-	b=qNdVAL6WX7uy+RONpjufXq4HajwWrxM6Iwxz2G6MOqF7f7z6NvWgycjWlTEPdkr+UgMe
-	 /TXpNFxIRzSQX/xktJiiqD4iY/fqqoSFLk7dDRAqb7WUQx3rmDFNd3rARxo47KAwPSuco
-	 WFnqlmlEyZ6NBlRJyRlR4qAT6wh3ib1afvSOk+Bnj/8MmbsZmulGtQhUBAmAS+XUSkfIV
-	 /MNeWfS7FXmIy2KTDbVWZV7YlK5vuyjdvuEw2dHlBi4l+91U3cUikHgHpN0JJxlPTVOjc
-	 sq+Y1ltZ7z3on0E8rjYYstLGV8juMpy4bzqCJqpE35fdvWJMakKNeoNIL3Yc8FBq7YQ==
+	bh=YbUS752aZZGNRHfbN5p+nMRk3pHUADiSZZAqRHu83nM=;
+	b=JAMNJS0Yig1qH7EURJ2pui28EGdVPqpF8DXKvRIauQDRY5C2DKjNWyHO/jZOp5fREQ8n
+	 JW8kP14hrEmm5v0LrmCeuShauVRan6lslbw7yquVv2LDQMaFgvVqtlHzZtjr0miKe9g8z
+	 8qGHtjLdUuOogfIsluzXJa0WuOzRNbDHf+J1pqA53kW6lcTyYYpQd8W+R8YULFDOMwkdy
+	 QUc2nxaxP0XiiT3cbP5HSrfyBGjAHELBLREyiSzgBLJ8BRNy9qrFfoqI+bjlsZ6v34W8n
+	 VyIbgcjzpsJ6yCxmKXxof920xkyM3TVx0CMt/Hv8HL22TPaFgQkGOEw/6VGJNHk3sWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmSqEfyz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOJIq4P+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94FF9606A32F
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 07:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225FD606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 10:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmSqEfyz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC0A1F01565;
-	Tue, 15 Dec 2026 07:30:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOJIq4P+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1421F01567;
+	Tue, 15 Dec 2026 10:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797319819;
-	bh=2vEnH2b430ddfTf2uMxk0jQZ/vzxnrfovRIyHCowLh0=;
+	s=k20260515; t=1797330781;
+	bh=YbUS752aZZGNRHfbN5p+nMRk3pHUADiSZZAqRHu83nM=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=fmSqEfyzFq4cVkUNa17xe5WAEIfpiigzWUoDzYz3DbvA9WfOQCeONCM320x65tc1p
-	 3Z8JMBSlHW70oHUV3sUYptynlyva6sHx2KeHAeuGYyYbCR/BmvGgWGeiXQ3qQveGVf
-	 1LqxKb/s0GS9jz4yHk0kQkXtitYQOTpm1CEJoCW3ScKpyG0NcIOxycMG7JOWlBE+2w
-	 mSkMhZBBm5o3JBa5udzjwEwpQ1sW3rZf2kdLyQPFrBfkhIQ2ejN7pW5U3yTuf7HXvJ
-	 iZeydDm7eJSYM7Czalx661mD69TpM7Jti+C6nyDcJ3lKqe0C5oqRXCRkynyjt7pHHe
-	 NboU6Fq9VQcuQ==
+	b=GOJIq4P+poPahLvmJiC+z7rF6rZnRJzwOljIDCXpMsEkUl8ODDy7ZulehhWuNNUkt
+	 mnKs/EDNUkZTXcpZRx7wzZDbW42DsqQa/NmYYR6GJ1iY8iCM0K4LrWCXbowZI3UBJa
+	 tMdI7UseBz4a1DhC+6GszJW9xGXzUR1KPmQEwnGqdIFK4kGpsFkIpRiWy77ZQOBgcD
+	 IHN3W+u35sScemOOwPEHKndQ8EY8z77ZwpoCj0eIPdr2uYVkOPJc2nUQ9Z6wOF8aC2
+	 69gb+ADGrxu/FXkZwklscJ2ak2QiGQ4jm8lKwKRUfS9vDV6egOgBdbJlGv3JrxAIho
+	 t6ypS3uonnxKA==
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 35AF71980058;
-	Tue, 15 Dec 2026 02:30:16 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7A05B1980052;
+	Tue, 15 Dec 2026 05:32:58 -0500 (EST)
 Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 02:30:16 -0500
-X-ME-Sender: <xms:hewga_or5j1qtTa2QPqoZXx9NgHZFku7yVt4OfXKPjNpjXwztmxiew>
-    <xme:hewga0cpilghZN3KAbAHvkc3EKAeG455O5kOlwe7w43S1zVSwcc1BY0wbIw6hP5wK
-    i7bdA4lvHyfXtYQ3iJV5E_XVMj2_dkKIPaGa8WuCrOgcmyftAuBZ1it>
-X-ME-Proxy-Cause: dmFkZTGs6ouOAABTukYtajmUZDfh4Z5vE4mZ+8i6J23VIUzdms8Q0aFzLLoMYunPiVFTbP
-    L85s36Fe12nRR5tqO7yOynFZ1zyrj6ZQR1FNNCFDtuPLwq0sK86y76BeYp8ktaRl62XY8Q
-    y02IcwsafJ5xDSzEOryld+mHVCU71mFkAdo/EhCVN2bXeGbR2xxS6WMvua8S3ix+UWzuJs
-    SuxRFq03zLHL7tSTfKji7kOBLl8J648XHj3qNccK5QedHEe5bg4SR5bGh5qlCk0inDdku0
-    gTe7gCyOzw7A4MRV072BNifeHOV/PYFzXxTdVY1fUDXGlsl4phfeKQM+n50QUlVN9rkhWc
-    +j7Of5Rflt2M6qPQzMa81aA/R9Ed/d6re+pVK3sBj17m0QknVbeNHs3Am7eVE/HxrxKwz8
-    +jCtiqDOAb7DZFQmMGSSztkQddR1vPB6oUNJtngg0HiIlMAFdMgilJCqyJyeC+0KenmsyD
-    skCYLgqiZQT00/MtKa58PnlxaoUgb9HX6eB8JW0fAWu67T1MXDXeqqfjjIU1b/uQgBN2Wt
-    0PF9YshNzMDAvM9xjP+Yzh+bEBEMp9mBNsZDrtbyMqra0njBq5XaELY077GBEHWiJ3FnUL
-    0fvXso4PopHQwDQq7eP6t0EzAR/gxDwlYmk2snkj0BwWBHAhYQBkNWEOOGiA
-X-ME-Proxy: <xmx:iOwgazxe5-wPu709WxQNm2NDVxt8wfiDrMlmnDYGGGO1vXi-uN-lQw>
-    <xmx:iOwga8OFteAM5MYm0S2nezIMuJ73QZpaj35jeb1nIMJtl8QHJ3v6fw>
-    <xmx:iOwga9or6AvApyVKrE0fu3wuX9vL5XspX_9qcJpFi45VHolmO7299A>
-    <xmx:iOwga79Rus8NIuyGROgJZwMzIhzTWlnFsiixBVJq7J0uKuIaHCezcw>
-    <xmx:iOwga70K0I_pu_aAhMdu7PqmIY64xed7wb6TTkNn-1BngGXTxbIvEgen>
+  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 05:32:58 -0500
+X-ME-Sender: <xms:VxchaysomOaHBXNSKdyA_z8qggVyMECKJ1z5b3v3DzGB0jZl2W1VEw>
+    <xme:VxchaySQEhC6hTRiYstjGfTqyaPV7tfO7jHDEWpGvqClN8ZL7i2I4yj0kkyUdaLiu
+    Vis33y-nNbXWUzmtP0dO9OROescjcdDZ4JFf0gsG3GtKaWKZtF0bvDD>
+X-ME-Proxy-Cause: dmFkZTFBKuReDkJCAqGQSLDEwDrkP6we/itM8kEr9HQvzhLuAlh51iZeM9A6fB2MEN0ENA
+    WUPULjM8lzFsNLMACjdEzKDkXP60vfCl4mFA+3mdNHiaz4LggQM15jK8D761oN+JlcF5EW
+    YEP3/XtT0ObdWUfEK2IETmO5QVtFGRPeUGoJqtR0FF5lgh4zEDllx48JAnAUEMStw5I62R
+    YkcQpQ76POtDcfKGMTbWZeG3ZXs+sOOD2FddW/JRWhXivpiVaMoIEGgHDUWtpjAeDc3iJ3
+    sOHKB5mtshrnNeWes9Ac/rZ0GgVOAA903nJTdhmGHCcrDmRD6gDIB7pPKSpDSlLm8lV+YP
+    UiNX6xZSmCcjFjnRXrNco0bx3o1s6GRAkzCkz80c5KTuSNPjLKQR4E5RCYx2A/UdIL1SZL
+    PH8ZtDZvihbXzhOp5/gIobkx7tlEeVedxH9tdid7YXvYcExL+Rr03/MWTYFk4mFkmNSfU5
+    3KRy+GEhgKeZFcWCv8F/olrj3G4msRqWE01XKl7dRGhDkIc+b71EiUV7ShT8iE/3j56kbl
+    5Rnnuj4ytmfv3qv/3WoiuE2qB9WJll871jkKmfZHSC/8PejdVh9RJFZty1CZGHurYatuSJ
+    tqWAt8qU0axx3s5zW7F43RgScVVTa8Kxp02q3bbFTgzveizjMh7znNg2x2kg
+X-ME-Proxy: <xmx:Whcha5WcFqU79wkLGs5uljCL-WQH8ZfVDEO5XEhwOFHbxKQlM2dvsA>
+    <xmx:WhchaxhAoS54r-rk0yf7ataOC1T6lfnNcDnwFx_W_3RCz0uDW64Rkw>
+    <xmx:Whcha8njA7akWvnftWWmHXAVs2V2_Fh8aRLyNYcch0tzQrT3LRv24w>
+    <xmx:WhchayzwfV7yKmC0a9iqwc4xIJO1NSCA7aFA_LUwXp7m1TU6YjSX2w>
+    <xmx:Whcha_sc5qOeGE8qmWQ3Ap__M-b_gnILbqXRp9thd1XlU1eWkLx868JB>
 Feedback-ID: ice86485a:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id EEF10F8009A; Tue, 15 Dec 2026 02:30:12 -0500 (EST)
+	id 33940F800A0; Tue, 15 Dec 2026 05:32:55 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
@@ -77,56 +77,76 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:29:52 +0100
+Date: Tue, 15 Dec 2026 11:32:34 +0100
 From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Josh Poimboeuf" <jpoimboe@kernel.org>, "Will Deacon" <will@kernel.org>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>
+Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>,
+ "Eric Biggers" <ebiggers@kernel.org>, linux-kernel@vger.kernel.org,
  live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>,
  "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
  linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
  "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
  "Herbert Xu" <herbert@gondor.apana.org.au>,
  "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
-Message-Id: <b332dfb0-3280-4b8c-8fb3-0524a483a769@app.fastmail.com>
-In-Reply-To: <ayBktu4oEAfNciYw@jpoimboe>
+Message-Id: <993196c8-6af1-467d-8a4c-5046c2f17ac4@app.fastmail.com>
+In-Reply-To: <ayBjHKUNVUlqKaEn@jpoimboe>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
- <ax_LyYftvekbzc5t@willie-the-truck> <ayBktu4oEAfNciYw@jpoimboe>
-Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+ <ayBGqsQXvSn9X1B_@jpoimboe>
+ <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
+ <ayBjHKUNVUlqKaEn@jpoimboe>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 
-On Mon, 14 Dec 2026, at 22:53, Josh Poimboeuf wrote:
-> On Mon, Dec 14, 2026 at 10:58:17AM +0000, Will Deacon wrote:
->> On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
->> > This is basically just a rebase of v4.  I hope to merge this set soon if
->> > there are no objections.
+
+On Mon, 14 Dec 2026, at 22:47, Josh Poimboeuf wrote:
+> On Mon, Dec 14, 2026 at 10:05:43PM +0100, Ard Biesheuvel wrote:
 >> 
->> No, that's not how this works. Lack of objections just means nobody has
->> had a chance to look at this, or they don't care enough to review it
->> ahead of everything else.
 >> 
->> The most likely reviewer for this would be Ard, but you didn't even cc
->> him.
+>> On Mon, 14 Dec 2026, at 21:50, Josh Poimboeuf wrote:
+>> > On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
+>> >> (cc the other libcrypto co-maintainers)
+>> >> 
+>> >> Full thread for this patch starts at
+>> >> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
+>> >> 
+>> >> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
+>> >> > Data embedded in .text pollutes i-cache and confuses objtool and other
+>> >> > tools that try to disassemble it.  Move it to .rodata.
+>> >> >
+>> >> 
+>> >> I agree with the patch in principle but this justification is bogus.
+>> >> 
+>> >> The data object in question is 64-byte aligned, so it never shares an
+>> >> I-cache line with actual code.
+>> >> 
+>> >> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
+>> >> that mark code and data regions in executable sections. Teaching
+>> >> objtool to parse those seems like a more future proof approach here,
+>> >
+>> > In fact, patch 15 already does that (so technically this one isn't
+>> > needed I believe)
+>> >
 >> 
->> The arm64 stuff needs to be reviewed before it gets merged, at which
->> point it will go via the arm64 tree.
+>> We'd still need to update this code to actually emit the mapping
+>> symbols, no?
 >
-> Ok, I'll split the series up and post the arm64 stuff separately as a
-> prereq, copying Ard.
+> The assemblers seem to insert them automatically:
+>
+>    Num:    Value          Size Type    Bind   Vis      Ndx Name
+>      1: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    2 $x
+>      2: 0000000000000e40     0 NOTYPE  LOCAL  DEFAULT    2 $d
+>      3: 0000000000000f90     0 NOTYPE  LOCAL  DEFAULT    2 $x
+>      4: 0000000000000000  3620 FUNC    GLOBAL DEFAULT    2 
+> sha256_block_data_order
+>      5: 0000000000000f90  3328 FUNC    GLOBAL DEFAULT    2 
+> sha256_block_neon
+>      ...
 >
 
-Since we seem to have reliable mapping symbols and a fixed instruction
-length, could we omit decode_file() on arm64, and just go over the $x
-regions 4 bytes at a time, and look for branch opcodes specifically?
-I don't think klp needs more from objtool than that, right?
-
-Having to add annotations to the code and restrict what we can do in
-assembler just to keep decode_file() happy is something I'd prefer
-to avoid introducing on arm64 if we can.
-
-
-
-
-
+Excellent. So this is just based on the .type declaration (object vs function)
+and we should make sure that all asm code uses those consistently.
