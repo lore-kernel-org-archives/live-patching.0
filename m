@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797334804;
-	b=5b9ByNrxkwyCKIGWsDFfXxo6l1rcK4K+tWAO9J1s6TXYrlP0WkUIFj/6ogAq/vGlZUcj
-	 ZsBZyB9QyA3tjqR2v8WjtEf6fWTyZKOEQl5e/Hco9U7sgneAnBQIYdb7ohB8ijmlAYWZa
-	 BV5kKFrjNyShc7s0D/bt1XMFO3LP46AW9KXTN0oYUHASl8swu01gwUHFO/lASz+KpxAPo
-	 c93MthXrth+MGCYnNsVg0PpRVy5vynwhRsXgVAlG+79XOJI7bNt+uri4XeGBaaWW8lmvj
-	 zhxBQTFYhBGzOQHAFYAtYWjy7jQsKUoEel+6cPcKlJuoeUNCwazntGtApkZ1dIjCuWg==
+	b=cqT14HPkQOeW8OwJomnsZGAVhqaARufRofFCAcrGf+CF1NHC2fbvZUF9CDowhnOO7zs9
+	 JZkIcnRUsnZltCVJmMZXNi91y67ogrd+N/CGWsmadb4D60m6UnYasjWGlEqE1V8HzweE5
+	 q5BfDmvwu0OZXBtgle3JTexi7/nf2MpY/I4KLCpmC8CbpnzU4Jv114PqC7vCHND73sWJf
+	 hNwVkJ4IBpMNGALkqKfUMoF8ElBngKTCv4HE1lg+TZdmCAISCmdFQuq/18C18+8LjZsMn
+	 esaQEyj5nq5T0eZoTJuq/i22A+m6yQL3T+9y/u6ZiKsSAFy029hWTGtnViyPsr4zDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797334804;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QSJr3xjqW6ls2BoCHzEeH1VitHTeGKPDHY8I4e66yDc=;
-	b=rM7xeyCVdlAWrD+2mNLjaEQViyyjbSHduLehvIfD6wIlQ0CQS9YO90/eMMRmouEmjoYg
-	 mjsgHp/W5UCcebL9JH2mtlGIEP5Fb3RY4Wyt04uLGgestH8AoTOatFR3zGiLZsNO2bUrC
-	 BbFv3BUjRLn/s/16H7ixM/ktJeE6ULxcfzIAbCosfvWm6AVAyg5lGiIvZAcXQwXNlaG0m
-	 dGwVubkKMh1KgI/Dbjec5EotiXvHCiHedmqqw+m4U/5btarcja4iPZAIkFPFmQ88YC/8L
-	 BpTYXSrc9xtjh29n7WiuYzmMr834nqlFcvw/sIFDEx9CJWK7uHFisnEzMdQ83FjCQhw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GIQREdpS+Xsl5mGROqj3pnFdIwZ6yi9GPKJTmytWPMk=;
+	b=zMOaD/xyJvOiv0vwfQN6LyBtI0zRjriGPZRV1VXQrPxpaltGHdtOAh0aOhKkhzpAklRW
+	 AHMcYQ7IcIQIhWgtWxx/mOS5vaC/wVG2W5lYQeHyzJF6WA7jgwug3z3FouMoXJCWgppII
+	 000J4FUscyi6WwiacC6E9P2KPoh615T9oOdSVfZe9g/LUhJwb8xSftMYymoG58q2FpwwK
+	 RkWBsrAfhqdS17EGX5ajNfjDfaC/+XURwhz7nM+b8X4FB0v27SlR8M7cIb6d/Oghxd9RM
+	 sIZdgLVz46LOIaFo+U5twzWNoVECjTh+ihdgcwtJZM3LwvKKsh9WafiWi52FKbRreyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=virtuozzo.com;
 	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=wobELOMB;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=nf7VinEt;
 	arc=none smtp.remote-ip=130.117.225.111
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838D4606A31D;
-	Tue, 15 Dec 2026 11:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 838D4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45400606A321;
+	Tue, 15 Dec 2026 11:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45400606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=wobELOMB
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=nf7VinEt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=QSJr3xjqW6ls2BoCHzEeH1VitHTeGKPDHY8I4e66yDc=; b=wobELOMB5zlg
-	90r4IWO/N8B+WbOIvQWp21s2ItBr1gwJMv5ipUii2R/aIi9pvMNySp5kC+MXWJXzVKbId/SdeRprA
-	IlV/bPKH5sgn6/1s+IiSFXr2903HmEmVFdOK0pFInMx2gHZgHQYGuwYSq4pRPHmXRdy7mIjHOFvx/
-	FrRL4FYHeCU6TLBiG3VU+DakGiS8ANAOwo+kmm9DUglCRftylK44kbmpLhZdx9+h+K/RJ7VnAvS7c
-	JdcBbpHBMlKEIVbds7264chwoaIAcqWZqyFlL/l48V5Jl9YVGO747N3GDov/W7Fb+My2XYZ+xp24g
-	FRuTk+ma8I5QepWXpfGn7Q==;
+	Content-Type; bh=GIQREdpS+Xsl5mGROqj3pnFdIwZ6yi9GPKJTmytWPMk=; b=nf7VinEtqlk1
+	Sj+prQd+JRqmH6yJzcVstkOcUkcwcQFWHTIGmORf1gRuQd1s9Z2mGtJE6xnBHnxVJzNXXET8snNcC
+	3w4Jl+Au3UgXgM95h5HJP/FuE3lhlOnF7gC2Q00HReP8CY8yG9HHiXXw7tGfirp7FKMWRsW7PzvJD
+	cqgGZfq6RGH+JsQAagzbLAiQpx8mULym54H+fIcmbYtADYxSEhcIJfQTD+D+4qouRrLjEw82kVjTJ
+	yQvZhDhxoSFvzadEByL5ud+GFFRmcRMrGu/WInBoq4hL1D5lpfQ9eQw+kM8GaaRTlcJmBeZUQFTzR
+	leowyx8w0ctm8iM8toVSaQ==;
 Received: from [130.117.225.5] (helo=dev003.aci.vzint.dev)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <efim.shevrin@virtuozzo.com>)
-	id 1xdQs3-00HAGc-0B;
-	Tue, 15 Dec 2026 12:39:34 +0100
+	id 1xdQrz-00HAGc-2C;
+	Tue, 15 Dec 2026 12:39:31 +0100
 From: Fima Shevrin <efim.shevrin@virtuozzo.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>
@@ -55,12 +54,10 @@ Cc: Song Liu <song@kernel.org>,
 	Konstantin Khorenko <khorenko@virtuozzo.com>,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/6] objtool/klp: Reject the address of a function with no usable ENDBR
-Date: Tue, 15 Dec 2026 14:39:34 +0300
-Message-ID: <20261215113937.976071-4-efim.shevrin@virtuozzo.com>
+Subject: [PATCH 0/6] objtool/klp: Fix pointers to patched functions
+Date: Tue, 15 Dec 2026 14:39:31 +0300
+Message-ID: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
 X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
-References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -72,159 +69,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With IBT an indirect call must land on ENDBR.  objtool lists in
-.ibt_endbr_seal every ENDBR of a function whose address is never taken,
-and the kernel overwrites these at boot or at module load.
+Hi,
 
-A patch can take the address of such a function.  If the function is
-not included in the patch module, klp diff turns the reference into a
-klp reloc to the original function, which has no ENDBR at run time.
-The livepatch builds and loads, and the first call through the pointer
-raises #CP.
+klp diff turns every reference to a function included in the patch
+module into a regular reloc to the copy in the module.  This is right
+for a call, but not when patched code takes the address of a changed
+function and stores it: the pointer can outlive the patch module.
 
-Make klp diff fail if a klp reloc takes the address of the start of a
-function, and the original function has no ENDBR or its ENDBR is
-sealed.  ENDBR in the patched function tells that the kernel is built
-with IBT.  Relocs in sections which validate_ibt() ignores are not
-checked.
+How to reproduce: change timerfd_tmrproc() and timerfd_setup() in one
+patch.  timerfd_setup() passes timerfd_tmrproc to hrtimer_setup(), so
+an armed timer keeps the address of the copy in the patch module.
+Disable the livepatch, unload the module, and the kernel crashes when
+the timer fires.
 
-Like validate_ibt(), the check does not look at how the address is
-used, so a patch which only compares it is rejected too.
+kpatch-build handles this case on x86 by pointing such a reference at
+the original function.  A call to the original is redirected by ftrace
+to the current version, and the pointer is always valid.  This series
+makes klp diff do that too.
 
-Fixes: dd590d4d57eb ("objtool/klp: Introduce klp diff subcommand for diffing object files")
-Assisted-by: LLM
-Signed-off-by: Fima Shevrin <efim.shevrin@virtuozzo.com>
----
- tools/objtool/arch/x86/decode.c      | 12 +++++
- tools/objtool/include/objtool/arch.h |  1 +
- tools/objtool/klp-diff.c             | 65 ++++++++++++++++++++++++++++
- 3 files changed, 78 insertions(+)
+Patches 1-2 add helpers.
 
-diff --git a/tools/objtool/arch/x86/decode.c b/tools/objtool/arch/x86/decode.c
-index 373187553b3..a5f0c97fa5c 100644
---- a/tools/objtool/arch/x86/decode.c
-+++ b/tools/objtool/arch/x86/decode.c
-@@ -134,6 +134,18 @@ u64 arch_adjusted_addend(struct reloc *reloc)
- 	return addend + insn_off + insn.length - reloc_offset(reloc);
- }
- 
-+bool arch_func_has_endbr(struct symbol *func)
-+{
-+	static const unsigned char endbr64[] = { 0xf3, 0x0f, 0x1e, 0xfa };
-+	struct section *sec = func->sec;
-+
-+	if (func->offset + sizeof(endbr64) > sec_size(sec))
-+		return false;
-+
-+	return !memcmp(sec->data->d_buf + func->offset, endbr64,
-+		       sizeof(endbr64));
-+}
-+
- /*
-  * Does the reloc take the address of the start of its symbol?  A reloc in a
-  * direct call or jump does not.  Other relocs in code, like "mov $func, %reg"
-diff --git a/tools/objtool/include/objtool/arch.h b/tools/objtool/include/objtool/arch.h
-index c9d1a65ebe2..43d1ff2268c 100644
---- a/tools/objtool/include/objtool/arch.h
-+++ b/tools/objtool/include/objtool/arch.h
-@@ -89,6 +89,7 @@ unsigned long arch_jump_destination(struct instruction *insn);
- s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc);
- u64 arch_adjusted_addend(struct reloc *reloc);
- bool arch_reloc_takes_addr(struct reloc *reloc);
-+bool arch_func_has_endbr(struct symbol *func);
- 
- const char *arch_nop_insn(int len);
- const char *arch_ret_insn(int len);
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index 95d0d86666d..c73225fd633 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -10,6 +10,7 @@
- #include <objtool/objtool.h>
- #include <objtool/warn.h>
- #include <objtool/arch.h>
-+#include <objtool/check.h>
- #include <objtool/klp.h>
- #include <objtool/util.h>
- #include <objtool/special.h>
-@@ -1205,6 +1206,58 @@ static const char *find_modname(struct elfs *e)
- 	return modname;
- }
- 
-+/*
-+ * With IBT an indirect call must land on ENDBR.  A function can not be called
-+ * through a pointer if it has no ENDBR, or if its ENDBR is listed in
-+ * .ibt_endbr_seal: the kernel overwrites such ENDBR at boot or module load.
-+ */
-+static bool ibt_can_call_indirect(struct elf *elf, struct symbol *func)
-+{
-+	struct section *sec;
-+	struct reloc *reloc;
-+
-+	if (!arch_func_has_endbr(func))
-+		return false;
-+
-+	sec = find_section_by_name(elf, ".ibt_endbr_seal");
-+	if (!sec || !sec->rsec)
-+		return true;
-+
-+	for_each_reloc(sec->rsec, reloc) {
-+		if (reloc->sym->sec == func->sec &&
-+		    reloc->sym->offset + reloc_addend(reloc) == func->offset)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+/*
-+ * Can the original of a patched function be called through a pointer?  ENDBR
-+ * in the patched function means the kernel is built with IBT.
-+ */
-+static bool orig_can_call_indirect(struct elfs *e, struct symbol *patched_sym)
-+{
-+	if (!arch_func_has_endbr(patched_sym))
-+		return true;
-+
-+	return ibt_can_call_indirect(e->orig, patched_sym->twin);
-+}
-+
-+/* Does the reloc take the address of the start of a function? */
-+static bool takes_func_addr(struct reloc *reloc)
-+{
-+	struct section *sec = reloc->sec->base;
-+
-+	if (!is_func_sym(reloc->sym))
-+		return false;
-+
-+	if (ibt_ignore_sec(sec))
-+		return false;
-+
-+	return arch_reloc_takes_addr(reloc);
-+}
-+
- /*
-  * Copying a function from its native compiled environment to a kernel module
-  * removes its natural access to local functions/variables and unexported
-@@ -1410,6 +1463,18 @@ static int clone_reloc_klp(struct elfs *e, struct reloc *patched_reloc,
- 		}
- 	}
- 
-+	/*
-+	 * If the reloc takes the address of a function, the original must be
-+	 * callable through a pointer.
-+	 */
-+	if (patched_sym->twin && takes_func_addr(patched_reloc) &&
-+	    !orig_can_call_indirect(e, patched_sym)) {
-+		ERROR_FUNC(patched_reloc->sec->base, reloc_offset(patched_reloc),
-+			   "can't take the address of %s(): with IBT the original can't be called indirectly",
-+			   patched_sym->name);
-+		return -1;
-+	}
-+
- 	/*
- 	 * Keep the original reloc intact for now to avoid breaking objtool run
- 	 * which relies on proper relocations for many of its features.  This
+Patch 3 adds a build time check for IBT.  A klp reloc which takes the
+address of a function is only safe if the original function can be
+called indirectly, i.e. it has ENDBR and the ENDBR is not sealed.  This
+can already go wrong today: a patch takes the address of an unchanged
+global function which is only called directly, the module builds, and
+the call through the pointer raises #CP.
+
+Patch 5 is the fix.  If IBT does not let the original be called
+indirectly, the reference still goes to the copy, as it does now.
+
+Patches 4 and 6 add tests.
+
+Tested on x86_64, CONFIG_X86_KERNEL_IBT=y, gcc 14, with the timerfd
+patch above built by klp-build:
+
+ - without the series the module has a regular R_X86_64_32S reloc to
+   its own timerfd_tmrproc, the timer is armed with
+   "timerfd_tmrproc [livepatch_...]", and the machine dies when a
+   timer armed before the unload fires;
+
+ - with the series the reloc is in .klp.rela.vmlinux..text and refers
+   to .klp.sym.vmlinux.timerfd_tmrproc,0, the timer is armed with the
+   original timerfd_tmrproc, the patched code still runs, and a timer
+   armed before the unload fires fine.
+
+The test machine has no IBT, so the IBT part is only covered by the
+tests.  tools/objtool/tests passes after every patch with gcc 14, and
+at the end of the series with clang 19.
+
+Not handled: a pointer in data of the patch module still refers to the
+copy, so patched code must not compare it with the address which text
+takes.  See patch 5.
+
+The code, the tests and the changelogs were written with the help of
+an LLM.  I reviewed and tested all of it.
+
+Based on tip/objtool/core.
+
+Fima Shevrin (6):
+  objtool: Add ibt_ignore_sec() helper
+  objtool/x86: Add arch_reloc_takes_addr()
+  objtool/klp: Reject the address of a function with no usable ENDBR
+  objtool/klp: Add test for the address of a function with a sealed
+    ENDBR
+  objtool/klp: Reference the original function when its address is taken
+  objtool/klp: Add test for the address of a patched function
+
+ tools/objtool/arch/x86/decode.c               |  65 ++++++--
+ tools/objtool/check.c                         |  57 ++++---
+ tools/objtool/include/objtool/arch.h          |   2 +
+ tools/objtool/include/objtool/check.h         |   2 +
+ tools/objtool/klp-diff.c                      | 148 ++++++++++++++----
+ tools/objtool/tests/x86/fixtures/func_addr.c  |  87 ++++++++++
+ tools/objtool/tests/x86/test-func-addr.sh     |  82 ++++++++++
+ tools/objtool/tests/x86/test-ibt-func-addr.sh |  43 +++++
+ 8 files changed, 417 insertions(+), 69 deletions(-)
+ create mode 100644 tools/objtool/tests/x86/fixtures/func_addr.c
+ create mode 100755 tools/objtool/tests/x86/test-func-addr.sh
+ create mode 100755 tools/objtool/tests/x86/test-ibt-func-addr.sh
+
+
+base-commit: b99a5337da3c847db216476d645b69acd714c3ba
 -- 
 2.47.1
 
