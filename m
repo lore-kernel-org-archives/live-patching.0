@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344387;
-	b=zh/xKbgZQNqaG8w12yT211T50Kj4DGKmN+GgmTA8nVkarnlsGZ1spwbVNuyBnmURgzhd
-	 b+vUPrz6SaxKjPUXubgTufsbIHonb2TaqreUBz9QlF2bIxbrjCYCM8lX/gC+FSDbXITu+
-	 rTUk/xDoaD0mMjgtZdSW8MdUeKbC8kbCcSNl85YzvuJuWnH0Qhhy5bZHebYcX0GIRpzlI
-	 3HaHGAAqVUw0VdC5kS+zobMGU5Yj2SimRZBKhK/DHTYk18PwPOuhzHt8VePXm1xy8becv
-	 1eUByzDbpw7lF+BLumjEJau3+2vIQjlSEXSJUIvkPZHMYRJhMzEkjbMZdJfG4Y/b/jQ==
+	t=1797344394;
+	b=1um18ZpAwEmr37puz7AiTkcr7VHbELhu/3Q6JxM9pXpsig3zpEQchIJmf92zog2kEPlg
+	 v6kybe2BzpbAK9ikAgIHBd9NAAXsTlcRkdINeSYWVQEVJe0nclt8rZ5mxxuDIYVz/CKB/
+	 3Aob3UqLqfFynKQ6WF1l+4+ms5vzCHGlkkc/GfT6NHP0KVTVg4q6MsE1NigFPm/uV5E2k
+	 H8MMMP1elmkI746YC7N3j6o3GlhJKYuu6GUeBod4pUZpU4da8X2r9FEvGWhhmFya3r9kO
+	 PWoWfpVNLgdrE9vf+fOFuJAbZsO7nGyXqlA9ZqXTcZLbjGmujt+/LtNVs24jLmsii9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344394;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yTOItNwwVhnzG5VnP4jBDpBD5pe8kI01nHwVAUo0Y7g=;
-	b=vanB5HGJUfBdKh6P/HahiakRJkMeLzev3W9AKc7L2bY7jHarYjVIJuEP3lIYYwpojBQe
-	 xez3sgf2Yx/BoV9Pi/kvdxPSsUHJ4x1BfbWO+5GdmhY1MDE5E300fVmaBsW6RQmgbAEIr
-	 5pW+TKQ5KN5fuUimlzjWV+YieMmHqTnLXztpU4vf5MvIlYAUVfiArPvVt5hYN01GIAfg+
-	 CBf55hYymWJL06IlqEFKHzySaPWEKDkjY+9W42uXyr2S+bypywyML8Vyg6o5wHAqtOlLd
-	 oJxa7Tz6jg7WBd8EASS75opcgyvSvOpJm5EKyF9xPybjwVlaxrCFKQey4j6iObkqs/w==
+	bh=OeDifnI8DHf9PO25ktLVD3/sIdyRQIFkljdmNumalYw=;
+	b=N3jR0G1YvOKSIUhY6a8tv7pdLeOcKxfD9U/beIW8sSq1sd37ZYE3ZwCNeH7D2uJcXiO5
+	 TS1pgFhgdyrSUeAl5+znRfTCTl1mtj1+ekZQ8d9fyU9wCy2QXlD/I9E4L5w/Hi/+zHcGY
+	 iJniOldrFBCPtSZWt6Fu+hO0RdIfeoAwFZY9tvlQgavCCKikaThv15EHdnbIGMYKDrCmO
+	 kcHsPeWHpvXXMu4lHFieNPjd00tlDwBcSrQlSLq97H6tqShSMQMOoOABAyBekH2TUshIH
+	 LuiEhoDwg9E0Y3n18iqcSadrnsKfwgMU/T3b/uXGjsT6JvRuzgNliO5l0RQjQRrqZ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFSQitHI;
-	arc=none smtp.remote-ip=91.218.175.158
-Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hNQBHtW1;
+	arc=none smtp.remote-ip=95.215.58.3
+Received: from mta1.migadu.com (out-3.mta1.migadu.com [95.215.58.3])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40596606A32D
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40596606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42540606A33E
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42540606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFSQitHI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hNQBHtW1
 X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ARQBEcJr5qXxdUdc3G5wc+mBdU/eeMFJFdbU63J1a8Q=;
+DKIM-Signature: a=rsa-sha256; bh=6VQ2E8IAa8bngC6WLTXxIVZ3zfhZTVRbgaFZgavFz0I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344385; v=1; x=1797949185;
- b=LFSQitHIYAclI7NmkUoAj1tRmFGiREk2nIwPWU0KaSUO5ns876h8GuP1X3TULC/+Nq72ybLu
- gBRx58PXRbHNtE8nTBS7lcong5dYoGRvgAPHCFcrW03rSapKlS3xiNBae2rY7HFSmT1l3a8IaYM
- 4vpefzxYN5lYWV0eV0Rio2pg=
+ t=1797344392; v=1; x=1797949192;
+ b=hNQBHtW1k2Q1X70kHbHDx0Sldag255o1iXOx9uh2O2csukWCiuOUPS0d0pYAsp8hDTSXd5RW
+ CLz5DqQzCFXVdqZhMOw2pAox/ZrMRZrraxRqltJjb6D0tDKMw83aQ31JgYqF1t2i0liV4AC2exh
+ XhY5ANw1EM3eyLaEpsS5wqxU=
 X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5deb113ccb081afc;
-	Tue, 15 Dec 2026 14:19:44 +0000
-X-Mizu-Trace-ID: 5deb113ccb081afc
+Received: by smtp.migadu.com with ESMTPS id 5c345f5407403312;
+	Tue, 15 Dec 2026 14:19:52 +0000
+X-Mizu-Trace-ID: 5c345f5407403312
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -73,9 +73,9 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 01/19] objtool/klp: Convert local label references
-Date: Tue, 15 Dec 2026 06:18:58 -0800
-Message-ID: <20261215141916.16384-2-dongtai.guo@linux.dev>
+Subject: [PATCH v5 02/19] objtool/klp: Fix ANNOTATE_DATA_SPECIAL parsing for local label references
+Date: Tue, 15 Dec 2026 06:18:59 -0800
+Message-ID: <20261215141916.16384-3-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -92,119 +92,64 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-Some toolchains reference an object through a local assembler label (.L*)
-rather than a section symbol plus offset.  The assembler keeps the label
-because a "section + constant offset" reference would go stale under
-linker relaxation, while a symbol reference can be recomputed afterwards.
-Such labels are assembler-local, absent from kallsyms, and are never
-cloned into the livepatch object.
+create_fake_symbols() takes each annotated entry's offset, and the
+offset of the next annotation, from the annotation relocation's addend
+alone.  That works only when the relocation points at the special
+section's section symbol.  GCC/GAS on LoongArch points it at the
+entry's local label instead, with a zero addend, so every entry gets
+offset 0:
 
-Two toolchains hit this:
+  - an entry followed by another annotation gets size 0 - 0 = 0, an
+    empty fake symbol that is never kept;
+  - the last entry in the section has no next annotation, so the
+    fallback sizes it to the rest of the section, i.e. the whole
+    section.
 
-  - GCC/GAS on LoongArch references special section entries (__ex_table,
-    __bug_table, __jump_table, .altinstructions) through local text
-    labels instead of a section symbol.
+If any entry in the section belongs to a patched function,
+should_keep_special_sym() keeps that whole-section symbol, and the
+output module gets the entire section (e.g. the entire __bug_table,
+thousands of entries and klp relocations) instead of just the patched
+function's entries.
 
-  - Clang emits a switch jump table through a local label (.LJTI*) in a
-    SHF_MERGE|SHF_STRINGS .rodata section, where the table shares the
-    section with the livepatch's klp_func name strings.
-
-convert_reloc_secsym_to_sym() only handled the section symbol form and
-returned early for a label reference, so the label was never converted
-and the reference resolved incorrectly, with no error at build or load
-time:
-
-  - GCC: should_keep_special_sym() cannot correlate the entry with an
-    included function and silently drops it, so the livepatch module is
-    missing the patched function's __ex_table / __bug_table /
-    __jump_table entries.
-
-  - Clang: the jump table is not cloned, and its base label resolves into
-    the name strings that occupy the same offset; the switch's indirect
-    jump then lands on a wild address and the patched function oopses at
-    runtime.
-
-Redirect a local label reference off the label, mirroring the section
-symbol case:
-
-  - In a text section, to the containing function symbol.  A label with
-    no containing function symbol (e.g. hand-written asm in a plain .text
-    section) can't be correlated; skip it rather than failing, since such
-    entries belong to unchanged code and are dropped anyway.
-
-  - In a non-text section (e.g. the .rodata jump table), to the section
-    symbol plus the full offset.
+Compute both offsets as sym->offset + addend.  With a section symbol,
+sym->offset is 0 and the addend carries the position; with a local
+label, the addend is 0 and sym->offset carries it.
 
 Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
-Suggested-by: Joe Lawrence <joe.lawrence@redhat.com>
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/klp-diff.c | 49 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ tools/objtool/klp-diff.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index e92ad3e45561..8334d45f0d63 100644
+index 8334d45f0d63..c8efe4128fd5 100644
 --- a/tools/objtool/klp-diff.c
 +++ b/tools/objtool/klp-diff.c
-@@ -1468,8 +1468,55 @@ static int convert_reloc_secsym_to_sym(struct elf *elf, struct reloc *reloc)
- 	if (!strcmp(reloc->sec->name, ".rela__patchable_function_entries"))
- 		return convert_pfe_reloc(elf, reloc);
+@@ -1997,7 +1997,14 @@ static int create_fake_symbols(struct elf *elf)
+ 		if (annotype(elf, sec, reloc) != ANNOTYPE_DATA_SPECIAL)
+ 			continue;
  
--	if (!is_sec_sym(sym))
-+	if (!is_sec_sym(sym)) {
+-		offset = reloc_addend(reloc);
 +		/*
-+		 * Most toolchains reference special-section entries via the
-+		 * section symbol plus an offset.  GCC/GAS on LoongArch instead
-+		 * references a local text label (.L*): LoongArch linker
-+		 * relaxation is the reason GAS keeps the label rather than
-+		 * reducing it to a section symbol reference.  Such a label is
-+		 * never cloned into the livepatch object, so the entry would be
-+		 * silently dropped.  Redirect the relocation to the containing
-+		 * function, mirroring the section-symbol case below.
++		 * The annotated location may be referenced via the section
++		 * symbol plus addend, or via a local label (GCC/GAS on
++		 * LoongArch).  For a section symbol the addend carries the
++		 * position; for a local label sym->offset does.
++		 * sym->offset + addend covers both forms.
 +		 */
-+		if (is_local_label(sym)) {
-+			unsigned long offset = sym->offset + reloc_addend(reloc);
-+
-+			if (is_text_sec(sec)) {
-+				sym = find_symbol_containing_inclusive(sec, offset);
-+				if (!sym) {
-+					/*
-+					 * A local label with no containing function
-+					 * symbol (e.g. hand-written asm in a plain .text
-+					 * section).  It can't be correlated to a function,
-+					 * so skip it rather than failing the build; such
-+					 * entries belong to unchanged code and are dropped
-+					 * anyway.
-+					 */
-+					return 1;
-+				}
-+
-+				reloc->sym = sym;
-+				set_reloc_sym(elf, reloc, sym->idx);
-+				set_reloc_addend(elf, reloc, offset - sym->offset);
-+			} else {
-+				/*
-+				 * A local label in a non-text section, e.g. Clang's
-+				 * .LJTI* switch jump table in .rodata.  It isn't
-+				 * cloned into the livepatch either, so redirect the
-+				 * reloc to the section symbol plus the full offset,
-+				 * mirroring the section-symbol case below.
-+				 */
-+				if (!sec->sym && !elf_create_section_symbol(elf, sec))
-+					return -1;
-+				reloc->sym = sec->sym;
-+				set_reloc_sym(elf, reloc, sec->sym->idx);
-+				set_reloc_addend(elf, reloc, offset);
-+			}
-+		}
-+
- 		return 0;
-+	}
++		offset = reloc->sym->offset + reloc_addend(reloc);
  
- 	sym = find_symbol_containing_inclusive(sec, arch_adjusted_addend(reloc));
- 	if (!sym) {
+ 		/*
+ 		 * Find the start of the next entry so the fake symbol size can
+@@ -2012,7 +2019,7 @@ static int create_fake_symbols(struct elf *elf)
+ 			    next_reloc->sym->sec != reloc->sym->sec)
+ 				continue;
+ 
+-			size = reloc_addend(next_reloc) - offset;
++			size = (next_reloc->sym->offset + reloc_addend(next_reloc)) - offset;
+ 			last = false;
+ 			break;
+ 		}
 -- 
 2.53.0
 
