@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334804;
-	b=Yd7mGiC3rSMk5QwcOYlG+k7Uace7X4F4o8ctCJLcPUJw4rZ2DhhV+mExKJeS5XIWnlL+
-	 ZU3WV4HjL+pbBql6B3DmazXHXmR/i+G3dgqj40eJ1zh/KvTreqI7QjLiXigqEbhevuvkZ
-	 uGVzn5TxxPFxuYqfuNwpVNPdu9auR6t+b58HDADrNPwo2XP19agAiv7tTiXhMtHEiydq5
-	 pVq3wlh34ag9nsxXn8QuhO6jN9Aqjigv/d+nSnkH3TuczouxQ6jpqeMBxwuynCydnRLmK
-	 A98un3mEApe1hxYmy2xo82jTSHkU796xXon9lQOLPz95sbOSQzx+VX4zgJbeY2RevXA==
+	t=1797334805;
+	b=M6/GU4PyQyVmbdHx/xqi80zlAt/ZjrdcoT4gltpyaUA3PvL77pj55pjKvwToBTEkAH7T
+	 7qfyh1D2XKI/Azbb2rI1WEoPerf0luCS/L+Lwv6uZVSjJXqTvescFdb2wOecU6ZbEy2No
+	 RYZRSOtCaM0zkvDY6bKh5sx+DJIpJvsyopQ1BD9GrLfpb/71Qy7GwlWSp1BrtFw1wfDoJ
+	 6JWoY3A0VRmbvnaP7xWMViIwN+crJ5jOnIxeaxYPkHvswaX52JfWZj3s6dWv5Vk8RIcB9
+	 fZEB5wcCihJlbAF5OwcTMr8jfkeardAonXjOHWlnFSFY731cdyZFj0gR4DrlZ6pDH7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334805;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KE/IO0UTZLOICCt5N8ms17hzoXVle5R+FkPMdQVTJEQ=;
-	b=nNZhGrlFmpD0VvByj1hO1nvqMZ0DISXvdDqdZe0UqEzmxH1cToK1wOTQl/rNHPGfMDYU
-	 GLhJSUdr2uyBBNvhO8eW6exoxIwHKcmkveXHDJDt+4RPjbsdpz43PfrdGG7Gm6K0cKnxL
-	 XrqcrME69O/oPMnUjwnT582uLxQd7BxCQ26t0a/3OXhaoKEPPIjOFM00Wc+qsvXAaPuJl
-	 gMdWQeDTljebUWshOYRRxhP9RR+OT+mKMsoDta8EYOkRc7o13Ou4tiGfZwcQZsRdFGNK4
-	 aHYDlny0ishv8nR3T2g5SikpVqac5qNEwmLbvkMkx7xuIBJ3k1KSBLvoeZOOGIFMEXA==
+	bh=v3ruQzX7H8wWaM79nyDlnK7Y0Nb1QKEpdWwvjBDpPKU=;
+	b=WK+tGqbqNKRy0YUZ6lgo2GpXbHOxSPN+f+0SXrpGgiMnHkNd2veybclQIUdekMi9u67k
+	 63amlqgLu/BBtcJy18pLcH+Vj7TnpYTot5MTZUzSPpHaSi0oyhlHA9j8Id3YdoE+9Z/rm
+	 /YUOJUr6WZmPDFHVBhrDYe+Q6zlbRBJSbeS75Z0FaqiTt2tAh7lI3ulcc98uxPsUDU1kk
+	 5k00kbtSjB7BcRBqOIg+vGu1AZqro8SsNjtuSVvfcU4yitjveghTVWt9qFEMOgss5Y1hC
+	 PsP0VcTKNfc52Yhvst9Xxtnrn8n7A65cGjGQdZ3VDiXsZdddQlAPzt6Cxx+WBv8T7mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=virtuozzo.com;
 	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=sdH1UTfx;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=T7z29Dls;
 	arc=none smtp.remote-ip=130.117.225.111
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8395A606A31F;
-	Tue, 15 Dec 2026 11:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8395A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36251606A33C;
+	Tue, 15 Dec 2026 11:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36251606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=sdH1UTfx
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=T7z29Dls
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=KE/IO0UTZLOICCt5N8ms17hzoXVle5R+FkPMdQVTJEQ=; b=sdH1UTfxmQ6h
-	XPLOHVr1OLvLNLFEtCl5K9Chrvia7xDn62ibvYhWz5L81eJuUSnS1UAOUhd2hTj5G1m4Wri4INhVV
-	l4k9BVi5Fwn+o2bMMXEtavLaGIJarcovGuTZgGLk+sZljZCd2QPnM+dhpqV35nt9legcRoj/0tVu4
-	z5ARFPbSUHqeCeCXrq/I+YKdlJdnBErOzwayc1scNt/zQEUYcVt4LyawI5N1lrbzVJ08FrGpp6siy
-	2LRlNdEr8VluOIehDbHeQVT7W2TSaYMmHSBed1oc+7UIPYJGYwpr1o7LKutTf+Teq8ZXxSqDcW8S3
-	wG0QKXDEJx4FlJ3UKEIqgA==;
+	Content-Type; bh=v3ruQzX7H8wWaM79nyDlnK7Y0Nb1QKEpdWwvjBDpPKU=; b=T7z29Dlsf+Cq
+	2I7jn68+Y/hiCj/LBYWwf45AJGcUD9rRJNIWQUDgqWEMHeeu5YH5E/d7VBW34A5C5DbnZSWwYCDlM
+	ulX6rtueDVg4YwERD0yBFS0afCI669uvK8V7+CwgLR4wqU+QJsF7F5Pb8yqDWxiOgDgrHTLmSA8Gd
+	gJI7s4Y4qJ57QAECyOFbXKTQNAWH0sFe9xahhjXL1Rai43rM8bx7cC67/XxdT99hyhYeeuVXJJZLL
+	ziPFQ/gnjfKyaMkpn5jS1eHxOiGInQs4mT+meIZGtgqurT5lrFBsxKNt+KCYrYWp9icyvXN8U3Gb9
+	maWmnskwlmP72fQS0ZXF7A==;
 Received: from [130.117.225.5] (helo=dev003.aci.vzint.dev)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <efim.shevrin@virtuozzo.com>)
-	id 1xdQs0-00HAGc-2z;
-	Tue, 15 Dec 2026 12:39:32 +0100
+	id 1xdQs2-00HAGc-05;
+	Tue, 15 Dec 2026 12:39:33 +0100
 From: Fima Shevrin <efim.shevrin@virtuozzo.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>
@@ -55,9 +55,9 @@ Cc: Song Liu <song@kernel.org>,
 	Konstantin Khorenko <khorenko@virtuozzo.com>,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/6] objtool: Add ibt_ignore_sec() helper
-Date: Tue, 15 Dec 2026 14:39:32 +0300
-Message-ID: <20261215113937.976071-2-efim.shevrin@virtuozzo.com>
+Subject: [PATCH 2/6] objtool/x86: Add arch_reloc_takes_addr()
+Date: Tue, 15 Dec 2026 14:39:33 +0300
+Message-ID: <20261215113937.976071-3-efim.shevrin@virtuozzo.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
 References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
@@ -72,107 +72,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-validate_ibt() skips sections which reference text addresses, but not
-to branch to them indirectly.  Move the list of these sections to a
-helper so that klp diff can use it too.
+Add a helper which tells if a reloc takes the address of the start of
+its symbol.  A reloc in a direct call or jump does not.  Other relocs
+in code, like "mov $func, %reg" or "lea func(%rip), %reg", and relocs
+in data do.
 
-No functional change.
+To see the opcode, make scan_for_insn() return the decoded instruction
+instead of only its length.
+
+klp diff will use the helper to find where patched code takes the
+address of a function.
 
 Assisted-by: LLM
 Signed-off-by: Fima Shevrin <efim.shevrin@virtuozzo.com>
 ---
- tools/objtool/check.c                 | 57 +++++++++++++++------------
- tools/objtool/include/objtool/check.h |  2 +
- 2 files changed, 33 insertions(+), 26 deletions(-)
+ tools/objtool/arch/x86/decode.c      | 53 ++++++++++++++++++++++------
+ tools/objtool/include/objtool/arch.h |  1 +
+ 2 files changed, 44 insertions(+), 10 deletions(-)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 931c5c412f1..f8cce269781 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -4613,6 +4613,36 @@ static int validate_ibt_data_reloc(struct objtool_file *file,
- 	return 1;
+diff --git a/tools/objtool/arch/x86/decode.c b/tools/objtool/arch/x86/decode.c
+index 1b387d5a195..373187553b3 100644
+--- a/tools/objtool/arch/x86/decode.c
++++ b/tools/objtool/arch/x86/decode.c
+@@ -98,23 +98,21 @@ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
  }
  
-+/*
-+ * These sections can reference text addresses, but not with the intent to
-+ * indirect branch to them.
-+ */
-+bool ibt_ignore_sec(struct section *sec)
-+{
-+	return (!strncmp(sec->name, ".discard", 8) &&
-+		strcmp(sec->name, ".discard.ibt_endbr_noseal"))	||
-+	       !strncmp(sec->name, ".debug", 6)			||
-+	       !strcmp(sec->name, ".altinstructions")		||
-+	       !strcmp(sec->name, ".ibt_endbr_seal")		||
-+	       !strcmp(sec->name, ".kcfi_traps")		||
-+	       !strcmp(sec->name, ".orc_unwind_ip")		||
-+	       !strcmp(sec->name, ".retpoline_sites")		||
-+	       !strcmp(sec->name, ".static_call_sites")		||
-+	       !strcmp(sec->name, "_error_injection_whitelist")	||
-+	       !strcmp(sec->name, "_kprobe_blacklist")		||
-+	       !strcmp(sec->name, "__bug_table")		||
-+	       !strcmp(sec->name, "__ex_table")			||
-+	       !strcmp(sec->name, "__jump_table")		||
-+	       !strcmp(sec->name, ".init.klp_funcs")		||
-+	       !strcmp(sec->name, "__mcount_loc")		||
-+	       !strcmp(sec->name, ".llvm.call-graph-profile")	||
-+	       !strcmp(sec->name, ".llvm_bb_addr_map")		||
-+	       !strcmp(sec->name, "__tracepoints")		||
-+	       !strcmp(sec->name, ".return_sites")		||
-+	       !strcmp(sec->name, ".call_sites")		||
-+	       !strcmp(sec->name, "__patchable_function_entries");
+ static void scan_for_insn(struct section *sec, unsigned long offset,
+-			  unsigned long *insn_off, unsigned int *insn_len)
++			  unsigned long *insn_off, struct insn *insn)
+ {
+ 	unsigned long o = 0;
+-	struct insn insn;
+ 
+ 	while (1) {
+ 
+-		insn_decode(&insn, sec->data->d_buf + o, sec_size(sec) - o,
++		insn_decode(insn, sec->data->d_buf + o, sec_size(sec) - o,
+ 			    INSN_MODE_64);
+ 
+-		if (o + insn.length > offset) {
++		if (o + insn->length > offset) {
+ 			*insn_off = o;
+-			*insn_len = insn.length;
+ 			return;
+ 		}
+ 
+-		o += insn.length;
++		o += insn->length;
+ 	}
+ }
+ 
+@@ -123,7 +121,7 @@ u64 arch_adjusted_addend(struct reloc *reloc)
+ 	unsigned int type = reloc_type(reloc);
+ 	s64 addend = reloc_addend(reloc);
+ 	unsigned long insn_off;
+-	unsigned int insn_len;
++	struct insn insn;
+ 
+ 	if (type == R_X86_64_PLT32)
+ 		return addend + 4;
+@@ -131,10 +129,45 @@ u64 arch_adjusted_addend(struct reloc *reloc)
+ 	if (type != R_X86_64_PC32 || !is_text_sec(reloc->sec->base))
+ 		return addend;
+ 
+-	scan_for_insn(reloc->sec->base, reloc_offset(reloc),
+-		      &insn_off, &insn_len);
++	scan_for_insn(reloc->sec->base, reloc_offset(reloc), &insn_off, &insn);
++
++	return addend + insn_off + insn.length - reloc_offset(reloc);
 +}
 +
- /*
-  * Validate IBT rules and remove used ENDBR instructions from the seal list.
-  * Unused ENDBR instructions will be annotated for sealing (i.e., replaced with
-@@ -4637,32 +4667,7 @@ static int validate_ibt(struct objtool_file *file)
- 		if (!sec->rsec)
- 			continue;
- 
--		/*
--		 * These sections can reference text addresses, but not with
--		 * the intent to indirect branch to them.
--		 */
--		if ((!strncmp(sec->name, ".discard", 8) &&
--		     strcmp(sec->name, ".discard.ibt_endbr_noseal"))	||
--		    !strncmp(sec->name, ".debug", 6)			||
--		    !strcmp(sec->name, ".altinstructions")		||
--		    !strcmp(sec->name, ".ibt_endbr_seal")		||
--		    !strcmp(sec->name, ".kcfi_traps")			||
--		    !strcmp(sec->name, ".orc_unwind_ip")		||
--		    !strcmp(sec->name, ".retpoline_sites")		||
--		    !strcmp(sec->name, ".static_call_sites")		||
--		    !strcmp(sec->name, "_error_injection_whitelist")	||
--		    !strcmp(sec->name, "_kprobe_blacklist")		||
--		    !strcmp(sec->name, "__bug_table")			||
--		    !strcmp(sec->name, "__ex_table")			||
--		    !strcmp(sec->name, "__jump_table")			||
--		    !strcmp(sec->name, ".init.klp_funcs")		||
--		    !strcmp(sec->name, "__mcount_loc")			||
--		    !strcmp(sec->name, ".llvm.call-graph-profile")	||
--		    !strcmp(sec->name, ".llvm_bb_addr_map")		||
--		    !strcmp(sec->name, "__tracepoints")			||
--		    !strcmp(sec->name, ".return_sites")			||
--		    !strcmp(sec->name, ".call_sites")			||
--		    !strcmp(sec->name, "__patchable_function_entries"))
-+		if (ibt_ignore_sec(sec))
- 			continue;
- 
- 		for_each_reloc(sec->rsec, reloc)
-diff --git a/tools/objtool/include/objtool/check.h b/tools/objtool/include/objtool/check.h
-index 063f5985fec..b93d9373c45 100644
---- a/tools/objtool/include/objtool/check.h
-+++ b/tools/objtool/include/objtool/check.h
-@@ -163,6 +163,8 @@ struct instruction *find_insn(struct objtool_file *file,
- struct instruction *next_insn_same_sec(struct objtool_file *file, struct instruction *insn);
- struct instruction *next_insn_same_func(struct objtool_file *file, struct instruction *insn);
- 
-+bool ibt_ignore_sec(struct section *sec);
++/*
++ * Does the reloc take the address of the start of its symbol?  A reloc in a
++ * direct call or jump does not.  Other relocs in code, like "mov $func, %reg"
++ * or "lea func(%rip), %reg", and relocs in data do.  Only the reloc types
++ * which the kernel uses are handled.
++ */
++bool arch_reloc_takes_addr(struct reloc *reloc)
++{
++	unsigned int type = reloc_type(reloc);
++	s64 addend = reloc_addend(reloc);
++	unsigned long insn_off;
++	struct insn insn;
 +
- #define func_for_each_insn(file, func, insn)				\
- 	for (insn = find_insn(file, func->sec, func->offset);		\
- 	     insn;							\
++	/* Only calls and jumps use PLT32 */
++	if (type == R_X86_64_PLT32)
++		return false;
++
++	if (type != R_X86_64_PC32 || !is_text_sec(reloc->sec->base))
++		return !addend;
++
++	scan_for_insn(reloc->sec->base, reloc_offset(reloc), &insn_off, &insn);
++
++	switch (insn.opcode.bytes[0]) {
++	case 0xe8:	/* call */
++	case 0xe9:	/* jmp */
++		return false;
++	case 0x0f:
++		/* jcc */
++		if ((insn.opcode.bytes[1] & 0xf0) == 0x80)
++			return false;
++		break;
++	}
+ 
+-	return addend + insn_off + insn_len - reloc_offset(reloc);
++	return !(addend + insn_off + insn.length - reloc_offset(reloc));
+ }
+ 
+ unsigned long arch_jump_destination(struct instruction *insn)
+diff --git a/tools/objtool/include/objtool/arch.h b/tools/objtool/include/objtool/arch.h
+index 96d828a8401..c9d1a65ebe2 100644
+--- a/tools/objtool/include/objtool/arch.h
++++ b/tools/objtool/include/objtool/arch.h
+@@ -88,6 +88,7 @@ unsigned long arch_jump_destination(struct instruction *insn);
+ 
+ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc);
+ u64 arch_adjusted_addend(struct reloc *reloc);
++bool arch_reloc_takes_addr(struct reloc *reloc);
+ 
+ const char *arch_nop_insn(int len);
+ const char *arch_ret_insn(int len);
 -- 
 2.47.1
 
