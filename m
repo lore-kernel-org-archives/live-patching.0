@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335762;
-	b=cp/2XZypQ8L2jwTnogwEGTnDYihBRHqlN+EJJZRPVhexJPb1C9GDLUReIvNqshhUWC10
-	 rpdso6noqsGp/AaXH3CTplVWff/m7Rfjvse2PWCXK1erJd+/SUuwfnprOvIW7U/IxouW5
-	 yyt1WGV+6Iy81JLwdoQmaWdWBndH1mXXLlI1nLvTiCvdqGfU6WF3v5QbRFyRBw606VRgC
-	 VKuZJpD8434tx9yyRoj8obJOR9Nf/i/iKefmPOAndARk0lSP1gvmcYjOzHrs3903Pi3aD
-	 7uTbmOCdLAlD3MHiW0a6I+mFDcsb/pGTFMPAj6uS3rlmPbCsH9duzUxJw6milzlFZ9w==
+	t=1797336152;
+	b=WotZZ2suA41FwIUBnRjSP4tzzV4f8mHRO6xtWjicD7aZGqWcMgX6hEO59oL8BsltEEkL
+	 vHFoq6jvpzBfhmGoYis34WWfc7xfZwXzy355GgXUBrVm1Qqnpr/RP+vOOYCJ+N6NkB49C
+	 X6kB6Y1kNQunXH039TWKl3yKl01EDuVehkay8DNf2aAfYcICcIc4QOqAPb7zGYnl18wSK
+	 xui6SlCh4W9XKAYUhSoagkqsPkVetkXrLKvT9FGIaIoYkCga3Kv6sE5Z1u7hq3MnwJjY+
+	 ZNLR0lRix71h0z9kbAuudTQyj9I2DGdNZRwO9xVC+o81ZD/xf1KYSr+kPZ48DdVa5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335762;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qrttdwlxNr6R/yiuFZFvjhf2dFaT2TI6KJ0ykCVcWE8=;
-	b=p7rB3OjKi+OX0M+/z3MRpAWNR4DFa3mBzRm4T5ZF71ddsXo5lLLiZMfIXTD1HeSNQuJT
-	 NmG3l3gp0au1rFPd7HV8hAtk3JhHJE97bN6uz9SmhDEArhRCAqE1bq/Ij3PW0WJQ16znY
-	 DZQ89N3OQn7XE3dmVfWbo2swrfqEtTYzCkGJ8enhPPFJLDG0Rp1E5BE28kHdfuJ6ciIEL
-	 95HIopU8lSn+Ol5kAKfsZqcdSgHnZRUip7GSN/Gr3vOjtQnYkyNwnleJpf5Jl2AQIelRC
-	 QkMKvOe5bwBYu35GmvTT7Sw7smyer01N6oNDv2tcOoLtREkhw+2qnB2ANGR4eVrwKZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336152;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Tinv25q5NwXkegyqrqVXPpS4xS56Uc6/rx+28jgVlBc=;
+	b=Nq0suBiRL+Bw6cQmXG3j3slqePiCslJjh0EHlFbL76bOg1vppij1MUisXZdr7KPtr8Ms
+	 TEXe7VXzw9K1yD1NQdoDHVSa/N/vexsG+VSfFA8bQlcwJ3djuh9WJ5ztQt6VaFMVXTmm0
+	 jBmKcpGVtcVi7ddhYY09fkmfSwLQgdwQIGMDXqeNI7rsQ/1Yx752jdp/vTnwHLgpmcMRw
+	 /KVpc/LgEvaA8zY55wgbJoQSuEhbqq/XTsVhx8N6R7L0b+dSg/7q9oRFo7q1PLpctFIJ6
+	 86TCCBTT1uShhP2dS8UyKpvKRBe0kK0LuxtIFuovYaxbByvWYrwmaDSFY4zGGg/HAYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCiS9WE8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTcs0zai;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB0D606A31F
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 11:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5CD606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 12:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCiS9WE8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23741F00936;
-	Tue, 15 Dec 2026 11:56:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335762;
-	bh=qrttdwlxNr6R/yiuFZFvjhf2dFaT2TI6KJ0ykCVcWE8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DCiS9WE8TtC8ahzj9CmArXNWtsiY5MtBfY9H5nSp3xgviWLKFJm2gQanlGIpg22/S
-	 wocW0ZQYvKC/r1fGnBdPkXZQT6Z8dDmPRNZTiQEe4h80buYVdDLKZv9hI9BH46HchY
-	 f8pN2IeT+qxWxx1aEn3ZA0C20jEqbgdc1hkJf/eogkV0Oc2rgMTUipaY8E1YDyhaa4
-	 Vt/nJPiskiRrAuE17zX7bqQ2mAuJfFAy+GT45CqSMindgMg87vyl8cbCFAR0WoBpgD
-	 qnHGWaXGcf9b7xvJqfPdNNE9RdW7oHBu/L5fIPWqeF8pANzyyB9T5yk6VT8MW4QCng
-	 QTG0lloAhCDRQ==
-Message-ID: <sashiko-outbox-270526@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] objtool/x86: Add arch_reloc_takes_addr()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fima Shevrin" <efim.shevrin@virtuozzo.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>
-Cc: "Song Liu" <song@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "Joe
- Lawrence" <joe.lawrence@redhat.com>, "Konstantin Khorenko" <khorenko@virtuozzo.com>, live-patching@vger.kernel.org
-In-Reply-To: <20261215113937.976071-3-efim.shevrin@virtuozzo.com>
-References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
- <20261215113937.976071-3-efim.shevrin@virtuozzo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTcs0zai
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso6617445e9.3
+        for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 04:02:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797336151; x=1797940951; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Tinv25q5NwXkegyqrqVXPpS4xS56Uc6/rx+28jgVlBc=;
+        b=lTcs0zaiEepYEkY8bwUhzk4oOowqAV8zazqkaumwA2+FSMOT5NEOae2CJu9SWynlFR
+         Ph2ez87Tc/5mVAZBG7yrWQWFoPDdrKHiJEKz/nFGA6M+1PJcnUDv3eL0puE1ZHqwZ2Dy
+         DwNo/lzGRgvXWrstsCeb/3l1ZuaAftXupsP1wZfYr35OQ/jXVbtZ0+n9UMuuE8NQewc6
+         C2JvFVm/anWnhgNct+hTERZf+vxr2fC3LIPeFFrkON7kq6dFwHqDwAdI/bxyt35IrSww
+         c0tCLplk/3ftlW5N25XKDinqJM2x70LNDWs+1A9wzHyaWLcOpuCcRpFFU047w1aX12ll
+         t2OA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797336151; x=1797940951;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tinv25q5NwXkegyqrqVXPpS4xS56Uc6/rx+28jgVlBc=;
+        b=CJmMHfZ5IyCWQ4DseQL/P7r+lHVvSV1nH+zIhSltMPLGmTHAranBCBRC92/cjS7Tpb
+         6zGfwDC05wU4q9ffvHOS1veeNRgcFN2PNDHf92LI/tuPMMxQchUOL5aN3opzxTCC5v5B
+         Wy7gi550bFksW1ndN04Ik8pu1Whr6YOa1cLtHeYADgOd9BWe39RpYq4NZ9Ycg43Kc2+h
+         suvNg48k08Oag8tzW95MjhiJ/t4xIs6WKjccKgJoBIo5hu7+ZcbB1K6OpKBlEjYIDJ2Y
+         m8QYW9YeNpSZLfUQgnVP40orNi1JDdaAEpEIDuoov7iDm4ev+g8RgWvYgDXE2AdYd4BP
+         o4qQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3kmDp2L9zGhAlEfnACinsgFtCby7NqXYw5/JT+wC+90hqdTDtrog/OBt/115sJm05ibZqhd3f4XOJd1Ed@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIMK8Tu/38Lz9+ysupwqn5W02pIJhiOPPRhcOnK00WvkRo7V4Z
+	1crQ+144g1YHBwaTSIbth85gCbwgYo0h237WcuOyfLt9DlG7WSXeLn7q
+X-Gm-Gg: AZFdTZeXAqr9j3LCbKt4ia8yh0lMfAwQW0xwzS5TMtiwGSNry/rG5/VUGgj3BeQPpuI
+	Vsq0NDXk3Cr7wA1cV452hwaCOlSRwNdqxob+gCtCeAqe43suwr29N0BuHQ5rautaxqniypZp6IA
+	NwEEe3ys/Yqnid9zdUg24pT/96dlFTLRpYQsdQa3x+Px8YR+cSLuaGKP7UMXoCn34VpLIxzanDA
+	LLmhUmTum20Sz5A+Tb9LcTjI3gg1bL+oyOiD12KQBRcKiFEyfn8EIHmP2Vj+qkkRnazmSQwteUb
+	5QErCtQO5wkzeA7JAJTMUJr5H9BWuy58asVb7VXx/BnOQwDuacLCj37Y/HkxCK2QUi6EeAWJeRO
+	WMvkFu91ZVIPpk73bfbe1PoRyjI4TUqmuA0mr1Ex+w6eCcxWBkewgurm4Fseh/Mmg9nFPHLyUuM
+	EtTbTU+8ngf3/6QPKznmBeDJHkaYQuT95PMzYlqsZcxFbNqHGPIW6i1zpjJEWzkkXNDfToIJMj8
+	nMo0jrfDsLmy0W7IZ4HhGXC3Hi4cVpie9lJ4LVJC/F7v2jGeq6WWLewTj10YATnYtuR3pfDZtV0
+	droOedLHtP3ZPeik4AOStDbhA6SmApeKcYcMWxL4u3LaBz6PnP4=
+X-Received: by 2002:a05:600c:5254:b0:4bd:8175:c4ea with SMTP id 5b1f17b1804b1-4bd8c1cec66mr34537355e9.7.1797336150457;
+        Tue, 15 Dec 2026 04:02:30 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm67333165e9.0.2026.12.15.04.02.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:02:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 12:02:28 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Will Deacon <will@kernel.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, Peter Zijlstra
+ <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, Song Liu
+ <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>,
+ Petr Mladek <pmladek@suse.com>, ardb@kernel.org
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Message-ID: <20261215120228.0184dd91@pumpkin>
+In-Reply-To: <ax_M3Ienu9ewumSO@willie-the-truck>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+	<3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+	<ax_M3Ienu9ewumSO@willie-the-truck>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -62,115 +106,43 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:56:01 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] objtool/x86: arch_reloc_takes_addr() misses phys_to_virt() for
-  __pa_symbol()
-- [Low] objtool/x86: arch_reloc_takes_addr() linearly scans from section
-  offset 0
---
+On Mon, 14 Dec 2026 11:02:52 +0000
+Will Deacon <will@kernel.org> wrote:
 
-commit decb5912b4d4f1379f2c5dac7118538a70bda1ba
-Author: Fima Shevrin <efim.shevrin@virtuozzo.com>
+> On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
+> > Data embedded in .text pollutes i-cache and confuses objtool and other
+> > tools that try to disassemble it.  Move it to .rodata.  
+> 
+> Sounds like an objtool problem to me... Can it handle compiler-generated
+> literal pools? What about kcfi hashes?
+> 
+> Which tools apart from objtool get "confused"? What actually goes wrong?
 
-objtool/x86: Add arch_reloc_takes_addr()
+I remember a note in one of the Intel docs from the mid/late 1990s
+that said it was a bad idea to interleave data in code because it might
+get speculatively executed and that instructions like ATAN couldn't be
+aborted so the cpu stalled until it completed.
+(They can be aborted now, but I suspect even the slow decode path can
+cause grief.)
 
-This commit adds arch_reloc_takes_addr() to detect whether an x86
-relocation takes the address of the start of its target symbol, and
-updates scan_for_insn() to return the decoded struct insn so the helper
-can inspect the opcode.
+They've known about the cpu executing past unconditional jumps for
+a long time.
 
-> diff --git a/tools/objtool/arch/x86/decode.c b/tools/objtool/arch/x86/dec=
-ode.c
-> index 1b387d5a195ba..373187553b377 100644
-> --- a/tools/objtool/arch/x86/decode.c
-> +++ b/tools/objtool/arch/x86/decode.c
-> @@ -98,23 +98,21 @@ s64 arch_insn_adjusted_addend(struct instruction *ins=
-n, struct reloc *reloc)
->  }
-> =20
->  static void scan_for_insn(struct section *sec, unsigned long offset,
-> -			  unsigned long *insn_off, unsigned int *insn_len)
-> +			  unsigned long *insn_off, struct insn *insn)
->  {
->  	unsigned long o =3D 0;
-> -	struct insn insn;
-> =20
->  	while (1) {
-> =20
-> -		insn_decode(&insn, sec->data->d_buf + o, sec_size(sec) - o,
-> +		insn_decode(insn, sec->data->d_buf + o, sec_size(sec) - o,
->  			    INSN_MODE_64);
-> =20
-> -		if (o + insn.length > offset) {
-> +		if (o + insn->length > offset) {
->  			*insn_off =3D o;
-> -			*insn_len =3D insn.length;
->  			return;
->  		}
-> =20
-> -		o +=3D insn.length;
-> +		o +=3D insn->length;
->  	}
->  }
+David
+ 
+> 
+> > 
+> > Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
+> > ---
+> >  lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
+> >  1 file changed, 12 insertions(+), 6 deletions(-)  
+> 
+> Worth noting that this perl script is inherited from openssl, so it
+> would be nice to avoid changing if it possible.
+> 
+> Will
+> 
 
-[Severity: Low]
-Should scan_for_insn() start from the enclosing symbol instead of offset 0?
-
-With arch_reloc_takes_addr() calling scan_for_insn() on R_X86_64_PC32 text
-relocations during klp diff, scanning from byte 0 of a large merged
-executable section (like .text without -ffunction-sections) does quadratic
-instruction decoding.
-
-Using find_func_containing() or find_symbol_containing() on sec->symbol_tree
-would bound the scan to the enclosing symbol.
-
-[ ... ]
-
-> +bool arch_reloc_takes_addr(struct reloc *reloc)
-> +{
-> +	unsigned int type =3D reloc_type(reloc);
-> +	s64 addend =3D reloc_addend(reloc);
-> +	unsigned long insn_off;
-> +	struct insn insn;
-> +
-> +	/* Only calls and jumps use PLT32 */
-> +	if (type =3D=3D R_X86_64_PLT32)
-> +		return false;
-> +
-> +	if (type !=3D R_X86_64_PC32 || !is_text_sec(reloc->sec->base))
-> +		return !addend;
-> +
-> +	scan_for_insn(reloc->sec->base, reloc_offset(reloc), &insn_off, &insn);
-> +
-> +	switch (insn.opcode.bytes[0]) {
-> +	case 0xe8:	/* call */
-> +	case 0xe9:	/* jmp */
-> +		return false;
-> +	case 0x0f:
-> +		/* jcc */
-> +		if ((insn.opcode.bytes[1] & 0xf0) =3D=3D 0x80)
-> +			return false;
-> +		break;
-> +	}
-> =20
-> -	return addend + insn_off + insn_len - reloc_offset(reloc);
-> +	return !(addend + insn_off + insn.length - reloc_offset(reloc));
->  }
-
-[Severity: Low]
-Does arch_reloc_takes_addr() need phys_to_virt() on the addend, like
-arch_insn_adjusted_addend() does?
-
-On x86-64, __pa_symbol(func) folds +0x80000000 into the relocation addend,
-as in arch_hibernation_header_save() taking __pa_symbol(restore_registers).
-
-Without phys_to_virt(), both return paths see a non-zero addend and return
-false, so klp diff misses the address-taking relocation and fails to
-redirect it to the original vmlinux function.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113937.9760=
-71-1-efim.shevrin@virtuozzo.com?part=3D2
