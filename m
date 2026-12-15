@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344548;
-	b=Z0m+bN8Wkx0Ku3VuP+Uw2RMLWYiI+h2haGaFfr6BvDCKhRyJ4B/myayBnDxGuFFviLl7
-	 3xLHfM7nIG2ArZWeNOz12VHo7HT/KEZzGaA4L3nGkE5ESU7gBwqd6aLpPQpDmrgGzDaVk
-	 Z2ujrIXrwAT6HTWs+MNRmdexWjdtT2ksvNhempQu6h4cuf0uyAjsb/HyKunQOSP1/xClG
-	 7bOvPuaAYn1Mb1p+mpk3TeMgBCHegNUlDYaewzvwloNX9jUNlM074xcUwXNvy8tFOZXCT
-	 tOr4McKdxpX1640tXa98vFhoPreMr+XtdRP1ko7GxojPoypxrt7vRNgfRlDAtKFaUTw==
+	t=1797345135;
+	b=vYYv6F1LqoSmIAhpTXa1bjalJyi5jJ/Vdp/GGsCjXCIpaAoGahUNj+9SjPxNIGRy22i+
+	 l79FEIHTU5hHRfpidQVrHPtzqh2i7ZmIG1zpmmvAtmjxr9h743c67az6nFbHEuWKZNZQt
+	 DoLUxA6EqxR27PRl8QRoG4bcPMXE73SY5vwcZZzAEN7d5GMjEX79+c065eWvFRcOd00Zn
+	 V9h/pZZCf01Waw/wdDTtB2RF8f7r8pKpk2QI/BJ1wG45mYYaC48IANXWqeLTddU0VMZ6A
+	 aD6ESwrOXq0bCSCpPJBEoybDbSZtUXSIzD3kbnClRy3Q9cxh9L5wq8UZARRh+o1OUEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344548;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WglO8TmZ7llKFkHEAE/2UAHpMXVQHWFyrDoFmb1Iu3c=;
-	b=YSj0higMP7vd/m5EhC3RJQsWdmTPS4+5ynHLvC7W1nBHiNwcUUd7BpabTdHYlqQIzWN+
-	 aSsPic4YHzHlczz5dc6ZhKLwe3NNoYaS5VPhCASgxGQ+VvUaTqZSsHdSuPZi7YE6H4hR+
-	 8RIGCJJNGf66nxYROk5MSI7Ndhaa9WxSXaSxxPdrHdOreQzTDGAWW3/F1E/ry1rhgSeYx
-	 QeoI25t8srdr1uU6JvziY+09WALfsN5sjLS4FWDVmRxRb9DEZ25ecCMzHyiZJXhwTCb4x
-	 zYqv1mkHLhdZPn6fiA0csF3+CUShImVLaxvcCsl3rnNcSkuAxA17LCpVtKYKY1XgNwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345135;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CfRjmD6yY0wV8cwvlbj6HnVg/TmKgG1WeEEgC/+Yg5s=;
+	b=qafu7R8hiby2naJZ9jFkMOWy8C+9Zj3weutqEwhcXxq3IwVVqzud01bMUmIEP7/mx8n3
+	 563Gl1QZlyCzt31401rj1p4ap/vRctjkFJkoRkStu7kouTs99Kyc8udSZ+doBRLdYeHPy
+	 08Okpk4jwjr5vw8ilyhUvEeyHSCmCpw+2Ya2kwdjmcBsNbd9C2KFuZ+GIhqrN58UF8rf8
+	 sUup667/O6waf0oD25lECYMS19LJh8DPCpDeaxnwYKXdN/JnpGbBlvmz8RHLVXDgceMF7
+	 GZa016E7A0+NT3PdAQ0FDcl1qSsoV95++kn2IuNrUmxVtR6qXGH4H5V0Z6Z9mYHKeIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY;
-	arc=none smtp.remote-ip=95.215.58.210
-Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OidHLA+q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E46606A31F
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E46606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DEC606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY
-X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yWMHaLZPBXwlro0YhtuwdiHH2VScTldPMBp6rMveE+M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344545; v=1; x=1797949345;
- b=jGrEn1tY+F8ZN/XfCiUow4zO+ClccaFhv8Po0SV9MLe2n3MiI6ZCr200Ar3aI/C+1NWUM2wg
- gc9hoMEa1LVevcQYQNLR2Q2woOIUrExCnUm9qKQcxNzdkS09XOIVEtnoFhI6XrzPsc+hNuNbeeI
- DWyX5NgJgi9itx3rTnF9b2SI=
-X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2ce52d5def030333;
-	Tue, 15 Dec 2026 14:22:25 +0000
-X-Mizu-Trace-ID: 2ce52d5def030333
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	jpoimboe@kernel.org,
-	peterz@infradead.org,
-	jikos@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: kernel@xen0n.name,
-	puranjay@kernel.org,
-	rostedt@goodmis.org,
-	ardb@kernel.org,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	yangtiezhu@loongson.cn,
-	jiaxun.yang@flygoat.com,
-	wangrui@loongson.cn,
-	liukexin@kylinos.cn,
-	guodongtai@kylinos.cn,
-	xry111@xry111.site,
-	wangyuli@aosc.io,
-	loongarch@lists.linux.dev,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 19/19] objtool/klp: Adapt the klp test fixtures for LoongArch
-Date: Tue, 15 Dec 2026 06:19:16 -0800
-Message-ID: <20261215141916.16384-20-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OidHLA+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC671F00936;
+	Tue, 15 Dec 2026 14:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345134;
+	bh=CfRjmD6yY0wV8cwvlbj6HnVg/TmKgG1WeEEgC/+Yg5s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OidHLA+qamE7Z23Ly0eTY0s31yvLgunMewQU0vH9bBhz8Nn6IMLwoMl5/j2zgvLZ2
+	 r1IbxTHVlG2dRDuWo7FjGxb74EO3odNJbkKlSWHZymyCLUHCld0FFxGAu+1yo4VOsd
+	 2QaJmE75qr0snwDy3Iu+vjZrgZWCVJC21PLx8cmVCJbtdTdyabqSXXF1KUBF/3tXMz
+	 ztoydeUDdACwYatEggULS7grKfwqamEP69CuTE3+urgZYV0n5KCwyS3o+sxUI0W/Uk
+	 pMRDh9Ki/qGoYV2wlYaUEmBq+CHOyCaep2hxxAZSUZgl5Qj4/szUZacjaYZj1qsPdC
+	 He/lgufWQi5FQ==
+Message-ID: <sashiko-outbox-270823@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 03/19] objtool/klp: Add LoongArch jump opcode bytes
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "George Guo" <dongtai.guo@linux.dev>, chenhuacai@kernel.org, jpoimboe@kernel.org, peterz@infradead.org, jikos@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, song@kernel.org
+Cc: kernel@xen0n.name, puranjay@kernel.org, rostedt@goodmis.org, ardb@kernel.org, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, yangtiezhu@loongson.cn, jiaxun.yang@flygoat.com, wangrui@loongson.cn, liukexin@kylinos.cn, guodongtai@kylinos.cn, xry111@xry111.site, wangyuli@aosc.io, live-patching@vger.kernel.org
+In-Reply-To: <20261215141916.16384-4-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
+ <20261215141916.16384-4-dongtai.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -88,128 +61,94 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 14:32:13 +0000
 
-From: George Guo <guodongtai@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] objtool/loongarch: big-endian bitfield opcode read in
+  arch_jump_opcode_bytes()
+- [Low] objtool/loongarch: strict-aliasing UB in
+  arch_jump_opcode_bytes()
+- [Low] objtool/loongarch: arch_jump_opcode_bytes() masks jirl register
+  offset
+--
 
-jump_label.c and static_call.c print the key's address with "%c0".  x86
-needs the c modifier to drop the '$' of an immediate, but LoongArch GCC
-rejects it on a symbol operand:
+commit 140b321d2feb5c30cbe3fb41ab531a88dd801583
+Author: George Guo <guodongtai@kylinos.cn>
 
-  error: invalid 'asm': unsupported operand for code 'c'
+objtool/klp: Add LoongArch jump opcode bytes support
 
-LoongArch prints the operand as a bare symbol without it, as its
-<asm/jump_label.h> relies on.  Use "%0" there.
+This commit implements arch_jump_opcode_bytes() for LoongArch to mask out
+embedded branch offsets from jump and call instructions while preserving
+their opcodes and register operands for position-independent klp
+checksums.
 
-The ThinLTO tests build their objects themselves rather than with
-build_one(), so they miss KLP_TEST_ARCH_CFLAGS.  On LoongArch the static
-variable in thinlto_local.c then gets a direct load, which klp diff
-rejects.  Pass the flags there too.
+> diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/l=
+oongarch/decode.c
+> index 6cd288150f495..bde8c7f54a2f4 100644
+> --- a/tools/objtool/arch/loongarch/decode.c
+> +++ b/tools/objtool/arch/loongarch/decode.c
+> @@ -427,6 +427,47 @@ unsigned long arch_jump_table_sym_offset(struct relo=
+c *reloc, struct reloc *tabl
+>  	}
+>  }
+> =20
+> +size_t arch_jump_opcode_bytes(struct objtool_file *file, struct instruct=
+ion *insn,
+> +			      unsigned char *buf)
+> +{
+> +	union loongarch_instruction *code;
+> +	u32 insn_word;
+> +
+> +	insn_word =3D le32toh(*(u32 *)(insn->sec->data->d_buf + insn->offset));
+> +	code =3D (union loongarch_instruction *)&insn_word;
+> +
+> +	switch (code->reg0i26_format.opcode) {
 
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- tools/objtool/tests/generic/fixtures/jump_label.c   | 13 ++++++++++++-
- tools/objtool/tests/generic/fixtures/static_call.c  | 13 ++++++++++++-
- .../objtool/tests/generic/test-thinlto-ambiguity.sh |  3 ++-
- tools/objtool/tests/generic/test-thinlto-local.sh   |  6 ++++--
- 4 files changed, 30 insertions(+), 5 deletions(-)
+[Severity: Low]
+Does code->reg0i26_format.opcode read the wrong bits on big-endian hosts?
 
-diff --git a/tools/objtool/tests/generic/fixtures/jump_label.c b/tools/objtool/tests/generic/fixtures/jump_label.c
-index ecd3c06912af..18166bc45674 100644
---- a/tools/objtool/tests/generic/fixtures/jump_label.c
-+++ b/tools/objtool/tests/generic/fixtures/jump_label.c
-@@ -28,6 +28,17 @@
- #define MODNAME "vmlinux"
- #endif
- 
-+/*
-+ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
-+ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
-+ * <asm/jump_label.h>.
-+ */
-+#ifdef __loongarch__
-+#define KEY_OPERAND "%0"
-+#else
-+#define KEY_OPERAND "%c0"
-+#endif
-+
- #ifndef KEY_NAME
- #define KEY_NAME klp_test_key
- #endif
-@@ -58,7 +69,7 @@ int target(int x)
- 		".long		912b - ., 1\n\t"
- 		".popsection\n\t"
- 		".long		1b - ., %l[l_yes] - .\n\t"
--		".quad		%c0 - .\n\t"
-+		".quad		" KEY_OPERAND " - .\n\t"
- 		".popsection\n\t"
- 		: : "i" (&KEY_NAME) : : l_yes);
- 
-diff --git a/tools/objtool/tests/generic/fixtures/static_call.c b/tools/objtool/tests/generic/fixtures/static_call.c
-index 4a0c4c25321e..a31850883ea4 100644
---- a/tools/objtool/tests/generic/fixtures/static_call.c
-+++ b/tools/objtool/tests/generic/fixtures/static_call.c
-@@ -26,6 +26,17 @@
- #define MODNAME "vmlinux"
- #endif
- 
-+/*
-+ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
-+ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
-+ * <asm/jump_label.h>.
-+ */
-+#ifdef __loongarch__
-+#define KEY_OPERAND "%0"
-+#else
-+#define KEY_OPERAND "%c0"
-+#endif
-+
- static const char __modinfo[]
- 	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=" MODNAME;
- 
-@@ -47,7 +58,7 @@ int target(int x)
- 		".long		912b - ., 1\n\t"
- 		".popsection\n\t"
- #endif
--		".long		1b - ., %c0 - .\n\t"
-+		".long		1b - ., " KEY_OPERAND " - .\n\t"
- 		".popsection\n\t"
- 		:: "i" (&__SCK__klp_test_call));
- #endif
-diff --git a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-index 73740c804d54..4c0eed7ac9a5 100755
---- a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-+++ b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-@@ -38,7 +38,8 @@ build_thinlto()		# $1 output object, $2 extra flags
- {
- 	local t
- 	for t in "" -DTU_B -DTU_C; do
--		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS \
-+		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+			$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS \
- 			$2 $t -c "$FIXTURES_DIR/thinlto_ambiguity.c" \
- 			-o "$workdir/tu$t.o" 2>/dev/null || return 1
- 	done
-diff --git a/tools/objtool/tests/generic/test-thinlto-local.sh b/tools/objtool/tests/generic/test-thinlto-local.sh
-index 090c6df75ad6..fcd19d900cce 100755
---- a/tools/objtool/tests/generic/test-thinlto-local.sh
-+++ b/tools/objtool/tests/generic/test-thinlto-local.sh
-@@ -15,9 +15,11 @@ find_thinlto_toolchain ||
- 
- build_thinlto()		# $1 output object, $2 extra flags
- {
--	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 \
-+	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 \
- 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_a.o" 2>/dev/null || return 1
--	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 -DTU_B \
-+	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 -DTU_B \
- 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_b.o" 2>/dev/null || return 1
- 	"$THIN_LD" -r "$workdir/tu_a.o" "$workdir/tu_b.o" -o "$1" 2>/dev/null || return 1
- 	record_mcount "$1"
--- 
-2.53.0
+struct reg0i26_format in tools/arch/loongarch/include/asm/inst.h has only
+a little-endian bitfield layout.  After le32toh() converts insn_word to
+host order, a big-endian host reads bits 5..0 instead of bits 31..26,
+leaving branch offsets unmasked or applying the wrong mask.
 
+Switching on (insn_word >> 26) avoids the bitfield layout issue.
+
+[Severity: Low]
+Does casting &insn_word to union loongarch_instruction * violate strict
+aliasing?
+
+tools/objtool/Makefile builds with -O2 and no -fno-strict-aliasing, so
+reading a u32 through a cast union pointer is undefined behavior and can
+miscompile the opcode switch, corrupting klp checksums.  Using
+(insn_word >> 26) avoids the cast as well.
+
+[ ... ]
+
+> +	case jirl_op:
+> +	case beq_op:
+> +	case bne_op:
+> +	case blt_op:
+> +	case bge_op:
+> +	case bltu_op:
+> +	case bgeu_op:
+> +		/* reg2i16: keep opcode + rj/rd at bits[9:0] */
+> +		insn_word &=3D 0xfc0003ff;
+> +		break;
+
+[Severity: Low]
+Should jirl_op be left unmasked here?
+
+Unlike the conditional branches, jirl adds its 16-bit immediate to rj
+rather than the program counter, which is why copy_alt_insns() in
+arch/loongarch/kernel/alternative.c excludes jirl_op from branch offset
+patching.
+
+Masking bits 25..10 strips that register-relative offset, so if a jirl
+decoded as an unconditional jump reaches checksum_update_insn() without a
+relocation, klp checksums can miss changes to the offset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215141916.1638=
+4-1-dongtai.guo@linux.dev?part=3D3
