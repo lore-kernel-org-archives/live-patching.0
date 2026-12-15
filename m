@@ -1,45 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348951;
-	b=IpjrTAIfe0dZOdxLXHgPQzisi25hjJCeMQs5ujRRTzHFeiVYaUajh3MRw703xuSeHQVR
-	 ZX39t4DV8TmnqfXEjhCNpiX4IraVJmUoZT5Z42paSPIp8PkzjaOSs0b6cuq2I0Trgxb3G
-	 0+hCcnpb07tvd5T8lEDVKIRiSRHfqmpJ9RANTaceLQY+D/LdfOBmuAzatstxx7Vu/MVTo
-	 czbCp2AyQwKVi2/BexUsaf7+OjrTOPdApL1x6lOQ9gnT4oIQ9uwd7LH5tdetA3+xeiWEm
-	 /1POP10lk9AaXGVVNfNyX4IRci6kNB1Eryf+71GqcQgYzRG2vtycNTD+EGZVMbs5T8Q==
+	t=1797355641;
+	b=BUbT/HCceFvxFSADUNvw9BV4DcU5H4w5vGBumT1uLcfXo4c1xntQdunKCGwqVfOhzAaL
+	 zxZqn/Jh+55c6ZW77Vc7DiMm9lGmUyHMGBDLX+Mwr7cr5LbkVlAirVBZVO7mapWP0I0Ed
+	 3QxBlEyffeszbZUeOu1dD1LA1WomhFgYgzFNrH71KsS3nmS3O1ABcOonOdb4e1TWJISpB
+	 peWMdEoWoYmV1Uj8xV44baT8RrEjJHkooXEoWqug1CFp+CG8xQ3/TbtEYbykqI7e3HxHh
+	 qysW9DKcLhVmByVlVmFp2P805EJ38ZzrbhCA3cfWnBr+JHclS/U5xBii2f2y4P+QjvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348951;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RNorH/YcDducY2P46UWqW9do6+a6Wrzcug6DmAczVHs=;
-	b=zPS0Gok/QtYIa5uvPsm1zi/+9qVsjMHCCZaeqetVrbwGIMq4c6x50+AmILoreu0DX6Yu
-	 gqRCwdLgFY4AV7xQHFkmZ6FVCiBt8gmAbY5HaUKGAJWB+gmiqPDSfyye7ijzQkvpSG4TO
-	 y8bVMMbyEV8CkamyQXAFZx99FKCtxp1RpPH+pU+OfTmMuMtndfxz8AZXyMHsfTnkFszqa
-	 SHBi46UVVXbR2PMSSI3AJTB+8Kgz2q7RBdrH4ZKZKwHZd6tEn+jw6dLbPaKIObjlE+MH1
-	 V2qvtz3+GfooB9HeN1tv67ccca0zmItpqFi6TDHjuxcO+FZtIko/D+fRxFe14I/X7ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355641;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=A/ODOspoKP/15PYx4fif5lFHfdrfpCg/XTLqZde0/4E=;
+	b=uBJkki0Dx0tySPuPqRSuwuRxe8KQ2kpwbx0aG+RKRi8Z5DCtMfiuwfNDJdBeWPtxHejg
+	 gwLocrg8WYu1AeLW+i+brorXSqRQDOLcr+b+sT15ChUtDACe/KAXssSNMAD2VeippY8xC
+	 KzaCxzijl9Zdq0OV5i1Mxqrds0nC5E8ou9bSKB71AS02FuotkD0EHwwBl1Yx00zn9RnUn
+	 4axof3EH+fA6dSHQbiAoqhdzElHgM2sf6fl9l3C5ysSsVfDEQUyeFfdgAuJVar1JtZElT
+	 ulK0KoOe6WkK06rT5pRUF1ArE0d/ECLqIph9O+3XYrp87T1fUJ97mIrFlkhMdsjgTzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsCYw4Z1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3sRlMot;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E00606A31D;
-	Tue, 15 Dec 2026 15:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3BF606A31F;
+	Tue, 15 Dec 2026 17:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsCYw4Z1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4CF31F00936;
-	Tue, 15 Dec 2026 15:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3sRlMot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F52B1F01564;
+	Tue, 15 Dec 2026 17:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348951;
-	bh=RNorH/YcDducY2P46UWqW9do6+a6Wrzcug6DmAczVHs=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=GsCYw4Z1SusJgGhP5FKb/in7znGa3vBkWXjl4vr4RcsDdooZksLSz0Ty3G02h+u3k
-	 nTLyBTZx+rCEABCQW8YGJ0pqRVUeJ++W2xate3IA9HIyDBI0qtnlTMHg3a/XPgDSot
-	 cTC26bQEk4fVyI4KXVzXJLG7VJw7e7uUzXGCHk/x3cqjO8I5McaG5nX57u8Nlyno07
-	 sgbO0f3ylrX2Jd9KmeuTtxIV774rIRcde//YDltAKIzt2aUfrCAy222WNYEKzu73Zp
-	 Pgjq9CSoqRfU54D3v1or/5Nwz+0WxjrfRByPMNJ73FBP/E27GCKR1YQkku3ZQZmuxs
-	 D0BpLmyXU+LMg==
+	s=k20260515; t=1797355641;
+	bh=A/ODOspoKP/15PYx4fif5lFHfdrfpCg/XTLqZde0/4E=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=O3sRlMotq/zfFZXgjKOh1q5LzqfG6E7x3W6VYDRjyFxEFjQBeTxSVUYUeGVg9weGz
+	 NQnNgScj7Nulh3mwKquMImtA79lejtOH9jKBq5j9UPA93SKUCYxQDGKwrIDjRIQbrj
+	 uOI1Ut1Bvwg0Rc3K4vdSvlG7SITJqxpGfbo4+C3IVa7/2BCxsKlQ7K9+79JVooJBN+
+	 ZVwtd6RzwIel0SN6JMM1XFoYit+HleoSm1KCwC/A6qimyNlXEto18XoyQHcVBc9d0t
+	 sHOSP1xrMkdrSYUk3El/bLZJOnX6sdmHsOWV0dhQhcAjhWr3ZSCKJgkfDk49lfq/V5
+	 BWDHYZNVSFO1A==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 191E1CE0B98; Tue, 15 Dec 2026 09:27:21 -0800 (PST)
+Date: Tue, 15 Dec 2026 09:27:21 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	peterz@infradead.org, ojeda@kernel.org,
+	david.laight.linux@gmail.com, kernel-team@meta.com,
+	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
+Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
+ __always_inline
+Message-ID: <3b87cdba-5f41-48f1-b8d7-a9825026979c@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-17-song@kernel.org>
+ <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
+ <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
+ <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -49,144 +69,52 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] objtool/klp: Find ftrace call sites in
- __patchable_function_entries
-From: Miroslav Benes <mbenes@kernel.org>
-To: George Guo <dongtai.guo@linux.dev>
-Cc: jpoimboe@kernel.org, puranjay@kernel.org, peterz@infradead.org, 
- joe.lawrence@redhat.com, song@kernel.org, guodongtai@kylinos.cn, 
- live-patching@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Miroslav Benes <mbenes@kernel.org>
-In-Reply-To: <20261215025438.40243-1-dongtai.guo@linux.dev>
-References: <20261215025438.40243-1-dongtai.guo@linux.dev>
-Date: Tue, 15 Dec 2026 16:35:46 +0100
-Message-Id: <179734894629.110076.168356020395959905.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4445; i=mbenes@kernel.org;
- h=from:subject:message-id; bh=t0hmYPBKQVvH7Cvo+Mgqw9Cv9rjr8YmHofulkT8pFZU=;
- b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmzFuJAND8zfS0sLb+W9+sq7nitjwp49/zbNmqz2cH6b1
- ksW/TqLTkZ/FgZGDgZLMUWW13ud5Qyn5BpoVr+7CzOIlQlkirRIAwMQsDDw5SbmlRrpGOmZahvq
- GQIZOkYMXJwCMNVvp3AwbJ9rrWOqw5YgFDEr6PmMRJ+r3wSO/bebUFdhM1H533KBNyseTfv5VzX
- d8avRKeGXXXV2OZ3qxzyZ7mi8ZiqqTS0SEc6U2TH93abXyqt+v3q0uFuB2cbv9lT9goijabkG4S
- xdd/u7uItnZEUrHl5lqJPzIE6sZdWi4ykf/rqKbcsMfeO8rkRqr1dyXqpedYfHi7aC+gfLH21uS
- GLKVouWvRd9/fgjhesP9yR8T2x/UXTwe6biI/esn3er5HQjEvw4A8/t4H7L+918xjPzExd6l/27
- 572Oc9/mi5sNa7cLzBXjeTPr60qVjctS4leuEXy//f3Bf7f9S61jp01x2vzmorPKGwfZIDats+z
- +FTK3AQ==
-X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
- fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
 
-> klp diff rejects a changed function which has no __mcount_loc entry in
-> the original object, since such a function has no ftrace call site for
-> livepatch to redirect.
+On Mon, Dec 14, 2026 at 04:44:34PM -0800, Song Liu wrote:
+> On Mon, Dec 14, 2026 at 4:43 PM Song Liu <song@kernel.org> wrote:
+> >
+> > Hi Paul,
+> >
+> > On Tue, Dec 8, 2026 at 3:57 PM Paul E. McKenney <paulmck@kernel.org> wrote:
+> > >
+> > > On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
+> > > > ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> > > > taken the recursion lock. The Tree RCU version is a notrace function,
+> > > > but the Tiny RCU version is a plain inline function. An out-of-line copy
+> > > > of it is untraced only because inline implies notrace.
+> > > >
+> > > > Make it __always_inline, which implies notrace. No functional change.
+> > > >
+> > > > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> > > > Cc: Frederic Weisbecker <frederic@kernel.org>
+> > > > Cc: rcu@vger.kernel.org
+> > > > Assisted-by: Claude:claude-opus-5
+> > > > Signed-off-by: Song Liu <song@kernel.org>
+> > >
+> > > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> > >
+> > > For both of these, I am guessing that you want to keep them with the
+> > > other patches in the series.  However, if you would instead prefer that
+> > > they go via RCU, just let us know.
+> >
+> > As discussed in [1], we prefer to land these changes via subsystem trees.
+> > Could you please apply these two patches to RCU tree?
 > 
-> An architecture which selects FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY,
-> such as arm64 or LoongArch, has no __mcount_loc in its objects.  The
-> compiler records the call sites in __patchable_function_entries instead,
-> and MCOUNT_REC() in the linker script collects that section into the
-> same table.  So klp diff rejects every changed function there:
+> Forgot to add [1].
 > 
->   error: objtool: target: no ftrace call site, can't patch
+> Thanks,
+> Song
 > 
-> Mark the functions recorded in __patchable_function_entries as
-> traceable as well.  The entry need not be at the start of the function:
-> it is before it with arm64 CALL_OPS and after it with arm64 BTI.  So
-> subtract the offset read_pfe_offset() found in the patched object, as
-> the original one was built the same way.
-> 
-> Fixes: dee7e5a566e7 ("objtool/klp: Reject changed functions without an ftrace call site")
-> Signed-off-by: George Guo <guodongtai@kylinos.cn>
-> ---
-> This is against Josh's klp-build-arm64 branch: it needs read_pfe_offset()
-> from "objtool/klp: Add arm64 support for prefix/PFE detection".  In
-> objtool/core only x86 selects HAVE_KLP_BUILD, so it doesn't show there.
-> 
-> Tested with the objtool klp self-tests, built for arm64 with Clang 22
-> and the arm64 kernel's CC_FLAGS_FTRACE added to CC:
-> 
->   flags                            before              after
->   -fpatchable-function-entry=2     10 pass, 34 fail    44 pass, 0 fail
->   -fpatchable-function-entry=4,2    9 pass, 34 fail    43 pass, 0 fail
-> 
-> All 34 failures were "no ftrace call site, can't patch".  The second
-> row is the CALL_OPS layout, with the entry before the function.  The
-> x86 results are the same before and after.
-> 
-> The self-tests don't catch this as they are, because lib.sh sets
-> FTRACE_CFLAGS only for x86, so the arm64 fixtures have no ftrace call
-> sites at all.  I can send a patch to add the arm64 flags if you want.
-> 
-> LoongArch selects FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY too, and
-> its klp-build support needs this as well.
-> 
->  tools/objtool/klp-diff.c | 40 ++++++++++++++++++++++++++++++----------
->  1 file changed, 30 insertions(+), 10 deletions(-)
->
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index ba7b8da8c1d4..e92ad3e45561 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
-> @@ -1238,22 +1238,42 @@ static int mark_changed_functions(struct elfs *e)
->  	return !changed ? 1 : 0;
->  }
->  
-> -static void mark_traceable_functions(struct elf *elf)
-> +static void mark_traceable_functions(struct elf *elf, int pfe_offset)
->  {
->  	struct section *sec;
->  	struct reloc *reloc;
->  
->  	sec = find_section_by_name(elf, "__mcount_loc");
-> -	if (!sec || !sec->rsec)
-> -		return;
-> +	if (sec && sec->rsec) {
-> +		for_each_reloc(sec->rsec, reloc) {
-> +			struct symbol *func;
->  
-> -	for_each_reloc(sec->rsec, reloc) {
-> -		struct symbol *func;
-> +			func = find_func_containing(reloc->sym->sec,
-> +						    reloc->sym->offset + reloc_addend(reloc));
-> +			if (func)
-> +				func->traceable = 1;
-> +		}
-> +	}
->  
-> -		func = find_func_containing(reloc->sym->sec,
-> -					    reloc->sym->offset + reloc_addend(reloc));
-> -		if (func)
-> -			func->traceable = 1;
-> +	/*
-> +	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
-> +	 * recorded in __patchable_function_entries, one section per function
-> +	 * with -ffunction-sections.  The entry is pfe_offset bytes from the
-> +	 * function's start, and may be before it (arm64 CALL_OPS).
-> +	 */
-> +	for_each_sec(elf, sec) {
-> +		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
-> +			continue;
-> +
-> +		for_each_reloc(sec->rsec, reloc) {
-> +			unsigned long target = reloc->sym->offset + reloc_addend(reloc);
-> +			struct symbol *func;
-> +
-> +			func = find_func_containing(reloc->sym->sec,
-> +						    target - pfe_offset);
-> +			if (func)
-> +				func->traceable = 1;
-> +		}
+> [1] https://lore.kernel.org/live-patching/20261214152708.56270e66@gandalf.local.home/
 
-Is there a reason not to use the same approach in code structure as is
-already there for "__mcount_loc" section? That is something like
+Just to make sure we are in sync, these two patches are to go via RCU,
+correct?  If not, please point me in the right direction.
 
-sec = find_section_by_name(elf, "__patchable_function_entries");
-if (sec && sec->rsec) {
-	  ...
-}
+https://lore.kernel.org/all/20261208212023.2149318-13-song@kernel.org/
+https://lore.kernel.org/all/20261208212023.2149318-17-song@kernel.org/
 
-Sashiko has interesting comments...
-
--- 
-Miroslav
-
+							Thanx, Paul
