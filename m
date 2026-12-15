@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344542;
-	b=x1Pwjr1sctWjwN1Shfg9wt7AKAF2+F6oIQKYTwMj5vAfs+GELE+f407+PtRHWsqRni6u
-	 cRMJ+EmwMYaaJngZVPqITaOi6k9sliotfs3hrsG27mRHXEQjUA4rAgTtTOkLz1gFdEB1u
-	 k5hDPGTEqgAhrb8vAv9yACTBvSYgV63DU/sk+lKx5sY8mIKf7gR0Ovbaq7jhZZXs32mPW
-	 mrVQv75BCyYwclr64ciLV+7/EnluOzmEUtvNKB+0ts8imJ/u7U3E/chpYtVG2FULeeSeu
-	 ZRxCDWN+8t/aROT3V7jyzBJx9OdvjUVnF6QUg0z4YWqgWen58ASlTfmnhqRW9FMuyRA==
+	t=1797344548;
+	b=Z0m+bN8Wkx0Ku3VuP+Uw2RMLWYiI+h2haGaFfr6BvDCKhRyJ4B/myayBnDxGuFFviLl7
+	 3xLHfM7nIG2ArZWeNOz12VHo7HT/KEZzGaA4L3nGkE5ESU7gBwqd6aLpPQpDmrgGzDaVk
+	 Z2ujrIXrwAT6HTWs+MNRmdexWjdtT2ksvNhempQu6h4cuf0uyAjsb/HyKunQOSP1/xClG
+	 7bOvPuaAYn1Mb1p+mpk3TeMgBCHegNUlDYaewzvwloNX9jUNlM074xcUwXNvy8tFOZXCT
+	 tOr4McKdxpX1640tXa98vFhoPreMr+XtdRP1ko7GxojPoypxrt7vRNgfRlDAtKFaUTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344548;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XS8OrCDC9S50YtAEGea/iCPtRR9+ksj3LUwxmJDpN+0=;
-	b=hmn0c6QA81Ju3DIeqquEf3TBKBpilnIOkrCHugmHFftEz1Uj031olfuObzKRYiiCGL6M
-	 IDGq1OA+r8it5o1f2PK/WiogmhATBb1K5cM630+y+hlLM5Oe/jZU6TnDyh97NY1gwP1jd
-	 RcCTNlr0qHkZgOgxGgQH2IqhKM9u3bLqG85vvVwB6AMP46tKoFB7DFIKXqdkWlakDAO/S
-	 q4sdILBEKvWPhlwy1q7Vj7IBeg5vBlIoG39RyHXdQhGwxzqmXMGiREDSwQR7EoX/L28Tb
-	 jemoALVytyoZm368/4E42ozQjazIkg1skqV0JvGhY1l6tHA9cjGD03B1E+UoIAcipIA==
+	bh=WglO8TmZ7llKFkHEAE/2UAHpMXVQHWFyrDoFmb1Iu3c=;
+	b=YSj0higMP7vd/m5EhC3RJQsWdmTPS4+5ynHLvC7W1nBHiNwcUUd7BpabTdHYlqQIzWN+
+	 aSsPic4YHzHlczz5dc6ZhKLwe3NNoYaS5VPhCASgxGQ+VvUaTqZSsHdSuPZi7YE6H4hR+
+	 8RIGCJJNGf66nxYROk5MSI7Ndhaa9WxSXaSxxPdrHdOreQzTDGAWW3/F1E/ry1rhgSeYx
+	 QeoI25t8srdr1uU6JvziY+09WALfsN5sjLS4FWDVmRxRb9DEZ25ecCMzHyiZJXhwTCb4x
+	 zYqv1mkHLhdZPn6fiA0csF3+CUShImVLaxvcCsl3rnNcSkuAxA17LCpVtKYKY1XgNwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UYdNohKW;
-	arc=none smtp.remote-ip=91.218.175.95
-Received: from mta0.migadu.com (out-95.mta0.migadu.com [91.218.175.95])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY;
+	arc=none smtp.remote-ip=95.215.58.210
+Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8041F606A326
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8041F606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E46606A31F
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E46606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UYdNohKW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY
 X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BfHeJd1rNLz08OJ3PYt8kE5bGS6Xcln71Y9mb6sRkVk=;
+DKIM-Signature: a=rsa-sha256; bh=yWMHaLZPBXwlro0YhtuwdiHH2VScTldPMBp6rMveE+M=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344539; v=1; x=1797949339;
- b=UYdNohKWACbm2aVjfgeMMQBMyYG75PUFZq0R9mI5oKpdPBRbijZYVdcMfvoWcr65zxtF+qGl
- YOdf8BsYfDuxtahxnGjEHmN3KVgJm92gYIbI1rPoQiAiM2pxlwJM4ElaRWINU8Y/8+yaf8ySRv6
- U9h0HyhR56SGXlBaaWNPO6Pw=
+ t=1797344545; v=1; x=1797949345;
+ b=jGrEn1tY+F8ZN/XfCiUow4zO+ClccaFhv8Po0SV9MLe2n3MiI6ZCr200Ar3aI/C+1NWUM2wg
+ gc9hoMEa1LVevcQYQNLR2Q2woOIUrExCnUm9qKQcxNzdkS09XOIVEtnoFhI6XrzPsc+hNuNbeeI
+ DWyX5NgJgi9itx3rTnF9b2SI=
 X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4f59c8936c45c759;
-	Tue, 15 Dec 2026 14:22:19 +0000
-X-Mizu-Trace-ID: 4f59c8936c45c759
+Received: by smtp.migadu.com with ESMTPS id 2ce52d5def030333;
+	Tue, 15 Dec 2026 14:22:25 +0000
+X-Mizu-Trace-ID: 2ce52d5def030333
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -73,9 +73,9 @@ Cc: kernel@xen0n.name,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 18/19] objtool/klp: Match LoongArch test fixtures to the kernel build
-Date: Tue, 15 Dec 2026 06:19:15 -0800
-Message-ID: <20261215141916.16384-19-dongtai.guo@linux.dev>
+Subject: [PATCH v5 19/19] objtool/klp: Adapt the klp test fixtures for LoongArch
+Date: Tue, 15 Dec 2026 06:19:16 -0800
+Message-ID: <20261215141916.16384-20-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -92,279 +92,124 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-On LoongArch, the generic fixture flags produce objects that differ
-from those klp-build feeds to objtool.  Relaxation markers and pairs
-of relocations for label differences can put multiple relocations at
-the same offset.  The KLP checksum and clone paths handle these
-differently, which can cause spurious checksum failures.
+jump_label.c and static_call.c print the key's address with "%c0".  x86
+needs the c modifier to drop the '$' of an immediate, but LoongArch GCC
+rejects it on a symbol operand:
 
-Use -mno-relax and -mthin-add-sub as in arch/loongarch/Makefile.
-Probe the compiler and assembler forms of each option with -Werror
-in klp_preflight() and keep the ones the toolchain accepts.
+  error: invalid 'asm': unsupported operand for code 'c'
 
-Data references also have to reach vmlinux from a livepatch module.
-Use -fPIC and disable direct access to external data as klp-build
-does to keep references to global data GOT-indirect.  For file-local
-static data, a direct load or store can leave klp diff with an
-instruction it cannot rewrite to access the GOT.
+LoongArch prints the operand as a bare symbol without it, as its
+<asm/jump_label.h> relies on.  Use "%0" there.
 
-Build and load klp-build's GCC or LLVM plugin to give file-local
-static data the extreme code model, allowing 64-bit PC-relative
-addressing.  Fail preflight if the plugin cannot be built or loaded.
-Keep these flags separate from FIXTURE_CFLAGS so tests that override
-it still use the same addressing and relocation options.  The plugin
-is built in a directory of its own, which run-tests.sh removes on exit
-and a single test removes in cleanup().
-
-Pass -fpatchable-function-entry=2 in FTRACE_CFLAGS so the compiler
-records ftrace call sites in __patchable_function_entries.
-
-Recognize LoongArch in the ELF header and map loongarch64 to the
-kernel's SRCARCH so native runs need no explicit ARCH.
+The ThinLTO tests build their objects themselves rather than with
+build_one(), so they miss KLP_TEST_ARCH_CFLAGS.  On LoongArch the static
+variable in thinlto_local.c then gets a direct load, which klp diff
+rejects.  Pass the flags there too.
 
 Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/tests/lib.sh       | 134 ++++++++++++++++++++++++++++++-
- tools/objtool/tests/run-tests.sh |   3 +
- 2 files changed, 134 insertions(+), 3 deletions(-)
+ tools/objtool/tests/generic/fixtures/jump_label.c   | 13 ++++++++++++-
+ tools/objtool/tests/generic/fixtures/static_call.c  | 13 ++++++++++++-
+ .../objtool/tests/generic/test-thinlto-ambiguity.sh |  3 ++-
+ tools/objtool/tests/generic/test-thinlto-local.sh   |  6 ++++--
+ 4 files changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/tools/objtool/tests/lib.sh b/tools/objtool/tests/lib.sh
-index d07eb07d1561..1fe4edaff79f 100644
---- a/tools/objtool/tests/lib.sh
-+++ b/tools/objtool/tests/lib.sh
-@@ -35,13 +35,98 @@ OBJCOPY="${OBJCOPY:-${CROSS_COMPILE}objcopy}"
+diff --git a/tools/objtool/tests/generic/fixtures/jump_label.c b/tools/objtool/tests/generic/fixtures/jump_label.c
+index ecd3c06912af..18166bc45674 100644
+--- a/tools/objtool/tests/generic/fixtures/jump_label.c
++++ b/tools/objtool/tests/generic/fixtures/jump_label.c
+@@ -28,6 +28,17 @@
+ #define MODNAME "vmlinux"
+ #endif
  
- OBJTOOL="${OBJTOOL:-$TESTS_DIR/../objtool}"
++/*
++ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
++ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
++ * <asm/jump_label.h>.
++ */
++#ifdef __loongarch__
++#define KEY_OPERAND "%0"
++#else
++#define KEY_OPERAND "%c0"
++#endif
++
+ #ifndef KEY_NAME
+ #define KEY_NAME klp_test_key
+ #endif
+@@ -58,7 +69,7 @@ int target(int x)
+ 		".long		912b - ., 1\n\t"
+ 		".popsection\n\t"
+ 		".long		1b - ., %l[l_yes] - .\n\t"
+-		".quad		%c0 - .\n\t"
++		".quad		" KEY_OPERAND " - .\n\t"
+ 		".popsection\n\t"
+ 		: : "i" (&KEY_NAME) : : l_yes);
  
-+# build_data_model_plugin <dir>
-+#
-+# klp-build gives every file-local static variable on LoongArch the extreme
-+# code model with a compiler plugin (see build_data_model_plugin() in
-+# scripts/livepatch/klp-build): a livepatch module is loaded too far from
-+# vmlinux for the normal code model to reach vmlinux static data, and a direct
-+# load or store of it cannot be rewritten into a GOT access.  Build the same
-+# plugin for $CC in <dir>, so that fixtures reach klp diff in the form a real
-+# klp-build produces, and set KLP_TEST_PLUGIN_CFLAGS to the flag loading it.
-+build_data_model_plugin()
-+{
-+	local dir="$1" src="$TESTS_DIR/../../../scripts/livepatch"
-+	local cc name prefix= suffix= clangxx llvmconfig llvm_ver major plugin_dir
+diff --git a/tools/objtool/tests/generic/fixtures/static_call.c b/tools/objtool/tests/generic/fixtures/static_call.c
+index 4a0c4c25321e..a31850883ea4 100644
+--- a/tools/objtool/tests/generic/fixtures/static_call.c
++++ b/tools/objtool/tests/generic/fixtures/static_call.c
+@@ -26,6 +26,17 @@
+ #define MODNAME "vmlinux"
+ #endif
+ 
++/*
++ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
++ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
++ * <asm/jump_label.h>.
++ */
++#ifdef __loongarch__
++#define KEY_OPERAND "%0"
++#else
++#define KEY_OPERAND "%c0"
++#endif
 +
-+	plugin_bail() { rm -rf "$dir"; bail "$@"; }
-+
-+	if $CC --version 2>/dev/null | head -1 | grep -q clang; then
-+		# Find clang++ and llvm-config next to $CC, the way LLVM=
-+		# names them: /path/to/bin/clang or clang-22.
-+		cc="${CC%% *}"
-+		name="${cc##*/}"
-+		case "$cc" in */*) prefix="${cc%/*}/" ;; esac
-+		case "$name" in clang-*) suffix="-${name#clang-}" ;; esac
-+		clangxx="${prefix}clang++$suffix"
-+		llvmconfig="${prefix}llvm-config$suffix"
-+
-+		for tool in "$clangxx" "$llvmconfig"; do
-+			command -v "$tool" >/dev/null ||
-+				plugin_bail "LoongArch tests need $tool to build" \
-+					    "klp-build's LLVM pass plugin"
-+		done
-+
-+		# The plugin resolves LLVM symbols from the clang which loads
-+		# it, so it must be built for the same LLVM major.
-+		major="$($CC -dM -E -x c /dev/null |
-+			 sed -n 's/^#define __clang_major__ //p')"
-+		llvm_ver="$("$llvmconfig" --version)"
-+		[ "${llvm_ver%%.*}" = "$major" ] ||
-+			plugin_bail "$llvmconfig is LLVM $llvm_ver but $CC is" \
-+				    "Clang $major; put matching tools first in PATH"
-+
-+		# shellcheck disable=SC2046
-+		"$clangxx" $("$llvmconfig" --cxxflags) -fPIC -shared \
-+			-o "$dir/plugin.so" "$src/loongarch_model_extreme_pass.cpp" \
-+			2>"$dir/build.log" ||
-+			plugin_bail "cannot build the LLVM pass plugin:" \
-+				    "$(tail -1 "$dir/build.log")"
-+		KLP_TEST_PLUGIN_CFLAGS="-fpass-plugin=$dir/plugin.so"
-+	else
-+		plugin_dir="$($CC -print-file-name=plugin)"
-+		[ -e "$plugin_dir/include/plugin-version.h" ] ||
-+			plugin_bail "LoongArch tests need the GCC plugin headers" \
-+				    "for $CC (gcc-<version>-plugin-dev or" \
-+				    "gcc-plugin-devel)"
-+
-+		# The flags klp-build uses, from scripts/gcc-plugins/Makefile.
-+		${HOSTCXX:-g++} -fPIC -shared -fno-rtti -fno-exceptions \
-+			-fasynchronous-unwind-tables -Wno-narrowing \
-+			-Wno-unused-variable -Wno-format-diag \
-+			'-DPLUGIN_VERSION="klp-tests"' \
-+			-I "$plugin_dir/include" -I "$src/../gcc-plugins" \
-+			-o "$dir/plugin.so" "$src/loongarch_model_extreme_plugin.c" \
-+			2>"$dir/build.log" ||
-+			plugin_bail "cannot build the GCC plugin:" \
-+				    "$(tail -1 "$dir/build.log")"
-+		KLP_TEST_PLUGIN_CFLAGS="-fplugin=$dir/plugin.so"
-+	fi
-+
-+	echo 'int probe(void) { return 0; }' > "$dir/probe.c"
-+	$CC $KLP_TEST_PLUGIN_CFLAGS -c "$dir/probe.c" -o "$dir/probe.o" \
-+		2>"$dir/build.log" ||
-+		plugin_bail "$CC cannot load the plugin it was built for:" \
-+			    "$(tail -1 "$dir/build.log")"
-+}
-+
-+# remove_plugin_dir
-+#
-+# The plugin outlives preflight, so whoever ran preflight removes it on the way
-+# out: run-tests.sh at the end of the run, or a test run on its own.
-+remove_plugin_dir()
-+{
-+	[ "${KLP_TEST_PLUGIN_OWNER:-}" = "$$" ] || return 0
-+	rm -rf "${KLP_TEST_PLUGIN_DIR:?}"
-+}
-+
- # klp_preflight
- #
- # Check the environment once, before any test runs, and report what was found.
- #
- klp_preflight()
+ static const char __modinfo[]
+ 	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=" MODNAME;
+ 
+@@ -47,7 +58,7 @@ int target(int x)
+ 		".long		912b - ., 1\n\t"
+ 		".popsection\n\t"
+ #endif
+-		".long		1b - ., %c0 - .\n\t"
++		".long		1b - ., " KEY_OPERAND " - .\n\t"
+ 		".popsection\n\t"
+ 		:: "i" (&__SCK__klp_test_call));
+ #endif
+diff --git a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
+index 73740c804d54..4c0eed7ac9a5 100755
+--- a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
++++ b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
+@@ -38,7 +38,8 @@ build_thinlto()		# $1 output object, $2 extra flags
  {
--	local tmp tool cc_version arch host cc_arch mcount=
-+	local tmp tool cc_version arch host cc_arch flag mcount= plugin=
+ 	local t
+ 	for t in "" -DTU_B -DTU_C; do
+-		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS \
++		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
++			$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS \
+ 			$2 $t -c "$FIXTURES_DIR/thinlto_ambiguity.c" \
+ 			-o "$workdir/tu$t.o" 2>/dev/null || return 1
+ 	done
+diff --git a/tools/objtool/tests/generic/test-thinlto-local.sh b/tools/objtool/tests/generic/test-thinlto-local.sh
+index 090c6df75ad6..fcd19d900cce 100755
+--- a/tools/objtool/tests/generic/test-thinlto-local.sh
++++ b/tools/objtool/tests/generic/test-thinlto-local.sh
+@@ -15,9 +15,11 @@ find_thinlto_toolchain ||
  
- 	bail() { echo "Bail out! $*" >&2; exit 1; }
- 
-@@ -97,6 +182,7 @@ klp_preflight()
- 	case "$($READELF -hW "$tmp/probe.o" | sed -n 's/.*Machine: *//p')" in
- 	*X86-64*|*Intel*80386*)	cc_arch=x86 ;;
- 	*AArch64*)		cc_arch=arm64 ;;
-+	*LoongArch*)		cc_arch=loongarch ;;
- 	*)			cc_arch= ;;
- 	esac
- 
-@@ -109,21 +195,53 @@ klp_preflight()
- 			mcount=objtool
- 		fi
- 	fi
--	rm -rf "$tmp"
- 
- 	# Normalize to the kernel's SRCARCH.
- 	case "${ARCH:-$(uname -m)}" in
- 	x86_64|i?86)	arch=x86 ;;
- 	aarch64*)	arch=arm64 ;;
-+	loongarch*)	arch=loongarch ;;
- 	*)		arch="${ARCH:-$(uname -m)}" ;;
- 	esac
- 
- 	case "$(uname -m)" in
- 	x86_64|i?86)	host=x86 ;;
- 	aarch64*)	host=arm64 ;;
-+	loongarch*)	host=loongarch ;;
- 	*)		host="$(uname -m)" ;;
- 	esac
- 
-+	KLP_TEST_ARCH_CFLAGS=
-+	KLP_TEST_PLUGIN_DIR=
-+	KLP_TEST_PLUGIN_CFLAGS=
-+	case "$arch" in
-+	loongarch)
-+		# From arch/loongarch/Makefile, each behind cc-option, and from
-+		# klp-build, which keeps symbol references GOT-indirect: gcc
-+		# and clang each take one of the last two.
-+		for flag in -mno-relax -Wa,-mno-relax \
-+			    -mthin-add-sub -Wa,-mthin-add-sub \
-+			    -mno-direct-extern-access \
-+			    -fno-direct-access-external-data; do
-+			$CC -Werror $flag -c "$tmp/probe.c" \
-+				-o "$tmp/flag-probe.o" 2>/dev/null || continue
-+			KLP_TEST_ARCH_CFLAGS="$KLP_TEST_ARCH_CFLAGS $flag"
-+		done
-+		KLP_TEST_ARCH_CFLAGS="$KLP_TEST_ARCH_CFLAGS -fPIC"
-+		;;
-+	esac
-+
-+	rm -rf "$tmp"
-+
-+	if [ "$arch" = loongarch ]; then
-+		KLP_TEST_PLUGIN_DIR="$(mktemp -d "${TMPDIR:-/tmp}/klp-plugin.XXXXXXXX")" ||
-+			bail "mktemp failed"
-+		KLP_TEST_PLUGIN_OWNER=$$
-+		build_data_model_plugin "$KLP_TEST_PLUGIN_DIR"
-+		KLP_TEST_ARCH_CFLAGS="$KLP_TEST_ARCH_CFLAGS $KLP_TEST_PLUGIN_CFLAGS"
-+		plugin="${KLP_TEST_PLUGIN_CFLAGS%%=*}"
-+	fi
-+
- 	[ -z "$cc_arch" ] || [ "$cc_arch" = "$arch" ] ||
- 		bail "ARCH says $arch but '$CC' builds $cc_arch objects;" \
- 		     "the $arch tests would run against the wrong architecture"
-@@ -132,6 +250,7 @@ klp_preflight()
- 	KLP_TEST_MCOUNT="$mcount"
- 	KLP_TEST_PREFLIGHT=done
- 	export OBJTOOL CC KLP_TEST_ARCH KLP_TEST_MCOUNT KLP_TEST_PREFLIGHT
-+	export KLP_TEST_ARCH_CFLAGS KLP_TEST_PLUGIN_DIR KLP_TEST_PLUGIN_OWNER
- 
- 	cc_version="$($CC --version 2>/dev/null | head -1)"
- 	cat <<EOF
-@@ -140,6 +259,7 @@ klp_preflight()
- #   compiler  $cc_version
- #   arch      $KLP_TEST_ARCH$([ "$arch" = "$host" ] || echo "  (host $host, cross)")
- #   mcount    ${KLP_TEST_MCOUNT:-n/a}
-+#   plugin    ${plugin:-n/a}$([ -z "$plugin" ] || echo "  (klp-build's data model plugin)")
- #   tmpdir    ${TMPDIR:-/tmp}  (each test builds in a fresh directory here)
- EOF
- }
-@@ -165,6 +285,8 @@ EOF
- FIXTURE_CFLAGS="-O2 -ffunction-sections -fdata-sections -fno-common \
- 		-fno-asynchronous-unwind-tables"
- 
-+KLP_TEST_ARCH_CFLAGS="${KLP_TEST_ARCH_CFLAGS:-}"
-+
- # Build with ftrace, which livepatch depends on.  Objects not built with
- # build_one() need FTRACE_CFLAGS and record_mcount() too.
- FTRACE_CFLAGS=
-@@ -172,6 +294,9 @@ if [ "$KLP_TEST_ARCH" = x86 ]; then
- 	FTRACE_CFLAGS="-pg -mfentry"
- 	[ "$KLP_TEST_MCOUNT" = cc ] &&
- 		FTRACE_CFLAGS="$FTRACE_CFLAGS -mrecord-mcount -mnop-mcount"
-+elif [ "$KLP_TEST_ARCH" = loongarch ]; then
-+	# CC_FLAGS_FTRACE in arch/loongarch/Makefile
-+	FTRACE_CFLAGS="-fpatchable-function-entry=2"
- fi
- FIXTURE_CFLAGS="$FIXTURE_CFLAGS $FTRACE_CFLAGS"
- 
-@@ -240,6 +365,8 @@ xpass()
- # of the segments still to come, so it goes.
- cleanup()
+ build_thinlto()		# $1 output object, $2 extra flags
  {
-+	[ "${1:-}" = exit ] && remove_plugin_dir
-+
- 	[ -n "$workdir" ] || return 0
- 
- 	# run-tests.sh exports KLP_TEST_KEEP, having validated it; a test run on
-@@ -363,7 +490,8 @@ build_one()
- 	# checksums in it, so anything built now needs that to happen again.
- 	rm -f "$workdir/.checksummed"
- 
--	$CC -c $FIXTURE_CFLAGS "$@" -o "$out" "$fixture" 2>"$workdir/cc.log" ||
-+	$CC -c $FIXTURE_CFLAGS $KLP_TEST_ARCH_CFLAGS "$@" -o "$out" "$fixture" \
-+		2>"$workdir/cc.log" ||
- 		fail "$(basename "$fixture") does not build: $(tail -1 "$workdir/cc.log")"
- 
- 	record_mcount "$out"
-diff --git a/tools/objtool/tests/run-tests.sh b/tools/objtool/tests/run-tests.sh
-index c0762f532d2a..cf9b863e4bc0 100755
---- a/tools/objtool/tests/run-tests.sh
-+++ b/tools/objtool/tests/run-tests.sh
-@@ -77,6 +77,9 @@ echo "TAP version 13"
- # tests inherit the answers rather than working them out again.
- . ./lib.sh
- 
-+# preflight may have built a compiler plugin for the run; see lib.sh
-+trap remove_plugin_dir EXIT
-+
- dirs=( generic )
- [ -d "$KLP_TEST_ARCH" ] && dirs+=( "$KLP_TEST_ARCH" )
- 
+-	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 \
++	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
++		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 \
+ 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_a.o" 2>/dev/null || return 1
+-	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 -DTU_B \
++	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
++		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 -DTU_B \
+ 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_b.o" 2>/dev/null || return 1
+ 	"$THIN_LD" -r "$workdir/tu_a.o" "$workdir/tu_b.o" -o "$1" 2>/dev/null || return 1
+ 	record_mcount "$1"
 -- 
 2.53.0
 
