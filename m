@@ -1,73 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330782;
-	b=tu67jpuF4vEaAM/miFGTPXKhmUDmK1fhZTltjSjHfKMOoKIZ8oxsN8DsLgcjnnLSvkeC
-	 NMTk7V5RbxfE6Ow27L2+9GhJoqs2Dw1pggmumzi+cz0ad+MqNFkIhc5Rppwiq7P9w0CDf
-	 /ZNS0D3kKjCD0lnayXwSsitru963AiZjFbs2WVOXIuE/3CR2KxtnOabDXB8rAc164w1l9
-	 miwbNQ/CKyT+yaVZc9zX+T5cQfnRjfFR5adfJ10eKoIpLpjn5Fwkv+A5bvKkLKlsJegrx
-	 g4ouH+I0n+LmYXQMYzwb199EO9FzAQfr6gtL2bB0CV14jyVQ+6wCfxj28sIR3aL2WUw==
+	t=1797334804;
+	b=5b9ByNrxkwyCKIGWsDFfXxo6l1rcK4K+tWAO9J1s6TXYrlP0WkUIFj/6ogAq/vGlZUcj
+	 ZsBZyB9QyA3tjqR2v8WjtEf6fWTyZKOEQl5e/Hco9U7sgneAnBQIYdb7ohB8ijmlAYWZa
+	 BV5kKFrjNyShc7s0D/bt1XMFO3LP46AW9KXTN0oYUHASl8swu01gwUHFO/lASz+KpxAPo
+	 c93MthXrth+MGCYnNsVg0PpRVy5vynwhRsXgVAlG+79XOJI7bNt+uri4XeGBaaWW8lmvj
+	 zhxBQTFYhBGzOQHAFYAtYWjy7jQsKUoEel+6cPcKlJuoeUNCwazntGtApkZ1dIjCuWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330782;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YbUS752aZZGNRHfbN5p+nMRk3pHUADiSZZAqRHu83nM=;
-	b=JAMNJS0Yig1qH7EURJ2pui28EGdVPqpF8DXKvRIauQDRY5C2DKjNWyHO/jZOp5fREQ8n
-	 JW8kP14hrEmm5v0LrmCeuShauVRan6lslbw7yquVv2LDQMaFgvVqtlHzZtjr0miKe9g8z
-	 8qGHtjLdUuOogfIsluzXJa0WuOzRNbDHf+J1pqA53kW6lcTyYYpQd8W+R8YULFDOMwkdy
-	 QUc2nxaxP0XiiT3cbP5HSrfyBGjAHELBLREyiSzgBLJ8BRNy9qrFfoqI+bjlsZ6v34W8n
-	 VyIbgcjzpsJ6yCxmKXxof920xkyM3TVx0CMt/Hv8HL22TPaFgQkGOEw/6VGJNHk3sWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334804;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QSJr3xjqW6ls2BoCHzEeH1VitHTeGKPDHY8I4e66yDc=;
+	b=rM7xeyCVdlAWrD+2mNLjaEQViyyjbSHduLehvIfD6wIlQ0CQS9YO90/eMMRmouEmjoYg
+	 mjsgHp/W5UCcebL9JH2mtlGIEP5Fb3RY4Wyt04uLGgestH8AoTOatFR3zGiLZsNO2bUrC
+	 BbFv3BUjRLn/s/16H7ixM/ktJeE6ULxcfzIAbCosfvWm6AVAyg5lGiIvZAcXQwXNlaG0m
+	 dGwVubkKMh1KgI/Dbjec5EotiXvHCiHedmqqw+m4U/5btarcja4iPZAIkFPFmQ88YC/8L
+	 BpTYXSrc9xtjh29n7WiuYzmMr834nqlFcvw/sIFDEx9CJWK7uHFisnEzMdQ83FjCQhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOJIq4P+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=wobELOMB;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225FD606A31D
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 10:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838D4606A31D;
+	Tue, 15 Dec 2026 11:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 838D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOJIq4P+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1421F01567;
-	Tue, 15 Dec 2026 10:33:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330781;
-	bh=YbUS752aZZGNRHfbN5p+nMRk3pHUADiSZZAqRHu83nM=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=GOJIq4P+poPahLvmJiC+z7rF6rZnRJzwOljIDCXpMsEkUl8ODDy7ZulehhWuNNUkt
-	 mnKs/EDNUkZTXcpZRx7wzZDbW42DsqQa/NmYYR6GJ1iY8iCM0K4LrWCXbowZI3UBJa
-	 tMdI7UseBz4a1DhC+6GszJW9xGXzUR1KPmQEwnGqdIFK4kGpsFkIpRiWy77ZQOBgcD
-	 IHN3W+u35sScemOOwPEHKndQ8EY8z77ZwpoCj0eIPdr2uYVkOPJc2nUQ9Z6wOF8aC2
-	 69gb+ADGrxu/FXkZwklscJ2ak2QiGQ4jm8lKwKRUfS9vDV6egOgBdbJlGv3JrxAIho
-	 t6ypS3uonnxKA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 7A05B1980052;
-	Tue, 15 Dec 2026 05:32:58 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 05:32:58 -0500
-X-ME-Sender: <xms:VxchaysomOaHBXNSKdyA_z8qggVyMECKJ1z5b3v3DzGB0jZl2W1VEw>
-    <xme:VxchaySQEhC6hTRiYstjGfTqyaPV7tfO7jHDEWpGvqClN8ZL7i2I4yj0kkyUdaLiu
-    Vis33y-nNbXWUzmtP0dO9OROescjcdDZ4JFf0gsG3GtKaWKZtF0bvDD>
-X-ME-Proxy-Cause: dmFkZTFBKuReDkJCAqGQSLDEwDrkP6we/itM8kEr9HQvzhLuAlh51iZeM9A6fB2MEN0ENA
-    WUPULjM8lzFsNLMACjdEzKDkXP60vfCl4mFA+3mdNHiaz4LggQM15jK8D761oN+JlcF5EW
-    YEP3/XtT0ObdWUfEK2IETmO5QVtFGRPeUGoJqtR0FF5lgh4zEDllx48JAnAUEMStw5I62R
-    YkcQpQ76POtDcfKGMTbWZeG3ZXs+sOOD2FddW/JRWhXivpiVaMoIEGgHDUWtpjAeDc3iJ3
-    sOHKB5mtshrnNeWes9Ac/rZ0GgVOAA903nJTdhmGHCcrDmRD6gDIB7pPKSpDSlLm8lV+YP
-    UiNX6xZSmCcjFjnRXrNco0bx3o1s6GRAkzCkz80c5KTuSNPjLKQR4E5RCYx2A/UdIL1SZL
-    PH8ZtDZvihbXzhOp5/gIobkx7tlEeVedxH9tdid7YXvYcExL+Rr03/MWTYFk4mFkmNSfU5
-    3KRy+GEhgKeZFcWCv8F/olrj3G4msRqWE01XKl7dRGhDkIc+b71EiUV7ShT8iE/3j56kbl
-    5Rnnuj4ytmfv3qv/3WoiuE2qB9WJll871jkKmfZHSC/8PejdVh9RJFZty1CZGHurYatuSJ
-    tqWAt8qU0axx3s5zW7F43RgScVVTa8Kxp02q3bbFTgzveizjMh7znNg2x2kg
-X-ME-Proxy: <xmx:Whcha5WcFqU79wkLGs5uljCL-WQH8ZfVDEO5XEhwOFHbxKQlM2dvsA>
-    <xmx:WhchaxhAoS54r-rk0yf7ataOC1T6lfnNcDnwFx_W_3RCz0uDW64Rkw>
-    <xmx:Whcha8njA7akWvnftWWmHXAVs2V2_Fh8aRLyNYcch0tzQrT3LRv24w>
-    <xmx:WhchayzwfV7yKmC0a9iqwc4xIJO1NSCA7aFA_LUwXp7m1TU6YjSX2w>
-    <xmx:Whcha_sc5qOeGE8qmWQ3Ap__M-b_gnILbqXRp9thd1XlU1eWkLx868JB>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 33940F800A0; Tue, 15 Dec 2026 05:32:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=wobELOMB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=QSJr3xjqW6ls2BoCHzEeH1VitHTeGKPDHY8I4e66yDc=; b=wobELOMB5zlg
+	90r4IWO/N8B+WbOIvQWp21s2ItBr1gwJMv5ipUii2R/aIi9pvMNySp5kC+MXWJXzVKbId/SdeRprA
+	IlV/bPKH5sgn6/1s+IiSFXr2903HmEmVFdOK0pFInMx2gHZgHQYGuwYSq4pRPHmXRdy7mIjHOFvx/
+	FrRL4FYHeCU6TLBiG3VU+DakGiS8ANAOwo+kmm9DUglCRftylK44kbmpLhZdx9+h+K/RJ7VnAvS7c
+	JdcBbpHBMlKEIVbds7264chwoaIAcqWZqyFlL/l48V5Jl9YVGO747N3GDov/W7Fb+My2XYZ+xp24g
+	FRuTk+ma8I5QepWXpfGn7Q==;
+Received: from [130.117.225.5] (helo=dev003.aci.vzint.dev)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <efim.shevrin@virtuozzo.com>)
+	id 1xdQs3-00HAGc-0B;
+	Tue, 15 Dec 2026 12:39:34 +0100
+From: Fima Shevrin <efim.shevrin@virtuozzo.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Song Liu <song@kernel.org>,
+	Petr Mladek <pmladek@suse.com>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Konstantin Khorenko <khorenko@virtuozzo.com>,
+	live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 3/6] objtool/klp: Reject the address of a function with no usable ENDBR
+Date: Tue, 15 Dec 2026 14:39:34 +0300
+Message-ID: <20261215113937.976071-4-efim.shevrin@virtuozzo.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
+References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -77,76 +70,161 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:32:34 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Josh Poimboeuf" <jpoimboe@kernel.org>
-Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>,
- "Eric Biggers" <ebiggers@kernel.org>, linux-kernel@vger.kernel.org,
- live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>,
- "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
- "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
- "Herbert Xu" <herbert@gondor.apana.org.au>,
- "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
-Message-Id: <993196c8-6af1-467d-8a4c-5046c2f17ac4@app.fastmail.com>
-In-Reply-To: <ayBjHKUNVUlqKaEn@jpoimboe>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
- <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
- <ayBGqsQXvSn9X1B_@jpoimboe>
- <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
- <ayBjHKUNVUlqKaEn@jpoimboe>
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+With IBT an indirect call must land on ENDBR.  objtool lists in
+.ibt_endbr_seal every ENDBR of a function whose address is never taken,
+and the kernel overwrites these at boot or at module load.
 
+A patch can take the address of such a function.  If the function is
+not included in the patch module, klp diff turns the reference into a
+klp reloc to the original function, which has no ENDBR at run time.
+The livepatch builds and loads, and the first call through the pointer
+raises #CP.
 
-On Mon, 14 Dec 2026, at 22:47, Josh Poimboeuf wrote:
-> On Mon, Dec 14, 2026 at 10:05:43PM +0100, Ard Biesheuvel wrote:
->> 
->> 
->> On Mon, 14 Dec 2026, at 21:50, Josh Poimboeuf wrote:
->> > On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
->> >> (cc the other libcrypto co-maintainers)
->> >> 
->> >> Full thread for this patch starts at
->> >> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
->> >> 
->> >> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
->> >> > Data embedded in .text pollutes i-cache and confuses objtool and other
->> >> > tools that try to disassemble it.  Move it to .rodata.
->> >> >
->> >> 
->> >> I agree with the patch in principle but this justification is bogus.
->> >> 
->> >> The data object in question is 64-byte aligned, so it never shares an
->> >> I-cache line with actual code.
->> >> 
->> >> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
->> >> that mark code and data regions in executable sections. Teaching
->> >> objtool to parse those seems like a more future proof approach here,
->> >
->> > In fact, patch 15 already does that (so technically this one isn't
->> > needed I believe)
->> >
->> 
->> We'd still need to update this code to actually emit the mapping
->> symbols, no?
->
-> The assemblers seem to insert them automatically:
->
->    Num:    Value          Size Type    Bind   Vis      Ndx Name
->      1: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    2 $x
->      2: 0000000000000e40     0 NOTYPE  LOCAL  DEFAULT    2 $d
->      3: 0000000000000f90     0 NOTYPE  LOCAL  DEFAULT    2 $x
->      4: 0000000000000000  3620 FUNC    GLOBAL DEFAULT    2 
-> sha256_block_data_order
->      5: 0000000000000f90  3328 FUNC    GLOBAL DEFAULT    2 
-> sha256_block_neon
->      ...
->
+Make klp diff fail if a klp reloc takes the address of the start of a
+function, and the original function has no ENDBR or its ENDBR is
+sealed.  ENDBR in the patched function tells that the kernel is built
+with IBT.  Relocs in sections which validate_ibt() ignores are not
+checked.
 
-Excellent. So this is just based on the .type declaration (object vs function)
-and we should make sure that all asm code uses those consistently.
+Like validate_ibt(), the check does not look at how the address is
+used, so a patch which only compares it is rejected too.
+
+Fixes: dd590d4d57eb ("objtool/klp: Introduce klp diff subcommand for diffing object files")
+Assisted-by: LLM
+Signed-off-by: Fima Shevrin <efim.shevrin@virtuozzo.com>
+---
+ tools/objtool/arch/x86/decode.c      | 12 +++++
+ tools/objtool/include/objtool/arch.h |  1 +
+ tools/objtool/klp-diff.c             | 65 ++++++++++++++++++++++++++++
+ 3 files changed, 78 insertions(+)
+
+diff --git a/tools/objtool/arch/x86/decode.c b/tools/objtool/arch/x86/decode.c
+index 373187553b3..a5f0c97fa5c 100644
+--- a/tools/objtool/arch/x86/decode.c
++++ b/tools/objtool/arch/x86/decode.c
+@@ -134,6 +134,18 @@ u64 arch_adjusted_addend(struct reloc *reloc)
+ 	return addend + insn_off + insn.length - reloc_offset(reloc);
+ }
+ 
++bool arch_func_has_endbr(struct symbol *func)
++{
++	static const unsigned char endbr64[] = { 0xf3, 0x0f, 0x1e, 0xfa };
++	struct section *sec = func->sec;
++
++	if (func->offset + sizeof(endbr64) > sec_size(sec))
++		return false;
++
++	return !memcmp(sec->data->d_buf + func->offset, endbr64,
++		       sizeof(endbr64));
++}
++
+ /*
+  * Does the reloc take the address of the start of its symbol?  A reloc in a
+  * direct call or jump does not.  Other relocs in code, like "mov $func, %reg"
+diff --git a/tools/objtool/include/objtool/arch.h b/tools/objtool/include/objtool/arch.h
+index c9d1a65ebe2..43d1ff2268c 100644
+--- a/tools/objtool/include/objtool/arch.h
++++ b/tools/objtool/include/objtool/arch.h
+@@ -89,6 +89,7 @@ unsigned long arch_jump_destination(struct instruction *insn);
+ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc);
+ u64 arch_adjusted_addend(struct reloc *reloc);
+ bool arch_reloc_takes_addr(struct reloc *reloc);
++bool arch_func_has_endbr(struct symbol *func);
+ 
+ const char *arch_nop_insn(int len);
+ const char *arch_ret_insn(int len);
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 95d0d86666d..c73225fd633 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -10,6 +10,7 @@
+ #include <objtool/objtool.h>
+ #include <objtool/warn.h>
+ #include <objtool/arch.h>
++#include <objtool/check.h>
+ #include <objtool/klp.h>
+ #include <objtool/util.h>
+ #include <objtool/special.h>
+@@ -1205,6 +1206,58 @@ static const char *find_modname(struct elfs *e)
+ 	return modname;
+ }
+ 
++/*
++ * With IBT an indirect call must land on ENDBR.  A function can not be called
++ * through a pointer if it has no ENDBR, or if its ENDBR is listed in
++ * .ibt_endbr_seal: the kernel overwrites such ENDBR at boot or module load.
++ */
++static bool ibt_can_call_indirect(struct elf *elf, struct symbol *func)
++{
++	struct section *sec;
++	struct reloc *reloc;
++
++	if (!arch_func_has_endbr(func))
++		return false;
++
++	sec = find_section_by_name(elf, ".ibt_endbr_seal");
++	if (!sec || !sec->rsec)
++		return true;
++
++	for_each_reloc(sec->rsec, reloc) {
++		if (reloc->sym->sec == func->sec &&
++		    reloc->sym->offset + reloc_addend(reloc) == func->offset)
++			return false;
++	}
++
++	return true;
++}
++
++/*
++ * Can the original of a patched function be called through a pointer?  ENDBR
++ * in the patched function means the kernel is built with IBT.
++ */
++static bool orig_can_call_indirect(struct elfs *e, struct symbol *patched_sym)
++{
++	if (!arch_func_has_endbr(patched_sym))
++		return true;
++
++	return ibt_can_call_indirect(e->orig, patched_sym->twin);
++}
++
++/* Does the reloc take the address of the start of a function? */
++static bool takes_func_addr(struct reloc *reloc)
++{
++	struct section *sec = reloc->sec->base;
++
++	if (!is_func_sym(reloc->sym))
++		return false;
++
++	if (ibt_ignore_sec(sec))
++		return false;
++
++	return arch_reloc_takes_addr(reloc);
++}
++
+ /*
+  * Copying a function from its native compiled environment to a kernel module
+  * removes its natural access to local functions/variables and unexported
+@@ -1410,6 +1463,18 @@ static int clone_reloc_klp(struct elfs *e, struct reloc *patched_reloc,
+ 		}
+ 	}
+ 
++	/*
++	 * If the reloc takes the address of a function, the original must be
++	 * callable through a pointer.
++	 */
++	if (patched_sym->twin && takes_func_addr(patched_reloc) &&
++	    !orig_can_call_indirect(e, patched_sym)) {
++		ERROR_FUNC(patched_reloc->sec->base, reloc_offset(patched_reloc),
++			   "can't take the address of %s(): with IBT the original can't be called indirectly",
++			   patched_sym->name);
++		return -1;
++	}
++
+ 	/*
+ 	 * Keep the original reloc intact for now to avoid breaking objtool run
+ 	 * which relies on proper relocations for many of its features.  This
+-- 
+2.47.1
+
