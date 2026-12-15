@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360691;
-	b=sQQidrntc/1ZCOCg4vi4ZzYbWLcLrQh2bxcG/2rf1tHjREdMk/MUmdkOf9vrbMvk06dH
-	 fPLAtmlFqQOVmNPQKqHfaJZYoN53CYj9YTyM65kZv78dc11geki01rkfMYtP1w2MneXJj
-	 INKwdya+Tq3GNCh6eGChhvyKGNM0PgiLaVdGWWzTMXML0jWJEkoQfGljCMQa1EbUZNCqw
-	 6W2pjdvvKvmORJxrED0ft0dnKHBul84Xp6aHG/LxjjAgJ5AQ/GouMmSMjSg97dxUqaRKr
-	 CeBr3prS6fUNeZW4WyH/Dgjc224QVBhJgYrJ4ZeZVYEaiF3Oui4SGOPerRirh64qOYg==
+	t=1797360734;
+	b=zT4DIwtQuY3TBpIlLseVguVBdwfxt6ZPw+XZJ3SfSnCJDohVtSgp+yk6XAn1uofxO/kT
+	 pbO97Pbd02RjmXrNpx/6JghXukf6bLgOS0ZyuUwNrFNn5iwEyXAV7u/x3ghEPZ5x8fmJM
+	 8YPVLtV8da1am8RtBustgVgYuxXSmNaUWWTa9zrnFrboE3pB7b85kSD8+5N+RhKWV6gCW
+	 6tOagKcHN0iPyQcTcovAQNTaOYfEIv2FhHwLDtWo4i8X2FEfD6wC85Yit6rjn2bZQpSHl
+	 FqPw/XaRQXWAQqNzhPUWABzj9au0qH/xc3bFcipi096kq2BbehRYqI/I12x4Dvg2QAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360734;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=fgYbFfcWTRwWuRwGblD00FztHEPW3ZqQIEg4pKXu6Ig=;
-	b=wWtuJQFgVQkQVnKepcVUbZZUFdam4jZTLLbM7YYl1FUDyPSeWafWbQ4yAHA4ILe4uorT
-	 3E150igXDVD8zz1FkWeRre+A5qDtRf9E2KhEAbJVgWYZoQlFtyW9JexgKhMPBWStZ8a/Q
-	 LuqX48rkMGcBUk6+zpNJOPKyqduOft5etZTOEerpsQiTjy6f1CXy9REyQMpTHh8Q+VrZF
-	 E/VopDHFFnlSzMWaz4G+/mU46wpP6mtk4mWezQYxTTLsSvtfpzz/2ue5IvEbcxZIyh1EB
-	 t3wKBAGRrUjPAcTMWY8i/b/XHzjCCbu0GsQW+iqsl3a7MDV2Tjv65mf4WlasAZqiygw==
+	bh=LIHLG8dvgJzUjX1vlbo2ujq0oXMHbaQrLDHBoAowk9E=;
+	b=bsUb9e86jaJrhwxeVmpLu4iPszLTmFdwY/e7ugAr2vMxIsOCjzvi5NmxUdFtPwccu1S7
+	 F2+pAiR4+MH6+KiEKoQXkZmw6z4gAezxf1DemA4W6MWSP1V5RW+fDOOuny9gQoTri33hB
+	 h0KRonr5wQ6d3WmlI7JCrALITahnoVuIxrLU2VfDEsPRpdSo9NQXahweUlf1EPKb8CVCW
+	 FxZecv1GV6+Ughba4avZdQXd/MlwpndaWuf1zAn2JWO97M7RxcrzqBKWBJ0Ntli8TNe+s
+	 XLW97fF7ev2En4p978N7sDCcqgplNCJaN2XjF81P7L8JZC3kZyuWqVXvWrQzslWTF7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBsd9SK6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgRb5Qyb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171EC606A31F;
-	Tue, 15 Dec 2026 18:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B496D606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 18:52:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBsd9SK6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C7A1F01564;
-	Tue, 15 Dec 2026 18:51:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgRb5Qyb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850BC1F01565;
+	Tue, 15 Dec 2026 18:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360690;
-	bh=fgYbFfcWTRwWuRwGblD00FztHEPW3ZqQIEg4pKXu6Ig=;
+	s=k20260515; t=1797360734;
+	bh=LIHLG8dvgJzUjX1vlbo2ujq0oXMHbaQrLDHBoAowk9E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HBsd9SK6LU0eHshLqJRW6nfOb5AL+LLcVtJcsRjK6ukpq5dR4u8UBMPYan4uaRKjV
-	 dXMHkxxpzuI0vppAjHgtwhmTXotCXaeWjZIqC62qXGqd9PZnkjRH2XAlrT+py4/lfb
-	 rUx3FT5+S0bGYdImqWsXNFnoNxkddptP4m0r1aZHZKkGXyhE9Rpnk/iduFfrkfjigH
-	 8UJsQYUvDlNrimRt74TCwuvWw9A/rQlaF/pS4XBKvr+ECVoGnIMTQ3KczAC0wJKvrI
-	 1+s90pgkZ9tx06AZFU2X/Y/QNXfQQtd13E7KFDJMAQmsY9PvdIBsDW0DA1y4DZIHmc
-	 iDJzGCAyCAuog==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 63C90198003A;
-	Tue, 15 Dec 2026 13:51:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 13:51:28 -0500
-X-ME-Sender: <xms:LYwha99jIoNHtut395jhmyeq6RfGKAu65lZX7EMH199UMMR82lu1bg>
-    <xme:LYwhayKnX0o_h5WBQN4XMFKAjI5tRJduWEyg6S861jNZkEWz4vkb7mv4QDU453mW2
-    QAu5q3OELBjU1e5LaqM0gY90Tqz2r0gERJ8fgAYBi5kxRs19zNWiZtK>
-X-ME-Received: <xmr:LYwhawf5-P6__9fg5-54X_CV4pQoHnDJva5T9iATm7JSatU0LXrWTpz0Tw>
-X-ME-Proxy-Cause: dmFkZTF7xBAM2jWlXhLYdC5WsPx+9R5qBG2XUezO1luUn5DP1Anqld9ldcE50q/xTPM3Kd
-    8b7dQeX3vVZFvSlcnF8E/LUzv/c6OSRzainILjnBSKmVzvhY1XvK+s37CH6tKOXM2yjdw3
-    X2a4co1WFy6Fh68UTThTuD4UlK/NOFpTBYufmJG8S6Fox2p6ELEgOhJJ1M56lvonw4Rvcn
-    1Q7GoAU4qjy4/rjLwMYUSsLe3IYr6Adtte1gMErvsT8ZLJxJ1kXdE+I4eLDMAkeqgGdin3
-    MgrdCpiO3RCeRFW+v0Kk8uGiC+ZaCUSSlaTN/OZVLSYfmfFkdSLeuFttQ9tHd1NwPyETjR
-    tQ8zNyt7WnLPsgo+llR3wsVhR+CcREinEkwb55sllwjI+9c+zq467gGvtUa/ME6gI3jl+G
-    eGVvcMthenoA7s3Rv/U2B0WwD7+3ldAlh1LZGw0udXbJEloTwnDJVF9ThHf5wS9Zg3ps+i
-    WZW6lv67naY+nkYRdkA60NtpRghe/Hy3gs2eOPKvzbgNbTvF4wDiFwGy6VMXdq3oaWX5+2
-    4bH3+81dmMaVCaYQsCpZW209ZukFPNU2dYETTscZBf8FHBbFM3GSasn4eaMVPZbGza+05z
-    q2ORtruFUul4yLPVh45HFLwDJOObQ/EnoWzAyPgPNCtXMjgRBmSsb8BQ9vWw
-X-ME-Proxy: <xmx:LYwha_aoavrUCMc_yrdnlk0zTbg6o5jSWGvnHdGOFwUmHjkRUChLIw>
-    <xmx:LYwha2BttoHWzOOpOEyx5NNwv6aujHNpp_jSql5oJw8i5ZsVPlD1uA>
-    <xmx:LYwhayLZOUvoP44YIRjyckUKPuhgAVmBstFjpNZlgvmMd0kH-eI8Iw>
-    <xmx:LYwha9rkzw4Mia40JVb8z2-6r_iJUz_WUe0RhxIWOG1GIsN1EKLclQ>
-    <xmx:LYwha7PzKeG07BJkzSkJq-Al2_2qC43mmyfNjGQBs3gzFErwi65N5hZS>
+	b=DgRb5QybNyh/CvMkufHP+TN/xFA6VbVwbmM2+5aRMLXHeqxxjG4LV1GOPKgzXiUfs
+	 GcAto7bhpPrc6VIKbP/lqYOVqMOjXjS0cIP5AjY0bo1j6HrNFKaVcaZv+wfU2vl/nN
+	 iKX+RijbtuDhn02fHP71Du0tb80dKucXb3jCAO1nBxJf50RMHWE2E7V6ueALCGxUzu
+	 CIaOIgOG3TuelYEDly2la2ERuCb8AAPVGiHRYNiCqYZMWpPLSw/4VjdFHrs/4I5MV/
+	 kge3Nd05WkuVBQbhsM6PD30my+26EO5QCAepdDFEzi3qk905iwT5xAnWQcRrJg2xE2
+	 asaxBaMdgLPNQ==
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 25EB1198003A;
+	Tue, 15 Dec 2026 13:52:10 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 13:52:11 -0500
+X-ME-Sender: <xms:WYwha7-MfP2pkC5dyhaWSWQ3ysChAaGu7vg30HJSrlLhmTtfI_E3cg>
+    <xme:WYwha-DKTQutDEf58vcjNl9jAJWmdAnNAy2vJuVL6hefyxGDoQN8Rrq24Y9m7Xkfw
+    563hx2jw77e-4cSg_9M-1i-tYSSibDM3TYAMHCwBKA2gBFFE-ZD_AEl>
+X-ME-Received: <xmr:WYwha1v4HBHFNyNEr3swRdmtgLpgU7qsxmoo14HtV2apToYK5Md7vIsqIg>
+X-ME-Proxy-Cause: dmFkZTEfLOkzw6bIVY3NJBhbnJsrnQts/AemBB/M0TSHTbfs+vO7YdgA0jB8rRx4SA5GIp
+    dUec90O7spBqOaWK7STd1Y4ecRUpTislm2G6VT6BxsRkp1urpdmtHC2QunrRBmDyav1BiO
+    FjIorADqzz6Pr4+Mz0UhYPnQL7WoWMU6+MQ8jcoc9hvyuWJFBPlqb2ggKu5b76+eYUteOI
+    yiNtJp54Nfsd2Z/tC77Gpcnqwdrw8nPgZ0oY0CABQtYbiIV2FTOaYEospf7u4KBtMPT+We
+    nIxOpGnp3rHPQZDrhwunZcDI7lSkJFFnMcTlOGCojX0+dLqj1KseSUqKyRwvEzurAN5aVu
+    HU4V1Sj4TygWwVBxv1J8wSy5i52ASNTAt+U9T//u2HJvvo3UjlpO4e5cf/Di7sS0rfiqP9
+    xjlLYaa9fZtnyuuewf6Y0bnbKna/KZSwp6FtGWKVnn9yfPLAwOv8i+f1smUScPY4Rb7cB6
+    82cE93Oj1msoQORRVRanrBsPGt5LjkrI9NOYjXzVATAx3vrPpXy48/bk7IUKA/zGf2Jqby
+    FeZ0ovBlLNeJC2OJtif13wrolBEDLOLsnyNAplNzqgD7PhlOFpIR003S0244uEgVS9x+f2
+    AGeIDQHa+QYE12zX7Bj1L2F2edDjVhZ406nXJJUDGQMsgthgSKp4WKHj8AtA
+X-ME-Proxy: <xmx:WYwha2H5EiY0w8tA1x5nvFGjDS9fSN011JuzY-0m2-IjQlQNj9cMsQ>
+    <xmx:WYwha49bVlvuZCsDSUnPB2uCIavO0Lms9Q0WpTbWGtYh5DDT25lkvw>
+    <xmx:WYwha0NbnUq8bo_-V-JvNuDr1wvBlSe_eAltWZICxg7tPu3-i0nPvQ>
+    <xmx:WYwha2i00yYeNwUS3TFyfHTXF3CkVausq_I6ojSeXg8YRbHH_9yymQ>
+    <xmx:WYwha7TcEwoZnkyEh90WmcjdvLtqq49xZuVV2YgEjQSNtxXR4TWW4ffl>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 13:51:25 -0500 (EST)
-Date: Tue, 15 Dec 2026 10:51:24 -0800
+ 15 Dec 2026 13:52:08 -0500 (EST)
+Date: Tue, 15 Dec 2026 10:52:07 -0800
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
@@ -76,11 +76,12 @@ Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>,
 	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
 	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
 	live-patching@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
-Message-ID: <ayGGdDgjFnMvKiGY@shutemov.name>
+Subject: Re: [PATCH 2/2] objtool/klp: Add test for ThinLTO-promoted .cold
+ subfunctions
+Message-ID: <ayGMPw_Unw1nUMa_@shutemov.name>
 References: <20261214193703.143922-1-kas@kernel.org>
- <20261214193703.143922-2-kas@kernel.org>
- <sashiko-outbox-269379@kernel.org>
+ <20261214193703.143922-3-kas@kernel.org>
+ <sashiko-outbox-269373@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -92,43 +93,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-269379@kernel.org>
+In-Reply-To: <sashiko-outbox-269373@kernel.org>
 
-On Mon, Dec 14, 2026 at 07:47:54PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Does demangling foo.llvm.<hash>.cold here drop the .cold suffix and make
-> it collide with its parent foo.llvm.<hash>?
+On Mon, Dec 14, 2026 at 07:44:09PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Will hardcoding -plugin-opt=-split-machine-functions cause this test to
+> silently skip on newer LLVM/lld toolchains?
 > 
-> demangled_name_len() truncates at ".llvm." and returns everything before
-> it, so both foo.llvm.<hash> and foo.llvm.<hash>.cold now get STT_FUNC and
-> demangled_name "foo".  By contrast, non-promoted foo.cold keeps "foo.cold".
+> Upstream LLVM renamed that plugin option to -function-splitting=all, so
+> newer ld.lld versions reject -plugin-opt=-split-machine-functions and
+> build_thinlto() fails into probe_skip.
 > 
-> If a split static function is unpromoted in orig (foo and foo.cold) and
-> ThinLTO-promoted in patched (foo.llvm.<hash> and foo.llvm.<hash>.cold),
-> find_twin() via same_file() rejects the global promoted parent and matches
-> orig foo to patched foo.llvm.<hash>.cold instead.
-> 
-> Because calculate_checksums() and create_klp_sections() skip cold
-> subfunctions, the modified parent function is silently omitted from
-> .init.klp_funcs.
-> 
-> Even when both sides are promoted, find_twin() and find_twin_positional()
-> do not separate cold subfunctions from parents, so modifying or
-> resplitting a promoted function can fail correlation or cross-pair hot and
-> cold symbols.
-> 
-> Also, llvm_suffix() returns ".llvm.<hash>.cold" for cold subfunctions,
-> which never matches the ".llvm.<hash>" entry in suffix_map during
-> find_twin_suffixed().
-> 
-> Preserving ".cold" in demangle_name() so foo.llvm.<hash>.cold demangles to
-> "foo.cold" would keep cold subfunctions distinct from their parents.
+> Commit 2b358510d5cc ("kbuild: AutoFDO: Update split machine function
+> argument for upstream rename") updated scripts/Makefile.autofdo to probe
+> -plugin-opt=-function-splitting=all with a fallback to the old flag.
+> Doing the same here would keep the test running on newer toolchains.
 
-Right, both reproduce, and both end the same way: the changed foo is
-reported as a new function and is not in .init.klp_funcs, so it does
-not get patched.  For the second I used a foo that is no longer split
-in the patched build.  In orig the parent and its cold part both
-demangle to foo, and the patched parent pairs with neither.
+Right.  v2 tries -function-splitting=all first and falls back to
+-split-machine-functions, as scripts/Makefile.autofdo does.
 
 -- 
   Kiryl Shutsemau / Kirill A. Shutemov
