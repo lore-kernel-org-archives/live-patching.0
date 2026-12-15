@@ -1,59 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336348;
-	b=O4v5T7Vy43WaTG89zJNZitjdCv24fZFjfMJ1rJ4RSYhzi8il2zyhz9/Baf1wO7Dj9FLq
-	 H1O1++yIdJDwii8bnMASp+YcOvRv/YYJUU/BerpYX18yjS50WHpaBv3/89M1YvHbiKyUU
-	 yqkIUzvzHOpXW6ilEX0sCL57z6moWJvy9dxLcgBCBWS/zC3YO/5DcYtdCESn6eVdX1RUG
-	 l4h99wVJ+kKQRZ3tVohQsa/103OeoI82ceCdgdSyQb1yCbYPvDPFbOPqPGdPQMOtVb5ns
-	 sd7X0M7jDQ1/2wLR/yfMmpGAGSqS2kqZU6UxviuoPx/tqtqwb9DCLcJpReQ0UDD3acQ==
+	t=1797342429;
+	b=Q9gxE7E1Rj6V/73VOFo5ZmRkg1qHAwl2IFFLBrkayER6H/7Scm5XVv6YMeoNKXmmEoSi
+	 nOebmsO0iO5g0Wep9A9ZMsPI6dMe8aCYXZ3TEpURF8z8oplTNxU3AVj5XXsuIur8eu8RZ
+	 gARyWdptNvmpojLwuD5rFJOeIWFgM9bvVyFtuSulQM8gS05qzNJPLcPKVNjxYe8KvYiuF
+	 svU7o7WjO977bBLMtqJazA1dYCo3G0ydvCwIFzmZMEcTYZ4jCzPCh5CaQ51ifzCR6h3k/
+	 Rj/7cJLFkUDjs+mvOlSTfW1n4Qq8gHHXJTVm4C71+GUgG8PHGwmqzr9PQfu3B2JuB4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336348;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=e0KtJPNnfS34BHe+1RuUvt41ZiD6tWJ383q9jenYaSY=;
-	b=IJSWCfxGNamYapJEGkxNU36FXjcOVnyiNrQBExmTpldj9kFFA6XHLZpqVSNPgPlaqayB
-	 +aFeNndX8wrjgqbLguwqyaOCkO5BDG836IV/SLQzLG2raeurZ+wEq38poQ890BzLdwYPo
-	 CCwCKBI628aLr+Y81hjurb0If0IgQAUNltGu4d8r/U+k6UeGZFhUwiR9SrKho+GQrdZNv
-	 3BgsijatONtJ63NSfc4D+fpS51F+PYuknG30NtqSF5nyj4Hge6lBAhjKyPREQWNheIA+v
-	 2JrpmeBh8HKG3YJHtWJiU7fW8xqgBL2OQMZ2pLBPxjejHJPFElT/bi6lvplkyevoCBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342429;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=;
+	b=vYxqT4UXq+fZqHMDPmyMvCwDHhtDMsyMqBR7RU4L/TnE4D4Pzjgntjsi/3jCThCD/MBj
+	 VOA3e5P4mH9Uk+kYbFci4XV9c4/5015+sJy3US4YmOQKO8qGYioy/Q1z1MQp6PlDD5KEN
+	 z5LBDIvLHZe4hYKdswKC2ei75an6K+Z1Y4IFCIhr/6+aoaX5gtfLApeibetvxVYNmc3+c
+	 yyRxLYgkElfyOCAwZPJK7IT5hsxxbjbDQ+jm54AdQhrtBruWQLQKghubxYxNmGPpzfa+K
+	 qgwi3OK0J+iBUcZbREefr/nvONZRTR9Wikt0NVVN6VjLuQm+6fRbywzZWJm1pgp5kpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB8PqjrY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1403C606A31F
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 12:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D97C606A31D;
+	Tue, 15 Dec 2026 13:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D97C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB8PqjrY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55CD91F00936;
-	Tue, 15 Dec 2026 12:05:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336347;
-	bh=e0KtJPNnfS34BHe+1RuUvt41ZiD6tWJ383q9jenYaSY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fB8PqjrYapKgI4CtTVfwrzGaGmi8MwcPEIAn5AMjREVyP7dwYK1ZQH9sz9BkrCEZG
-	 tCPSqdKV8INcm8oRIuVJa1HtakVyyBE9xav6RLMEZ7IfUkRbAcT8UOdlRDtv6s/kmx
-	 7vwUCQp5ymt2uJ7M8dU/v1BCT3BQE7vWW54jTf0RGEP8gl+c2U08d3YMPl6da4sIsT
-	 AEmVvRP7F8Qx0tshgCwK9FIYBVstJmprkDwYVJqbekpI8jB37s4X7EwhmBjFSsj3AD
-	 S1nQlla8pM9sTkL30siVmu5FgdFueJw8790mk+3TqzVK4qSuj857eJz0AoAnZvFtrE
-	 ylgKoZjiZ1nvQ==
-Message-ID: <sashiko-outbox-270538@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] objtool/klp: Reject the address of a function with
- no usable ENDBR
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fima Shevrin" <efim.shevrin@virtuozzo.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>
-Cc: "Song Liu" <song@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "Joe
- Lawrence" <joe.lawrence@redhat.com>, "Konstantin Khorenko" <khorenko@virtuozzo.com>, live-patching@vger.kernel.org
-In-Reply-To: <20261215113937.976071-4-efim.shevrin@virtuozzo.com>
-References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
- <20261215113937.976071-4-efim.shevrin@virtuozzo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW
+Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1D0BC406E2;
+	Tue, 15 Dec 2026 13:47:06 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id 182612002C;
+	Tue, 15 Dec 2026 13:46:44 +0000 (UTC)
+Date: Tue, 15 Dec 2026 08:46:34 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, x86@kernel.org, Juergen Gross <jgross@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, Tejun Heo
+ <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon
+ <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, linux-arm-kernel@lists.infradead.org, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Huacai Chen <chenhuacai@kernel.org>, WANG
+ Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, Russell King
+ <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz
+ <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, Arnd Bergmann
+ <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org,
+ Michal Simek <monstr@monstr.eu>, "James E.J. Bottomley"
+ <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>,
+ linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, Chris Zankel
+ <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, David Hildenbrand
+ <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, Anup
+ Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+Message-ID: <20261215084634.72e03a5d@gandalf.local.home>
+In-Reply-To: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+	<CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+	<CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+	<20261214152708.56270e66@gandalf.local.home>
+	<CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -63,109 +92,25 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:05:46 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 182612002C
+X-Stat-Signature: hr4z4ggww7iwm1gk7abgkbs9f53djetg
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+dD8LtTf6w544TSj60CmBDMBOPis8nvI0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=; b=hn32VENWBm/pzGoCbuY6PL9OOcH4fgMwqWkEd619wNSUEVg3020PCykOekICiaRRGxjhCKr6a9JhmzzcEVA7RxJNzTPoj/RjSivA5ZrxLwFvGBKfahpsSRYVWXtLuVKXS7jE652qsrNLSMGzaxGDzAkLv65tkYXkb4jzU1BmywY=
+X-HE-Tag: 1797342403-460724
+X-HE-Meta: U2FsdGVkX19lPUTV0hT2Hap/LXNavZ+oFeCjHrNW9XratZTy9luN24Cziywxt+CgE3gRijOmwhy6WwO9pDbhTm+k6FrBEiF7d22E+ihqUbuNKZ7+rogjUoJI+Du21hXUbsWHJkK8vu6uVNKIUxqxH60kW5va7sGVZzI4fHKQD+LTPV8qgS/PF4oKuj3qGG4pw2SRw1UxaAG2nKiUXHoQjgbNHKD1CpOaDETjkydbwo4i7an+uIw2Y1BY1wMvPUzhl1cJUfiRBvsHRIVkkRA82NQGz/jW0Z0IaZpArPhy/wRrle4ZMcqv9bKfDohcc0mzx2RuHRLRrH4JtZJho9uzEPOPuYOIOOssrr2tBrMX8IcwngCw13WPDQ==
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] objtool/klp: orig_can_call_indirect() misses unchanged
-  functions without ENDBR
-- [Low] objtool/klp: ibt_can_call_indirect() linearly scans
-  .ibt_endbr_seal per reloc
---
+On Mon, 14 Dec 2026 16:51:24 -0800
+Song Liu <song@kernel.org> wrote:
 
-commit c2346e6a5556e7f00f8ba73c75f9dd12a9a4bd41
-Author: Fima Shevrin <efim.shevrin@virtuozzo.com>
+> Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for the
+> tracing subsystem. Shall we apply them to 7.5?
 
-objtool/klp: Reject the address of a function with no usable ENDBR
+I'll take pick them up.
 
-This commit makes objtool klp diff fail when a livepatch relocation takes
-the address of a function whose original lacks a usable ENDBR instruction
-on an IBT-enabled kernel.
+Thanks,
 
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index 95d0d86666d7a..c73225fd63307 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
-
-[ ... ]
-
-> @@ -1205,6 +1206,58 @@ static const char *find_modname(struct elfs *e)
->  	return modname;
->  }
-> =20
-> +/*
-> + * With IBT an indirect call must land on ENDBR.  A function can not be =
-called
-> + * through a pointer if it has no ENDBR, or if its ENDBR is listed in
-> + * .ibt_endbr_seal: the kernel overwrites such ENDBR at boot or module l=
-oad.
-> + */
-> +static bool ibt_can_call_indirect(struct elf *elf, struct symbol *func)
-> +{
-> +	struct section *sec;
-> +	struct reloc *reloc;
-> +
-> +	if (!arch_func_has_endbr(func))
-> +		return false;
-> +
-> +	sec =3D find_section_by_name(elf, ".ibt_endbr_seal");
-> +	if (!sec || !sec->rsec)
-> +		return true;
-> +
-> +	for_each_reloc(sec->rsec, reloc) {
-> +		if (reloc->sym->sec =3D=3D func->sec &&
-> +		    reloc->sym->offset + reloc_addend(reloc) =3D=3D func->offset)
-> +			return false;
-> +	}
-> +
-> +	return true;
-> +}
-
-[Severity: Low]
-Does this linear scan over .ibt_endbr_seal scale poorly when diffing
-vmlinux.o?
-
-clone_reloc_klp() calls ibt_can_call_indirect() for each function-address
-klp reloc, and every valid target runs the loop to completion across all
-.ibt_endbr_seal entries in vmlinux.o, even for repeated references to the
-same symbol.
-
-Marking sealed functions in a single pass via a flag on struct symbol, like
-mark_traceable_functions() does for __mcount_loc, would avoid the repeated
-full scans.
-
-> +
-> +/*
-> + * Can the original of a patched function be called through a pointer?  =
-ENDBR
-> + * in the patched function means the kernel is built with IBT.
-> + */
-> +static bool orig_can_call_indirect(struct elfs *e, struct symbol *patche=
-d_sym)
-> +{
-> +	if (!arch_func_has_endbr(patched_sym))
-> +		return true;
-> +
-> +	return ibt_can_call_indirect(e->orig, patched_sym->twin);
-> +}
-
-[Severity: Medium]
-Can orig_can_call_indirect() miss unchanged functions that lack an ENDBR
-instruction on an IBT-enabled kernel?
-
-clone_reloc_klp() only runs when patched_sym->included is false, so the
-target function is unchanged between orig and patched.  For an unchanged
-__noendbr function like io_serial_in(), arch_func_has_endbr(patched_sym)
-returns false and orig_can_call_indirect() returns true immediately.
-
-This leaves the !arch_func_has_endbr(func) check in ibt_can_call_indirect()
-unreachable for unchanged functions, allowing a livepatch to take their
-address and raise #CP on the first indirect call.
-
-Detecting IBT at the ELF object level (for example via .ibt_endbr_seal or
-ENDBR on any defined function) instead of on the target symbol itself would
-catch these functions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113937.9760=
-71-1-efim.shevrin@virtuozzo.com?part=3D3
+-- Steve
