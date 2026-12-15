@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345384;
-	b=QFLqi97ADbIp1WDum5fgBd/OlJtXjOI0hT61Is7yVuf8MxIPRm/yQST9dm1xmjaX11TM
-	 iWOg1jMasqQj0nfY4/UDAnRD2c+RkwPURtnU7Fkj8m0pis80bB49RuXgq8LC1GWd9ById
-	 d4K+ZTLUT8Culx8KOb0b3iFVX1t59DRF81vK7IJyibUDzkWgazlcThcLzJkkBXDojagQq
-	 GB32S4AYNXPWcr4Iyn9ILACHKhN0Lqn9nCzZ4AYUBCKVSlfPxfqa7eZgBD0gJLe3CDHEr
-	 mGE7C+H6RhhmBwVY2E9UVUlFDsxvTjXvJWTH8WDroOucf6mryI7ExQErOYOYaxS7Pzg==
+	t=1797345410;
+	b=tf8FNHNxKcj01O+BX+II3GlaECaZuEJRVkA/cbqq5drLsdLp4vZ/+vEDt/WChv6r63n9
+	 pyN5KLTCVImy5HsPEUm7ir3bzjySJvTAfZDYClxFkd+HjyyKAWOOhkbmtyP6hoOfMjBJx
+	 //+GJivs9mRfjJ0nzNbJjxsLDy4nf41d6RgtgWP9DBsO7s9xV6N9i8ASel9Dnuf3NhgBB
+	 YravlhCqri+Jh79olygQOhz/N8OtKcVlBUyhBv4hxiL4wzj75R5zwBzp5z/Zi5+05rdKH
+	 4FEcPNd55IrS8zPNF7JdOdGnPVDACDb/iuQd026f60LTn+Iwsv1Dyx3WK24B/y5ylZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345410;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LGCXrUyLkgVfWaKHiBD+hkFqPTdg0X2H9koKVvvCdtE=;
-	b=wL0ZrxDm6fN2xW3qn4mtVeAJczqROx/6hgJuYJnNQCFj+zxaSrbzISlp7Kk16vXKavE6
-	 cVWFCT1OLz5WQv+pfUroThmMCuZKyaqkosr98oQvUmjK+Dq1yLCC0C2dIPyHG7rXzNuOv
-	 RAufVfV7A7xji6brAvxQEu6O520LFoXicX0Tjp6GE8fPFz7N0IUrxUPO45n/lLTARmYVE
-	 0M4BmVABLIzrfyS0fpADq78HFXXt8iLzrYpzchb4fA+gRcTdd1SP/wyvjQsUzkvjV6B+F
-	 XKDQkkR6VIa3i9G8owJj5ZjXoLxTUjtoeB2uNTfy4ugQhaRvTQFXsajf3kejGNgQxGg==
+	bh=IocCcBIayrS1Ktv7Nfs+ROBTJ7bDygRP+WyntdMbRy4=;
+	b=KVGaumgSDMHrNYL9kcpRMOBkunHE5g9inmqVA1AZwLF3SkFZ0EIbRKJ+IXuvtuUuJaXU
+	 dVJR342uBEw7A9PxzbfqSZQFEXzKrlTOjEzXfWkcXFNBrAt+G83LXir9EVQsyR/XyelZD
+	 T46pC2IaZc7hAYH02zbFkWbx5WzoTxvlMg0MG6S4R1kp1RVPqJYdrQhZh7M0t2INM7sPV
+	 jDLsK+o81cfX4kKbuO97/izV1Fg+2W6Tt04aaZ/3NmturqhhBCXJO6iuRNigrrPTuPV+A
+	 0aQULSDO8MOhzRvYXguBRHUXI6m704KNXltp75QYLKzyHZCb1mcPX5yMZdHhlArzEng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWnnbBmo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFbZAZde;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA9F606A6A7
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7533606A68A
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 14:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWnnbBmo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8ABB1F01565;
-	Tue, 15 Dec 2026 14:36:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFbZAZde
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2981F00936;
+	Tue, 15 Dec 2026 14:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345383;
-	bh=LGCXrUyLkgVfWaKHiBD+hkFqPTdg0X2H9koKVvvCdtE=;
+	s=k20260515; t=1797345410;
+	bh=IocCcBIayrS1Ktv7Nfs+ROBTJ7bDygRP+WyntdMbRy4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XWnnbBmoqt4KjHscxZ2GPgbPm41rIckY0k0FXGHjgnCOncT7t3UXAYjoLaT6MUEcw
-	 qtAjSajZuHoUxj+qqZXb9vzCz26OnzK8Lxg3RcNq9FBI0fhCLRz9eVJbBVyqkt17qF
-	 yO/G/SpoVOG0HpWmQAdBCew/34erf9Bi4EiLHMY1Mw9OFFXi5/hQSVwqmh67lIW2OE
-	 6EoCu4B/9cfacCyOVygCCTkwdyiT3Hnb7LtqCahNqAxvcUSIBWQHas1QlidFyMIWP5
-	 cSMgGP16ODUwiNx6gagMTMM1XEbmrhMaixb/ZlgmeoenRUltDk/5kCGwEZasQHYiIw
-	 yAs5R/sE+fWUA==
-Message-ID: <sashiko-outbox-270835@kernel.org>
+	b=OFbZAZdebAqrOrN3vLX0tqE0BoxrVJzaxs5cxTsunXBkYujp03kUqfxi4GoJDH4Ro
+	 aw8IK4ToMXx1E91AiUSUdpDwhP+/74z4NVzu0nlYsvcjNxQPdVRQkr4Njw1cXOX2hv
+	 YEm8Nhrxv9kLCZ9YM22CTXEtUXtMLTl4OARJOynwYscEiSgkzfV6gSXKEZI85SgGlx
+	 k0tNqvVEl624ZnKCvUGKVpv5DTus1JXIpUMq3LFQ8HuNoywcUgeRk3PSoDlk4ne/Uk
+	 HqeVqXeyyj08Ul8ZrKib6fgD6PaC91LXs9HgCIKNCMVAo0g7PiP2sXmI2YhROdF0Au
+	 Wv8YXmSPmqWig==
+Message-ID: <sashiko-outbox-270837@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 08/19] objtool/LoongArch: Add arch_adjusted_addend()
- for KLP support
+Subject: Re: [PATCH v5 12/19] klp-build: Add LoongArch syscall patching
+ macro
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "George Guo" <dongtai.guo@linux.dev>, chenhuacai@kernel.org, jpoimboe@kernel.org, peterz@infradead.org, jikos@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, song@kernel.org
-Cc: kernel@xen0n.name, puranjay@kernel.org, rostedt@goodmis.org, ardb@kernel.org, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, yangtiezhu@loongson.cn, jiaxun.yang@flygoat.com, wangrui@loongson.cn, liukexin@kylinos.cn, guodongtai@kylinos.cn, xry111@xry111.site, wangyuli@aosc.io, live-patching@vger.kernel.org, WangYuli <wangyl5933@chinaunicom.cn>
-In-Reply-To: <20261215141916.16384-9-dongtai.guo@linux.dev>
+Cc: kernel@xen0n.name, puranjay@kernel.org, rostedt@goodmis.org, ardb@kernel.org, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, yangtiezhu@loongson.cn, jiaxun.yang@flygoat.com, wangrui@loongson.cn, liukexin@kylinos.cn, guodongtai@kylinos.cn, xry111@xry111.site, wangyuli@aosc.io, live-patching@vger.kernel.org
+In-Reply-To: <20261215141916.16384-13-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
- <20261215141916.16384-9-dongtai.guo@linux.dev>
+ <20261215141916.16384-13-dongtai.guo@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -61,87 +61,91 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:36:22 +0000
+Date: Tue, 15 Dec 2026 14:36:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] objtool/loongarch: arch_adjusted_addend() ignores jump-table
-  PCREL addend bias
-- [Medium] objtool/klp: convert_reloc_secsym_to_sym() misuses biased
-  addend on .L labels
+- [High] livepatch: GCC-only optimize attribute in LoongArch
+  __KLP_SYSCALL_DEFINEx()
+- [Medium] livepatch: missing Clang 23 -Wattribute-alias ignore on
+  LoongArch
 --
 
-commit f1434422a63245f05d16832965cb2bef90f2bcf6
+commit eaa0e29454bfbffca4a9b53bcb8447847702f4b4
 Author: George Guo <guodongtai@kylinos.cn>
 
-objtool/LoongArch: Add arch_adjusted_addend() for KLP support
+klp-build: Add LoongArch syscall patching macro
 
-This commit implements arch_adjusted_addend() for LoongArch by returning
-reloc_addend(reloc) directly.
+This commit adds a LoongArch implementation of __KLP_SYSCALL_DEFINEx() in
+include/linux/livepatch_helpers.h to support syscall livepatching on
+LoongArch.
 
-> diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/l=
-oongarch/decode.c
-> index eaf248a82979e..e4b968b1dd803 100644
-> --- a/tools/objtool/arch/loongarch/decode.c
-> +++ b/tools/objtool/arch/loongarch/decode.c
-> @@ -378,6 +378,11 @@ int arch_klp_convert_reloc_to_got(struct elf *elf, s=
-truct section *sec,
->  	return 0;
->  }
+> diff --git a/include/linux/livepatch_helpers.h b/include/linux/livepatch_=
+helpers.h
+> index fe02c7b2f769e..4ceec1f22314d 100644
+> --- a/include/linux/livepatch_helpers.h
+> +++ b/include/linux/livepatch_helpers.h
+> @@ -92,6 +92,28 @@
+>  	}								\
+>  	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
 > =20
-> +u64 arch_adjusted_addend(struct reloc *reloc)
-> +{
-> +	return reloc_addend(reloc);
-> +}
+> +#elif defined(CONFIG_LOONGARCH)
 > +
->  bool arch_pc_relative_reloc(struct reloc *reloc)
->  {
->  	return false;
+> +#define __KLP_SYSCALL_DEFINEx(x, name, ...)				\
+> +	__diag_push();							\
+> +	__diag_ignore(GCC, 8, "-Wattribute-alias",			\
+> +		      "Type aliasing is used to sanitize syscall arguments");\
+> +	asmlinkage long sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))	\
+> +		__attribute__((alias(__stringify(__se_sys##name))));	\
 
 [Severity: Medium]
-Does arch_adjusted_addend() miss the PCREL addend bias on LoongArch switch
-jump-table relocations?
+Should this also include the Clang 23 __diag_ignore() directives from
+__SYSCALL_DEFINEx() in include/linux/syscalls.h?
 
-Under -fPIC/-fPIE, R_LARCH_32_PCREL and R_LARCH_64_PCREL jump-table
-relocations bias r_addend by +(reloc_offset(reloc) - reloc_offset(table)),
-as handled in arch_jump_table_sym_offset().  convert_reloc_secsym_to_sym()
-passes arch_adjusted_addend(reloc) to find_symbol_containing_inclusive().
+__SYSCALL_DEFINEx() suppresses -Wunknown-warning-option and -Wattribute-ali=
+as
+for Clang 23 and newer around the alias from sys##name to __se_sys##name.
+Without those pragmas, building a LoongArch livepatch that uses
+KLP_SYSCALL_DEFINE*() on a syscall with non-long arguments fails under Clang
+23+ with CONFIG_WERROR=3Dy.
 
-When a jump-table entry targets a label near the end of the function, the
-biased addend overshoots the function.  Under -ffunction-sections this
-returns NULL and fails the livepatch build; in a multi-function text section
-it resolves to the next function and corrupts control flow at runtime.
+> +	ALLOW_ERROR_INJECTION(sys##name, ERRNO);			\
+> +	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__));\
+> +	asmlinkage long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__));	\
+> +	asmlinkage long __attribute__((optimize("-fno-optimize-sibling-calls"))=
+)\
+> +			__se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))	\
+> +	{								\
+> +		long ret =3D __klp_do_sys##name(__MAP(x,__SC_CAST,__VA_ARGS__));\
+> +		__MAP(x,__SC_TEST,__VA_ARGS__);				\
+> +		__PROTECT(x, ret,__MAP(x,__SC_ARGS,__VA_ARGS__));	\
+> +		return ret;						\
+> +	}								\
 
-[Severity: Medium]
-Does the is_local_label() path in convert_reloc_secsym_to_sym() have the
-same biased-addend issue when LoongArch jump-table relocations reference
-local text labels (.L*)?
+[Severity: High]
+Does __attribute__((optimize("-fno-optimize-sibling-calls"))) break Clang
+builds of LoongArch livepatches?
 
-tools/objtool/klp-diff.c:convert_reloc_secsym_to_sym() {
-    ...
-		if (is_local_label(sym)) {
-			unsigned long offset =3D sym->offset + reloc_addend(reloc);
+Clang does not support GCC's optimize attribute and emits
+-Wunknown-attributes, which fails the build under CONFIG_WERROR=3Dy on
+Clang-built LoongArch kernels (supported by scripts/livepatch/klp-build).
 
-			if (is_text_sec(sec)) {
-				sym =3D find_symbol_containing_inclusive(sec, offset);
-				if (!sym) {
-					return 1;
-				}
-    ...
-}
+Without -Werror, Clang ignores the attribute.  LoongArch livepatch kernels
+use CONFIG_UNWINDER_ORC without CONFIG_FRAME_POINTER, so
+-fno-optimize-sibling-calls is not enabled globally, and __klp_do_sys##name
+is static inline rather than __always_inline, allowing a tail call.
 
-Added in commit "objtool/klp: Convert local label references", this path
-adds the raw jump-table addend to sym->offset before calling
-find_symbol_containing_inclusive().
+Because __klp_do_sys##name has no original twin, klp-diff omits it from
+klp_func_ext.  During unpatch, klp_check_stack() misses a task sleeping ins=
+ide
+a tail-called __klp_do_sys##name, so klp_free_patch_finish() can drop the
+module reference and rmmod can free the livepatch text (use-after-free).
 
-When that biased offset overshoots the function under -ffunction-sections,
-returning 1 makes clone_sym_relocs() silently drop the relocation, leaving
-a zeroed jump-table entry that jumps into .rodata at runtime; in a
-multi-function section it resolves to the next function.
-
-Looking up the containing function using the unbiased target offset while
-keeping set_reloc_addend() relative to sym->offset would avoid this.
+The commit message also says this mirrors generic __SYSCALL_DEFINEx(), which
+has no optimize attribute.  Tail-call inhibition could be handled portably
+for GCC and Clang (for example with prevent_tail_call_optimization() or
+__has_attribute(disable_tail_calls)) and noted in the commit message.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215141916.1638=
-4-1-dongtai.guo@linux.dev?part=3D8
+4-1-dongtai.guo@linux.dev?part=3D12
