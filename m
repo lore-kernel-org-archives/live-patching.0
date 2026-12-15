@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335751;
-	b=sqxbVlxSgVc3rI8vanCuZdmXeRNObCv7Z+TqIJrCBe+ss68Z+23WSoTkyVSAz2gBg46I
-	 9j2bTZYY9v8R6AWRb87rTw1kaFzhSJsuOeWOFQcWB1JwscKtRI7WtR/TJ9h0LZE3iEhC2
-	 nvN88oSbrtruXifA+Ehz6q5SmT1+XEja8+9poBIdJ+OCFTbXZTXQjZkbiJ6JqbmzaeHje
-	 4QEhvFkcqlJQvp2SvXHSxLPjP+JDT4ns8sIsHNb4rb5IsBl2obyLSMZUN4Y5TYHxFOuFf
-	 ZH1KRK91MmowJKquam0dJyYDTA+wMxKpGe17bioi8UKfzYDpGxstZEiImoyMGcDR7bg==
+	t=1797335762;
+	b=cp/2XZypQ8L2jwTnogwEGTnDYihBRHqlN+EJJZRPVhexJPb1C9GDLUReIvNqshhUWC10
+	 rpdso6noqsGp/AaXH3CTplVWff/m7Rfjvse2PWCXK1erJd+/SUuwfnprOvIW7U/IxouW5
+	 yyt1WGV+6Iy81JLwdoQmaWdWBndH1mXXLlI1nLvTiCvdqGfU6WF3v5QbRFyRBw606VRgC
+	 VKuZJpD8434tx9yyRoj8obJOR9Nf/i/iKefmPOAndARk0lSP1gvmcYjOzHrs3903Pi3aD
+	 7uTbmOCdLAlD3MHiW0a6I+mFDcsb/pGTFMPAj6uS3rlmPbCsH9duzUxJw6milzlFZ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335762;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hYVnHoTZrefJQlSIn8o4rphJ7nDLoG7xDDktdM3K4Sc=;
-	b=qxzYtCU3cqIO6ycqYpHMYmiXdp8NQZN465/lsWgEt0gvpYOqTvyGOLsLf5nV7IWuXV8x
-	 WVjL2SEN7ztbrQQ3NWPWqvD0q6YWgkU1u6GNyQa80KKLMOrAhgZZfjgOJCWvBkq6DzfwW
-	 dshCZ1fQe4SXE9mMrrUimLIVmWntwlZCEzR9JOp39KMQ0BoaDIqeQblbljt0JVtikH79P
-	 PmIjDJsAR5QDAYdba7kuFWP8jeJBTT1j1CwgD83PCnq1PyFg7HUynVyaVss2rtLh29tDS
-	 9HProfgX7Ns3EAT+ebaNYDqD8D+EVj0MQNVv+tZlGTet6tUqclnAFFF/wF9x9KWitHg==
+	bh=qrttdwlxNr6R/yiuFZFvjhf2dFaT2TI6KJ0ykCVcWE8=;
+	b=p7rB3OjKi+OX0M+/z3MRpAWNR4DFa3mBzRm4T5ZF71ddsXo5lLLiZMfIXTD1HeSNQuJT
+	 NmG3l3gp0au1rFPd7HV8hAtk3JhHJE97bN6uz9SmhDEArhRCAqE1bq/Ij3PW0WJQ16znY
+	 DZQ89N3OQn7XE3dmVfWbo2swrfqEtTYzCkGJ8enhPPFJLDG0Rp1E5BE28kHdfuJ6ciIEL
+	 95HIopU8lSn+Ol5kAKfsZqcdSgHnZRUip7GSN/Gr3vOjtQnYkyNwnleJpf5Jl2AQIelRC
+	 QkMKvOe5bwBYu35GmvTT7Sw7smyer01N6oNDv2tcOoLtREkhw+2qnB2ANGR4eVrwKZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmvAYFRI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCiS9WE8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98066606A31D
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 11:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB0D606A31F
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 11:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmvAYFRI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17481F01565;
-	Tue, 15 Dec 2026 11:55:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCiS9WE8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23741F00936;
+	Tue, 15 Dec 2026 11:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335751;
-	bh=hYVnHoTZrefJQlSIn8o4rphJ7nDLoG7xDDktdM3K4Sc=;
+	s=k20260515; t=1797335762;
+	bh=qrttdwlxNr6R/yiuFZFvjhf2dFaT2TI6KJ0ykCVcWE8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LmvAYFRIu7Yp2U0bQyBk4dzVSxJyAWNtqckoyx6zCGloLoo6v8j9/xqGCyP6w3KxX
-	 wNQZoJQPw1eASsIgQKy0aKt0UwVJ2WsvRJwFHwQaAPvRLKCVCanD653zPqAuaHYUUD
-	 s39Rd0xVTSw4j6GfZman2wa+TSeCSDE5Rqlvsqjijlt84dcZy2IBTyw+IYn3tJex3m
-	 BCXdhGHtJ2oI0cj4V45aqfefJY96QmO7gPFC8ucClHHqnEgSrlH54AHprbgQRxVMPu
-	 b/j5Ltf2mDqj685BSI2AHgKhffVcRKjRsmoByOC85DAuXAJL9OnDI3VOnL8EcbK7g6
-	 z2jP/3bHzBbww==
-Message-ID: <sashiko-outbox-270525@kernel.org>
+	b=DCiS9WE8TtC8ahzj9CmArXNWtsiY5MtBfY9H5nSp3xgviWLKFJm2gQanlGIpg22/S
+	 wocW0ZQYvKC/r1fGnBdPkXZQT6Z8dDmPRNZTiQEe4h80buYVdDLKZv9hI9BH46HchY
+	 f8pN2IeT+qxWxx1aEn3ZA0C20jEqbgdc1hkJf/eogkV0Oc2rgMTUipaY8E1YDyhaa4
+	 Vt/nJPiskiRrAuE17zX7bqQ2mAuJfFAy+GT45CqSMindgMg87vyl8cbCFAR0WoBpgD
+	 qnHGWaXGcf9b7xvJqfPdNNE9RdW7oHBu/L5fIPWqeF8pANzyyB9T5yk6VT8MW4QCng
+	 QTG0lloAhCDRQ==
+Message-ID: <sashiko-outbox-270526@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] objtool/klp: Reference the original function when
- its address is taken
+Subject: Re: [PATCH 2/6] objtool/x86: Add arch_reloc_takes_addr()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fima Shevrin" <efim.shevrin@virtuozzo.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Peter
  Zijlstra" <peterz@infradead.org>
 Cc: "Song Liu" <song@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "Joe
  Lawrence" <joe.lawrence@redhat.com>, "Konstantin Khorenko" <khorenko@virtuozzo.com>, live-patching@vger.kernel.org
-In-Reply-To: <20261215113937.976071-6-efim.shevrin@virtuozzo.com>
+In-Reply-To: <20261215113937.976071-3-efim.shevrin@virtuozzo.com>
 References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
- <20261215113937.976071-6-efim.shevrin@virtuozzo.com>
+ <20261215113937.976071-3-efim.shevrin@virtuozzo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -63,91 +62,115 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:55:50 +0000
+Date: Tue, 15 Dec 2026 11:56:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] objtool/klp: missing kCFI/FineIBT preamble check in
-  orig_can_call_indirect()
-- [Medium] objtool/klp: deferred module KLP relocs emitted for
-  .altinstr_replacement
+- [Low] objtool/x86: arch_reloc_takes_addr() misses phys_to_virt() for
+  __pa_symbol()
+- [Low] objtool/x86: arch_reloc_takes_addr() linearly scans from section
+  offset 0
 --
 
-commit 59f8f703e65b7a140b93b99587dfe1d669c6840e
+commit decb5912b4d4f1379f2c5dac7118538a70bda1ba
 Author: Fima Shevrin <efim.shevrin@virtuozzo.com>
 
-objtool/klp: Reference the original function when its address is taken
+objtool/x86: Add arch_reloc_takes_addr()
 
-This patch updates klp_reloc_needed() so that text relocations taking the
-address of a changed included function emit a klp relocation to the original
-function instead of a regular relocation to the patch module copy, using the
-klp symbol as the placeholder in clone_reloc_klp().
+This commit adds arch_reloc_takes_addr() to detect whether an x86
+relocation takes the address of the start of its target symbol, and
+updates scan_for_insn() to return the decoded struct insn so the helper
+can inspect the opcode.
 
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index c73225fd63307..1d41ee9f1cb31 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
+> diff --git a/tools/objtool/arch/x86/decode.c b/tools/objtool/arch/x86/dec=
+ode.c
+> index 1b387d5a195ba..373187553b377 100644
+> --- a/tools/objtool/arch/x86/decode.c
+> +++ b/tools/objtool/arch/x86/decode.c
+> @@ -98,23 +98,21 @@ s64 arch_insn_adjusted_addend(struct instruction *ins=
+n, struct reloc *reloc)
+>  }
+> =20
+>  static void scan_for_insn(struct section *sec, unsigned long offset,
+> -			  unsigned long *insn_off, unsigned int *insn_len)
+> +			  unsigned long *insn_off, struct insn *insn)
+>  {
+>  	unsigned long o =3D 0;
+> -	struct insn insn;
+> =20
+>  	while (1) {
+> =20
+> -		insn_decode(&insn, sec->data->d_buf + o, sec_size(sec) - o,
+> +		insn_decode(insn, sec->data->d_buf + o, sec_size(sec) - o,
+>  			    INSN_MODE_64);
+> =20
+> -		if (o + insn.length > offset) {
+> +		if (o + insn->length > offset) {
+>  			*insn_off =3D o;
+> -			*insn_len =3D insn.length;
+>  			return;
+>  		}
+> =20
+> -		o +=3D insn.length;
+> +		o +=3D insn->length;
+>  	}
+>  }
+
+[Severity: Low]
+Should scan_for_insn() start from the enclosing symbol instead of offset 0?
+
+With arch_reloc_takes_addr() calling scan_for_insn() on R_X86_64_PC32 text
+relocations during klp diff, scanning from byte 0 of a large merged
+executable section (like .text without -ffunction-sections) does quadratic
+instruction decoding.
+
+Using find_func_containing() or find_symbol_containing() on sec->symbol_tree
+would bound the scan to the enclosing symbol.
 
 [ ... ]
 
-> @@ -1274,9 +1274,21 @@ static bool klp_reloc_needed(struct reloc *patched=
-_reloc)
->  	if (patched_sym->dont_correlate)
->  		return false;
+> +bool arch_reloc_takes_addr(struct reloc *reloc)
+> +{
+> +	unsigned int type =3D reloc_type(reloc);
+> +	s64 addend =3D reloc_addend(reloc);
+> +	unsigned long insn_off;
+> +	struct insn insn;
+> +
+> +	/* Only calls and jumps use PLT32 */
+> +	if (type =3D=3D R_X86_64_PLT32)
+> +		return false;
+> +
+> +	if (type !=3D R_X86_64_PC32 || !is_text_sec(reloc->sec->base))
+> +		return !addend;
+> +
+> +	scan_for_insn(reloc->sec->base, reloc_offset(reloc), &insn_off, &insn);
+> +
+> +	switch (insn.opcode.bytes[0]) {
+> +	case 0xe8:	/* call */
+> +	case 0xe9:	/* jmp */
+> +		return false;
+> +	case 0x0f:
+> +		/* jcc */
+> +		if ((insn.opcode.bytes[1] & 0xf0) =3D=3D 0x80)
+> +			return false;
+> +		break;
+> +	}
 > =20
-> -	/* For included functions, a regular reloc will do. */
-> +	/*
-> +	 * For included functions, a regular reloc will do.  But if text takes
-> +	 * the address of a changed function, use the original function: the
-> +	 * pointer can be used after the patch module is unloaded.
-> +	 *
-> +	 * Calls, jumps and references into the middle of the function need the
-> +	 * copy.  Only a changed, not cold function has a klp_func, see
-> +	 * create_klp_sections().  If IBT does not let the original be called
-> +	 * indirectly, there is only the copy to point to.
-> +	 */
->  	if (patched_sym->included)
-> -		return false;
-> +		return patched_sym->changed && !is_cold_func(patched_sym) &&
-> +		       is_text_sec(patched_reloc->sec->base) &&
+> -	return addend + insn_off + insn_len - reloc_offset(reloc);
+> +	return !(addend + insn_off + insn.length - reloc_offset(reloc));
+>  }
 
-[Severity: Medium]
-Can is_text_sec() match .altinstr_replacement and emit a deferred module
-klp relocation that is applied too late?
+[Severity: Low]
+Does arch_reloc_takes_addr() need phys_to_virt() on the addend, like
+arch_insn_adjusted_addend() does?
 
-.altinstr_replacement has SHF_EXECINSTR, so for a loadable module livepatch
-an alternative taking the address of a changed included function now gets a
-deferred .klp.rela.<mod>..altinstr_replacement entry instead of a regular
-relocation.
+On x86-64, __pa_symbol(func) folds +0x80000000 into the relocation addend,
+as in arch_hibernation_header_save() taking __pa_symbol(restore_registers).
 
-During load_module(), apply_relocations() skips non-vmlinux klp relocations
-and post_relocation() -> module_finalize() -> apply_alternatives() copies
-the unrelocated bytes into .text before do_init_module() ->
-klp_init_object_loaded() applies the relocation, leaving .text unrelocated.
-
-Excluding auxiliary special sections with
-!is_special_section_aux(patched_reloc->sec->base) would avoid this.
-
-> +		       takes_func_addr(patched_reloc) &&
-> +		       orig_can_call_indirect(e, patched_sym);
-
-[Severity: Medium]
-Does orig_can_call_indirect() miss kCFI and FineIBT preamble validation?
-
-orig_can_call_indirect() only checks ENDBR and .ibt_endbr_seal, returning
-true whenever IBT is disabled.  Under CONFIG_CFI without IBT, if a changed
-static function was not address-taken in the original object, Clang omits
-__cfi_<func> in e->orig while emitting it in e->patched.
-
-Redirecting the pointer from the cloned copy (which carries __cfi_<func>)
-to the original then causes indirect callers validating the kCFI type hash
-to trap with ud2.  Under FineIBT, a changed function signature or an
-unsealed original lacking __cfi_<func> similarly traps on indirect calls.
-
-Should orig_can_call_indirect() also check via get_func_prefix() that
-patched_sym->twin has a __cfi_ prefix with matching type hash bytes when
-patched_sym has one?
+Without phys_to_virt(), both return paths see a non-zero addend and return
+false, so klp diff misses the address-taking relocation and fails to
+redirect it to the original vmlinux function.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113937.9760=
-71-1-efim.shevrin@virtuozzo.com?part=3D5
+71-1-efim.shevrin@virtuozzo.com?part=3D2
