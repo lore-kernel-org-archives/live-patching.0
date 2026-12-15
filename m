@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334807;
-	b=UcA+0U5PomS0f8O3ySta1vMDIDaqXZrvSPjNXWv4MmOf7w5kBURAweWnZ7l/PD/5Ivv1
-	 9J0KFB3QvFnwXhEXQVPz4LnfFByJKJM+EAPsifQEhK74dbGFVbRd3b3njh6eoCpWKs6Sz
-	 vibAjLzvBKaKsrzjtSZw7Gl/iYKaP39i6JWZP/sdRKY10vkodGWgXzLiaubhRAVANfkex
-	 TW1DM8wLjJbcC1e7U9FUabDlN+xWovoxxEg2b37ZMdtyTKxFkdBj1Iknd0PR9RImu/k+j
-	 H1SkRE1bTCjbLTy/o4jBIiDPlibmw5IGDJ+MoohPJz8DDRy29Pz3IZvxO3BYfnX0n6w==
+	t=1797335371;
+	b=aBBQXx8M85ifxOHPPhsx7KVcwlR9iUOFvlXXi6kfBMCbDd6X5t5xUFuLtM8ya+/pEy7Z
+	 Do2Skkb7r4ipHgEK7hm5pBUHevvOopYTiPWdkDUyhe6pTNaaXn48+xyhIcMBs0lvER1G0
+	 32Ao/vWZsJv1sklvKOB7rox0VxkKWsgSHgRVGnu6NlA7DRUCiBq8ujpsuLmytwt/+jcdW
+	 jIuI2Y4N0OYUCu6yiDXI50a9SdM2w2pSgUE3i/hOTVgKTT3wiHdHu+3Gt5FjxLNvTvuHA
+	 KVxDyBJ27XZjWL08CI++RcV3gQ+7zVIo4hS0A+2HPuQU4tszy6JXAALA4Zx9vR0hdsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334807;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CeDswKx0A4hDI5A4WCPxxLyZipJt6ODRKsSvZV0Hawo=;
-	b=iFgdaAoj83FR2SKZB7qoN5VnpbaLVAwKXOf/5Doc5s1XfYoy3kFm3WfJEq4HIn9FFb2/
-	 h+SKpfL3cKOqmYzFZt7EK/LGAKdNQGQu4kB3ZcNcwHoZ8dbOFzEfeDsSTfkDa06Br4SWU
-	 0jWHUEgPaAJB8OZzEspDRP1O5R5yP+B0zfVYgoWL+UYByO4qISr9joEDIyM92leWpQG9p
-	 Wycy/rzPE/LTzz+K8jnGGvcFmm0BfVfoChBWPImBuK3peUZeWViJcz3v1M2ejWFxthqz1
-	 y7cB7ie4SQLypS85or9WBOvhwIxJY2LD5lkTM+JfhAK9NKvFDIBDG/+/9/7x9BGHlvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335371;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+LxZsPXHJzegVM8bdvUbmV3Av1aDEo0p8WbnVHlkHB0=;
+	b=N/JLZ/u877rXXteD12J5MY33y/1YhQRnCsR+buCC/JSwUSCvyu3SE6tKU2IoJimHPUc/
+	 id8y6k8v0vAzS5iKJ+Vw8MWtcz+ytFfjX9jvFMAQl0xsLpGSYoLjztkbLvcHaMLjDlER6
+	 Yb+KU11OpGTIS0sNpZCTQ8SWp1bYhwAG2OwJoyXMHjxDF2oZurki09IYwGQ0CLFCk8JbH
+	 5TZX3ih0TviW8Y0uxt/qx+/fODpsnEpcdT2RfzrHDLGzpKZxkjSRGMfEYS74s1UZBTF17
+	 oVBHzWjsDK0AZd8oFFErEIYEMCBVbanH/RGJTqjjjuW0l9mg3e+J8sUC6++eU2dJjdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=m0Hme4lP;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i7R6/KbL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F99D606A686;
-	Tue, 15 Dec 2026 11:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F99D606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A51E606A329
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 11:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=m0Hme4lP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=CeDswKx0A4hDI5A4WCPxxLyZipJt6ODRKsSvZV0Hawo=; b=m0Hme4lPD1Yo
-	ghZQ2rWulI5dZNOgsmfVE8CTP28WSC5m4i/UeQ7sRq88EhU8AgL3KCNwKjLZmv3uZJp1R0TsC5DZ/
-	1C/dvQcqIJO3ztlC9dX8VtfYn8ldpSLrC1KVjhX7hLd4vDj52GrCAq29CfRUUXkuoLbuXoNC65cyQ
-	gZFfSVy0rUZnhvMSJj9dypQ03+SLoZ7WmbpWUA2Pg9I3Iwp0LW628neXAzUYInLa0YrgLHUeRoLvM
-	tJF5gyJg7VxW8LkvyROBJU3MYN0FIUv6DXSlXFb35qSywE9YUaiysjadfhPkv0nupjF0bFaKdZ6/E
-	LG4OiFNnGZH6FfjGhKB4cA==;
-Received: from [130.117.225.5] (helo=dev003.aci.vzint.dev)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <efim.shevrin@virtuozzo.com>)
-	id 1xdQs6-00HAGc-21;
-	Tue, 15 Dec 2026 12:39:38 +0100
-From: Fima Shevrin <efim.shevrin@virtuozzo.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>
-Cc: Song Liu <song@kernel.org>,
-	Petr Mladek <pmladek@suse.com>,
-	Joe Lawrence <joe.lawrence@redhat.com>,
-	Konstantin Khorenko <khorenko@virtuozzo.com>,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6/6] objtool/klp: Add test for the address of a patched function
-Date: Tue, 15 Dec 2026 14:39:37 +0300
-Message-ID: <20261215113937.976071-7-efim.shevrin@virtuozzo.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7R6/KbL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E7961F01567;
+	Tue, 15 Dec 2026 11:49:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797335371;
+	bh=+LxZsPXHJzegVM8bdvUbmV3Av1aDEo0p8WbnVHlkHB0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=i7R6/KbLwm6cSMegQR6a3vaBLB33pCUbHy26S43QAtNxV0gcejukxsT2pdCiurOSZ
+	 KugfSuGhweYYhkgNolwurULS1ZdGW8/AGT1Gjo+bs9yXB++86gOsP8d87arx023fZE
+	 Z/HN609ggbwRgBoIttx65VagDt8AID4gEOLrEQfGQK+UVlEQ3MY1kLVBEtumAv59VI
+	 WauTksZXkv2eslt0QNTLC7DiAzn0/Sbvrb2QDF+KdDRcxea8F1I0JlFQSl6drHUE6E
+	 rf+2yc8ufiMvxjXyFPX5fv8s64olBQygrMNEq0xwJEo5GtVruS+NhUzQE1RJkkNLHK
+	 6p8BHByInSMWg==
+Message-ID: <sashiko-outbox-270522@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/6] objtool/klp: Add test for the address of a function
+ with a sealed ENDBR
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fima Shevrin" <efim.shevrin@virtuozzo.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>
+Cc: "Song Liu" <song@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "Joe
+ Lawrence" <joe.lawrence@redhat.com>, "Konstantin Khorenko" <khorenko@virtuozzo.com>, live-patching@vger.kernel.org
+In-Reply-To: <20261215113937.976071-5-efim.shevrin@virtuozzo.com>
 References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
+ <20261215113937.976071-5-efim.shevrin@virtuozzo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -70,155 +63,62 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 11:49:30 +0000
 
-Test that when patched code takes the address of a patched function,
-klp diff creates a klp reloc to the original, that post-link converts
-it, and that a direct call still goes to the copy.  Also test that a
-call, a jne and a jmp with a PC32 reloc go to the copy and a lea goes
-to the original.  With IBT, also test that the address of a function
-with a sealed ENDBR still refers to the copy.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] objtool/klp: unescaped parentheses in assert_diff_log() regex
+- [Low] objtool/klp: declared_skip() used instead of probe_skip() for
+  cc_supports()
+--
 
-Without the previous patch the test fails: there is no klp symbol for
-the function.  It also fails if arch_reloc_takes_addr() does not check
-the opcode, or if a sealed ENDBR is an error for a changed function.
+commit 3b4287939790751b2d9498efb39192cbe9d01109
+Author: Fima Shevrin <efim.shevrin@virtuozzo.com>
 
-Assisted-by: LLM
-Signed-off-by: Fima Shevrin <efim.shevrin@virtuozzo.com>
----
- tools/objtool/tests/x86/fixtures/func_addr.c | 25 ++++++
- tools/objtool/tests/x86/test-func-addr.sh    | 82 ++++++++++++++++++++
- 2 files changed, 107 insertions(+)
- create mode 100755 tools/objtool/tests/x86/test-func-addr.sh
+objtool/klp: Add test for the address of a function with a sealed ENDBR
 
-diff --git a/tools/objtool/tests/x86/fixtures/func_addr.c b/tools/objtool/tests/x86/fixtures/func_addr.c
-index 3241ee939e5..0a0b6c991ca 100644
---- a/tools/objtool/tests/x86/fixtures/func_addr.c
-+++ b/tools/objtool/tests/x86/fixtures/func_addr.c
-@@ -48,6 +48,9 @@ void arm(void)
- {
- 	sink += K;
- 	ptr = callback;
-+#if defined(PATCHED) && defined(PATCH_SEALED)
-+	ptr2 = sealed;
-+#endif
- #if defined(PATCHED) && defined(PATCH_QUIET)
- 	ptr2 = quiet;
- #endif
-@@ -60,3 +63,25 @@ int caller(int x)
- {
- 	return callback(x) + sealed(x) + quiet(x) + open_fn(x) + K;
- }
-+
-+/*
-+ * A new function with a call, a jne, a jmp and a lea to callback(), each with
-+ * a PC32 reloc.  Compilers use PLT32 for the branches, but an old assembler or
-+ * hand-written asm does not.
-+ */
-+#if defined(PATCHED) && defined(PATCH_ASM)
-+asm(".pushsection .text.branches, \"ax\", @progbits\n"
-+	".globl branches\n"
-+	".type branches, @function\n"
-+	"branches:\n"
-+	"	.byte 0xe8\n"
-+	"	.long callback - . - 4\n"
-+	"	.byte 0x0f, 0x85\n"
-+	"	.long callback - . - 4\n"
-+	"	.byte 0x48, 0x8d, 0x05\n"
-+	"	.long callback - . - 4\n"
-+	"	.byte 0xe9\n"
-+	"	.long callback - . - 4\n"
-+	".size branches, . - branches\n"
-+	".popsection\n");
-+#endif
-diff --git a/tools/objtool/tests/x86/test-func-addr.sh b/tools/objtool/tests/x86/test-func-addr.sh
-new file mode 100755
-index 00000000000..9c173996623
---- /dev/null
-+++ b/tools/objtool/tests/x86/test-func-addr.sh
-@@ -0,0 +1,82 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Patched code which takes the address of a patched function must get the
-+# address of the original.  A pointer to the copy in the patch module can be
-+# used after the module is unloaded.
-+
-+. "$(dirname "$0")/../lib.sh"
-+
-+# check <cflags...>
-+check()
-+{
-+	setup
-+	build_pair func_addr.c "$@"
-+	[ -z "$ibt" ] || run_objtool_check --ibt --link
-+	run_diff
-+	assert_patched callback
-+	assert_patched sealed
-+	assert_patched arm
-+	assert_patched caller
-+	assert_not_patched open_fn
-+}
-+
-+# The address is the original, the direct call goes to the copy.
-+check_relocs()
-+{
-+	assert_klp_sym callback vmlinux
-+	assert_reloc_sym .text.arm .klp.sym.vmlinux.callback,0
-+	assert_no_reloc_sym .text.arm callback
-+	assert_reloc_sym .text.caller callback
-+	assert_no_reloc_sym .text.caller .klp.sym.vmlinux.callback,0
-+
-+	run_post_link
-+	assert_klp_rela vmlinux .text.arm
-+	assert_livepatch_sym callback
-+	# The regular reloc to the placeholder is disabled.
-+	section_relocs .text.arm | grep "R_X86_64_NONE" |
-+		grep -q "\.klp\.sym\.vmlinux\.callback,0" ||
-+		fail "no R_X86_64_NONE reloc for 'callback' in '.text.arm'"
-+}
-+
-+# count_relocs <section> <symbol>
-+count_relocs()
-+{
-+	section_relocs "$1" | awk -v n="$2" '$5 == n' | grep -c .
-+}
-+
-+# The kernel's code model: "ptr = func" is a mov with an absolute reloc.
-+# -fcf-protection=none is CONFIG_X86_KERNEL_IBT=n.
-+ibt=
-+check -fno-pie -mcmodel=kernel -fcf-protection=none
-+check_relocs
-+cc_supports -fcf-protection=branch && have_ibt=1
-+cleanup
-+
-+# PC-relative relocs: klp diff has to tell a lea from a call or a jump.
-+check -fno-pie -mcmodel=kernel -fcf-protection=none -DPATCH_ASM
-+assert_patched branches
-+n="$(count_relocs .text.branches callback)"
-+[ "$n" = 3 ] ||
-+	fail "expected 3 relocs to the copy in '.text.branches', found $n"
-+n="$(count_relocs .text.branches .klp.sym.vmlinux.callback,0)"
-+[ "$n" = 1 ] ||
-+	fail "expected 1 reloc to the original in '.text.branches', found $n"
-+cleanup
-+
-+[ -n "${have_ibt:-}" ] ||
-+	pass "address of a patched function refers to the original (no IBT)"
-+
-+# CONFIG_X86_KERNEL_IBT
-+ibt=1
-+check -fcf-protection=branch -fno-pie -mcmodel=kernel -DPATCH_SEALED
-+has_input_section orig.o .ibt_endbr_seal ||
-+	fail "no .ibt_endbr_seal in orig.o; the fixture tests nothing"
-+check_relocs
-+# The original sealed() can't be called indirectly: only the copy is left.
-+assert_reloc_sym .text.arm sealed
-+out_relocs | grep -q "\.klp\.sym\.[^.]*\.sealed," &&
-+	fail "unexpected klp reloc for 'sealed'"
-+cleanup
-+
-+pass "address of a patched function refers to the original"
--- 
-2.47.1
+This commit adds an objtool klp diff test checking that taking the address
+of an unchanged function with a sealed ENDBR is rejected, while taking the
+address of an unchanged function that keeps its ENDBR is accepted.
 
+> diff --git a/tools/objtool/tests/x86/test-ibt-func-addr.sh b/tools/objtoo=
+l/tests/x86/test-ibt-func-addr.sh
+> new file mode 100755
+> index 0000000000000..285fccaca094a
+> --- /dev/null
+> +++ b/tools/objtool/tests/x86/test-ibt-func-addr.sh
+> @@ -0,0 +1,43 @@
+
+[ ... ]
+
+> +check()
+> +{
+> +	local expect=3D"$1"; shift
+> +
+> +	setup
+> +	cc_supports -fcf-protection=3Dbranch ||
+> +		declared_skip "compiler has no -fcf-protection=3Dbranch"
+
+[Severity: Low]
+Should this use probe_skip instead of declared_skip?  run-tests.sh counts
+declared_skip under static-skip for permanent exclusions like gcc_only,
+whereas missing compiler flag support from cc_supports is counted under
+probe-skip (as in test-kcfi.sh).
+
+[ ... ]
+
+> +# quiet() is not changed and its ENDBR is sealed.
+> +check 255 -DPATCH_QUIET
+> +assert_diff_log "can't take the address of quiet()"
+
+[Severity: Low]
+Should the parentheses in quiet() be escaped as quiet\(\)?
+
+assert_diff_log() runs grep -qE, where unescaped () is an empty extended
+regex group rather than literal parentheses.  BSD and strict POSIX grep
+reject empty () and fail the test, while GNU grep matches the empty
+string instead of the literal () emitted by clone_reloc_klp().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113937.9760=
+71-1-efim.shevrin@virtuozzo.com?part=3D4
