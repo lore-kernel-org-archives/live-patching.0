@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295425;
-	b=FyMEc786Fa5Df5458enP+6tmi9qEME6NojqiCRobsfhO7f/sXtcKJRPdcaIPanJq9/Pe
-	 98i6nqhNFCFUteJZw8MDT7+XDh+S2i6F7WeV7h6K+7m+K1iIAtIBVRidRLBVqqfik651N
-	 giENRO2zHycLjEWUYVWBpChtJQ99q2HIpQLsKd5EA3d6zm8rqL1lHPMLsMDudrZDIdu5k
-	 HEzppoU80gIYaZXpsUhgkwrWk/axzEgjOordGNzrhS0F+ZL+piu2cUNDqs49WbhGucIpl
-	 Z0t5cks0Qh6Duv57Cook1xeQxSF6NoDavHL0aStbduhNVtUK3BwB6/DU4QCnXUj/sEw==
+	t=1797295486;
+	b=RhAVVxfh9j6KE6KI/nMHC+ZvutlY98q7oMAc0Tik4WV/DvfMn3HigeINnOaewK8wezS6
+	 9Lswt1zUYKhdhLzBn0m8ecAkcs8ItiZDJjILAbbI3kRG26BKaqYwpEi7ZCKndtcvPdmbb
+	 YP3bJW/I51HEP/Qlo6PnfZYWvdlQLMHgp1lvj8EYukq/HySXPN4y+8yeHTlpUl2zC/kwo
+	 1UQhCP9ya+xH1NSCsKTqaaeaUIZyuCkNP1u04VPMR9nACesWFotjeV70qbKnrdcK9DA1r
+	 HvzQp7W8Qw28Q47/P+WwWgr7glnFNTI30NeXJhcq4HfiYmvl4MJoghuhCEZLCMXW/bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295486;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=g3rQmHhoaRuCNKbhM/pJNb3KDx/GEjeiF643F+XtGvM=;
-	b=XwdMsqhC2kDViR6QLzd1Lo6tvr7wRWiAncy1TFezyM6Ds3Al6bQe3r1wxQNSA+qgzP1i
-	 TcyWYbEmgbXRtZR+Cw52gZsWz87YzjYLr1SOxdntZoxws7kkuvXMke7KC/jDMl42d7erE
-	 UaCp/+ZyU5Qf7Sb0Y96XnmDjKfqCT3jGHXrh0YLN4UrtcA8xU3J0wFjytjs8mIPo0Ea2I
-	 FMMxOwLwUNNY9ZRGQn+CZHxMldqnXBT+OOjlvaJYERoJL3YVCvRdkWlGXnyojvH7jdsll
-	 yzOGtpIW8iFZI1/lS/uuuvNS5mWSenfsoeS+wf4AA/PzPdTV8Ee3DKL2+/ZemBK8rhQ==
+	bh=HJyN9yuYDzMnp4BdlmfgfXa8zTroOcFhxIBkLb0ePFs=;
+	b=fIt9LW6u8b8ywI3Hkc+Ck4QpShHpym+RxNqdggSXBa5cYy1RTC/2hGOYM4NUEMYFInSI
+	 sSD8EZ1zJv+9r941J5/WalG68oJJXnNYcilB+p6tk9jNcbYzim+hF+pBmSrKX8QV7F/gz
+	 PLm0J61p6fcEFTIA8+uUyoKWNi/MS2UYdmVVh2PpH/e4lNcu6UB1KdM4oB8fbxmXTJNyb
+	 w8sFFh7Y3SArnIfacIJYC2x9AT8yFbXLMfjt7i+n/E82JPXz6JyGYLGYUZMtckhRP1j+V
+	 nGfcy7iGiSHUkNrPz59QDOb6Q0ZR4M3eXH9hOPI0kY7Fdhb9mHHjnh/ekP+iRMOir1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e14BC3G0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlWL3sLY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4157606A321
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 00:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E549606A332
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 00:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e14BC3G0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00421F01570
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 00:43:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlWL3sLY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9861F0156F
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 00:44:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295424;
-	bh=g3rQmHhoaRuCNKbhM/pJNb3KDx/GEjeiF643F+XtGvM=;
+	s=k20260515; t=1797295486;
+	bh=HJyN9yuYDzMnp4BdlmfgfXa8zTroOcFhxIBkLb0ePFs=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=e14BC3G0qvBw+AFpIODvxkPCXm6iz/lobRzR4iAx+ebBha/PXwcIae/bUNmTQO7tH
-	 LwHyYh1ujLYbCQCVxqjPTvp0KNwp2Ys0fghkminK655Y9BXPIILXZMecTn+J39ou2A
-	 D+IdifZqkbM4OMXHkdYSFLaCz5a7ugh1t+YBLOQ9acURz2NQMr9p9Vlw7uv6cnjQkW
-	 U4xFeAgnCrjNmiGLctX7cxvZIPhVQCwWp5wgmCID5laqgPCiTbGfzGvL9keCvqWOMG
-	 t873DtSumPr94Nv/2LLe4yAzT40ewLiSA3SLuHmj8Jm9XxzgDu5bHFNdm2HcbM9/ZA
-	 tK7pF3ZTxDJtA==
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c3441515fso24071085a.0
-        for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 16:43:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFn8vtlDXB07XiO+hlKMowlDrh3g1ZfueWi5fvxWlONYfIzvANSbf8B/TrXNVv1yw0gxvv7IUGVE77AUpwg@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qOAMMf8Ph0w9ejS4XjL6ya+1LWDWmU7+EBaLuSJsOk8HKcurU
-	VtD1dC4tFXCVyzoCYhuCfjrttGELE12LqOm9m1F4UkBnpRrWre9co9tTORT3o8pY2N8F8HogjNp
-	XeBq0HOEdyIDIbJkf/H+o/tZZs9ASifA=
-X-Received: by 2002:a05:620a:7081:b0:94b:4fb:d1b0 with SMTP id
- af79cd13be357-94ca9355a6cmr333439685a.29.1797295424038; Mon, 14 Dec 2026
- 16:43:44 -0800 (PST)
+	b=BlWL3sLYcysWApIaiagOLwttJHA4yyjTQ/3zf3xLxpsjHjqPiq0Ozk0pAHVtvD48d
+	 nwA86ZEDSYv15yHgCGTqx19amtEzouxuKOQ3qVekBBnjKc9x964IZqXWnigTpqWHsr
+	 PS4JHmvVzcser/8IbpWcvQEDbsZGDYVtWUAVE6MbYyBmZGqEmPrnA+lGr7m6Bk6zu2
+	 nx8aK9d/ypz4f5No5V0UpXRikzaiD9eK1dlmgXwy7ES6ZlOgowsZ2PqjpIti5tyEzZ
+	 Lx/BMdcvEZn3KEIZaPQzuwkgz8hPTUwjtiohuY7c1o/ciX5HifU3GjA0PCrRUIcqms
+	 6hly0ElfDjO2g==
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94961ed97bcso22732185a.1
+        for <live-patching@vger.kernel.org>; Mon, 14 Dec 2026 16:44:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH31HhQQYWwCF5+M0ABR0T99jYcVh91zLqbkxaTdZE5HA6AJC1V6gqoO6gv96+fzPaLhuDVGIVhAupT0t7S@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BcsXkQ7bYm101l0ogQLQsxL2wWvepU5E6uAZ15r2nrRUtPXKf
+	RQOjxWJ9OMx7ihcZErsmZTfzEajL79BWmFMwlpRrtVg29Jme0MdN3kafMLhs0uk5tPxhh7cxh8t
+	cV14cClqaQaTFbUK+a6hdy2v/vX7iG4o=
+X-Received: by 2002:a05:620a:44d4:b0:94c:a6a7:6721 with SMTP id
+ af79cd13be357-94caea1d272mr110980985a.48.1797295485748; Mon, 14 Dec 2026
+ 16:44:45 -0800 (PST)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -60,13 +60,13 @@ List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261208212023.2149318-1-song@kernel.org> <20261208212023.2149318-17-song@kernel.org>
- <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
-In-Reply-To: <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
+ <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop> <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
+In-Reply-To: <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
 From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:43:32 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
-X-Gm-Features: Aa3M54oQvguFs5hFLGD08tCXvAGNCFKzUz-6xXwm1Mqwqm4-2JtIbJF5z133W_M
-Message-ID: <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
+Date: Mon, 14 Dec 2026 16:44:34 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
+X-Gm-Features: Aa3M54qXY7vou4XdQkyiUIkfZ6Ks-6D5A-Rx_SiliKmjwFfHvytwiWMEs3aieKE
+Message-ID: <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
 Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching() __always_inline
 To: paulmck@kernel.org
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
@@ -77,34 +77,41 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Paul,
-
-On Tue, Dec 8, 2026 at 3:57=E2=80=AFPM Paul E. McKenney <paulmck@kernel.org=
-> wrote:
+On Mon, Dec 14, 2026 at 4:43=E2=80=AFPM Song Liu <song@kernel.org> wrote:
 >
-> On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
-> > ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-> > taken the recursion lock. The Tree RCU version is a notrace function,
-> > but the Tiny RCU version is a plain inline function. An out-of-line cop=
-y
-> > of it is untraced only because inline implies notrace.
+> Hi Paul,
+>
+> On Tue, Dec 8, 2026 at 3:57=E2=80=AFPM Paul E. McKenney <paulmck@kernel.o=
+rg> wrote:
 > >
-> > Make it __always_inline, which implies notrace. No functional change.
+> > On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
+> > > ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> > > taken the recursion lock. The Tree RCU version is a notrace function,
+> > > but the Tiny RCU version is a plain inline function. An out-of-line c=
+opy
+> > > of it is untraced only because inline implies notrace.
+> > >
+> > > Make it __always_inline, which implies notrace. No functional change.
+> > >
+> > > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> > > Cc: Frederic Weisbecker <frederic@kernel.org>
+> > > Cc: rcu@vger.kernel.org
+> > > Assisted-by: Claude:claude-opus-5
+> > > Signed-off-by: Song Liu <song@kernel.org>
 > >
 > > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-> > Cc: Frederic Weisbecker <frederic@kernel.org>
-> > Cc: rcu@vger.kernel.org
-> > Assisted-by: Claude:claude-opus-5
-> > Signed-off-by: Song Liu <song@kernel.org>
+> >
+> > For both of these, I am guessing that you want to keep them with the
+> > other patches in the series.  However, if you would instead prefer that
+> > they go via RCU, just let us know.
 >
-> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
->
-> For both of these, I am guessing that you want to keep them with the
-> other patches in the series.  However, if you would instead prefer that
-> they go via RCU, just let us know.
+> As discussed in [1], we prefer to land these changes via subsystem trees.
+> Could you please apply these two patches to RCU tree?
 
-As discussed in [1], we prefer to land these changes via subsystem trees.
-Could you please apply these two patches to RCU tree?
+Forgot to add [1].
 
 Thanks,
 Song
+
+[1] https://lore.kernel.org/live-patching/20261214152708.56270e66@gandalf.l=
+ocal.home/
