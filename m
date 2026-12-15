@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335371;
-	b=aBBQXx8M85ifxOHPPhsx7KVcwlR9iUOFvlXXi6kfBMCbDd6X5t5xUFuLtM8ya+/pEy7Z
-	 Do2Skkb7r4ipHgEK7hm5pBUHevvOopYTiPWdkDUyhe6pTNaaXn48+xyhIcMBs0lvER1G0
-	 32Ao/vWZsJv1sklvKOB7rox0VxkKWsgSHgRVGnu6NlA7DRUCiBq8ujpsuLmytwt/+jcdW
-	 jIuI2Y4N0OYUCu6yiDXI50a9SdM2w2pSgUE3i/hOTVgKTT3wiHdHu+3Gt5FjxLNvTvuHA
-	 KVxDyBJ27XZjWL08CI++RcV3gQ+7zVIo4hS0A+2HPuQU4tszy6JXAALA4Zx9vR0hdsA==
+	t=1797335751;
+	b=sqxbVlxSgVc3rI8vanCuZdmXeRNObCv7Z+TqIJrCBe+ss68Z+23WSoTkyVSAz2gBg46I
+	 9j2bTZYY9v8R6AWRb87rTw1kaFzhSJsuOeWOFQcWB1JwscKtRI7WtR/TJ9h0LZE3iEhC2
+	 nvN88oSbrtruXifA+Ehz6q5SmT1+XEja8+9poBIdJ+OCFTbXZTXQjZkbiJ6JqbmzaeHje
+	 4QEhvFkcqlJQvp2SvXHSxLPjP+JDT4ns8sIsHNb4rb5IsBl2obyLSMZUN4Y5TYHxFOuFf
+	 ZH1KRK91MmowJKquam0dJyYDTA+wMxKpGe17bioi8UKfzYDpGxstZEiImoyMGcDR7bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335751;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+LxZsPXHJzegVM8bdvUbmV3Av1aDEo0p8WbnVHlkHB0=;
-	b=N/JLZ/u877rXXteD12J5MY33y/1YhQRnCsR+buCC/JSwUSCvyu3SE6tKU2IoJimHPUc/
-	 id8y6k8v0vAzS5iKJ+Vw8MWtcz+ytFfjX9jvFMAQl0xsLpGSYoLjztkbLvcHaMLjDlER6
-	 Yb+KU11OpGTIS0sNpZCTQ8SWp1bYhwAG2OwJoyXMHjxDF2oZurki09IYwGQ0CLFCk8JbH
-	 5TZX3ih0TviW8Y0uxt/qx+/fODpsnEpcdT2RfzrHDLGzpKZxkjSRGMfEYS74s1UZBTF17
-	 oVBHzWjsDK0AZd8oFFErEIYEMCBVbanH/RGJTqjjjuW0l9mg3e+J8sUC6++eU2dJjdw==
+	bh=hYVnHoTZrefJQlSIn8o4rphJ7nDLoG7xDDktdM3K4Sc=;
+	b=qxzYtCU3cqIO6ycqYpHMYmiXdp8NQZN465/lsWgEt0gvpYOqTvyGOLsLf5nV7IWuXV8x
+	 WVjL2SEN7ztbrQQ3NWPWqvD0q6YWgkU1u6GNyQa80KKLMOrAhgZZfjgOJCWvBkq6DzfwW
+	 dshCZ1fQe4SXE9mMrrUimLIVmWntwlZCEzR9JOp39KMQ0BoaDIqeQblbljt0JVtikH79P
+	 PmIjDJsAR5QDAYdba7kuFWP8jeJBTT1j1CwgD83PCnq1PyFg7HUynVyaVss2rtLh29tDS
+	 9HProfgX7Ns3EAT+ebaNYDqD8D+EVj0MQNVv+tZlGTet6tUqclnAFFF/wF9x9KWitHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i7R6/KbL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmvAYFRI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A51E606A329
-	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 11:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98066606A31D
+	for <live-patching@vger.kernel.org>; Tue, 15 Dec 2026 11:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7R6/KbL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E7961F01567;
-	Tue, 15 Dec 2026 11:49:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmvAYFRI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17481F01565;
+	Tue, 15 Dec 2026 11:55:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335371;
-	bh=+LxZsPXHJzegVM8bdvUbmV3Av1aDEo0p8WbnVHlkHB0=;
+	s=k20260515; t=1797335751;
+	bh=hYVnHoTZrefJQlSIn8o4rphJ7nDLoG7xDDktdM3K4Sc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i7R6/KbLwm6cSMegQR6a3vaBLB33pCUbHy26S43QAtNxV0gcejukxsT2pdCiurOSZ
-	 KugfSuGhweYYhkgNolwurULS1ZdGW8/AGT1Gjo+bs9yXB++86gOsP8d87arx023fZE
-	 Z/HN609ggbwRgBoIttx65VagDt8AID4gEOLrEQfGQK+UVlEQ3MY1kLVBEtumAv59VI
-	 WauTksZXkv2eslt0QNTLC7DiAzn0/Sbvrb2QDF+KdDRcxea8F1I0JlFQSl6drHUE6E
-	 rf+2yc8ufiMvxjXyFPX5fv8s64olBQygrMNEq0xwJEo5GtVruS+NhUzQE1RJkkNLHK
-	 6p8BHByInSMWg==
-Message-ID: <sashiko-outbox-270522@kernel.org>
+	b=LmvAYFRIu7Yp2U0bQyBk4dzVSxJyAWNtqckoyx6zCGloLoo6v8j9/xqGCyP6w3KxX
+	 wNQZoJQPw1eASsIgQKy0aKt0UwVJ2WsvRJwFHwQaAPvRLKCVCanD653zPqAuaHYUUD
+	 s39Rd0xVTSw4j6GfZman2wa+TSeCSDE5Rqlvsqjijlt84dcZy2IBTyw+IYn3tJex3m
+	 BCXdhGHtJ2oI0cj4V45aqfefJY96QmO7gPFC8ucClHHqnEgSrlH54AHprbgQRxVMPu
+	 b/j5Ltf2mDqj685BSI2AHgKhffVcRKjRsmoByOC85DAuXAJL9OnDI3VOnL8EcbK7g6
+	 z2jP/3bHzBbww==
+Message-ID: <sashiko-outbox-270525@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] objtool/klp: Add test for the address of a function
- with a sealed ENDBR
+Subject: Re: [PATCH 5/6] objtool/klp: Reference the original function when
+ its address is taken
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fima Shevrin" <efim.shevrin@virtuozzo.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Peter
  Zijlstra" <peterz@infradead.org>
 Cc: "Song Liu" <song@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "Joe
  Lawrence" <joe.lawrence@redhat.com>, "Konstantin Khorenko" <khorenko@virtuozzo.com>, live-patching@vger.kernel.org
-In-Reply-To: <20261215113937.976071-5-efim.shevrin@virtuozzo.com>
+In-Reply-To: <20261215113937.976071-6-efim.shevrin@virtuozzo.com>
 References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
- <20261215113937.976071-5-efim.shevrin@virtuozzo.com>
+ <20261215113937.976071-6-efim.shevrin@virtuozzo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -63,62 +63,91 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:49:30 +0000
+Date: Tue, 15 Dec 2026 11:55:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] objtool/klp: unescaped parentheses in assert_diff_log() regex
-- [Low] objtool/klp: declared_skip() used instead of probe_skip() for
-  cc_supports()
+- [Medium] objtool/klp: missing kCFI/FineIBT preamble check in
+  orig_can_call_indirect()
+- [Medium] objtool/klp: deferred module KLP relocs emitted for
+  .altinstr_replacement
 --
 
-commit 3b4287939790751b2d9498efb39192cbe9d01109
+commit 59f8f703e65b7a140b93b99587dfe1d669c6840e
 Author: Fima Shevrin <efim.shevrin@virtuozzo.com>
 
-objtool/klp: Add test for the address of a function with a sealed ENDBR
+objtool/klp: Reference the original function when its address is taken
 
-This commit adds an objtool klp diff test checking that taking the address
-of an unchanged function with a sealed ENDBR is rejected, while taking the
-address of an unchanged function that keeps its ENDBR is accepted.
+This patch updates klp_reloc_needed() so that text relocations taking the
+address of a changed included function emit a klp relocation to the original
+function instead of a regular relocation to the patch module copy, using the
+klp symbol as the placeholder in clone_reloc_klp().
 
-> diff --git a/tools/objtool/tests/x86/test-ibt-func-addr.sh b/tools/objtoo=
-l/tests/x86/test-ibt-func-addr.sh
-> new file mode 100755
-> index 0000000000000..285fccaca094a
-> --- /dev/null
-> +++ b/tools/objtool/tests/x86/test-ibt-func-addr.sh
-> @@ -0,0 +1,43 @@
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index c73225fd63307..1d41ee9f1cb31 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
 
 [ ... ]
 
-> +check()
-> +{
-> +	local expect=3D"$1"; shift
-> +
-> +	setup
-> +	cc_supports -fcf-protection=3Dbranch ||
-> +		declared_skip "compiler has no -fcf-protection=3Dbranch"
+> @@ -1274,9 +1274,21 @@ static bool klp_reloc_needed(struct reloc *patched=
+_reloc)
+>  	if (patched_sym->dont_correlate)
+>  		return false;
+> =20
+> -	/* For included functions, a regular reloc will do. */
+> +	/*
+> +	 * For included functions, a regular reloc will do.  But if text takes
+> +	 * the address of a changed function, use the original function: the
+> +	 * pointer can be used after the patch module is unloaded.
+> +	 *
+> +	 * Calls, jumps and references into the middle of the function need the
+> +	 * copy.  Only a changed, not cold function has a klp_func, see
+> +	 * create_klp_sections().  If IBT does not let the original be called
+> +	 * indirectly, there is only the copy to point to.
+> +	 */
+>  	if (patched_sym->included)
+> -		return false;
+> +		return patched_sym->changed && !is_cold_func(patched_sym) &&
+> +		       is_text_sec(patched_reloc->sec->base) &&
 
-[Severity: Low]
-Should this use probe_skip instead of declared_skip?  run-tests.sh counts
-declared_skip under static-skip for permanent exclusions like gcc_only,
-whereas missing compiler flag support from cc_supports is counted under
-probe-skip (as in test-kcfi.sh).
+[Severity: Medium]
+Can is_text_sec() match .altinstr_replacement and emit a deferred module
+klp relocation that is applied too late?
 
-[ ... ]
+.altinstr_replacement has SHF_EXECINSTR, so for a loadable module livepatch
+an alternative taking the address of a changed included function now gets a
+deferred .klp.rela.<mod>..altinstr_replacement entry instead of a regular
+relocation.
 
-> +# quiet() is not changed and its ENDBR is sealed.
-> +check 255 -DPATCH_QUIET
-> +assert_diff_log "can't take the address of quiet()"
+During load_module(), apply_relocations() skips non-vmlinux klp relocations
+and post_relocation() -> module_finalize() -> apply_alternatives() copies
+the unrelocated bytes into .text before do_init_module() ->
+klp_init_object_loaded() applies the relocation, leaving .text unrelocated.
 
-[Severity: Low]
-Should the parentheses in quiet() be escaped as quiet\(\)?
+Excluding auxiliary special sections with
+!is_special_section_aux(patched_reloc->sec->base) would avoid this.
 
-assert_diff_log() runs grep -qE, where unescaped () is an empty extended
-regex group rather than literal parentheses.  BSD and strict POSIX grep
-reject empty () and fail the test, while GNU grep matches the empty
-string instead of the literal () emitted by clone_reloc_klp().
+> +		       takes_func_addr(patched_reloc) &&
+> +		       orig_can_call_indirect(e, patched_sym);
+
+[Severity: Medium]
+Does orig_can_call_indirect() miss kCFI and FineIBT preamble validation?
+
+orig_can_call_indirect() only checks ENDBR and .ibt_endbr_seal, returning
+true whenever IBT is disabled.  Under CONFIG_CFI without IBT, if a changed
+static function was not address-taken in the original object, Clang omits
+__cfi_<func> in e->orig while emitting it in e->patched.
+
+Redirecting the pointer from the cloned copy (which carries __cfi_<func>)
+to the original then causes indirect callers validating the kCFI type hash
+to trap with ud2.  Under FineIBT, a changed function signature or an
+unsealed original lacking __cfi_<func> similarly traps on indirect calls.
+
+Should orig_can_call_indirect() also check via get_func_prefix() that
+patched_sym->twin has a __cfi_ prefix with matching type hash bytes when
+patched_sym has one?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113937.9760=
-71-1-efim.shevrin@virtuozzo.com?part=3D4
+71-1-efim.shevrin@virtuozzo.com?part=3D5
