@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334805;
-	b=M6/GU4PyQyVmbdHx/xqi80zlAt/ZjrdcoT4gltpyaUA3PvL77pj55pjKvwToBTEkAH7T
-	 7qfyh1D2XKI/Azbb2rI1WEoPerf0luCS/L+Lwv6uZVSjJXqTvescFdb2wOecU6ZbEy2No
-	 RYZRSOtCaM0zkvDY6bKh5sx+DJIpJvsyopQ1BD9GrLfpb/71Qy7GwlWSp1BrtFw1wfDoJ
-	 6JWoY3A0VRmbvnaP7xWMViIwN+crJ5jOnIxeaxYPkHvswaX52JfWZj3s6dWv5Vk8RIcB9
-	 fZEB5wcCihJlbAF5OwcTMr8jfkeardAonXjOHWlnFSFY731cdyZFj0gR4DrlZ6pDH7A==
+	t=1797334806;
+	b=ABIia2vhDPE5sdo0N9J2WQGIra3n4M1bXssK8ft67j+jTw+R4+oaUYw32v9JLr4VQD5A
+	 +cpqylskldaG8PkiHfaMZIoYaH26XXTpG05X9g8m4h6KVHRjbdDC3slGuMusBn5tdPq1P
+	 MCOJqLAftHNvpuW8felNwIfWgcVbdHGmVRIQgHa9XhvCSad6aKyONQtQOLv0Bh3M04uj3
+	 n4URSm8+xDa5o4BcwUuQgw8WfqZgnx3inqobH5Fea+R8gwequeNcTeFjYQR9CJe7KZkW7
+	 2/3NXUhPfWzAtZvCxKaZVY3Y3S+HwFQ2ZcNYcP9DikKqEIoatI+FRw/KKJtDChf50OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334806;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=v3ruQzX7H8wWaM79nyDlnK7Y0Nb1QKEpdWwvjBDpPKU=;
-	b=WK+tGqbqNKRy0YUZ6lgo2GpXbHOxSPN+f+0SXrpGgiMnHkNd2veybclQIUdekMi9u67k
-	 63amlqgLu/BBtcJy18pLcH+Vj7TnpYTot5MTZUzSPpHaSi0oyhlHA9j8Id3YdoE+9Z/rm
-	 /YUOJUr6WZmPDFHVBhrDYe+Q6zlbRBJSbeS75Z0FaqiTt2tAh7lI3ulcc98uxPsUDU1kk
-	 5k00kbtSjB7BcRBqOIg+vGu1AZqro8SsNjtuSVvfcU4yitjveghTVWt9qFEMOgss5Y1hC
-	 PsP0VcTKNfc52Yhvst9Xxtnrn8n7A65cGjGQdZ3VDiXsZdddQlAPzt6Cxx+WBv8T7mg==
+	bh=V0AwQebRQmmuA2zbpewuyulRYCM06bL/WFAwoeoMEOE=;
+	b=Cp+7gHfez75HvqgQ1W+ju0BBMjZtFBnxaxHO+2yHlggnOkqP1Zi5Hsx4mcqsTPiZdmtd
+	 sv20G9KvADpssYDiYOseZyt2ubyHcklGiCt6lx4ysjFQaKAGS5Dx9lWdfVfwrLntpRcbx
+	 2fJgq4vZ9zKuiCiHmg9+LSR2dlFwdE69j3dxgwShHnH+bSqie84tbDkaGCH9oP5pcniXd
+	 ZJtWtuS7ozmf23q+8B/fUt765BMK9yHXVemnt52TvDT+KmYDWb6Kmn27MMvf1wGwSHyru
+	 QOIGVZAnIVvuTmFtDcsOdMCkDNlIOZXUNBLHRDBP4ACGeMuwErDdxzXFhiNU1/RGh4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=virtuozzo.com;
 	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=T7z29Dls;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=YUX5W7BT;
 	arc=none smtp.remote-ip=130.117.225.111
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36251606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36223606A33B;
 	Tue, 15 Dec 2026 11:40:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36251606A33C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36223606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=T7z29Dls
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=YUX5W7BT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=v3ruQzX7H8wWaM79nyDlnK7Y0Nb1QKEpdWwvjBDpPKU=; b=T7z29Dlsf+Cq
-	2I7jn68+Y/hiCj/LBYWwf45AJGcUD9rRJNIWQUDgqWEMHeeu5YH5E/d7VBW34A5C5DbnZSWwYCDlM
-	ulX6rtueDVg4YwERD0yBFS0afCI669uvK8V7+CwgLR4wqU+QJsF7F5Pb8yqDWxiOgDgrHTLmSA8Gd
-	gJI7s4Y4qJ57QAECyOFbXKTQNAWH0sFe9xahhjXL1Rai43rM8bx7cC67/XxdT99hyhYeeuVXJJZLL
-	ziPFQ/gnjfKyaMkpn5jS1eHxOiGInQs4mT+meIZGtgqurT5lrFBsxKNt+KCYrYWp9icyvXN8U3Gb9
-	maWmnskwlmP72fQS0ZXF7A==;
+	Content-Type; bh=V0AwQebRQmmuA2zbpewuyulRYCM06bL/WFAwoeoMEOE=; b=YUX5W7BTdSU4
+	HqIpcmTUVDpdXaI0veDsitr9DQH/mTG2Jw2h4WE4mpKSUa503qcPpqx8ilL2rg4V0WAXw3W7158Ik
+	Hyi6J76AactvW7rxus0E5CRd6WnqHRoZoG6CqllzPHbcVqg1CIGZ8Nxstxxc0vM8FypnjTJE9uSNH
+	fTMg3IVLTt5JTiQwHKbaEub/1y4mikx0O6I4+DsEkvQ5+ldjDQDkQAcLcSNsY119tobQj2rdXZiUI
+	wjnZsO4baS5ZG1hOEmGtbNZi65NJmgFH873/u2dXm1Ao0OMtZugXvad5kPR6eOkLNYvRg/vlIgx/r
+	/PFfBHfcO3eaHSIC7Ewjwg==;
 Received: from [130.117.225.5] (helo=dev003.aci.vzint.dev)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <efim.shevrin@virtuozzo.com>)
-	id 1xdQs2-00HAGc-05;
-	Tue, 15 Dec 2026 12:39:33 +0100
+	id 1xdQs4-00HAGc-0F;
+	Tue, 15 Dec 2026 12:39:35 +0100
 From: Fima Shevrin <efim.shevrin@virtuozzo.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>
@@ -55,9 +55,9 @@ Cc: Song Liu <song@kernel.org>,
 	Konstantin Khorenko <khorenko@virtuozzo.com>,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/6] objtool/x86: Add arch_reloc_takes_addr()
-Date: Tue, 15 Dec 2026 14:39:33 +0300
-Message-ID: <20261215113937.976071-3-efim.shevrin@virtuozzo.com>
+Subject: [PATCH 4/6] objtool/klp: Add test for the address of a function with a sealed ENDBR
+Date: Tue, 15 Dec 2026 14:39:35 +0300
+Message-ID: <20261215113937.976071-5-efim.shevrin@virtuozzo.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
 References: <20261215113937.976071-1-efim.shevrin@virtuozzo.com>
@@ -72,126 +72,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a helper which tells if a reloc takes the address of the start of
-its symbol.  A reloc in a direct call or jump does not.  Other relocs
-in code, like "mov $func, %reg" or "lea func(%rip), %reg", and relocs
-in data do.
+Test that klp diff rejects a patch which takes the address of an
+unchanged function whose ENDBR is sealed, and accepts the address of an
+unchanged function which keeps its ENDBR.
 
-To see the opcode, make scan_for_insn() return the decoded instruction
-instead of only its length.
-
-klp diff will use the helper to find where patched code takes the
-address of a function.
+Without the previous patch the test fails: klp diff accepts the first
+patch.
 
 Assisted-by: LLM
 Signed-off-by: Fima Shevrin <efim.shevrin@virtuozzo.com>
 ---
- tools/objtool/arch/x86/decode.c      | 53 ++++++++++++++++++++++------
- tools/objtool/include/objtool/arch.h |  1 +
- 2 files changed, 44 insertions(+), 10 deletions(-)
+ tools/objtool/tests/x86/fixtures/func_addr.c  | 62 +++++++++++++++++++
+ tools/objtool/tests/x86/test-ibt-func-addr.sh | 43 +++++++++++++
+ 2 files changed, 105 insertions(+)
+ create mode 100644 tools/objtool/tests/x86/fixtures/func_addr.c
+ create mode 100755 tools/objtool/tests/x86/test-ibt-func-addr.sh
 
-diff --git a/tools/objtool/arch/x86/decode.c b/tools/objtool/arch/x86/decode.c
-index 1b387d5a195..373187553b3 100644
---- a/tools/objtool/arch/x86/decode.c
-+++ b/tools/objtool/arch/x86/decode.c
-@@ -98,23 +98,21 @@ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
- }
- 
- static void scan_for_insn(struct section *sec, unsigned long offset,
--			  unsigned long *insn_off, unsigned int *insn_len)
-+			  unsigned long *insn_off, struct insn *insn)
- {
- 	unsigned long o = 0;
--	struct insn insn;
- 
- 	while (1) {
- 
--		insn_decode(&insn, sec->data->d_buf + o, sec_size(sec) - o,
-+		insn_decode(insn, sec->data->d_buf + o, sec_size(sec) - o,
- 			    INSN_MODE_64);
- 
--		if (o + insn.length > offset) {
-+		if (o + insn->length > offset) {
- 			*insn_off = o;
--			*insn_len = insn.length;
- 			return;
- 		}
- 
--		o += insn.length;
-+		o += insn->length;
- 	}
- }
- 
-@@ -123,7 +121,7 @@ u64 arch_adjusted_addend(struct reloc *reloc)
- 	unsigned int type = reloc_type(reloc);
- 	s64 addend = reloc_addend(reloc);
- 	unsigned long insn_off;
--	unsigned int insn_len;
-+	struct insn insn;
- 
- 	if (type == R_X86_64_PLT32)
- 		return addend + 4;
-@@ -131,10 +129,45 @@ u64 arch_adjusted_addend(struct reloc *reloc)
- 	if (type != R_X86_64_PC32 || !is_text_sec(reloc->sec->base))
- 		return addend;
- 
--	scan_for_insn(reloc->sec->base, reloc_offset(reloc),
--		      &insn_off, &insn_len);
-+	scan_for_insn(reloc->sec->base, reloc_offset(reloc), &insn_off, &insn);
+diff --git a/tools/objtool/tests/x86/fixtures/func_addr.c b/tools/objtool/tests/x86/fixtures/func_addr.c
+new file mode 100644
+index 00000000000..3241ee939e5
+--- /dev/null
++++ b/tools/objtool/tests/x86/fixtures/func_addr.c
+@@ -0,0 +1,62 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Patched code which takes the address of a function.  A PATCH_<name> knob
++ * makes the patched arm() take the address of one more function.
++ */
++#define noinline __attribute__((__noinline__))
 +
-+	return addend + insn_off + insn.length - reloc_offset(reloc);
++static const char __modinfo[]
++	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
++
++#ifdef PATCHED
++#define K 2
++#else
++#define K 1
++#endif
++
++int (*ptr)(int x);
++int (*ptr2)(int x);
++int sink;
++
++/* Changed.  The original arm() takes its address, so ENDBR stays. */
++noinline int callback(int x)
++{
++	return x * 3 + K;
 +}
 +
-+/*
-+ * Does the reloc take the address of the start of its symbol?  A reloc in a
-+ * direct call or jump does not.  Other relocs in code, like "mov $func, %reg"
-+ * or "lea func(%rip), %reg", and relocs in data do.  Only the reloc types
-+ * which the kernel uses are handled.
-+ */
-+bool arch_reloc_takes_addr(struct reloc *reloc)
++/* Changed.  Only called directly, so objtool seals its ENDBR. */
++noinline int sealed(int x)
 +{
-+	unsigned int type = reloc_type(reloc);
-+	s64 addend = reloc_addend(reloc);
-+	unsigned long insn_off;
-+	struct insn insn;
++	return x * 5 + K;
++}
 +
-+	/* Only calls and jumps use PLT32 */
-+	if (type == R_X86_64_PLT32)
-+		return false;
++/* Not changed.  Only called directly, so objtool seals its ENDBR. */
++noinline int quiet(int x)
++{
++	return x * 7;
++}
 +
-+	if (type != R_X86_64_PC32 || !is_text_sec(reloc->sec->base))
-+		return !addend;
++/* Not changed.  open_ptr keeps its ENDBR. */
++noinline int open_fn(int x)
++{
++	return x * 11;
++}
 +
-+	scan_for_insn(reloc->sec->base, reloc_offset(reloc), &insn_off, &insn);
++int (*open_ptr)(int x) = open_fn;
 +
-+	switch (insn.opcode.bytes[0]) {
-+	case 0xe8:	/* call */
-+	case 0xe9:	/* jmp */
-+		return false;
-+	case 0x0f:
-+		/* jcc */
-+		if ((insn.opcode.bytes[1] & 0xf0) == 0x80)
-+			return false;
-+		break;
-+	}
- 
--	return addend + insn_off + insn_len - reloc_offset(reloc);
-+	return !(addend + insn_off + insn.length - reloc_offset(reloc));
- }
- 
- unsigned long arch_jump_destination(struct instruction *insn)
-diff --git a/tools/objtool/include/objtool/arch.h b/tools/objtool/include/objtool/arch.h
-index 96d828a8401..c9d1a65ebe2 100644
---- a/tools/objtool/include/objtool/arch.h
-+++ b/tools/objtool/include/objtool/arch.h
-@@ -88,6 +88,7 @@ unsigned long arch_jump_destination(struct instruction *insn);
- 
- s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc);
- u64 arch_adjusted_addend(struct reloc *reloc);
-+bool arch_reloc_takes_addr(struct reloc *reloc);
- 
- const char *arch_nop_insn(int len);
- const char *arch_ret_insn(int len);
++void arm(void)
++{
++	sink += K;
++	ptr = callback;
++#if defined(PATCHED) && defined(PATCH_QUIET)
++	ptr2 = quiet;
++#endif
++#if defined(PATCHED) && defined(PATCH_OPEN)
++	ptr2 = open_fn;
++#endif
++}
++
++int caller(int x)
++{
++	return callback(x) + sealed(x) + quiet(x) + open_fn(x) + K;
++}
+diff --git a/tools/objtool/tests/x86/test-ibt-func-addr.sh b/tools/objtool/tests/x86/test-ibt-func-addr.sh
+new file mode 100755
+index 00000000000..285fccaca09
+--- /dev/null
++++ b/tools/objtool/tests/x86/test-ibt-func-addr.sh
+@@ -0,0 +1,43 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# With IBT the original of a function can't be called through a pointer if its
++# ENDBR is sealed.  A patch which takes the address of such a function, and
++# gets a klp reloc to the original for it, must be rejected.
++
++. "$(dirname "$0")/../lib.sh"
++
++# check <expected exit status> <-DPATCH_... flag>
++check()
++{
++	local expect="$1"; shift
++
++	setup
++	cc_supports -fcf-protection=branch ||
++		declared_skip "compiler has no -fcf-protection=branch"
++
++	# CONFIG_X86_KERNEL_IBT; -fno-pie -mcmodel=kernel is the kernel's
++	# code model, where "ptr = func" is a mov with an absolute reloc.
++	build_pair func_addr.c -fcf-protection=branch -fno-pie \
++		-mcmodel=kernel "$@"
++	run_objtool_check --ibt --link
++	has_input_section orig.o .ibt_endbr_seal ||
++		fail "no .ibt_endbr_seal in orig.o; the fixture tests nothing"
++
++	run_diff "$expect"
++}
++
++# quiet() is not changed and its ENDBR is sealed.
++check 255 -DPATCH_QUIET
++assert_diff_log "can't take the address of quiet()"
++cleanup
++
++# open_fn() is not changed and keeps its ENDBR.
++check 0 -DPATCH_OPEN
++assert_not_patched quiet
++assert_not_patched open_fn
++assert_klp_sym open_fn vmlinux
++assert_reloc_sym .text.arm .klp.tombstone.open_fn
++cleanup
++
++pass "address of a function with a sealed ENDBR rejected"
 -- 
 2.47.1
 
