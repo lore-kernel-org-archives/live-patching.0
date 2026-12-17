@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467215;
-	b=1yaOQsDZKBUa4pWvDPt8GxsA7DY/CU9JKULYORMTUFjYCki2UhvZYH/CkMYDuW5PV7OF
-	 1xT8EHIKY/KDCg/n/uqWQtpvsynziUZtfRRXk/+GR41WxDneZh4ilkFpKPHQf7V6MfOTR
-	 J7YCKJlkgo6CcWFO7C4lY4MMpoQp7PWekUBreK0yIFFc6AQET/L5vCLmvzr53xpvmmxov
-	 lvKPSnue6y8GI82wVQ9d21iOIXL+tsPfkowc+ei0N0Joooll4FzgpLe4E7NvFf8Q0w2G6
-	 EHLRzHptmNV3Smh/UNUJgTNzFwYftt4pMwz4pu0n7cYUrPHMRnnMMf3+5RJuZtyAA2Q==
+	t=1797467667;
+	b=Z6mzlsefkVLUSu54qjaNzbchdHtLxGKCJX020p1tUY4+8Jq384vleGcIg2Tpx01q8w1k
+	 QGK1lCrCnc4+4GWGaRMIImLfAX84MlFlKfD7dpCfXshoK4AwoDGxiprYxg14ppacYvunD
+	 1YvWoDyTZClETLeEj6STRaDPlWtKZg9r4alpGpGmcKxA9Y9XFYq7mHMddYLKR+vUiPS75
+	 YfweQLluoay583Sim7HHerBe5MLnTcqnMGRUkA4XqNerJ0y29JCsJdnQzFKygWuNlVZ4C
+	 hF176tTaZ+jwzRmAIvKsIQ5/aNLEeQjqMN/tiYb/EZV1ZO7C4u5r7kHiuCDT/CZWvXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467215;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0HqfFyPWP51aGaeMRP+/7gWW1tmgGIVnO6lJBLaW8vc=;
-	b=h5xmRaQIUtiPGncY4BdlM+iSiARbCCHRZtZWuc4RLEDExqrbk+iuKPB0ZpCxHMz1slJW
-	 k8mRBvODcdPeZ3K69zgGKPpPcLEYKBGVts+70GTl8szuPh5vuMADNRCShgM5vRz+uBTes
-	 NUO+5ZsZwceMVsSkXt+aAAejRHu2c7O9GAKOdJQKKSug0cweBf7WsNs8uWX3m1U1pcw+J
-	 IWklGxfpwQI8H8iQl3VLCU4yDhB/b4xPouu4MZ7/mvFhwpW/szZn9XU48SQWqdDca+srE
-	 OYoyz5aU47JeBBkln+JcpPqivLdbg+YMEyWsGPUIZ+rMKnEKT3liHfy3kFmvY+M8J0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467667;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=11s9bDCFk9F7mP3TflCSaxGQ1E2qqxcfucoTudDAXFk=;
+	b=kt70aeaD0IWNmD614kbrB1slTm/pNQ8ga4ryBp93P1be8MnCD7TdlbySc0dESlGrSSHW
+	 SllIKHqHXL0UrIlfTP+7o/O2KqWORe3N/ccmYHAcPsNbsfd1uE4Tqf6Uh0fGheSXEr8ng
+	 UfkMTm+rKoehxj28JxKxND1lghyzXX594QUwuqtawwYa+R6z2bsfI7ID999JXj86eZE57
+	 Kw9kqxI1hLDdQzQcYbuef9Xl/sruhFz0CNWoJ5encjR9ykpobHwSQWadCagYXjLbrUTGR
+	 TpjFNTJOxO8pQlINDd0SMTzFuJHT4lLLwDii0RYHwZKj5hFQ1vRuYvE5UzX1+sxM4Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCvCxwlV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbFGQ3vU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D22606A31D;
-	Thu, 17 Dec 2026 00:26:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72300606A32A
+	for <live-patching@vger.kernel.org>; Thu, 17 Dec 2026 00:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCvCxwlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE8C1F01566;
-	Thu, 17 Dec 2026 00:26:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbFGQ3vU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37321F01564;
+	Thu, 17 Dec 2026 00:34:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797467214;
-	bh=0HqfFyPWP51aGaeMRP+/7gWW1tmgGIVnO6lJBLaW8vc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DCvCxwlVT7GGLv2Q7JIgyRiRQMjUC0wa/ryxcVmiirKc0aYmJN4BGDNTRpa8M3VLO
-	 Upks6B0SK6CYsYYBp0I0B0isy3bfZtRgSQGCarqag72f9jPumBWffsHqCHkkpUt0LJ
-	 fFk2JHlMk3WaLnUMdMm06WzYMGY9eB1N5gEtYsCIIJ8zUzZ5zCnGHp5yMvvtZOzOhF
-	 y1L/fkzeqspxvMJkar56waQoK2Ll3SF7HzxELZN1s83TmULXKmoDZbghqG0ySvmaub
-	 NT8YVV0it8swraNKK88MZ9m8ASFZJxe0vAEhJc2OKO8e8V6jlb6GIsGItX9n0TdWrd
-	 ThaPPbV36uXtg==
-Date: Wed, 16 Dec 2026 16:26:51 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Will Deacon <will@kernel.org>, x86@kernel.org, 
-	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Song Liu <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
-Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
-Message-ID: <ayHmnm3AneidaUuo@jpoimboe>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <ax_LyYftvekbzc5t@willie-the-truck>
- <ayBktu4oEAfNciYw@jpoimboe>
- <b332dfb0-3280-4b8c-8fb3-0524a483a769@app.fastmail.com>
+	s=k20260515; t=1797467667;
+	bh=11s9bDCFk9F7mP3TflCSaxGQ1E2qqxcfucoTudDAXFk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HbFGQ3vUDi1B0979KdK0PMNu8zkAQGrIEk8YDxtpjbol+w+Pib1hns1/GguyUFVQt
+	 9QdTxZJRKdvMHga6f3coyEcVRpjT6Etzvs1mC0TbKJkC4aihf5zWxf/a9w8g2g1jmR
+	 GdXg5WITWHWt8B9uy0Oyp4i6tdOPJ+TjzmUEKnmSDy5pkCyx47WMsY/ddl2KGQy02M
+	 0AZKaQl7qT2xx3zCjfyzAHvlBLG/W66TDo6VvW3YO2/BNj1yMkZB/Yr0yMQB7Aoor/
+	 proAhkQnPA5/3dwsVobB3b2UE3+JprI1UTwCyG4riPLPtI8RjtLXYKW52/PoUSph8g
+	 H9HOs+RSLXgHg==
+Message-ID: <sashiko-outbox-274266@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/5] objtool: Don't take undefined symbols as cold
+ subfunctions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Song Liu" <song@kernel.org>, live-patching@vger.kernel.org
+Cc: jpoimboe@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, peterz@infradead.org, dylanbhatch@google.com, kernel-team@meta.com
+In-Reply-To: <20261217002344.3758609-4-song@kernel.org>
+References: <20261217002344.3758609-1-song@kernel.org>
+ <20261217002344.3758609-4-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -64,59 +61,43 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <b332dfb0-3280-4b8c-8fb3-0524a483a769@app.fastmail.com>
+Date: Thu, 17 Dec 2026 00:34:26 +0000
 
-On Tue, Dec 15, 2026 at 08:29:52AM +0100, Ard Biesheuvel wrote:
-> 
-> On Mon, 14 Dec 2026, at 22:53, Josh Poimboeuf wrote:
-> > On Mon, Dec 14, 2026 at 10:58:17AM +0000, Will Deacon wrote:
-> >> On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
-> >> > This is basically just a rebase of v4.  I hope to merge this set soon if
-> >> > there are no objections.
-> >> 
-> >> No, that's not how this works. Lack of objections just means nobody has
-> >> had a chance to look at this, or they don't care enough to review it
-> >> ahead of everything else.
-> >> 
-> >> The most likely reviewer for this would be Ard, but you didn't even cc
-> >> him.
-> >> 
-> >> The arm64 stuff needs to be reviewed before it gets merged, at which
-> >> point it will go via the arm64 tree.
-> >
-> > Ok, I'll split the series up and post the arm64 stuff separately as a
-> > prereq, copying Ard.
-> >
-> 
-> Since we seem to have reliable mapping symbols and a fixed instruction
-> length, could we omit decode_file() on arm64, and just go over the $x
-> regions 4 bytes at a time, and look for branch opcodes specifically?
-> I don't think klp needs more from objtool than that, right?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] objtool: missing Fixes tag for commit 024020e2b6ad
+--
 
-klp also needs to be able to read special sections like alternatives and
-such.
+commit 58ae9727fbfb89dd121a311b726fb8b9f381df8c
+Author: Song Liu <song@kernel.org>
 
-> Having to add annotations to the code and restrict what we can do in
-> assembler just to keep decode_file() happy is something I'd prefer
-> to avoid introducing on arm64 if we can.
+> objtool: Don't take undefined symbols as cold subfunctions
+>
+> objtool takes any symbol with ".cold" in its name as the cold
+> subfunction of a function, and fails if it can't find that function:
+>
+>   test_klp_cold_patch.o: error: objtool: livepatch_test_klp_cold_func.col=
+d(): can't find parent function
+>
+> But an undefined symbol isn't part of the object, so it can't be a
+> subfunction of anything in it.  This one comes from a weak reference to
+> the .cold part of a function, which the livepatch selftests for .cold
+> parts use, and which stays undefined when the compiler doesn't split
+> the function.
+>
+> Only take defined symbols as cold subfunctions.
+>
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Song Liu <song@kernel.org>
 
-Hm, yeah, so I think we can replace patch 3
-(ANNOTATE_INTRA_FUNCTION_CALL) with a generic tweak in objtool, as klp
-shouldn't need to care about control flow.
+[Severity: Low]
+This fixes a bug introduced by commit 024020e2b6ad ("objtool: Support
+Clang AUTOFDO .cold functions"), which changed elf_add_symbol() from
+checking is_func_sym() to !is_sec_sym(), causing undefined .cold symbols
+to be treated as cold subfunctions.  Should this include:
 
-The ANNOTATE_DATA_SPECIAL annotations (patch 7) might also not
-technically be needed, if we were to instead hard code the special
-section offsets/sizes in objtool.  That's less robust, but also less
-intrusive to arm64 kernel assembly.  I'll look into that.
+  Fixes: 024020e2b6ad ("objtool: Support Clang AUTOFDO .cold functions")
 
-Beyond those, at the bare minimum I believe we at least need patches 4
-and 8, any objections to those two?
-
-  https://lore.kernel.org/edcc0886152239b174458a34789321e0413940d6.1797232818.git.jpoimboe@kernel.org
-  https://lore.kernel.org/6d230fab226e2f47e8227006eaa6d145a822b041.1797232818.git.jpoimboe@kernel.org
-
-
--- 
-Josh
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217002344.3758=
+609-1-song@kernel.org?part=3D3
