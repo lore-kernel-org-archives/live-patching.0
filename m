@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548545;
-	b=w2+66+hvhZRPGHeAfKhkeWlDzCY642/fRjxawQ2Z6fB0krfnLRHcck8D5lJPNicVNpCv
-	 MFF6k6+XAmqw2v4ccRTR5ZzTqpzKvd6c63IxJcfXChQrSo0BKlu3FTiis4GLKm6Mzu6U3
-	 JIk/wegyC7HguWvd6h0Y1mLDQaKe9C37Dzd7hjgHFOqa6XK7hciQFrnBgNP8N0u4ZqDIX
-	 kZ1gsY+LKqqpdxQJJ0No8vCn7x3PbBrEW1+KbcfDK3EET2+oLAs3DD0WXUB5kOagu3wpU
-	 CgRrAIE182o087j5vXliqNohwaWq4hvT3xwU7byvWqYUsdQGtyRbOC3GYLm9ahUDmdQ==
+	t=1797548546;
+	b=QPZki/noxAe50JPzaKT3mLfbQmq2alRbNJnV/Yx7VYXRO2O6v22iiLI+92uuLlmPG+u4
+	 z6pMPcH+VkNLYTLaLj+r8ALeeSE1Y5sfxx+YsWumPeROctrd8uIuH+Em5R+3ZcvRXSQev
+	 WqupgSupCbubLSmSk/L39XUYZeF8F5dDAyjqqkMOHqHvyrsaok3TqpryKN1AriiU2z2S5
+	 q6DpmSp5PnTyDYujMUqiyq9sndXhd/I0Yw+Ca1CjouAy3z1WUICzaJxVnntnEyqRBCRru
+	 kw+NLq8h5Wf2VwCiEGeIw9VK9oHnfERsBHBreqpC8Qkzi98W/wWwDM8fGz71cAm+4cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548546;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cXS6oJyselMbatUrBFebxQTdQbpFlfer5FJYNXIQEMk=;
-	b=aBWmXERm4XCDoei7k0hjdtyk2bO1SGIoIIL28Gfu8qmYt95Ai51+Fw+Elv/BzTI6Qot4
-	 AmRatwIr694XZfGIrtpRryj46pT6B4z4SCgGRygWutALB1yVDDGLnP5ehqADlvBWPIsm0
-	 UmfUGQfnHK3ZPjDgLhYK1XbdqxdPvs2SMUeYi8XbUvaU/BCqOSaRbOEv9/SN+fYWX3Rnk
-	 FrYA+nsC/3j6yMMcr1u8Z5RYldCaUOQDyFj/8jmObT8NSaszvgRGboPcMwb/xKeQj/j5x
-	 +EqVKyI6kYoCps43ZFcgqF8Y4RMMqolWLkY7NCym2jvLyo4IRHxTZH2mK1fNKelRCjw==
+	bh=4NvtT74zSjWNXJV1F6MScz5s7J+Lqj2rAxYtwvRIRDQ=;
+	b=CfTKOxeeSOtWGoqggJ58UeC3jnbXl17Nrxk+NRbmwmGAtkeE88bvVN7p/wiKYGXKIhLf
+	 H1oVdqDF8lNLksWnnWt3AKAT2kNg/PvwQzIjcPQZwVLAsWvhGS73fS9S0r6XU19n66WwD
+	 gTGwHlLW7z9MIYXUHRWrim/4KoX3w9G61jSmWUkmRbZSQrldrOkoDtwtjB/ozE23rsFA0
+	 wjgRjxm8eC2OBOXJW82U20WsbVgChZZcBcQysFcUb4eR4OO7e+tI5ScnTdebTnvzWYi4S
+	 Hko1B+hXg2DsRBL5CG6tEzhLWBU8ZtFPu60dk+qy0thSPMRSOKkrBToIfomUelkzIxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LvxSBjrO;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X1+ippja;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8D5606A323
-	for <live-patching@vger.kernel.org>; Thu, 17 Dec 2026 23:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8D5606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51202606A33F
+	for <live-patching@vger.kernel.org>; Thu, 17 Dec 2026 23:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51202606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LvxSBjrO
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so900589a91.3
-        for <live-patching@vger.kernel.org>; Thu, 17 Dec 2026 15:02:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X1+ippja
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce139d76d1eso783273a12.0
+        for <live-patching@vger.kernel.org>; Thu, 17 Dec 2026 15:02:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797548544; x=1798153344; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797548546; x=1798153346; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cXS6oJyselMbatUrBFebxQTdQbpFlfer5FJYNXIQEMk=;
-        b=LvxSBjrOvzPVxNnyx91arensTH+CAWdmY1UJAf7rNQCcRwsn8vknV9A9Rey5AIF/Li
-         JUY06YG6UpKVW8/F86A2xDsTrpDwSmX0VogN1D588kSVGGra3GeJkwmRkf8uR/jubjZ2
-         kJEbvKumG3d//usKfFx3FJYijuL43xgKqQawnkpDq8nApfZAJH12HwKRtY0dhU+BMkgF
-         y6B9GLVozmHp++/NbkNamUk7mPTHQRcVIjBsSCX75uE8LRvbc4O30McRsoZXXpc4ybAW
-         rLoF4K5aOwZCvnbUnGloqn2tb0fa52NavsfovIIYDyA9H/EcwuxrAUSaHXbE7d8m3epj
-         XDTg==
+        bh=4NvtT74zSjWNXJV1F6MScz5s7J+Lqj2rAxYtwvRIRDQ=;
+        b=X1+ippjamT3Ep0kvU6RZiLhAhSEsPGWPI8T9ENPhJm1iD6mxLpY1mepqDf3e1A04kA
+         ArrAYDP2g2O9HPNAfg46astoLwqVw67iRmZzkW5yTE4DmJJpU2bYGo58Fuit0B4hq7vw
+         yovxdqW/lFpkA46O+CJGyh1pURVGlW5enRYE+qAdb2LNjvLoA7L68Uq2dRK3ovq9G/kZ
+         QLE9lO01VgWWSXnYfwBcj7VP1Nex9Cpl5bSVyH2tIGgQKo8xCv1gExuWI7PQH3Mjb0UD
+         IW+Gln+sNEdooPbuwxVWF7NzNPBSidhIJ4rCokhAhsbDdAnBVdpkT/VAa99biq4biNxa
+         DxqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548544; x=1798153344;
+        d=1e100.net; s=20260707; t=1797548546; x=1798153346;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cXS6oJyselMbatUrBFebxQTdQbpFlfer5FJYNXIQEMk=;
-        b=1fh4RRUKbPWh/QXuG4WGVs8/+mPk7Iq2reAXQFbFLSXTCgovsexK5CEADMjRjFPcAx
-         FsLb1uEAg654z+aRb/dw859+FP1WXiUSDmNZ2e7dXMXXiMNGeckaAia1v/cQzHyTkLFB
-         1LfteOfRBueWkYUc+PhMoTBkTZKVlkH5Ip/Jrv8n2yk029c1Tk2VvhqvnPIiN9EmTqNK
-         lF2MvSgaLMC3P1rxx9//DV3roSxjrFf2q004qiZ5VODBK7NtvMRXWXs4oSwr0+Zf0E+N
-         KV5sHD2NpL8FLwjnvVXDkS+tYnIcU6eHzbiTS2u9yAt50eNl8WJ8SqOFKjV/VQNOlzC7
-         knYQ==
-X-Gm-Message-State: AB4q+uHmI/aUYVR3de2F6fX78Oju7mcKjs6xx/5/fXDYfzEcAdCP/g89
-	JnnMxS5yJMdyoFE6f1NWG+Q0YKQ8+0v3TsmfxAYL5sUd2abD9JnCsPABAyGGuOD5yiPFJyb9YWS
-	I/e0d2/wLVeaPkO9NoyJjyZUAZQ==
-X-Received: from pjyq13.prod.google.com ([2002:a17:90a:e08d:b0:3b9:13bf:2e87])
+        bh=4NvtT74zSjWNXJV1F6MScz5s7J+Lqj2rAxYtwvRIRDQ=;
+        b=DqvHKy2O+FM5RCi+BxPZyY4Lg4xKdnSKhi1S+1Y3AA/kvpGmcSg4DlE5Y8urjONT3j
+         xiff90xb4uR137NHC9o/VRZYFhZQgone4PnTFOf9tPeiZhw9K59tLaqcS1ii1zkC8IoZ
+         fWgfxMpbHUeOm/4VsQMemMjsL0Z5eYCuC3UmrTyky5Yv+QIVX8ZQuk7YLZOsTFBohgoK
+         I2NwMvdpvzVuKBOajxaawbEXt6RXOtIDUp+KNwmdyLMXpF7jGdQI+TLwCQ4FFbXY2GfE
+         YclXO/DkHYXwPCbcaWo7nWqjQ3LQdT2CSxA8h6mS1UeekBJmbG9JSJUOKKIHF3kof56Q
+         5hUA==
+X-Gm-Message-State: AB4q+uHcv9ITa9oChPRivvcviUQPNLK5vpgJCxDP92qS3rOAuqKwYEpa
+	0LzJ2Hbv6pMRx2tB1WwrXzwfaN5WsZau68Ruk0PMz88sI/+mCABgs+AsJYTjBnTBrPEJcctDzoW
+	LAeUzT89eB7sxzlsCy5yZSOMUwA==
+X-Received: from plgf12.prod.google.com ([2002:a17:902:ce8c:b0:2f4:c550:f40a])
  (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3988:b0:3b9:6027:7e52 with SMTP id 98e67ed59e1d1-3b98f67974bmr123642a91.13.1797548544098;
- Thu, 17 Dec 2026 15:02:24 -0800 (PST)
-Date: Thu, 17 Dec 2026 23:02:09 +0000
+ 2002:a17:903:4b4c:b0:2f5:577e:77f0 with SMTP id d9443c01a7336-2f5577e7c71mr23749095ad.33.1797548545404;
+ Thu, 17 Dec 2026 15:02:25 -0800 (PST)
+Date: Thu, 17 Dec 2026 23:02:10 +0000
 In-Reply-To: <20261217230214.3170732-1-dylanbhatch@google.com>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217230214.3170732-1-dylanbhatch@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217230214.3170732-2-dylanbhatch@google.com>
-Subject: [PATCH v2 1/6] objtool: Do not classify STT_FILE symbols as cold subfunctions
+Message-ID: <20261217230214.3170732-3-dylanbhatch@google.com>
+Subject: [PATCH v2 2/6] objtool/klp: Add test for STT_FILE symbols containing .cold
 From: Dylan Hatch <dylanbhatch@google.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
 	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
@@ -93,35 +93,80 @@ Cc: live-patching@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Dylan Hatch <dylanbhatch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-elf_add_symbol() reclassifies any non-klp, non-section symbol whose name
-contains ".cold" as a cold STT_FUNC subfunction (working around Clang
-missing STT_FUNC on .cold subfunctions).  If a translation unit's filename
-contains ".cold" (e.g., foo.cold.c), its STT_FILE symbol is already counted
-in elf->num_files and then erroneously overwritten to STT_FUNC, causing
-elf->num_files to disagree with is_file_sym().
+Add a regression test verifying that an object compiled from a source
+file whose name contains ".cold" (emitting an STT_FILE symbol matching
+".cold") is not misclassified as a cold STT_FUNC subfunction by
+elf_add_symbol().
 
-Exclude STT_FILE symbols from cold subfunction reclassification.
+The test reuses fixtures/basic.c by copying it to foo.cold.c in the
+working directory, asserts that the compiler emits an STT_FILE symbol
+named foo.cold.c, runs klp diff, and checks that only the changed
+function is cloned.
 
-Fixes: 024020e2b6ad ("objtool: Support Clang AUTOFDO .cold functions")
+Verified against unpatched objtool (fails with "foo.cold.c(): can't find
+parent function" under both gcc and clang) and with the fix applied
+(passes under both gcc and clang).
+
 Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
 ---
- tools/objtool/elf.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../tests/generic/test-cold-file-sym.sh       | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100755 tools/objtool/tests/generic/test-cold-file-sym.sh
 
-diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-index a791f4ea6ec19..21254cbfa6c26 100644
---- a/tools/objtool/elf.c
-+++ b/tools/objtool/elf.c
-@@ -556,7 +556,8 @@ static int elf_add_symbol(struct elf *elf, struct symbol *sym)
- 	if (strstarts(sym->name, ".klp.sym"))
- 		sym->klp = 1;
- 
--	if (!sym->klp && !is_sec_sym(sym) && strstr(sym->name, ".cold")) {
-+	if (!sym->klp && !is_sec_sym(sym) && !is_file_sym(sym) &&
-+	    strstr(sym->name, ".cold")) {
- 		sym->cold = 1;
- 
- 		/*
+diff --git a/tools/objtool/tests/generic/test-cold-file-sym.sh b/tools/objtool/tests/generic/test-cold-file-sym.sh
+new file mode 100755
+index 0000000000000..a93437b5a41e3
+--- /dev/null
++++ b/tools/objtool/tests/generic/test-cold-file-sym.sh
+@@ -0,0 +1,48 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# An STT_FILE symbol whose name contains ".cold" must not be reclassified as a
++# cold STT_FUNC subfunction.  Guards "objtool: Do not classify STT_FILE symbols
++# as cold subfunctions".
++#
++# elf_add_symbol() rewrites non-klp, non-section symbols containing ".cold" to
++# STT_FUNC so Clang's untyped cold subfunctions work with the rest of objtool.
++# Without excluding STT_FILE, compiling a translation unit whose filename
++# contains ".cold" turns its FILE symbol into a cold function, causing
++# read_symbols() to fail with "can't find parent function" (and preventing
++# objtool from processing the object at all).
++#
++# Copy basic.c to foo.cold.c inside $workdir so the compiler emits an STT_FILE
++# symbol containing ".cold" without adding a ".cold" source file to the tree.
++
++. "$(dirname "$0")/../lib.sh"
++
++setup
++
++cp "$FIXTURES_DIR/basic.c" "$workdir/foo.cold.c" ||
++	fail "cannot copy basic.c to foo.cold.c"
++
++compile_cold_file()	# $1 output object, [cflags...]
++{
++	local out="$1"; shift
++
++	# shellcheck disable=SC2086
++	$CC -c $FIXTURE_CFLAGS "$@" -o "$workdir/$out" "$workdir/foo.cold.c" \
++		2>"$workdir/cc.log" ||
++		fail "foo.cold.c ($out) does not build: $(tail -1 "$workdir/cc.log")"
++
++	in_symbols "$out" | awk '$4 == "FILE" && $NF ~ /(^|\/)foo\.cold\.c$/' | grep -q . ||
++		fail "premise failed: $out has no STT_FILE symbol named foo.cold.c"
++
++	record_mcount "$workdir/$out"
++}
++
++compile_cold_file orig.o
++compile_cold_file patched.o -DPATCHED
++
++run_diff
++
++assert_patched     changed
++assert_not_patched untouched
++
++pass "STT_FILE symbol containing .cold not treated as cold subfunction"
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
