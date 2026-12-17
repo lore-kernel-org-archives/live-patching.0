@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467043;
-	b=mzaX4IKX5R57rBayax0bFfW2FZIGczB71GHcp7TqAZ9oG0z0xP0+sOskzDVMPhNtqSRf
-	 csbO/KYKI6oVpMdZt/XhtH7R0MFHZFLqZxp8yaxoYFyvK0GoaDMIp9pR27eOV7vGEIOEm
-	 dj5M9Nkwg34EwKuOispG/enqxAAHzgaPcFJhtqSiLmk5jyXkgKkylWkcPgBa5wAtbLKaO
-	 1y3SAbDtklKd/VWTFd1nJXT2BXSfjie6zMI4eu4t0kUa3TCUfZRM1P47IpkbmiXKnce0r
-	 W8IrIaoVq7jL5ktc86aUCt41U2iYwQ8FeRCecBxEOet6D2Xa+wXvcqAaFPs64T2cDBw==
+	t=1797467053;
+	b=L/siQ5Ou0I7v8Yc6UNZmLbjSzamPew6/EowYH/S02UVE6SDFGDUpS9+gQCJ4BbdLB5i6
+	 k+jhE8sutS3iKVNCheRGTpBiPHr5GgOU1xxQ9rFLsu5R0wvpmUHTG9UBcxYwXAJgpN7FQ
+	 c1GP0/6i7zxZyo9pWT+2NUUjW4Izzx5DPZXkYLGholexNICUb/D5nXxo66KeUTrp0e7GV
+	 hrNEzJp/PuhWHdJJVSi0HuJjeX2tv8laWeGBIP8/FELND7wwqE3fguCOGpY14n2UkrCni
+	 I7VCphKbL/H5rtsAJDBN2X4ouZIxwn7qrnuRnEHnhzqQ8AD9U/n66TxeTbVQi2aZI4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=piyOQ+hG/0lAV9qtU+Q3paj/F4bZxLc6RAzonNIkUkE=;
-	b=dsISgKH7T+CEubjg8YWYk5L5AYzopvu+l3Yw8yiuHVlyHcX96bGCQA0WKpNI7ozGa6Vo
-	 9ltsUDsEtDT7/HxqzHhom4vsJDWheVKU+NZpOpRZj1vgdfpC4maemwXrPQTMee3sVR4lL
-	 lTARZpwkMswI9JQPF67GQPAdnbiJWXDpnJXh/WrMW1g9TNL6tIZEIErIaaq5AbAIYLUii
-	 r+CuNpAb4PUJaQkULMYVVebVGOXvsm7lYamYFXCJgearpECjZtrmwYKmvjvIKYO00481J
-	 hlmW9YZKwIN0hhj5F68fk/YgJQUEeFj8jbglgrgRBL0MTcm8G52HsiHlFOqHMRQr0Ng==
+	bh=xdIaJZTj5Mchro+mIaRJlv8lO1LqBDYC/YDLl+jYp0M=;
+	b=Kv2rmFOp1N0oRA+3pDtdFdg+RIt2CS8oPdUEPCZMnT+zFrksdr8Y5xKRcTI5clcp1UuB
+	 RAaDFwgixiAgNmNtr3PhZEt74RxwnqepiIKZNY088Daei8J77jyqbw2c/Ybc7Z0akS4MO
+	 89nEya5xjKlELUmQrk7glcvctktE/WAgPO95oeWtsFi04ObF/xvetvx40MDheUASe0/yv
+	 Vx+Vi2ZtErkiNt60pmaNltdKfVPK8Ll9TSv/CPlcV0aayMhBC32mE0yjeNlws1LQMr+UE
+	 /RmXgivokf0rQGyA6VfX6WzFnOzTrSyhtADEyPv/DlaLLuO4hE9m46X9jdZOpD86dXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VT1GQvad;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4IZRhBG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E74606A31D;
-	Thu, 17 Dec 2026 00:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52499606A31D;
+	Thu, 17 Dec 2026 00:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VT1GQvad
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418E91F01567;
-	Thu, 17 Dec 2026 00:24:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4IZRhBG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC98B1F01564;
+	Thu, 17 Dec 2026 00:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797467043;
-	bh=piyOQ+hG/0lAV9qtU+Q3paj/F4bZxLc6RAzonNIkUkE=;
+	s=k20260515; t=1797467052;
+	bh=xdIaJZTj5Mchro+mIaRJlv8lO1LqBDYC/YDLl+jYp0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VT1GQvadz1pN5GcpF+AvPsGYZb9A8a+6nTX7HoGICW2PYuDC8Wh0cfO1oFCcxj2/u
-	 Fx/h6Lq5t7OlpZjU6DtHDuwTLi8HxXVT/C0ZGucn3l2+mnZSWgCQ+DDtcvr2wY6E8g
-	 COoc3YRZX2V/gzKMQz9EBnjKGPqn+1JcZ3V3zfuMs1XNDGpVI2vc7BjyH8WiSDfC2c
-	 OfGPvgxLltYkaAsPGFq5xsDVMYXxMfQW79xVLTz4903O7TZZNDmVtqG0/BHTMIaKJ+
-	 C4lwoQNQg0+PhQ8b053JC8fsg1tJ6gde0TA32vi+Mic7dhBH2h1D8wC5q/fm55zC2n
-	 Q77jxRACob21A==
+	b=g4IZRhBGhApiD+CeqGE3OT5lsaT1M6OQOuKuMDWRUqT8Pt4U4eBFKJ+j1Y2n2XwL4
+	 +Vp+CxBDVRKWKAvXu5nSbKB8XXD2A4bLWvs2RT2FMEAMKhurd05XebPlM6CJ7b3I+s
+	 q6PZ2AXq2fBLUoOwvmcBALWRKt1mxl/8aVCwTzU9ZyxZk/NumX6cQoKCoBDM9n0SyO
+	 8wDVbQgWpLzp6aemLqyizgIiZEOsj2jnYxbDWuy9kdc1CshBK1Ap9ioMYhkyRl4Rvk
+	 DfPcDVQu08boVz9B8J+67RQqsZVqF24TO9YDoDgSnZGLE3xPjWsDkJnIo5HHSs6s2Y
+	 xa1aGNg7rAbmA==
 From: Song Liu <song@kernel.org>
 To: live-patching@vger.kernel.org
 Cc: jpoimboe@kernel.org,
@@ -50,9 +50,9 @@ Cc: jpoimboe@kernel.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v4 2/5] selftests/livepatch: Test of the API for specifying functions to search for on a stack
-Date: Wed, 16 Dec 2026 16:23:41 -0800
-Message-ID: <20261217002344.3758609-3-song@kernel.org>
+Subject: [PATCH v4 4/5] objtool/klp: Add stack_only functions for .cold parts
+Date: Wed, 16 Dec 2026 16:23:43 -0800
+Message-ID: <20261217002344.3758609-5-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261217002344.3758609-1-song@kernel.org>
 References: <20261217002344.3758609-1-song@kernel.org>
@@ -67,456 +67,219 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Miroslav Benes <mbenes@suse.cz>
+GCC on x86, and Clang with CONFIG_AUTOFDO_CLANG=y, move the cold blocks
+of a function into a separate "<func>.cold" symbol, which the function
+enters with a jump.  While a task sleeps in a call made from the .cold
+part, no return address on its stack points into <func> itself, so the
+livepatch stack check misses it:
 
-Add tests for the API which allows the user to specify functions which
-are then searched for on any tasks's stack during a transition process.
+ - When patching, a task still running the old function in its .cold
+   part is switched to the new one.
 
-While block_transition is set, the target module's work function sleeps
-in parent_function() in a loop, like test_klp_callbacks_busy does,
-rather than waiting for a completion.  So it doesn't trigger hung task
-warnings, and clearing the module parameter releases it.  The module's
-init returns once child_function() has been called, and it waits for the
-whole work function if it doesn't block, so that the messages are always
-in the same order.
+ - When unpatching, a task in the .cold part of the new function is
+   switched, and the livepatch module can be removed under it.
 
-The atomic replace test loads the stack_only live patch before its
-target modules, and their functions then sleep.  A nop created for a
-stack_only function would patch a sleeping function and block the
-transition.
+objtool already links each .cold part to its function, and klp-diff
+always takes the .cold part along with a changed function.  For each
+changed function whose original or patched version has a .cold part,
+add a stack_only function, with the original .cold part as old_name and
+the new one as new_func, so that the transition waits for tasks in
+them.  Add stack_only to struct klp_func_ext, and copy it in
+scripts/livepatch/init.c.
 
-Signed-off-by: Miroslav Benes <mbenes@suse.cz>
+objtool knows a single .cold part per function, so this doesn't cover
+the "<func>.__part.<N>" parts of CONFIG_PROPELLER_CLANG=y.
+
 Assisted-by: Claude:claude-opus-5-5
-Co-developed-by: Song Liu <song@kernel.org>
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- tools/testing/selftests/livepatch/Makefile    |   1 +
- .../livepatch/test-func-stack-only.sh         | 162 ++++++++++++++++++
- .../selftests/livepatch/test_modules/Makefile |   3 +
- .../test_klp_func_stack_only_demo.c           |  66 +++++++
- .../test_klp_func_stack_only_demo2.c          |  61 +++++++
- .../test_klp_func_stack_only_mod.c            |  76 ++++++++
- 6 files changed, 369 insertions(+)
- create mode 100755 tools/testing/selftests/livepatch/test-func-stack-only.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c
+ include/linux/livepatch_external.h       |   1 +
+ scripts/livepatch/init.c                 |   1 +
+ tools/include/linux/livepatch_external.h |   1 +
+ tools/objtool/klp-diff.c                 | 117 ++++++++++++++++++-----
+ 4 files changed, 94 insertions(+), 26 deletions(-)
 
-diff --git a/tools/testing/selftests/livepatch/Makefile b/tools/testing/selftests/livepatch/Makefile
-index a080eb54a215..bd3127ec951c 100644
---- a/tools/testing/selftests/livepatch/Makefile
-+++ b/tools/testing/selftests/livepatch/Makefile
-@@ -9,6 +9,7 @@ TEST_PROGS := \
- 	test-shadow-vars.sh \
- 	test-state.sh \
- 	test-ftrace.sh \
-+	test-func-stack-only.sh \
- 	test-sysfs.sh \
- 	test-syscall.sh \
- 	test-kprobe.sh
-diff --git a/tools/testing/selftests/livepatch/test-func-stack-only.sh b/tools/testing/selftests/livepatch/test-func-stack-only.sh
-new file mode 100755
-index 000000000000..3e7fc7cd4630
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test-func-stack-only.sh
-@@ -0,0 +1,162 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (C) 2021 Miroslav Benes <mbenes@suse.cz>
-+
-+# The tests for stack_only API which allows users to specify functions to be
-+# search for on a stack.
-+
-+. $(dirname $0)/functions.sh
-+
-+MOD_TARGET=test_klp_func_stack_only_mod
-+MOD_TARGET_BUSY=test_klp_callbacks_busy
-+MOD_LIVEPATCH=test_klp_func_stack_only_demo
-+MOD_LIVEPATCH2=test_klp_func_stack_only_demo2
-+MOD_REPLACE=test_klp_atomic_replace
-+
-+setup_config
-+
-+# Non-blocking test. parent_function() calls child_function() and sleeps. The
-+# live patch patches child_function(). The test does not use stack_only API and
-+# the live patching transition finishes immediately.
-+#
-+# - load a target module and let its parent_function() sleep
-+# - load a live patch which patches child_function()
-+# - the transition does not block, because parent_function() is not checked for
-+#   its presence on a stack
-+# - clean up afterwards
-+
-+start_test "non-blocking patching without the function on a stack"
-+
-+load_mod $MOD_TARGET block_transition=1
-+load_lp $MOD_LIVEPATCH
-+disable_lp $MOD_LIVEPATCH
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_TARGET.ko block_transition=1
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_TARGET: parent_function enter
-+$MOD_TARGET: child_function
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit
-+$MOD_TARGET: parent_function exit"
-+
-+# Blocking version of the previous test. stack_only is now set for
-+# parent_function(). The transition is blocked.
-+#
-+# - load a target module and let its parent_function() sleep
-+# - load a live patch which patches child_function() and specifies
-+#   parent_function() as a stack_only function
-+# - the transition blocks, because parent_function() is present on a stack
-+#   while sleeping there
-+# - clean up afterwards
-+
-+start_test "patching blocked due to the function on a stack"
-+
-+load_mod $MOD_TARGET block_transition=1
-+load_lp_nowait $MOD_LIVEPATCH func_stack_only=1
-+
-+# Wait until the livepatch reports in-transition state, i.e. that it's
-+# stalled on $MOD_TARGET::parent_function()
-+loop_until 'grep -q '^1$' $SYSFS_KLP_DIR/$MOD_LIVEPATCH/transition' ||
-+	die "failed to stall transition"
-+
-+disable_lp $MOD_LIVEPATCH
-+unload_lp $MOD_LIVEPATCH
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_TARGET.ko block_transition=1
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_TARGET: parent_function enter
-+$MOD_TARGET: child_function
-+% insmod test_modules/$MOD_LIVEPATCH.ko func_stack_only=1
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': reversing transition from patching to unpatching
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit
-+$MOD_TARGET: parent_function exit"
-+
-+# Test an atomic replace live patch on top of stack_only live patch. The aim is
-+# to test the correct handling of nop functions in stack_only environment.
-+#
-+# - load a stack_only live patch before its target modules, so that nothing is
-+#   checked on a stack when it is applied. It patches the first target module
-+#   and defines parent_function() to be stack_only. So there is a klp_object
-+#   with both !stack_only and stack_only functions. The live patch also has
-+#   another klp_object with busymod_work_func() as stack_only function (and
-+#   nothing else).
-+# - load both target modules and let parent_function() and busymod_work_func()
-+#   sleep
-+# - load atomic replace live patch which patches a function in vmlinux. No nop
-+#   function should be created for stack_only functions. A nop would patch
-+#   parent_function() or busymod_work_func(), and the transition would block
-+#   while they sleep
-+# - clean up afterwards
-+
-+start_test "atomic replace on top of a stack_only live patch"
-+
-+load_lp $MOD_LIVEPATCH2
-+load_mod $MOD_TARGET block_transition=1
-+load_mod $MOD_TARGET_BUSY block_transition=1
-+load_lp $MOD_REPLACE replace=1
-+disable_lp $MOD_REPLACE
-+unload_lp $MOD_REPLACE
-+unload_lp $MOD_LIVEPATCH2
-+unload_mod $MOD_TARGET_BUSY
-+unload_mod $MOD_TARGET
-+
-+check_result "% insmod test_modules/$MOD_LIVEPATCH2.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH2'
-+livepatch: '$MOD_LIVEPATCH2': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH2': starting patching transition
-+livepatch: '$MOD_LIVEPATCH2': completing patching transition
-+livepatch: '$MOD_LIVEPATCH2': patching complete
-+% insmod test_modules/$MOD_TARGET.ko block_transition=1
-+livepatch: applying patch '$MOD_LIVEPATCH2' to loading module '$MOD_TARGET'
-+$MOD_TARGET: ${MOD_TARGET}_init
-+$MOD_TARGET: parent_function enter
-+$MOD_LIVEPATCH2: livepatch_child_function
-+% insmod test_modules/$MOD_TARGET_BUSY.ko block_transition=1
-+livepatch: applying patch '$MOD_LIVEPATCH2' to loading module '$MOD_TARGET_BUSY'
-+$MOD_TARGET_BUSY: ${MOD_TARGET_BUSY}_init
-+$MOD_TARGET_BUSY: busymod_work_func enter
-+% insmod test_modules/$MOD_REPLACE.ko replace=1
-+livepatch: enabling patch '$MOD_REPLACE'
-+livepatch: '$MOD_REPLACE': initializing patching transition
-+livepatch: '$MOD_REPLACE': starting patching transition
-+livepatch: '$MOD_REPLACE': completing patching transition
-+livepatch: '$MOD_REPLACE': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_REPLACE/enabled
-+livepatch: '$MOD_REPLACE': initializing unpatching transition
-+livepatch: '$MOD_REPLACE': starting unpatching transition
-+livepatch: '$MOD_REPLACE': completing unpatching transition
-+livepatch: '$MOD_REPLACE': unpatching complete
-+% rmmod $MOD_REPLACE
-+% rmmod $MOD_LIVEPATCH2
-+% rmmod $MOD_TARGET_BUSY
-+$MOD_TARGET_BUSY: busymod_work_func exit
-+$MOD_TARGET_BUSY: ${MOD_TARGET_BUSY}_exit
-+% rmmod $MOD_TARGET
-+$MOD_TARGET: ${MOD_TARGET}_exit
-+$MOD_TARGET: parent_function exit"
-+
-+exit 0
-diff --git a/tools/testing/selftests/livepatch/test_modules/Makefile b/tools/testing/selftests/livepatch/test_modules/Makefile
-index a13d398585dc..6204332cad2e 100644
---- a/tools/testing/selftests/livepatch/test_modules/Makefile
-+++ b/tools/testing/selftests/livepatch/test_modules/Makefile
-@@ -6,6 +6,9 @@ obj-m += test_klp_atomic_replace.o \
- 	test_klp_callbacks_demo.o \
- 	test_klp_callbacks_demo2.o \
- 	test_klp_callbacks_mod.o \
-+	test_klp_func_stack_only_demo.o \
-+	test_klp_func_stack_only_demo2.o \
-+	test_klp_func_stack_only_mod.o \
- 	test_klp_kprobe.o \
- 	test_klp_livepatch.o \
- 	test_klp_mod_patch.o \
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c b/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c
-new file mode 100644
-index 000000000000..2a814fed4092
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (C) 2021 Miroslav Benes <mbenes@suse.cz>
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/livepatch.h>
-+
-+static int func_stack_only;
-+module_param(func_stack_only, int, 0444);
-+MODULE_PARM_DESC(func_stack_only, "func_stack_only (default=0)");
-+
-+static void livepatch_child_function(void)
-+{
-+	pr_info("%s\n", __func__);
-+}
-+
-+static struct klp_func funcs[] = {
-+	{
-+		.old_name = "child_function",
-+		.new_func = livepatch_child_function,
-+	}, {}
-+};
-+
-+/* Used if func_stack_only module parameter is true */
-+static struct klp_func funcs_stack_only[] = {
-+	{
-+		.old_name = "child_function",
-+		.new_func = livepatch_child_function,
-+	}, {
-+		.old_name = "parent_function",
-+		.stack_only = true,
-+	}, {}
-+};
-+
-+static struct klp_object objs[] = {
-+	{
-+		.name = "test_klp_func_stack_only_mod",
-+		.funcs = funcs,
-+	}, {}
-+};
-+
-+static struct klp_patch patch = {
-+	.mod = THIS_MODULE,
-+	.objs = objs,
-+};
-+
-+static int test_klp_func_stack_only_demo_init(void)
-+{
-+	if (func_stack_only)
-+		objs[0].funcs = funcs_stack_only;
-+
-+	return klp_enable_patch(&patch);
-+}
-+
-+static void test_klp_func_stack_only_demo_exit(void)
-+{
-+}
-+
-+module_init(test_klp_func_stack_only_demo_init);
-+module_exit(test_klp_func_stack_only_demo_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_INFO(livepatch, "Y");
-+MODULE_AUTHOR("Miroslav Benes <mbenes@suse.cz>");
-+MODULE_DESCRIPTION("Livepatch test: func_stack_only demo");
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c b/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c
-new file mode 100644
-index 000000000000..e90838df3bda
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c
-@@ -0,0 +1,61 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (C) 2021 Miroslav Benes <mbenes@suse.cz>
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/livepatch.h>
-+
-+static void livepatch_child_function(void)
-+{
-+	pr_info("%s\n", __func__);
-+}
-+
-+static struct klp_func funcs_stack_only[] = {
-+	{
-+		.old_name = "child_function",
-+		.new_func = livepatch_child_function,
-+	}, {
-+		.old_name = "parent_function",
-+		.stack_only = true,
-+	}, {}
-+};
-+
-+static struct klp_func busymod_funcs[] = {
-+	{
-+		.old_name = "busymod_work_func",
-+		.stack_only = true,
-+	}, {}
-+};
-+
-+static struct klp_object objs[] = {
-+	{
-+		.name = "test_klp_func_stack_only_mod",
-+		.funcs = funcs_stack_only,
-+	}, {
-+		.name = "test_klp_callbacks_busy",
-+		.funcs = busymod_funcs,
-+	}, {}
-+};
-+
-+static struct klp_patch patch = {
-+	.mod = THIS_MODULE,
-+	.objs = objs,
-+};
-+
-+static int test_klp_func_stack_only_demo2_init(void)
-+{
-+	return klp_enable_patch(&patch);
-+}
-+
-+static void test_klp_func_stack_only_demo2_exit(void)
-+{
-+}
-+
-+module_init(test_klp_func_stack_only_demo2_init);
-+module_exit(test_klp_func_stack_only_demo2_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_INFO(livepatch, "Y");
-+MODULE_AUTHOR("Miroslav Benes <mbenes@suse.cz>");
-+MODULE_DESCRIPTION("Livepatch test: func_stack_only demo 2");
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c b/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c
-new file mode 100644
-index 000000000000..c00de249ab28
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c
-@@ -0,0 +1,76 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (C) 2021 Miroslav Benes <mbenes@suse.cz>
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/workqueue.h>
-+
-+/* parent_function() sleeps while block_transition is set */
-+static bool block_transition;
-+module_param(block_transition, bool, 0644);
-+MODULE_PARM_DESC(block_transition, "block_transition (default=false)");
-+
+diff --git a/include/linux/livepatch_external.h b/include/linux/livepatch_external.h
+index 138af19b0f5c..348127535bd9 100644
+--- a/include/linux/livepatch_external.h
++++ b/include/linux/livepatch_external.h
+@@ -64,6 +64,7 @@ struct klp_func_ext {
+ 	const char *old_name;
+ 	void *new_func;
+ 	unsigned long sympos;
++	bool stack_only;
+ };
+ 
+ struct klp_object_ext {
+diff --git a/scripts/livepatch/init.c b/scripts/livepatch/init.c
+index 16aff8f736eb..e18d80813355 100644
+--- a/scripts/livepatch/init.c
++++ b/scripts/livepatch/init.c
+@@ -59,6 +59,7 @@ static int __init livepatch_mod_init(void)
+ 			funcs[j].old_name   = funcs_ext[j].old_name;
+ 			funcs[j].new_func   = funcs_ext[j].new_func;
+ 			funcs[j].old_sympos = funcs_ext[j].sympos;
++			funcs[j].stack_only = funcs_ext[j].stack_only;
+ 		}
+ 
+ 		obj->name = obj_ext->name;
+diff --git a/tools/include/linux/livepatch_external.h b/tools/include/linux/livepatch_external.h
+index 138af19b0f5c..348127535bd9 100644
+--- a/tools/include/linux/livepatch_external.h
++++ b/tools/include/linux/livepatch_external.h
+@@ -64,6 +64,7 @@ struct klp_func_ext {
+ 	const char *old_name;
+ 	void *new_func;
+ 	unsigned long sympos;
++	bool stack_only;
+ };
+ 
+ struct klp_object_ext {
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 34da55e45609..625688cb3e75 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1990,6 +1990,62 @@ static int clone_special_sections(struct elfs *e)
+  * sections provided as input to the patch module's init code for building the
+  * klp_patch, klp_object and klp_func structs for the livepatch API.
+  */
 +/*
-+ * work_started completion allows the _init function to make sure that the work
-+ * (parent_function()) has really been scheduled and has called
-+ * child_function() before returning.  It keeps the messages in order, and
-+ * child_function() unpatched when it's called.
++ * Add a klp_func_ext.  @old_sym, the function in the original object, and
++ * @new_sym, the function in the output object, may be NULL for a stack_only
++ * one.
 + */
-+static DECLARE_COMPLETION(work_started);
-+
-+static noinline void child_function(void)
++static int create_klp_func(struct elfs *e, struct section *funcs_sec,
++			   struct section *str_sec, struct symbol *str_sym,
++			   unsigned int nr_funcs, struct symbol *old_sym,
++			   struct symbol *new_sym, bool stack_only)
 +{
-+	pr_info("%s\n", __func__);
-+}
++	unsigned long offset = nr_funcs * sizeof(struct klp_func_ext);
++	unsigned long sympos = 0;
++	void *func_data;
++	s64 addend;
 +
-+/*
-+ * If block_transition is set, parent_function() sleeps and thus it might block
-+ * the live patching transition if it is specified as stack_only function.
-+ */
-+static void parent_function(struct work_struct *work)
-+{
-+	pr_info("%s enter\n", __func__);
++	/* allocate klp_func_ext */
++	func_data = elf_add_data(e->out, funcs_sec, NULL, sizeof(struct klp_func_ext));
++	if (!func_data)
++		return -1;
 +
-+	child_function();
++	if (old_sym) {
++		/* klp_func_ext.old_name */
++		addend = elf_add_string(e->out, str_sec, old_sym->name);
++		if (addend == -1)
++			return -1;
 +
-+	complete(&work_started);
++		if (!elf_create_reloc(e->out, funcs_sec,
++				      offset + offsetof(struct klp_func_ext, old_name),
++				      str_sym, addend, R_ABS64))
++			return -1;
 +
-+	while (READ_ONCE(block_transition))
-+		msleep(20);
++		sympos = klp_find_sympos(e->orig, old_sym);
++		if (sympos == ULONG_MAX)
++			return -1;
++	}
 +
-+	pr_info("%s exit\n", __func__);
-+}
++	/* klp_func_ext.new_func */
++	if (new_sym &&
++	    !elf_create_reloc(e->out, funcs_sec,
++			      offset + offsetof(struct klp_func_ext, new_func),
++			      new_sym, 0, R_ABS64))
++		return -1;
 +
-+static DECLARE_WORK(work, parent_function);
++	/* klp_func_ext.sympos */
++	BUILD_BUG_ON(sizeof(sympos) != sizeof_field(struct klp_func_ext, sympos));
++	memcpy(func_data + offsetof(struct klp_func_ext, sympos), &sympos,
++	       sizeof_field(struct klp_func_ext, sympos));
 +
-+static int test_klp_func_stack_only_mod_init(void)
-+{
-+	pr_info("%s\n", __func__);
-+
-+	schedule_work(&work);
-+	wait_for_completion(&work_started);
-+
-+	/* Print all messages from the work function before returning. */
-+	if (!block_transition)
-+		flush_work(&work);
++	/* klp_func_ext.stack_only */
++	BUILD_BUG_ON(sizeof(stack_only) != sizeof_field(struct klp_func_ext, stack_only));
++	memcpy(func_data + offsetof(struct klp_func_ext, stack_only), &stack_only,
++	       sizeof_field(struct klp_func_ext, stack_only));
 +
 +	return 0;
 +}
 +
-+static void test_klp_func_stack_only_mod_exit(void)
-+{
-+	pr_info("%s\n", __func__);
+ static int create_klp_sections(struct elfs *e)
+ {
+ 	size_t obj_size  = sizeof(struct klp_object_ext);
+@@ -2054,42 +2110,51 @@ static int create_klp_sections(struct elfs *e)
+ 		return -1;
+ 
+ 	for_each_sym(e->out, sym) {
+-		unsigned long offset = nr_funcs * func_size;
+-		unsigned long sympos;
+-		void *func_data;
+-
+ 		if (!is_func_sym(sym) || is_cold_func(sym) ||
+ 		    !sym->clone || !sym->clone->changed)
+ 			continue;
+ 
+-		/* allocate klp_func_ext */
+-		func_data = elf_add_data(e->out, funcs_sec, NULL, func_size);
+-		if (!func_data)
++		if (create_klp_func(e, funcs_sec, str_sec, str_sym, nr_funcs,
++				    sym->clone->twin, sym, false))
+ 			return -1;
+ 
+-		/* klp_func_ext.old_name */
+-		addend = elf_add_string(e->out, str_sec, sym->clone->twin->name);
+-		if (addend == -1)
+-			return -1;
++		nr_funcs++;
++	}
+ 
+-		if (!elf_create_reloc(e->out, funcs_sec,
+-				      offset + offsetof(struct klp_func_ext, old_name),
+-				      str_sym, addend, R_ABS64))
+-			return -1;
++	/*
++	 * A function enters its .cold part with a jump, so while a task sleeps
++	 * in a call made from it, no return address points into the function
++	 * itself.  Add a stack_only function, so that the transition waits for
++	 * tasks in the .cold part of the original function when patching, and
++	 * in the .cold part of the new function when unpatching.
++	 */
++	for_each_sym(e->out, sym) {
++		struct symbol *patched_sym, *orig_sym, *old_cold, *new_cold;
+ 
+-		/* klp_func_ext.new_func */
+-		if (!elf_create_reloc(e->out, funcs_sec,
+-				      offset + offsetof(struct klp_func_ext, new_func),
+-				      sym, 0, R_ABS64))
+-			return -1;
++		if (!is_func_sym(sym) || is_cold_func(sym) ||
++		    !sym->clone || !sym->clone->changed)
++			continue;
+ 
+-		/* klp_func_ext.sympos */
+-		BUILD_BUG_ON(sizeof(sympos) != sizeof_field(struct klp_func_ext, sympos));
+-		sympos = klp_find_sympos(e->orig, sym->clone->twin);
+-		if (sympos == ULONG_MAX)
++		patched_sym = sym->clone;
++		orig_sym = patched_sym->twin;
 +
-+	WRITE_ONCE(block_transition, false);
-+	flush_work(&work);
-+}
++		old_cold = orig_sym->cfunc != orig_sym ? orig_sym->cfunc : NULL;
 +
-+module_init(test_klp_func_stack_only_mod_init);
-+module_exit(test_klp_func_stack_only_mod_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Miroslav Benes <mbenes@suse.cz>");
-+MODULE_DESCRIPTION("Livepatch test: func_stack_only module");
++		new_cold = NULL;
++		if (patched_sym->cfunc != patched_sym) {
++			new_cold = patched_sym->cfunc->clone;
++			if (!new_cold) {
++				ERROR("%s: .cold part wasn't included", sym->name);
++				return -1;
++			}
++		}
++
++		if (!old_cold && !new_cold)
++			continue;
++
++		if (create_klp_func(e, funcs_sec, str_sec, str_sym, nr_funcs,
++				    old_cold, new_cold, true))
+ 			return -1;
+-		memcpy(func_data + offsetof(struct klp_func_ext, sympos), &sympos,
+-		       sizeof_field(struct klp_func_ext, sympos));
+ 
+ 		nr_funcs++;
+ 	}
 -- 
 2.53.1-Meta
 
