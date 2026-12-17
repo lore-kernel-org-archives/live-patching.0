@@ -1,87 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466302;
-	b=HuZLm1DgwQt6CRp/iruytsWEgtp3zctdrkfOBzSd0KDfi4CBr6S91IGOJc+YYELFB7rq
-	 kLpaZJ48wnlkyU2vIASfzDyj7DyNCoRgTB6/C/w0Gg497h1UsKhDmjaqCSTrK3D0divkY
-	 +TDWptuL/H9Umh3840mto4BOZifyFcB7C2TQE9QFfM90xsdyuABcbNhBfNYb6oLUHqgaK
-	 4LLBsS/jChE4CPt700CYgHtufT8SuFWoVC/BRtLX8mF9AAUr3Xr2JzS8xolCskEWB7Wgi
-	 hzs2g1d9iRIJOt1vQTOncJ74/xFNBFaIK+o6qZNXMuOZ/I/TEVcx6J/+Lmm/lID6PJg==
+	t=1797467034;
+	b=KGL7arzKhQMNlXbKiUZHmKksSkMWofHVPiQvGcgkXjVbt5WsFs1sPyXR0LbuBtziv940
+	 UD3B/PqE4XxBt54e6zNhXv/1ebTd6VYWw6w2ukQkEk4Lx/A4un7c05vqQDRrt/4Sg+JJC
+	 w6d0oY32r2LGe8K2jfcb1V2prTaEgfaJHGBpw8CzshVGaACrefJYuOOoJoDwSOByU8c6L
+	 i6f4dSHvhJAZk5zhWnmR0xd6t0k/H3CQBVdk5WZ4kCfkGPZ2a1znTqQFjyn9+Go/mnh7R
+	 dCRMj+zKyanBBfJZELiaRO4Qcg55u2frIoBrKnSTHaf7vFsYFFk0fm++ycHeHRGTtrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466302;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TZP+WWkwYsjnNjNtEXNfv7iDfNyge3qQMl7ZPxYTpFE=;
-	b=IM71YZaQgp2kDtLj21c63ZtvxwYe4jBojY0mhl6yShYtE+0X2Lopue7HuHp6H9Cvfswl
-	 nn8ZwOQeFgOqhb98Ip/idubWdztEs4gZVuLUmsuZfy/6LsAjWnbZ7wXAHBns3s9Xpd48T
-	 iLHh2ISHz9D15XBTREcomz7B3/a9Am+T7iw2W5bTMYkdcYHhWyK07A29yhiWKA/5LYao3
-	 idPk/Q3p1LWSNIqv7eFdgIkUwDxvbVCOEm1ca7qGlKInJjQlsJW+3gcoygD36OCuEh5Kn
-	 t4aiZ8Hym6ni7JlmRnQRbBjt4GDJXrKj+jGw2lLU8sA6pyKpvgCg9PjxSOANEmguD7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467034;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1oFnvJL1mFIxBShNQidHmh84/AY+38ncDXmPR7pgS8I=;
+	b=Sxa9OPEs6N240Q2v5mt3sfcPCAuFPy+Vvbu9r1CAVPaJyvcesCvJmyRVcS1WbLRyL5OR
+	 g2iUgek0YAGXDvH6jahAYus6dqqBAbFs13N7L3qESHEaJluMJoaKUivXwZ5953Ijdh1Zd
+	 OEXDQGh1eLMVt/fQkuSC1ZnCZ9uy65XdkvNuRZ72SadCCxibvh49GYAFTX4jig61gQIAR
+	 vlD4VLSaknAXaQRuIm4VJbv4zVicvicDcz3oWCtCgKgdXvUgK0Z/QnE+b5mmdX58whYLS
+	 k49RJnQZXgDvNurNKpNaUStpMvSckkd96eGNQT2y5oKyShXHarMVKqCWrdmihHXYVJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3li52xd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExWXsA6G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EFD606A320
-	for <live-patching@vger.kernel.org>; Thu, 17 Dec 2026 00:11:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0140C606A31D;
+	Thu, 17 Dec 2026 00:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3li52xd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3991F01564;
-	Thu, 17 Dec 2026 00:11:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExWXsA6G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D6B1F00936;
+	Thu, 17 Dec 2026 00:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466302;
-	bh=TZP+WWkwYsjnNjNtEXNfv7iDfNyge3qQMl7ZPxYTpFE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S3li52xd5kuTa3N6HwTBbaoHZsDiWSoFVz47V63eJF0zDsR+pAfPP8MsFbi89SDQ5
-	 smgk6gLVC0NsV0l1XVVyJHVIsl1LqjRwxx4nWgupthoJFr+yILUyT4OudnsrqxU8yS
-	 xkmwViborMduM5iFxzgZfiZ8h/lqjAnw7L1TjKsV624MLxeS2rIAIGU9b2cC50wA9U
-	 HF/GkXcKGM37XOIQpppKey0x5ZXE3SCdxucDY8WWf6H8p8gd1OjvlMt/54x7k6s2Uu
-	 XuLro6ZO6nVTeRg647CKUFT5iIl53KAGRcYoQHfvS2eW6yh1PCwU31vA8QIYwS57u/
-	 lXew3Gg3fIyEg==
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0150A198004A;
-	Wed, 16 Dec 2026 19:11:37 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 19:11:39 -0500
-X-ME-Sender: <xms:uSgja0lzUMxf70WP6N0z8XSS7ez52fVxdZvQMZ4YCoVdLqIQGQVMkw>
-    <xme:uSgja0RzjfaCXuPRW1Ae_AUjNsTwchsBt1LEgBoeaUwxF_Nl0cYhYokZ9tr-5m-LR
-    G35wF9DnU549GPXwzLugg4hRflym-NwRdPxkYk-AsgxBMCv3dmrscpm7g>
-X-ME-Received: <xmr:uSgja4FvNx8zUhwO59QN2gm6ilm6n5gcvrNqKSVgSIH6niZ_oe6kC5YLUw>
-X-ME-Proxy-Cause: dmFkZTGKYM0tyjU8bZmCUKioxJY/JlDSsZCGQLdS8qE8PGZ0WZxC/pppE6dXruM633ftm2
-    qww5PXrh++D0XLlgLEfRj/6+hzjXwoqLxRmE8ykQhx+8LPTK9utA4f3FE4M9sWBt7mB4Iy
-    FNoGvsSVybOv4RxJ3QLWc6tCiUTj4g4SUsA1QYKtBcu+8/rrhXMVIc1RX0sjqQ7Qw+gysB
-    eKSYpF72iy63DiAnJ9kY5VOZeYcoM6mv7QvYdkLiWVVsE3scyijACImcR90u52A/6aSXFa
-    oCVze++1sSp/wlwr7cXm1ruL5EJLog2HuD1rbogmmLlgY2V4XmurSeAPYfpVnALRntWyp6
-    ALpnixJIYCBCCMcuSDY0WfMUKyWk40jwIuoXShvNUEMU9u2rdgtWJXJqaol0mnbo/r82E+
-    AcAmVocUxdD8Dqa1y/wnjD2Caqa0bt5TZ22fcODJDs0tWGPBV4ORGkVJThd+IyNN5ovty9
-    O4gAXTVQ9meie9Tbt6LVBCCcO3UItIbOIkZMAxyWgeBl5LkP6SeYGelSnRxCa6RgQvKy8v
-    CVocj/IzDjJ2RSpc6U4tidoLJD+cI96fXr3fGfH/XeSfYC0DnZF1yUTh4768K0tG+mxkht
-    6Tey9S4dyH2hn0nJpuQwCzBYf6d1aSVqbnDELKKhH68rzyXXCaVupw9E5tGw
-X-ME-Proxy: <xmx:uSgja-i27Ne5HNP2nJsrw0tvD6XLmcMl-ysmNFGeODUApYQzGjvU6g>
-    <xmx:uSgja2rJtWHpB3ZbCLAPSuAZS1u3rNfFLqmrZVkThaSVmQjI9g_xcA>
-    <xmx:uSgja2QF3Zy7llgBQcXgJ6P3v33MibSWV0aiAPP_y-Aojo1K1oA57A>
-    <xmx:uSgja_QI5XNlWT0jZqPgAb623grM5dwZ4pJAgcA7XVHCP04CMPPAOQ>
-    <xmx:uSgja8Wukb1nq2CSG1B3sSk5VeSu9Gm30dzPyT4i47FvFgheM15mIHhm>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 19:11:37 -0500 (EST)
-Date: Wed, 16 Dec 2026 16:11:36 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	live-patching@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 2/3] objtool/klp: Demangle Clang .cold subfunction
- names
-Message-ID: <ayMomfFbCYBdM9F_@shutemov.name>
-References: <20261215193314.676198-1-kas@kernel.org>
- <20261215193314.676198-3-kas@kernel.org>
- <sashiko-outbox-271374@kernel.org>
+	s=k20260515; t=1797467033;
+	bh=1oFnvJL1mFIxBShNQidHmh84/AY+38ncDXmPR7pgS8I=;
+	h=From:To:Cc:Subject:Date;
+	b=ExWXsA6GVCcQ2YWdwtzHIGMSlrP8CzJL7VdSqL2AARI3Qa10BgPQt65p1NXERKXRO
+	 W3pOEG7rVHkQ7eCzW5zL/pvCmf401h2n0jKB65yEK4m+JyR8E0C0A64n9uIfsvS5cw
+	 F1jzmrv6VECmSUz7gxCzkahIrQ881Pjcq6V75EVL9NnQI7J/W4xm4XyNmdS4PmnFm/
+	 /vxTaybxVThYgWGw4bjk3eTXowzw4wjewlT3V9oOm3EC9h6CnWKEkrBbC48TKAkjY4
+	 n7UmRTX2X/NUm/sxyjP7nfaQyd9LK2NzpjQHFvJ8vwkBu6rDFLNUrPQQkyL8VpabN8
+	 +zFlPZKQmdoJg==
+From: Song Liu <song@kernel.org>
+To: live-patching@vger.kernel.org
+Cc: jpoimboe@kernel.org,
+	mbenes@suse.cz,
+	pmladek@suse.com,
+	joe.lawrence@redhat.com,
+	peterz@infradead.org,
+	dylanbhatch@google.com,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>
+Subject: [PATCH v4 0/5] livepatch: Handle .cold parts of functions
+Date: Wed, 16 Dec 2026 16:23:39 -0800
+Message-ID: <20261217002344.3758609-1-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -91,19 +63,138 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271374@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 07:49:42PM +0000, sashiko-bot@kernel.org wrote:
-> Commit 020b71dcafee ("objtool/klp: Remove .llvm suffix in demangle_name()")
-> only changed demangled_name_len() and did not touch elf_add_symbol().  The
-> ordering bug was introduced when demangle_name() was moved ahead of the
-> .cold check that sets sym->type = STT_FUNC.
+GCC on x86, and Clang with CONFIG_AUTOFDO_CLANG, move the cold blocks of
+a function into a separate "<func>.cold" symbol, which the function
+enters with a jump.  The livepatch stack check only covers the
+function's own symbol, so it misses a task sleeping in a call made from
+the .cold part.  When unpatching, the livepatch module can then be
+removed while such a task still has a return address into it.
 
-The order made no difference at that point: a name ending in .cold
-demangled to itself either way.  It matters since 020b71dcafee, which
-strips .llvm.<hash>.
+As Miroslav suggested, this takes over his stack_only series from 2021
+[1] and lets klp-build generate the stack_only functions:
 
+ - Patch 1 is Miroslav's patch.  A stack_only function can now also
+   point to code in the new function, which is checked when unpatching.
+   When patching, the stack_only functions of the other enabled live
+   patches are checked too.
+
+ - Patch 2 is Miroslav's selftest.
+
+ - Patch 3 keeps objtool from taking an undefined "<func>.cold" symbol
+   for a cold subfunction.  The .cold selftest refers to such a symbol,
+   which is undefined when the compiler doesn't split the function.
+
+ - Patch 4 makes objtool klp diff add stack_only functions for the
+   .cold parts of the changed functions.
+
+ - Patch 5 adds selftests for the .cold parts of the old and the new
+   function.
+
+Propeller's "<func>.__part.<N>" parts aren't covered yet, as objtool
+knows a single .cold part per function.
+
+Tested on x86_64:
+
+ - The livepatch selftests with GCC 11, 13 and 15, and with Clang 22,
+   with and without ThinLTO.
+
+ - The objtool klp tests with the same compilers.
+
+ - Livepatches built by klp-build, with changed functions that keep,
+   gain and lose a .cold part.  A task sleeps in the new .cold part
+   while the livepatch is disabled, replaced, or has another livepatch
+   stacked on top.
+
+Changes in v4:
+
+ - When patching, check the stack_only functions with new code of all
+   the other enabled live patches, not only of the ones an atomic
+   replace removes.  Without atomic replace, a live patch which patches
+   a function again moves tasks away from the new function of an
+   earlier one too (Sashiko).
+
+ - Look up the size of the new code of a stack_only function when the
+   live patch is initialized, as the code is in the live patch module
+   (Sashiko).
+
+ - klp_for_each_func_static() also checks stack_only, so that an entry
+   with neither old_name nor new_func is rejected rather than taken as
+   the end of the array (Sashiko).
+
+ - New patch 3.  Without it, the test modules failed to build with
+   Clang, or when GCC doesn't split the function (Sashiko).
+
+ - In the stack_only selftest, the target module's work function polls
+   block_transition, and the messages are always in the same order.  The
+   atomic replace test loads the stack_only live patch before its target
+   modules, so that a nop for a stack_only function would block it
+   (Sashiko).
+
+ - The .cold selftests also run with Clang, which is given a basic block
+   sections list (Dylan), and test a second live patch stacked without
+   atomic replace.
+
+Changes in v3:
+
+ - Use the stack_only API, with its input generated by objtool, instead
+   of finding the parts of functions by name in the kernel (Miroslav).
+   Drop kallsyms_on_each_prefix_symbol().
+
+ - The .cold selftests need GCC 9 or newer instead of GCC 14.
+
+[1] https://lore.kernel.org/r/20211210124449.21537-1-mbenes@suse.cz
+
+v3: https://lore.kernel.org/r/20261215025125.3778187-1-song@kernel.org
+v2: https://lore.kernel.org/r/20261209203906.800579-1-song@kernel.org
+v1: https://lore.kernel.org/r/20261208012153.999193-1-song@kernel.org
+
+Miroslav Benes (2):
+  livepatch: Allow user to specify functions to search for on a stack
+  selftests/livepatch: Test of the API for specifying functions to
+    search for on a stack
+
+Song Liu (3):
+  objtool: Don't take undefined symbols as cold subfunctions
+  objtool/klp: Add stack_only functions for .cold parts
+  selftests/livepatch: Test functions with .cold parts
+
+ include/linux/livepatch.h                     |  10 +-
+ include/linux/livepatch_external.h            |   1 +
+ kernel/livepatch/core.c                       | 110 +++++--
+ kernel/livepatch/patch.c                      |   6 +
+ kernel/livepatch/transition.c                 | 137 ++++++++-
+ kernel/livepatch/transition.h                 |   2 +-
+ scripts/livepatch/init.c                      |   1 +
+ tools/include/linux/livepatch_external.h      |   1 +
+ tools/objtool/elf.c                           |   3 +-
+ tools/objtool/klp-diff.c                      | 117 ++++++--
+ tools/testing/selftests/livepatch/Makefile    |   2 +
+ tools/testing/selftests/livepatch/README      |   3 +
+ .../testing/selftests/livepatch/test-cold.sh  | 272 ++++++++++++++++++
+ .../livepatch/test-func-stack-only.sh         | 162 +++++++++++
+ .../selftests/livepatch/test_modules/Makefile |  19 ++
+ .../livepatch/test_modules/test_klp_cold.bb   |  10 +
+ .../test_modules/test_klp_cold_mod.c          | 102 +++++++
+ .../test_modules/test_klp_cold_patch.c        | 129 +++++++++
+ .../test_modules/test_klp_cold_patch2.c       |  55 ++++
+ .../test_klp_func_stack_only_demo.c           |  66 +++++
+ .../test_klp_func_stack_only_demo2.c          |  61 ++++
+ .../test_klp_func_stack_only_mod.c            |  76 +++++
+ 22 files changed, 1281 insertions(+), 64 deletions(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
+ create mode 100755 tools/testing/selftests/livepatch/test-func-stack-only.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch2.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.53.1-Meta
+
