@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571387;
-	b=soyptrYnHvk62YvaYtD3oPhQ1uVZoq7vR6Qyc3e6dv9UqukIyNAMMSdsdWS0k8Cr5R4L
-	 CMCZ0SOTGeeMcrLPTuDSCu3xwnWpRd7eaMaGGO017Io2OKGdPyb8YdnBMOZwHbyxWDuJS
-	 RrjTw7K3WO7nTVbCMVrkZ42dO7FiYrO5ySw8ZVyW9Q+bbSnN9k1u8ZzM/ZnzbRDVo+Jnj
-	 oS6bEUBA72zAksTMo5OH4e2g1qziESOaZ5mVvDy3Qdh8cc5CZdrIJSUIA4mzMTv80WEQ3
-	 YnPWwxn4kbkALTsCLcBnZf7tP0uM41HTyyrjht3Mqp5LiyVZTkAtuAQlK3nj3tS61VA==
+	t=1797571454;
+	b=pEmk0nTI9U6l4Mer9PTQRdcSYaKC9Ac36wId5c405jrLihNfOyyecxjJx/X8o+Oo+jr2
+	 sx6VtSyS2igCPPLawNXLUGkIx0+z/pJE3bIGQmOKp8Hlks3XPilBNkprSuPejEVVQT95A
+	 BahrGEr426yzmCposxEcgM6r1mJ1D2pUFhlW3gkwXPIXIqvMf3VOo1iaJ7zH0LpIzBjzU
+	 Cf339AiXKOiXDDY9JLI/odCEHqeGq9v2+SOS3ACJaA9MhvXKy6dXha75oUkIyzPVzqkXL
+	 RNAfHEMI9bOlR9KlBwb5nlPguriB+OlIghR3aqiS7hW8/jRASQiWVgyMwKirfvWsWnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571454;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XrwusCvrgXw08xK46sAzukfwUeIUxF/dLOYhXIKGuRM=;
-	b=2VPOAX0lx9hqLKbLBCYrHgxYlTWXeLacZVYA0m/Z/Ugic/0bVCtRjIMDV8DuXggBA5ye
-	 AC9Euy8EC4irNXDPawmohLRUuNZwMNTI7M21X1+9FId69/+kR8cr2IL61uy7bFkX7uwHs
-	 OtgkXOPatm6QX1KTrbZorjknqhJrOVOusbJjQBfy5soVtTo063KffCPuOZeB4YVdAmF3H
-	 Gp4txISG9YDyvbx5g7JRDngLg6xeFJep3bw3/GTLHWEW0+Q+DJhLeric6RCwMeD73QuB1
-	 3EARyJ7jYJJ3/UAlr5XS3xwUFKgaehoEwZKPUKL2hf1VOiUALinFDrwki3E0aQJQz3A==
+	bh=Cu5fhhqsNpPNhwsKnl2JASOS+lxm/gtzv9jNSIJHjz8=;
+	b=xVnIR9yBLpLKgrcuCRB1r5l69jo0imAjk+Jy9Ka9qHhPG8NIo5mC6AhugsNMgKlqU4dV
+	 M6MpWK/sHX+6iqER3NAJvRBNVxOl2A01JAvAuJTpwZBi3WPiI8JS6T7j0xlQ6A6MbSlA0
+	 l48SbWoIuFAIQczk79F5WWQ25e8RMVvpsoblG9t014GxbfD3hbDU9sN18BzML3tSBpi8w
+	 R6Do9C3rQTeribJ+SoO6mepnoXpwYcOKkvStBk4hp1I+mrhciGAO3WPDNDxxgpkegYEUS
+	 wFcr4Zwa63dPh3hM6g+2KlH6ta3XgJ9DXTF/ip4CLbxICFbdfqsyK/1cRwiS+Fhdp5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/Catl5A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZFjVhmG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1019A606A31D
-	for <live-patching@vger.kernel.org>; Fri, 18 Dec 2026 05:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA856606A31D
+	for <live-patching@vger.kernel.org>; Fri, 18 Dec 2026 05:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/Catl5A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424501F000D9;
-	Fri, 18 Dec 2026 05:23:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZFjVhmG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43301F000D9;
+	Fri, 18 Dec 2026 05:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571386;
-	bh=XrwusCvrgXw08xK46sAzukfwUeIUxF/dLOYhXIKGuRM=;
+	s=k20260515; t=1797571454;
+	bh=Cu5fhhqsNpPNhwsKnl2JASOS+lxm/gtzv9jNSIJHjz8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n/Catl5AkXJ9DaAs7RBlkrOlfUkosf0YTmDW4qLZJGiTbX/civmgfcXJMxaIFBx66
-	 kvO2Lgz6sMJ/XBDYniE/SbInHyMwutRLcdkL6EtqCALIBDEEvmm2KH8NtAo2gjjcQN
-	 HFKsmQgQH9uHJFFyLwREU6WYB9HcGNgHVQFAL1yLHbX8wkYNBfIEiVJg71/rlqVSYV
-	 ezBnNa8noXDb7xuFxGtisUqFIatIElI5TkDJUiUHrCBb6qRCY4CwbAmNC46Y79TJnt
-	 Dvcvzxq+dFZ5tXLSAnqpDvatf/HbJFBT+MD9Nr1uBQ+HN49J/K76QlH88tGE+5PIt2
-	 7V1LE4I333C0w==
-Message-ID: <sashiko-outbox-276760@kernel.org>
+	b=KZFjVhmGPt4Q82ffuCyiyyFLsMce7SJhe/psZu4o9/LR1BybXtwgddoY2Hr7cIxxV
+	 FpsfxsOMdy4P1GOV1ymgZLijkj8j1oGWE9vDb/uuQVYzuxyYwvBYJt1FfpcpnUyE70
+	 wq5sbnY8GAgEMxFnLGyDBEXYgfWp1irkNedigVnczvHwlG+SNh3VwLQ+fdv04PK1y5
+	 2rD4Ff/IQkPf4eRBSaMmUsfeILMRefvlvPlVigteF6qzp4HeIAyL/gDnTWXzzk9LlJ
+	 /tSyUqmQYcMo1Sy1xEIswmDBNiZWYUVrGEZCGO8jR6/LbonA6qqB+bcrk4lxuennYE
+	 8BAyZFDOn+RlA==
+Message-ID: <sashiko-outbox-276762@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/5] objtool/klp: Add stack_only functions for .cold
- parts
+Subject: Re: [PATCH v5 1/5] livepatch: Allow user to specify functions to
+ search for on a stack
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Song Liu" <song@kernel.org>, live-patching@vger.kernel.org
 Cc: jpoimboe@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, peterz@infradead.org, dylanbhatch@google.com, kernel-team@meta.com
-In-Reply-To: <20261218050926.1846111-5-song@kernel.org>
+In-Reply-To: <20261218050926.1846111-2-song@kernel.org>
 References: <20261218050926.1846111-1-song@kernel.org>
- <20261218050926.1846111-5-song@kernel.org>
+ <20261218050926.1846111-2-song@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -61,121 +61,151 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:23:05 +0000
+Date: Fri, 18 Dec 2026 05:24:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] livepatch: data race and stale old_func check in
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] livepatch: klp_check_stack() inspects stale old_func/old_size
+  when unloaded
+- [Medium] livepatch: klp_check_stack_func() misses patched stack_only
+  functions
+- [Medium] livepatch: data race on old_func/old_size in
   klp_check_stack()
 --
 
-commit 840d12134bb2400dcccf86b2901461b60e16c599
-Author: Song Liu <song@kernel.org>
+commit 099d08930b612da6e96365190cd982cd08b90ffb
+Author: Miroslav Benes <mbenes@suse.cz>
 
-objtool/klp: Add stack_only functions for .cold parts
+livepatch: Allow user to specify functions to search for on a stack
 
-This commit adds stack_only to struct klp_func_ext, copies it in
-scripts/livepatch/init.c, and makes objtool klp-diff emit a stack_only
-entry for every changed function whose original or patched version has a
-.cold subfunction.
+This commit adds a stack_only flag to struct klp_func so live patches can
+specify functions to search for on task stacks without patching them, and
+tracks stack_only entries from other enabled patches during transitions.
 
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index 34da55e456097..625688cb3e758 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
-
-[ ... ]
-
-> @@ -2054,42 +2110,51 @@ static int create_klp_sections(struct elfs *e)
+> diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
+> index 2351a19ac2a9e..172a9ec12bbd3 100644
+> --- a/kernel/livepatch/transition.c
+> +++ b/kernel/livepatch/transition.c
 
 [ ... ]
 
-> +	/*
-> +	 * A function enters its .cold part with a jump, so while a task sleeps
-> +	 * in a call made from it, no return address points into the function
-> +	 * itself.  Add a stack_only function, so that the transition waits for
-> +	 * tasks in the .cold part of the original function when patching, and
-> +	 * in the .cold part of the new function when unpatching.
-> +	 */
-> +	for_each_sym(e->out, sym) {
-> +		struct symbol *patched_sym, *orig_sym, *old_cold, *new_cold;
+> @@ -205,11 +238,19 @@ void klp_update_patch_state(struct task_struct *tas=
+k)
+>  static int klp_check_stack_func(struct klp_func *func, unsigned long *en=
+tries,
+>  				unsigned int nr_entries)
+>  {
+> -	unsigned long func_addr, func_size, address;
+> +	unsigned long func_addr, func_size;
+>  	struct klp_ops *ops;
+> -	int i;
 > =20
-> -		/* klp_func_ext.new_func */
-> -		if (!elf_create_reloc(e->out, funcs_sec,
-> -				      offset + offsetof(struct klp_func_ext, new_func),
-> -				      sym, 0, R_ABS64))
-> -			return -1;
-> +		if (!is_func_sym(sym) || is_cold_func(sym) ||
-> +		    !sym->clone || !sym->clone->changed)
-> +			continue;
-> =20
-> -		/* klp_func_ext.sympos */
-> -		BUILD_BUG_ON(sizeof(sympos) !=3D sizeof_field(struct klp_func_ext, sym=
-pos));
-> -		sympos =3D klp_find_sympos(e->orig, sym->clone->twin);
-> -		if (sympos =3D=3D ULONG_MAX)
-> +		patched_sym =3D sym->clone;
-> +		orig_sym =3D patched_sym->twin;
-> +
-> +		old_cold =3D orig_sym->cfunc !=3D orig_sym ? orig_sym->cfunc : NULL;
-> +
-> +		new_cold =3D NULL;
-> +		if (patched_sym->cfunc !=3D patched_sym) {
-> +			new_cold =3D patched_sym->cfunc->clone;
-> +			if (!new_cold) {
-> +				ERROR("%s: .cold part wasn't included", sym->name);
-> +				return -1;
-> +			}
+> -	if (klp_target_state =3D=3D KLP_TRANSITION_UNPATCHED) {
+> +	if (func->stack_only) {
+> +		/* A missing one has address 0 and matches nothing. */
+> +		if (klp_target_state =3D=3D KLP_TRANSITION_UNPATCHED) {
+> +			func_addr =3D (unsigned long)func->new_func;
+> +			func_size =3D func->new_size;
+> +		} else {
+> +			func_addr =3D (unsigned long)func->old_func;
+> +			func_size =3D func->old_size;
 > +		}
-> +
-> +		if (!old_cold && !new_cold)
-> +			continue;
-> +
-> +		if (create_klp_func(e, funcs_sec, str_sec, str_sym, nr_funcs,
-> +				    old_cold, new_cold, true))
->  			return -1;
-> -		memcpy(func_data + offsetof(struct klp_func_ext, sympos), &sympos,
-> -		       sizeof_field(struct klp_func_ext, sympos));
-> =20
->  		nr_funcs++;
->  	}
+> +	} else if (klp_target_state =3D=3D KLP_TRANSITION_UNPATCHED) {
 
 [Severity: Medium]
-Can generating stack_only entries for module .cold functions hit a data race
-and stale address check in klp_check_stack() from commit "livepatch: Allow
-user to specify functions to search for on a stack"?
+Does this miss tasks sleeping in a livepatched replacement when a
+non-replace patch marks a normal function as stack_only?
 
-During a reversed atomic-replace transition (KLP_TRANSITION_UNPATCHED),
-klp_check_stack() iterates klp_enabled_stack_only[] and reads func->old_func
-and func->old_size with plain loads.  Because __schedule() calls
-__klp_sched_try_switch() -> klp_try_switch_task() -> klp_check_stack()
-without klp_mutex, those reads race with klp_init_object_loaded() and
-klp_free_object_loaded() updating the same fields under klp_mutex:
+If an earlier enabled patch already patches that function, callers run
+the replacement on ops->func_stack rather than the original
+func->old_func.  A non-replace patch creates no nops, and
+klp_find_enabled_stack_only() only collects stack_only entries.
 
-CPU0                              CPU1
-__schedule()                      klp_module_going()
-  __klp_sched_try_switch()          mutex_lock(&klp_mutex)
-    klp_try_switch_task()           klp_free_object_loaded()
-      klp_check_stack()               func->old_func =3D NULL;
-        func->old_func                /* old_size not cleared */
-        func->old_size  <-- data race
+Checking only func->old_func therefore misses tasks sleeping in the
+active replacement and transitions them immediately, breaking the
+consistency model.  Looking up ops via klp_find_ops(func->old_func)
+would catch the active replacement on ops->func_stack.
 
-In addition, unlike the klp_transition_patch loop, the
-klp_enabled_stack_only[] loop does not check obj->patched and assumes
-func->old_func is NULL whenever the module is not loaded.  When
-klp_module_coming() fails after klp_init_object_loaded() has populated
-func->old_func and func->old_size, the err path clears obj->mod and calls
-klp_cleanup_module_patches_limited(mod, patch), which stops before the
-failing patch and never calls klp_free_object_loaded(obj) on it.
+[ ... ]
 
-Those stale non-zero func->old_func and func->old_size values then remain
-pointing into the freed module's address range, so klp_check_stack() can
-match a recycled address on a task stack, return -EADDRINUSE, and stall
-transition completion.  Calling klp_free_object_loaded(obj) on the
-klp_module_coming() error path and clearing func->old_size alongside
-synchronized accesses to func->old_func and func->old_size would prevent
-both issues.
+> @@ -272,12 +308,34 @@ static int klp_check_stack(struct task_struct *task=
+, const char **oldname)
+>  		klp_for_each_func(obj, func) {
+>  			ret =3D klp_check_stack_func(func, entries, nr_entries);
+>  			if (ret) {
+> -				*oldname =3D func->old_name;
+> +				*oldname =3D func->old_name ? : "stack_only function";
+>  				return -EADDRINUSE;
+>  			}
+>  		}
+>  	}
+> =20
+> +	if (klp_target_state =3D=3D KLP_TRANSITION_UNPATCHED &&
+> +	    !klp_enabled_stack_only_old)
+> +		return 0;
+> +
+> +	/* A missing one has address 0 and matches nothing. */
+> +	for (i =3D 0; i < klp_nr_enabled_stack_only; i++) {
+> +		func =3D klp_enabled_stack_only[i];
+> +		if (klp_target_state =3D=3D KLP_TRANSITION_PATCHED) {
+> +			func_addr =3D (unsigned long)func->new_func;
+> +			func_size =3D func->new_size;
+> +		} else {
+> +			func_addr =3D (unsigned long)func->old_func;
+> +			func_size =3D func->old_size;
+> +		}
+> +		ret =3D klp_check_stack_range(func_addr, func_size, entries,
+> +					    nr_entries);
+> +		if (ret) {
+> +			*oldname =3D func->old_name ? : "stack_only function";
+> +			return -EADDRINUSE;
+> +		}
+> +	}
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can this loop check stale func->old_func and func->old_size values for
+unloaded modules when an atomic-replace transition is reversed?
+
+If klp_module_coming() fails after klp_init_object_loaded() resolves
+func->old_func and func->old_size, its err path calls
+klp_cleanup_module_patches_limited(mod, patch), which stops before patch
+and never calls klp_free_object_loaded(obj).
+
+prepare_coming_module() then returns without calling klp_module_going(),
+leaving the freed module's range in func->old_func and func->old_size.
+Without an obj->patched check, a reversed atomic replace can falsely
+match an unrelated module reusing that vmalloc range and stall.
+
+On a normal unload, klp_free_object_loaded() clears func->old_func to
+NULL but leaves func->old_size non-zero, so klp_check_stack_range()
+checks [0, func->old_size).  Checking func->obj->patched, freeing on
+klp_module_coming() error, and skipping !func_addr would address both.
+
+[Severity: Medium]
+Is there a data race on func->old_func and func->old_size when
+klp_check_stack() runs from __schedule() during a reversed atomic-replace
+transition?
+
+__klp_sched_try_switch() calls klp_check_stack() without klp_mutex, while
+concurrent module load or unload updates func->old_func and func->old_size
+under klp_mutex using plain stores and no ordering barriers:
+
+CPU0                                   CPU1
+__schedule()                           klp_module_coming()
+  __klp_sched_try_switch()               mutex_lock(&klp_mutex)
+    ...                                  klp_init_object_loaded()
+      klp_check_stack()                    func->old_func =3D ...
+        func_addr =3D func->old_func  <-- data race
+        func_size =3D func->old_size
+                                           func->old_size =3D ...
+
+CPU0 can observe a torn or mismatched (old_func, old_size) pair (and
+likewise against klp_module_going() -> klp_free_object_loaded()), risking
+missed stack matches or false -EADDRINUSE results.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218050926.1846=
-111-1-song@kernel.org?part=3D4
+111-1-song@kernel.org?part=3D1
