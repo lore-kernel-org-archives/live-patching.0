@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782693;
-	b=owPqhWKs9kGQ2f7e2yvxl8fnA8FfoUyZYpJJn5TOCNUtK1YU3O9twAaaxXuuRNH85EtD
-	 LcVJN0oam8UXtsCrQnSE6iBkevsuR/czrYXA1fjvXNC7m+EmR0uN6oIbiJrcuXkbbUEpM
-	 ReBFSG6b9sFW4Z6muH2+U99Nzm6UPWThlpBL7fx5C9HMjig8eXcdOapB9+tGr/iufuUPl
-	 IWuKH+SeKHrFBBCyTiTnnWdM0MbPiD+adMi2q+QMQLBUkYN2oCS50w68kkuPQmMSMh6Ar
-	 dl4xIthK0dJVvETEvdvJYpyKI/HrZbfpOeYQhxc2il9OKnn3+PkwMI0Nbhmio3MspMw==
+	t=1797783254;
+	b=pizKSKLNocUCHemvRs+MaBD4rquJVXkk4TyQMxjGlQREkmzdoY9mGkIdU+aFZtnFm8E9
+	 jKk/1nlDhXi6pc/eDSS4PnVyuPIFBWvNAeT7ndMOPtPwdq0hjCUwoJn2ilsYl+gfJpf71
+	 cPAuwPiVM1sRHUyHZ9RrjWjg9AIJnm2YxJbm/02S1/G2/kqYqHyV1NlSJL2vEV4iPUQDk
+	 kmfjW7ubC+ZtcO8TXNFgs5gCYrLse7V1I6BVs2j9yBHjQMAGonotUj1H3OvuS/Mtosj4p
+	 FwomRiftkXxp5pkTXHOvjOItghN8xu/SfB/LkD0WRz9W3Sn58XMsbruVdQb75WV+SCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783254;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8Mk9H8cuzZGPofQVibVbKMzorY3hz65LacQte3qn+mU=;
-	b=DWrV9rYl78+JXV8bjLG6QInZ8WVWukxgIPR1SwsKHivsAdBqCl7/kruv8sWpJHfZ2zwH
-	 6T+hNul6WsBU+q3oguNhZeqGznXZa+jjuq5iQw+ae+vlN/MmibZu5XKaM2aULMdF9vTr5
-	 XtC8U5HDhPHY46fcCkHQUuvTUjhfQQSobr2zDSm0249g/g90vdwBJld0JpCN9qMsN8upX
-	 qC8Po/YZX+ieogf7JRyiEqXPLHZdgcOGXOeEVqswtC/U8/6RZz11WZSY8Z0736/+bcTtt
-	 zUqHvw1A4XEmYqFThRHA4Bv31i0Gfp0r2aG2dcR6IWZD9EYhXqVx7FhZFEZ3uH9+JdA==
+	bh=arsgTr/1iDMRtrue6AEXASZOsGtwjzwZvIMl33gL+oc=;
+	b=jRXfnN4buaQ1FQoaZp/OAstM6yjE0R2Wji+e5Fiy2udb6DFwHqab7F9R+AKbamehvzHa
+	 Pk0hMhMdW1OA6OXFSzvlhivlTyjd5JssMv3ZYF3BRPW6GCtYv5bzFkYeXSKJIq4Kacl/9
+	 a+B2YjXJjxYuXOYPyeAlMN7/2lglBU/QdH7xIqT7RmM35LI+/pW3z0cfua3L3s2Ih6EoB
+	 2Bv3bkXDhLOVvLnYq5yg4DjF95sPO7geeRuwTZBcr/ecmj0HhFRsuO+NqXafb/j0H4pC1
+	 Xg/3YZoYUM4adC1z1ZSgEo6VtxLrj+9p0/EfAqVoZwFc702cv0st1v9lBUD2NJa4oPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNUFyPc9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOrSkYWC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C35606A31A
-	for <live-patching@vger.kernel.org>; Sun, 20 Dec 2026 16:04:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E83606A31A
+	for <live-patching@vger.kernel.org>; Sun, 20 Dec 2026 16:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNUFyPc9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 626421F000DA;
-	Sun, 20 Dec 2026 16:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOrSkYWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838051F000D9;
+	Sun, 20 Dec 2026 16:14:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782692;
-	bh=8Mk9H8cuzZGPofQVibVbKMzorY3hz65LacQte3qn+mU=;
+	s=k20260515; t=1797783253;
+	bh=arsgTr/1iDMRtrue6AEXASZOsGtwjzwZvIMl33gL+oc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oNUFyPc91q8YQ10qaCOiH0orhSut+vDclCnSexAnOnSm3K2dtw7Mkm9upwwNJQBNY
-	 xszBtIigCwllAFAIx3nuAcpePfPVcsFzXdxWPCGdjQJ9dgBepmk/XhvgfK3q42qWgw
-	 N5BTcPRwFHujr2e8dNvXqVfR9bZ7VH69X233PrkGQgQtAC/SiUKtxI7Yw3T3LEtqA7
-	 IsGSP/YS1Ye8g9Rh7Igfto4e1Fj55iuijEragFiTgQK7BrPgCZbZOxQIgDtygKlkl2
-	 HoqIE4Tct+ZGR49BPsNa2r+7n/S8Ftrnqua5yhqzzOCMJ3vVO9ucvfW24cSQNElAgK
-	 dFtVmkuXVmjiw==
-Message-ID: <sashiko-outbox-280508@kernel.org>
+	b=QOrSkYWCAR5m5yuRzdTBC53QfHck0ecptRdGO815WQ1/ysUiIEgs7NWu7iSPxRA4x
+	 5Eb9UzwUtmIpu3GaFONCsO/fbQgIn/TbTDJZIuovDzwB81t1Z6zHUvA3unpzt493G+
+	 ZutDD4nzat9UC1K21NfiQoTwn1hPTFmt3gFGDRoUDrz9S3WOx0fGh9MR2q/k3mFROc
+	 aNrd4BuAg3fHqxmSxN7eQmc1IIAMTjJuukpBUMX3VZ1kMRBiYET6PnxPypvaIPo3di
+	 Ryq6aeBxrMcn96M5DQSKKrGpGfh5KoWRfizv2KKnkTf4k2iJK5zHCKWK6sbqYtw17A
+	 kAj+aQ6SndJ0A==
+Message-ID: <sashiko-outbox-280516@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/5] objtool/klp: Build arm64 test fixtures with
- ftrace
+Subject: Re: [PATCH v2 2/5] objtool/klp: Find ftrace call sites in
+ __patchable_function_entries
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "George Guo" <dongtai.guo@linux.dev>, jpoimboe@kernel.org, puranjay@kernel.org
 Cc: peterz@infradead.org, joe.lawrence@redhat.com, song@kernel.org, mbenes@kernel.org, guodongtai@kylinos.cn, live-patching@vger.kernel.org
-In-Reply-To: <20261220155739.400833-4-dongtai.guo@linux.dev>
+In-Reply-To: <20261220155739.400833-3-dongtai.guo@linux.dev>
 References: <20261220155739.400833-1-dongtai.guo@linux.dev>
- <20261220155739.400833-4-dongtai.guo@linux.dev>
+ <20261220155739.400833-3-dongtai.guo@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
@@ -61,57 +61,113 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 16:04:52 +0000
+Date: Sun, 20 Dec 2026 16:14:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] objtool/klp: arm64 FTRACE_CFLAGS ignores THIN_CC override in
-  ThinLTO tests
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] objtool/klp: read_pfe_offset() fails on objects with only orphan
+  PFE entries
+- [Low] objtool/klp: mark_traceable_functions() lacks
+  ARCH_HAS_PREFIX_SYMBOLS guard
 --
 
-commit b0429ac1e5300b306fe813bd982adf3e18471b0e
+commit fbf8fbe7b795a6654a2c0a06a6ed4d7121bbf561
 Author: George Guo <guodongtai@kylinos.cn>
 
-objtool/klp: Build arm64 test fixtures with ftrace
+objtool/klp: Find ftrace call sites in __patchable_function_entries
 
-This commit sets FTRACE_CFLAGS to -fpatchable-function-entry=3D2 on arm64 in
-tools/objtool/tests/lib.sh unless $CC already specifies a
--fpatchable-function-entry option, so that arm64 klp test fixtures are built
-with ftrace call sites.
+This commit extends mark_traceable_functions() to scan
+__patchable_function_entries sections in addition to __mcount_loc, and
+moves read_pfe_offset() to run on both the original and patched objects
+after detecting changes.
 
-> diff --git a/tools/objtool/tests/lib.sh b/tools/objtool/tests/lib.sh
-> index d07eb07d15611..0c704ac5a8a53 100644
-> --- a/tools/objtool/tests/lib.sh
-> +++ b/tools/objtool/tests/lib.sh
-> @@ -172,6 +172,13 @@ if [ "$KLP_TEST_ARCH" =3D x86 ]; then
->  	FTRACE_CFLAGS=3D"-pg -mfentry"
->  	[ "$KLP_TEST_MCOUNT" =3D cc ] &&
->  		FTRACE_CFLAGS=3D"$FTRACE_CFLAGS -mrecord-mcount -mnop-mcount"
-> +elif [ "$KLP_TEST_ARCH" =3D arm64 ]; then
-> +	# The layout without CALL_OPS.  Leave it alone if $CC already picks
-> +	# one, e.g. -fpatchable-function-entry=3D4,2 for CALL_OPS.
-> +	case "$CC" in
-> +	*-fpatchable-function-entry=3D*)	;;
-> +	*)	FTRACE_CFLAGS=3D"-fpatchable-function-entry=3D2" ;;
-> +	esac
->  fi
->  FIXTURE_CFLAGS=3D"$FIXTURE_CFLAGS $FTRACE_CFLAGS"
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index 49442f65ae9dd..66f7df6cb8ad5 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
+> @@ -1258,16 +1258,34 @@ static void mark_traceable_functions(struct elf *=
+elf)
+
+[ ... ]
+
+> +	/*
+> +	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
+> +	 * recorded in __patchable_function_entries.  An object can have many
+> +	 * sections with that name, typically one per function.
+> +	 */
+> +	for_each_sec(elf, sec) {
+> +		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
+> +			continue;
+> =20
+> -		func =3D find_func_containing(reloc->sym->sec,
+> -					    reloc->sym->offset + reloc_addend(reloc));
+> -		if (func)
+> -			func->traceable =3D 1;
+> +		for_each_reloc(sec->rsec, reloc) {
+> +			unsigned long target =3D reloc->sym->offset + reloc_addend(reloc);
+> +			struct symbol *func;
+> +
+> +			func =3D find_pfe_func(reloc->sym->sec, target, elf->pfe_offset);
+> +			if (func)
+> +				func->traceable =3D 1;
+> +		}
+>  	}
+>  }
 
 [Severity: Low]
-Does computing FTRACE_CFLAGS only from CC break arm64 ThinLTO tests when
-THIN_CC is overridden?
+Should this loop be skipped when ARCH_HAS_PREFIX_SYMBOLS is defined?
 
-find_thinlto_toolchain() allows setting THIN_CC independently of CC, and
-build_thinlto() in test-thinlto-ambiguity.sh and test-thinlto-local.sh
-compiles with $THIN_CC followed by $FTRACE_CFLAGS.
+On x86, CONFIG_CALL_PADDING emits __patchable_function_entries for every
+function, including notrace ones, and those sections are discarded at link
+time rather than used for ftrace.
 
-If CC carries -fpatchable-function-entry=3D4,2 while THIN_CC does not,
-FTRACE_CFLAGS stays empty and the ThinLTO fixtures get no ftrace call sites,
-causing klp diff to fail.
+Because read_pfe_offset() returns early on ARCH_HAS_PREFIX_SYMBOLS,
+elf->pfe_offset remains 0.  This loop then walks every per-function
+__patchable_function_entries section in vmlinux.o and marks every __pfx_*
+symbol as traceable.
 
-Conversely, if only THIN_CC sets -fpatchable-function-entry=3D4,2, appending
-FTRACE_CFLAGS silently overrides it back to -fpatchable-function-entry=3D2.
+Returning early when __is_defined(ARCH_HAS_PREFIX_SYMBOLS) before this loop
+would match read_pfe_offset(), func_pfx_size(), and is_special_section().
+
+[ ... ]
+
+> @@ -2502,6 +2517,18 @@ int cmd_klp_diff(int argc, const char **argv)
+>  	if (ret > 0)
+>  		return 0;
+> =20
+> +	/*
+> +	 * Read the offsets only if something changed: read_pfe_offset() fails
+> +	 * if no PFE entry has a function symbol.
+> +	 *
+> +	 * The patched object may have no PFE entries even if the original does.
+> +	 */
+> +	if (read_pfe_offset(e.orig))
+> +		return -1;
+> +
+> +	if (read_pfe_offset(e.patched))
+> +		return -1;
+> +
+>  	if (validate_traceable_functions(&e))
+>  		return -1;
+
+[Severity: Low]
+Can calling read_pfe_offset() unconditionally on both e.orig and e.patched
+fail on objects whose __patchable_function_entries sections contain only
+orphan entries without function symbols (such as removed weak functions)?
+
+If e.orig has only orphan PFE entries and a patch adds a new traceable
+function in e.patched, mark_changed_functions() returns 0 and
+read_pfe_offset(e.orig) now aborts klp diff, whereas previously
+read_pfe_offset(e.patched) succeeded using the new function.
+
+The same failure hits e.patched when an object's only traceable function is
+made notrace while an orphan PFE entry remains.
+
+Modifying a notrace function in an object whose e.orig has only orphan PFE
+entries also aborts in read_pfe_offset(e.orig) before
+validate_traceable_functions() can report "no ftrace call site, can't patch=
+".
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220155739.4008=
-33-1-dongtai.guo@linux.dev?part=3D3
+33-1-dongtai.guo@linux.dev?part=3D2
