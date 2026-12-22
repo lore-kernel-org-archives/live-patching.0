@@ -1,123 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960680;
-	b=ywY6xSFap1luyv6aSFG+J+5x9bZLN7pk23fN3YIego9Y6hcsQ2Zju6Jgig2W5P1BLT9J
-	 oFew24N41tgakmni9E3oBUqQQ4IRyhTT5PNm6EqwSDjTKpl4596O15N8B02D3AMxKsf6H
-	 RfpnKOnk16LtZKA/uAaLlyRguRE6uvvJVBWT9U+jh0L6K3mZWMCJ1ZsI+IeZVc3UzhiYF
-	 QQ1rrC+SyWnV1pSqZyfmhpaBr4IbpRAFyvZa3xaDJYLGBI36gG9qfVDDEiGrQHZ+UkR43
-	 XX1UegNKfFUSDFYzhSgPfhhRu+6RV9y73cpg8E+axHOd0tf3u13dLKk9tVd4Us0IkWg==
+	t=1797961228;
+	b=TBJrjqp2kPna1Ka3gAtkRAKcvTaAeBxuq733DZGk5ANVAt/8ceooeYaTGY4J/nKyfVtF
+	 rHkDuX/d9qBf/BpYTfrEVxn71xZk5/BFYxcVF7ECjAVqepkkbf8AIQpQ6hQLCDyGNSQB9
+	 x5YL5mm1qmGFl/jNRv41BMIPXL8/n6ysIcpbGqrQNZ/MRmS9pIE6k1DFskcugVJT0VCAQ
+	 2Y7FgON0QFqOdjqX3nckp4dqEN6dHXXryAcbW5r5Jv0MosKlT6T7dTpU/ZM3aki3E4adT
+	 ypggrik2RJZvuKjSovF37nn9jRovMHHCUrfEyTPdeRWWZe3nrXw38hgf2FUywvD/rJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
-	b=NlruzdNUyftwgfl8zi34Lziow2+78dHerymuH/xRnEY3ioiysOH+0AgWSi0SpUYq7TSX
-	 2kA67RbMR9+okmyBVwzFon8RJWbdSt4FbvGtjEIxZnrrLiISUVCp8CTZgUsUdsuOun8Dg
-	 ZgRzjvgS2MFKTMqBC25/VVAm/Bm4utmSW++UCxvq4xj2cn8AUZS1JOd7S7WfejhnC7tbC
-	 xXmx3MRehFn7A+mbqjji6WrV8a4EnWeGO67Ms3OktpAkHLIJfDa90qNFrB6bwCL95yKXp
-	 6fjS7s3ExP5iRijfeVQUhe3Gymrqy1Kt2L8bNeB3vJaCI60P+kYBJk/bpvfjCLsMYaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961228;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7aFuT9kOpHbuFDOyAR3OwGYWeOqlD8DabGdAOY+cJIQ=;
+	b=HQHYxHQRqr2IiZvY6pQP2K/3M4OYWqBaTspfK3E83dgEkNntV4GR8+HsnFr6gYLlKub7
+	 qXMPlcfkpWzQd5m/VqfhnAWwPuG6w+HHIUOAYcqYHLzuihv/U0S8FSgJ/bFQvMPjfwE3N
+	 ukq1wcUtTq7iK2+8jgP2+KgEW5y7vop5zP94V1rAvFq4d6OJzsMdgbx91dIY5qRGOtnzh
+	 qQvVgfvb+F4fB6FTWtMYdWj1XrFgAJFU3l+tuxqPpU3CMseKOgsl1r/kwbvIFvyBxHKrU
+	 oVRbnnsxIBUFONIkUX/INsxQxpN2AI5nzBIz/Y2GREIcnC/jWgQjYXfdKj9M1qyzWjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAYJ8Cpd;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ciMPe3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635D3606A33A
-	for <live-patching@vger.kernel.org>; Tue, 22 Dec 2026 17:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635D3606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EBB606A334;
+	Tue, 22 Dec 2026 17:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAYJ8Cpd
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ef97ca265dso593796f8f.3
-        for <live-patching@vger.kernel.org>; Tue, 22 Dec 2026 09:31:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797960679; x=1798565479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
-        b=UAYJ8CpdRU1Vs5lyOvzO+R/gniD39STf6T9uP2+xKi3pArRVeLhTRCNONu2XQ+59Gr
-         BW2T0yCvKE5Cw/6TCgILKDWe0sEX31KQ61Q1GtVL16i+ATv3BvxDMat3sSTWZnh2BiBY
-         gehn4PXzlzWc4A0ODbP2YQX7Li9w+t7ia3m+s6yIxL64oaC0wC0u5BaXkmTQXaAXZzOm
-         iFgsLwZjVR3dZ0eQ/FCexIu/RWGZz3q7AQET5ZKdoJo6a86FgwmFUCnJiq3WRLCvfLOP
-         ZNu74jpfsHJGhHLvbOPm/bRdk39rs286bCmsmxC4uihKiOh6YVMKI4jtQcj4fBInrh6K
-         DXbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960679; x=1798565479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
-        b=t2Gpy3mvvHKIpryKRWE2uCCPhoUXxJmgrxFK6B1Dz+xSrWZoFt1g1Gz7jStRLTi08a
-         Nj63ZzXHaYusYcZrp9a2+5Rtg33QjXNqf0Fz30Ibu/em/nieusVprTi76Fo6vB1fQR0J
-         BbkzadR85aUyk1rKxy/mipTrCvZRZPybtKD4d7nk5PaKAuEWcSVJCIaiQ4UwSJEP8m7y
-         KXz8T034jU9cV8i1+yaNDcsDB9T7QaZAkMtXjR1k97dL/IQwbuvsj8fKLKb1qkyDFfO7
-         2ARLz7SqCwOMXgX3G4S7QTF9WC5uoT7vIfl53m4icb12wuP7xQojNv4CCwhjbRL5Ruk9
-         rXeA==
-X-Forwarded-Encrypted: i=1; AL+hErHVejZLIejpTXwRxO848clthuJsd2xdgCmWN+Xe1VhFnvpaExte7Jv2NmvXCN3kQl5o06BlFSLiUJQfq/zv@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVLwa+h2P0GFjHbYkD5HoGMjuMPWDDQb9XO4lg29012XEfFjMj
-	1yO1k+mZdWOAViSP1dOf/uhmhLASTaAaKcmrXy7K2Efom8b0MvRfQFfR
-X-Gm-Gg: AZFdTZezVuAe0+9N+nkDwVNNUCzf5a3Bd3ikAAb/+bARg65gJvDk7FsuVfYbgM2ccmN
-	7fLpqOQR1WAqjOoJzKXZMiKQMRyUYsIJowBFLWW0mEAi5daebawpwcGOIStW+FXYcOs0h6K4tKJ
-	DCrDAZCtpB3AZUbDjSth7BOeD62VN4yUYXSxBuXBS0LfT3Zvy3Z7N919oL1Gm4t1qX1KunykDt0
-	VG0lIIEKeGv6Pv38MbmmH72Toxe9TUb3uo+HCbKSwljW0HnOwCjhSMGugtZR3yvfJiD2BHqMayw
-	yjLpZo2YWOVixD2cvc0HLJV7Sn0so5jkVF0ZRQqcu0ccbJTtbPqmde9rsbBtqe5ltoSchtJ0IVF
-	P1f9EK+Ud/sQ0KvfNXNDM+fA85JmKIZUpzrejWA4gfSsM+uYn93OGuosuMh0qjynJYU9ZYRKM7H
-	9uhOIHGz/5kjqFD1bP7CWGkt3AciNOINXtBteKmJ/UVt4RvN4jCvmdk2hA9NfVycDLAY8fsAIfL
-	zfgOmOPWHofxbokGy6KtBHv9D6p0un91KYT2QOm06Ug3hEoXBWuAxX991jZbahSh7qtbYQZ0UtM
-	V0GaNkE1e0+J961AaneyT/AhZunQil4IBHiYS0t6FJ7meLCPSjr+8hrhDpng8nfdXYPwbpdOj8G
-	AOLWlZ0L8cdIUUuo4LO//nLW1IcMvgBmcP6uU8G1VMcT0mYRGLKzD3CDztQ==
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdcf8a18cemr52940205e9.16.1797960678720;
-        Tue, 22 Dec 2026 09:31:18 -0800 (PST)
-Received: from ypw-gentoo.ts.ypw.org.il ([46.121.7.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm18050585f8f.27.2026.12.22.09.31.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:31:18 -0800 (PST)
-From: Yehoshua P Wallach <yehoshuapw@gmail.com>
-To: bpf@vger.kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org
-Cc: martin.lau@linux.dev,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	jpoimboe@kernel.org,
-	xukuohai@huaweicloud.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	naveen@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf 2/2] selftests/bpf: Test fexit together with fail_function
-Date: Tue, 22 Dec 2026 19:30:18 +0200
-Message-ID: <20261222173018.679096-3-yehoshuapw@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222173018.679096-1-yehoshuapw@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ciMPe3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48ACB1F000DA;
+	Tue, 22 Dec 2026 17:40:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797961228;
+	bh=7aFuT9kOpHbuFDOyAR3OwGYWeOqlD8DabGdAOY+cJIQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=o3ciMPe3psA1VM2WkWDOz1rj4Eq0kgV/CxmIze9GhWPp+8nKT5beYt7qGNmpvvcKC
+	 TG84VV074FLhY6BSCSWR9e/gs6OInbAJh0wceDmRMcSQDmkYWHaJg0iCEYrVVzUnCD
+	 XPeGVOqPWi1VJDaSatlSdaNN8M9xI67GaH4ae9pVc7O9C9T9ux6Kog2MgtFjNyis4i
+	 76KLWE8Ctyq42EbCvyF1Y+pmFry3STQZxAad4gorWb5x6pCDNdWBWl1ORzvIA8OCz3
+	 GLQm/7WYZJP8HyVfJAdGFqmSyXQzqtESOC1mBqXyxa/UYmR0hSfb0kME4nPWKftkLw
+	 wLvTWFef+2nGA==
+Message-ID: <sashiko-outbox-284744@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test fexit together with
+ fail_function
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yehoshua P Wallach" <yehoshuapw@gmail.com>, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org
+Cc: martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, x86@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, jpoimboe@kernel.org, xukuohai@huaweicloud.com, shuah@kernel.org, naveen@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
+In-Reply-To: <20261222173018.679096-3-yehoshuapw@gmail.com>
 References: <20261222173018.679096-1-yehoshuapw@gmail.com>
+ <20261222173018.679096-3-yehoshuapw@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -127,102 +61,115 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 17:40:26 +0000
 
-fail_function is a kprobe with a post_handler, so it is an IPMODIFY
-ftrace_ops even when it injects nothing. With a fexit program on the same
-function the trampoline has to reach regs->ip itself
-(BPF_TRAMP_F_ORIG_STACK). Test the two addresses it can find there,
-neither of which has an ENDBR:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] selftests/bpf: ad hoc x86_64 skip instead of DENYLIST in
+  fexit_fail_function
+- [Low] selftests/bpf: silent test__skip() calls in
+  serial_test_fexit_fail_function()
+- [Low] selftests/bpf: write_sysctl() can consume fail-nth before
+  nanosleep syscall
+- [Low] selftests/bpf: missing fail-nth teardown reset in
+  test_fail_function()
+--
 
- - resume: nothing is injected, so the function continues right after its
-   __fentry__ call;
- - redirect: an error is injected, so the call goes to just_return_func.
+commit a75fbc2643cf08409cb16eb3a5fb4528022f9a53
+Author: Yehoshua P Wallach <yehoshuapw@gmail.com>
 
-Without the previous patch, on an IBT kernel (IBT-capable CPU,
-CONFIG_X86_KERNEL_IBT=y) each subtest takes a #CP: by default the kernel
-BUGs, with ibt=warn the test passes but the kernel warns. Elsewhere it
-still exercises the ORIG_STACK return sequence.
+selftests/bpf: Test fexit together with fail_function
 
-The injected value is not checked: it does not survive the trampoline,
-before or after the previous patch, which is a separate issue. What the
-caller gets instead is arbitrary, so use a system call, whose return
-value only goes back to user space. The error is injected through
-fail-nth, which affects only the calling task. The test is serial because
-fail_function is global and other tests attach to nanosleep. It is
-limited to x86, the only architecture it was run on.
+This commit adds a serial BPF selftest exercising an fexit trampoline
+attached to nanosleep together with fail_function in both the resume and
+error-injection redirect paths.
 
-Signed-off-by: Yehoshua P Wallach <yehoshuapw@gmail.com>
----
- .../bpf/prog_tests/fexit_fail_function.c      | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c=
+ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> new file mode 100644
+> index 0000000000000..84601cf4b51ad
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> @@ -0,0 +1,59 @@
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-new file mode 100644
-index 000000000000..84601cf4b51a
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-@@ -0,0 +1,59 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <sys/syscall.h>
-+#include <test_progs.h>
-+#include "fexit_sleep.lskel.h"
-+
-+#define FAIL_FUNC_INJECT "/sys/kernel/debug/fail_function/inject"
-+
-+/*
-+ * fail_function is IPMODIFY even when it injects nothing. With fexit on the
-+ * same function the trampoline has to reach regs->ip itself, which has no
-+ * ENDBR. An injection makes the return value garbage, so use a syscall.
-+ */
-+static void test_fail_function(bool inject)
-+{
-+	struct fexit_sleep_lskel *skel;
-+
-+	skel = fexit_sleep_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	skel->bss->pid = getpid();
-+
-+	if (!ASSERT_OK(fexit_sleep_lskel__attach(skel), "attach"))
-+		goto out;
-+	if (write_sysctl(FAIL_FUNC_INJECT, SYS_NANOSLEEP_KPROBE_NAME))
-+		goto out;
-+	if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
-+		goto disarm;
-+
-+	/* EFAULT, unless the call is redirected */
-+	errno = 0;
-+	syscall(__NR_nanosleep, NULL, NULL);
-+	if (inject)
-+		ASSERT_NEQ(errno, EFAULT, "redirected");
-+	else
-+		ASSERT_EQ(errno, EFAULT, "resumed");
-+	ASSERT_EQ(skel->bss->fexit_cnt, 1, "fexit_cnt");
-+
-+disarm:
-+	write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
-+out:
-+	fexit_sleep_lskel__destroy(skel);
-+}
-+
-+void serial_test_fexit_fail_function(void)
-+{
-+#ifndef __x86_64__
-+	test__skip();
-+	return;
-+#endif
-+	if (access(FAIL_FUNC_INJECT, W_OK)) {
-+		test__skip();
-+		return;
-+	}
-+
-+	if (test__start_subtest("resume"))
-+		test_fail_function(false);
-+	if (test__start_subtest("redirect"))
-+		test_fail_function(true);
-+}
--- 
-2.53.0
+[ ... ]
 
+> +	if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
+> +		goto disarm;
+> +
+> +	/* EFAULT, unless the call is redirected */
+> +	errno =3D 0;
+> +	syscall(__NR_nanosleep, NULL, NULL);
+> +	if (inject)
+> +		ASSERT_NEQ(errno, EFAULT, "redirected");
+
+[Severity: Low]
+Can write_sysctl() consume current->fail_nth before syscall(__NR_nanosleep)
+runs?
+
+After write() sets current->fail_nth to 1, write_sysctl() still executes
+close(fd) and ASSERT_EQ().  In verbose mode (test_progs -v), stdout is not
+redirected to open_memstream() for serial tests, so ASSERT_EQ() flushes via
+a write(1, ...) syscall.
+
+With CONFIG_FAULT_INJECTION_USERCOPY=3Dy, copy_from_user() during that write
+calls should_fail_usercopy() -> should_fail_ex(), which decrements
+current->fail_nth to 0 before checking attr->probability =3D=3D 0.  The
+subsequent nanosleep then returns EFAULT and fails the redirect assertion.
+
+Writing directly to an already-open fail-nth descriptor without intermediate
+stdio or syscalls, or using fail_function's own probability/times/task-filt=
+er
+attributes with /proc/thread-self/make-it-fail, would avoid consuming
+fail-nth early.
+
+[ ... ]
+
+> +disarm:
+> +	write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
+> +out:
+> +	fexit_sleep_lskel__destroy(skel);
+> +}
+
+[Severity: Low]
+Should teardown reset /proc/thread-self/fail-nth back to 0 when inject is
+true?
+
+If nanosleep does not consume current->fail_nth (for example when
+kprobes_all_disarmed is set and fei_kprobe_handler() never runs), fail_nth
+stays armed at 1.  That can fail the disarm write_sysctl() and leave the
+kprobe registered globally, or leak into later serial tests on this thread.
+
+> +
+> +void serial_test_fexit_fail_function(void)
+> +{
+> +#ifndef __x86_64__
+> +	test__skip();
+> +	return;
+> +#endif
+
+[Severity: Low]
+Why gate this on #ifndef __x86_64__ instead of using
+tools/testing/selftests/bpf/DENYLIST.<arch>?
+
+Per tools/testing/selftests/bpf/README.rst, per-architecture exclusions use
+DENYLIST.<arch>.  The test is architecture-neutral (arm64 and s390x also
+support BPF_TRAMP_F_ORIG_STACK, and kernels without CONFIG_FAIL_FUNCTION
+already skip via access()), so hardcoding __x86_64__ blocks other arches.
+
+> +	if (access(FAIL_FUNC_INJECT, W_OK)) {
+> +		test__skip();
+> +		return;
+> +	}
+
+[Severity: Low]
+Should both test__skip() paths in serial_test_fexit_fail_function() log why
+the test was skipped?
+
+test__skip() only updates the skip counter without printing any message, so
+kselftest logs cannot tell whether the test skipped due to the architecture
+guard, missing CONFIG_FAIL_FUNCTION, unmounted debugfs, or permissions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222173018.6790=
+96-1-yehoshuapw@gmail.com?part=3D2
