@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797961228;
-	b=TBJrjqp2kPna1Ka3gAtkRAKcvTaAeBxuq733DZGk5ANVAt/8ceooeYaTGY4J/nKyfVtF
-	 rHkDuX/d9qBf/BpYTfrEVxn71xZk5/BFYxcVF7ECjAVqepkkbf8AIQpQ6hQLCDyGNSQB9
-	 x5YL5mm1qmGFl/jNRv41BMIPXL8/n6ysIcpbGqrQNZ/MRmS9pIE6k1DFskcugVJT0VCAQ
-	 2Y7FgON0QFqOdjqX3nckp4dqEN6dHXXryAcbW5r5Jv0MosKlT6T7dTpU/ZM3aki3E4adT
-	 ypggrik2RJZvuKjSovF37nn9jRovMHHCUrfEyTPdeRWWZe3nrXw38hgf2FUywvD/rJw==
+	t=1798021537;
+	b=WBhsBU/Ia/kfOkqS4pbanlwLLnGPkxZvR6eMOxrnMDjIbr5PijQ2jRldblZKIC+G50dY
+	 6aouKaVrqCg7km0vjsIwgivk7IXa0E2lZS81OY//IyqS/7HTrZjizZ14Tm+ZX9+fwmQhH
+	 RqqpBToiP6iv0Y1CMq0BU4yVJxxcFol4W9VHps+g75mLewNpyjzoJYZZk1njN1OPgtswm
+	 GqkfO9/MLUgLe1Bv0cOc+ECaAR37omAW7aDQV8zMsyXWJJLLYaR5uf1zu6YsuaomWazhJ
+	 clRdVOttOGj3mBtITRcN1RrMg/1cIUEpKfEDzMQKDSbItOYrTVOyxK+3wm6A6I7rCJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797961228;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7aFuT9kOpHbuFDOyAR3OwGYWeOqlD8DabGdAOY+cJIQ=;
-	b=HQHYxHQRqr2IiZvY6pQP2K/3M4OYWqBaTspfK3E83dgEkNntV4GR8+HsnFr6gYLlKub7
-	 qXMPlcfkpWzQd5m/VqfhnAWwPuG6w+HHIUOAYcqYHLzuihv/U0S8FSgJ/bFQvMPjfwE3N
-	 ukq1wcUtTq7iK2+8jgP2+KgEW5y7vop5zP94V1rAvFq4d6OJzsMdgbx91dIY5qRGOtnzh
-	 qQvVgfvb+F4fB6FTWtMYdWj1XrFgAJFU3l+tuxqPpU3CMseKOgsl1r/kwbvIFvyBxHKrU
-	 oVRbnnsxIBUFONIkUX/INsxQxpN2AI5nzBIz/Y2GREIcnC/jWgQjYXfdKj9M1qyzWjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021537;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qNeErinMdgBlnl6iVZC4TRPM8hwd9Un8nvTpSKTS68g=;
+	b=uM9ihrxNNOLuc6G5G4zruDz3DobVdGBuE/HJQc1uVMceRfmUv9/SvR7J5Rk4pfjK+Q8o
+	 sYOsnbmniEZOgHEANqU9Wc1iLWlUeez/Ekc6TdzRcfSbZdvFmdaE93UveasO8rqKppi+w
+	 dFZCQKkm81t3y8GOPVua+Rk75gEAemcXUENX2Pkppq1qryYBBTrNkgbmA5I9oEPeYShta
+	 GTGmTewBaIPXHIJmeUReHXz27JEvnWSnz2dSmeEseh4Yvd252CIeJf6She3+wA5xKkrwm
+	 RDy5hDCWPqRNXhNnVE+dN4M3+RYE9xB6lrwSvrOw2Jr3HUqu7C6zqfAEzsM7lcgzX7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ciMPe3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjeWdL1R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EBB606A334;
-	Tue, 22 Dec 2026 17:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75745606A31A;
+	Wed, 23 Dec 2026 10:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ciMPe3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48ACB1F000DA;
-	Tue, 22 Dec 2026 17:40:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjeWdL1R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922B11F000D9;
+	Wed, 23 Dec 2026 10:25:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797961228;
-	bh=7aFuT9kOpHbuFDOyAR3OwGYWeOqlD8DabGdAOY+cJIQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o3ciMPe3psA1VM2WkWDOz1rj4Eq0kgV/CxmIze9GhWPp+8nKT5beYt7qGNmpvvcKC
-	 TG84VV074FLhY6BSCSWR9e/gs6OInbAJh0wceDmRMcSQDmkYWHaJg0iCEYrVVzUnCD
-	 XPeGVOqPWi1VJDaSatlSdaNN8M9xI67GaH4ae9pVc7O9C9T9ux6Kog2MgtFjNyis4i
-	 76KLWE8Ctyq42EbCvyF1Y+pmFry3STQZxAad4gorWb5x6pCDNdWBWl1ORzvIA8OCz3
-	 GLQm/7WYZJP8HyVfJAdGFqmSyXQzqtESOC1mBqXyxa/UYmR0hSfb0kME4nPWKftkLw
-	 wLvTWFef+2nGA==
-Message-ID: <sashiko-outbox-284744@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test fexit together with
- fail_function
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yehoshua P Wallach" <yehoshuapw@gmail.com>, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org
-Cc: martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, x86@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, jpoimboe@kernel.org, xukuohai@huaweicloud.com, shuah@kernel.org, naveen@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
-In-Reply-To: <20261222173018.679096-3-yehoshuapw@gmail.com>
-References: <20261222173018.679096-1-yehoshuapw@gmail.com>
- <20261222173018.679096-3-yehoshuapw@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798021537;
+	bh=qNeErinMdgBlnl6iVZC4TRPM8hwd9Un8nvTpSKTS68g=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=cjeWdL1R3p3n5H3QEjVOysD8FdZuk88Dw/WLKfkb6aVYqE8A3z48HdJ+VxuMqBtvG
+	 uaz7fQolrfv8PSUAr8chU4+rz9ZM3wSy9MF5P61aHyeOlQZDfnesC5xTI3ex19iSUt
+	 mqsY3NZbo+0LrmBtt4F85h0f9MhY/GJv6nsOHckiVmMCeMEL+Rh2+8RSmOS0X/vUAT
+	 GQUvcnhJvJK6CqSPMJFxnm0MfCdCytvrCJL9G0ZziVtG5HiEcMqwYqQA9SBpi5L/0y
+	 u8ta3wVKq9phYEudMoLThFr+cub6YYALC/EWHnA9QSjWYwRvVLevXkLlz+I1IxU8wv
+	 ZuEgAXbsKdjuQ==
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -61,115 +49,52 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:40:26 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 02/22] objtool/klp: Fix abs_and_addressable test for
+ arm64
+From: Miroslav Benes <mbenes@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, 
+ live-patching@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, 
+ Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>, 
+ Petr Mladek <pmladek@suse.com>, Miroslav Benes <mbenes@kernel.org>
+In-Reply-To: <1f486e765fbd09fd5f4168576e909d4005945f06.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <1f486e765fbd09fd5f4168576e909d4005945f06.1797232818.git.jpoimboe@kernel.org>
+Date: Wed, 23 Dec 2026 11:25:33 +0100
+Message-Id: <179802153301.22970.12172754124411473422.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=468; i=mbenes@kernel.org;
+ h=from:subject:message-id; bh=vcwVlo9Kej7ey28mkImOffDMrZC115bgw3dsIl4BYEc=;
+ b=owEBiQF2/pANAwAIAYF9a9xEqxssAcsmYgBrK6Gdh/Ge024rvcfzoP1ZJautVBv9OLYtSePjk
+ 0mJiG9iN4mJAU8EAAEIADkWIQTrvUMeMZRtMCl77t2BfWvcRKsbLAUCayuhnRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQgX1r3ESrGywAdAf/Uyt8J0cYRu/6IV6aqQpgjWirVTkvPz7
+ gDaPcuUrEtPc63oSu7WGGlS1uyPdSfNHtpvX9MllOfwqZqU6i55l6kg///B0TbTKHfqwmwTLXS9
+ 0mwJ6UIRmd7WN+/APBqxH84FTKccsXeZUfpfYdS87Z0FoHKw0/ZVfVkYkQc4effo35A3ZZWbiN+
+ CKWjDk/Q9teUqBI/xyXtbVb/r2973VbB7A6rhSg2dTW/Vq2SioeMFDAtoEU5flm7Lfx3D5vnZoi
+ NrSEV5JisoK176KDJDQ/XzWnfTFKnaErifPL1GlNI++UE5qCZg1v4brGS79ff5WtlCCgXSjvzMk
+ k1tP8x7BCxA==
+X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
+ fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] selftests/bpf: ad hoc x86_64 skip instead of DENYLIST in
-  fexit_fail_function
-- [Low] selftests/bpf: silent test__skip() calls in
-  serial_test_fexit_fail_function()
-- [Low] selftests/bpf: write_sysctl() can consume fail-nth before
-  nanosleep syscall
-- [Low] selftests/bpf: missing fail-nth teardown reset in
-  test_fail_function()
---
+On Sun, 13 Dec 2026 23:27:54 -0800, Josh Poimboeuf <jpoimboe@kernel.org> wrote:
+> On arm64, the abs_and_addressable test fails to build with Clang:
+> 
+>   error: fixup value out of range
+> 
+> The code reference to the absolute symbol becomes adrp/add.  GNU as
+> emits a relocation for it, but Clang's integrated assembler tries to
+> resolve it at assembly time and can't encode it.
+> 
+> [...]
 
-commit a75fbc2643cf08409cb16eb3a5fb4528022f9a53
-Author: Yehoshua P Wallach <yehoshuapw@gmail.com>
+Acked-by: Miroslav Benes <mbenes@kernel.org>
 
-selftests/bpf: Test fexit together with fail_function
+-- 
+Miroslav
 
-This commit adds a serial BPF selftest exercising an fexit trampoline
-attached to nanosleep together with fail_function in both the resume and
-error-injection redirect paths.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c=
- b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-> new file mode 100644
-> index 0000000000000..84601cf4b51ad
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-> @@ -0,0 +1,59 @@
-
-[ ... ]
-
-> +	if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
-> +		goto disarm;
-> +
-> +	/* EFAULT, unless the call is redirected */
-> +	errno =3D 0;
-> +	syscall(__NR_nanosleep, NULL, NULL);
-> +	if (inject)
-> +		ASSERT_NEQ(errno, EFAULT, "redirected");
-
-[Severity: Low]
-Can write_sysctl() consume current->fail_nth before syscall(__NR_nanosleep)
-runs?
-
-After write() sets current->fail_nth to 1, write_sysctl() still executes
-close(fd) and ASSERT_EQ().  In verbose mode (test_progs -v), stdout is not
-redirected to open_memstream() for serial tests, so ASSERT_EQ() flushes via
-a write(1, ...) syscall.
-
-With CONFIG_FAULT_INJECTION_USERCOPY=3Dy, copy_from_user() during that write
-calls should_fail_usercopy() -> should_fail_ex(), which decrements
-current->fail_nth to 0 before checking attr->probability =3D=3D 0.  The
-subsequent nanosleep then returns EFAULT and fails the redirect assertion.
-
-Writing directly to an already-open fail-nth descriptor without intermediate
-stdio or syscalls, or using fail_function's own probability/times/task-filt=
-er
-attributes with /proc/thread-self/make-it-fail, would avoid consuming
-fail-nth early.
-
-[ ... ]
-
-> +disarm:
-> +	write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
-> +out:
-> +	fexit_sleep_lskel__destroy(skel);
-> +}
-
-[Severity: Low]
-Should teardown reset /proc/thread-self/fail-nth back to 0 when inject is
-true?
-
-If nanosleep does not consume current->fail_nth (for example when
-kprobes_all_disarmed is set and fei_kprobe_handler() never runs), fail_nth
-stays armed at 1.  That can fail the disarm write_sysctl() and leave the
-kprobe registered globally, or leak into later serial tests on this thread.
-
-> +
-> +void serial_test_fexit_fail_function(void)
-> +{
-> +#ifndef __x86_64__
-> +	test__skip();
-> +	return;
-> +#endif
-
-[Severity: Low]
-Why gate this on #ifndef __x86_64__ instead of using
-tools/testing/selftests/bpf/DENYLIST.<arch>?
-
-Per tools/testing/selftests/bpf/README.rst, per-architecture exclusions use
-DENYLIST.<arch>.  The test is architecture-neutral (arm64 and s390x also
-support BPF_TRAMP_F_ORIG_STACK, and kernels without CONFIG_FAIL_FUNCTION
-already skip via access()), so hardcoding __x86_64__ blocks other arches.
-
-> +	if (access(FAIL_FUNC_INJECT, W_OK)) {
-> +		test__skip();
-> +		return;
-> +	}
-
-[Severity: Low]
-Should both test__skip() paths in serial_test_fexit_fail_function() log why
-the test was skipped?
-
-test__skip() only updates the skip counter without printing any message, so
-kselftest logs cannot tell whether the test skipped due to the architecture
-guard, missing CONFIG_FAIL_FUNCTION, unmounted debugfs, or permissions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222173018.6790=
-96-1-yehoshuapw@gmail.com?part=3D2
