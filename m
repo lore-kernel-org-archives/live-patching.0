@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052169;
-	b=bPfNgQU96zZOqhtGSi8M3eYZA8EpfX86B6Dg3B9qxQjwy46umxVbIC2hqqcrOFJK34pS
-	 yvWTYPvofLpL86glJ5MVInKLuEOmlg/sj1lo3HKBDwFEDiykKla+MXVzo06hGEk+JS6Xr
-	 Qr5AZ2bPzJZbU5NXcKX2gFdVG5BIrz2j0ByhyUe2UPsX4/jqFT59Ha69KdomJsP+fcC8S
-	 zIzMbTHu7PTx63RdBPVEtzFJ+x567PfsVIo0qcxq0sG48kkrGgDJB0NnftnWyBKubP4W0
-	 ObZ+gSH5/dK29vgToFMQQzikxRRssFQhWxT+JUwOqaebyxB5Coy2w8DVxde9MOPmwsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052169;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798060014;
+	b=So1yYSYVYLw9ajyhWEYp5PWh4REYsDk08mFPZuFqnOqZZFoTW5orI7aKMiF4IWinEDgf
+	 Vk2IlrwetPy04MdTJFFH681Mql4mKZqBTHbtqM4R1synohKwlBQHfpjAS76nkJ6nYeKUl
+	 Mofwhp/xQ6No6nQuFmH2VMdmbSzvKt2+Cv2bblUF1Y66eFzMzR9M3y2sSW9OzpN46phoD
+	 tcm/NOVU4VonjFW6AhMdnHAzOwODrdH++TxnLyoGXpwxRsMRmCqKA/BmdStICUYgmd3RH
+	 k39mtVoTEQM03ZGvNhBKIRGeTHvn38uiSOrqFi9W9h4lXe/ROE4+lnhsI6gM7376ekQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060014;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=ARcxaHJCgz78Q/asJ4CNryd/F+aNc79rgd3wR2Z8Jzs=;
-	b=PaKbMyzduKDkfv+Ir9JWsnTf0u49nhzAt3OXeueWKLN3HfOV7CibXF32LyxYz55Ez5+D
-	 Zxrm9b8z1IE9fjy8TUBLFhsMy04Q0DBwbfCg91T9n7jUGTOR3b0cXLop24Mv59BIip7zW
-	 Oy04DNSKTl0wbJavZbVKz44TiPwlLeeV+qDW+dAXkyG7Zug1h6dlrWNrLEgZg2gx4e2ov
-	 1Tns4q1YQ2rW9tcbx/AvO0GYrYcdYE7E6EvHxoOLJ2ZTIyEHF7yc3XpyK2IelNeOqqvBv
-	 vmNjvMtTA766aaKwkOlaIpvE38H0OvVxiIOGONMiNJcAH+8MANDihYdjunz0bs8pWxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RbheRDy1;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RvfQ7yYyROiwDu0soptMgaeb0o3HkAvxq0O1peZ4TfM=;
+	b=ttDUmtIRdgLjFmmExK6L2rPqhZ/FaeHDLoj4V3z/tljv95tQKHu2TpgJ4DnQn1zTBRN5
+	 3Ce15WTKH2s2O/QMtASPNx3v454Mngnhk9wk+s2pyqVrw+1DCS4a922Mwkww0LgIwD2Mx
+	 7GhSNv3dG4Ad4iLv3Bivp6EriezYXoXZytC+nKjYpqZ0g/MqtXuV7OIH2GEBaT8H7q+pw
+	 Ak/4bL8asZ33tLKSi9WShU/iOyWWemoLTtQBmcviiVWHN4IGmmKoD80wX3OnelpO4llkF
+	 3VMEinmF5i0BtWW6OfMUTCLyEAPS/0ho7FaSFDTxR8GMGsq080Y9Uxm3Ar/ikW63jSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EEADukVG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFE6606A31F
-	for <live-patching@vger.kernel.org>; Wed, 23 Dec 2026 18:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEFE6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097C6606A334
+	for <live-patching@vger.kernel.org>; Wed, 23 Dec 2026 21:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097C6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RbheRDy1
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so20339485e9.1
-        for <live-patching@vger.kernel.org>; Wed, 23 Dec 2026 10:56:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EEADukVG
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1521969c88.0
+        for <live-patching@vger.kernel.org>; Wed, 23 Dec 2026 13:06:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798060013; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mqwpMrakWb6VgoGb2/xVxW19/HrkflX+pmCkGXFi7eXevBaBHaugUe1gkDc0AFfybd
+         W2j7FiFJNgnzL1NhhpRhtKfsyaLB2a9l0Ll7sqvY7vfD2nNsSPzyVMLlv/pw/EIzL4YJ
+         p4bIm48z5T21TvPaoMEFQGJCBhuLwoGU7QlpMprL+7FOsJ3iYKgH44WmDK8iycoavlD8
+         lP8j5qteXy59LXfZWkrJtdSiSfzKoGRcvdeEKTihPtV0NuUA6nz2DrsEDy2568waOCfA
+         ApbQFuJoBgJC9tFkKq3YbC7axSN9tLriOYWUPlBKPvzcAct/CkvXVkAzEhWAVP9BueFm
+         GQ5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RvfQ7yYyROiwDu0soptMgaeb0o3HkAvxq0O1peZ4TfM=;
+        fh=jwZ+sIyWVeobXLgIIePKlTqJkkNDPx5MCh1jzM5i+Bc=;
+        b=QY0iF5tmbYFoR5awgWrOnhodvjh5OvK15UvIY4NvzYf1tC8pKxD7yGz0IUWMmo/jRK
+         DD4Fg0H5FXnV0ny3IENsbepDFs4oEkFj5AQ1GqofaIzI3mxxhphj44DFHGJu/2D6qpCc
+         gAsMai0Y0Jsn/degCFJfPw01Fv7ozCVMYPAdndppsuStH16Okx6A1me2HMPNJCDLbC3l
+         JYkep6E9O9/reZsHU23YKgKI0OltvLusKyZRQeVCHc4qE89d1VTVGi++VLW5WBLJ27uZ
+         dG+qWVqy00tNvwvvorhtlxJp8ELb7a8OX3hjHIIup3qBwI9YHtIfFXTCIUDiAjPTJCHE
+         A4WA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798052167; x=1798656967; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ARcxaHJCgz78Q/asJ4CNryd/F+aNc79rgd3wR2Z8Jzs=;
-        b=RbheRDy1ND7y9wGTeqUDlGZWSOm/IH+NWjhG3Sk8mbZLQZsFUjzbyNGTThqwbCFPKP
-         PzWTXrc75y7S9ClLXUI4VJnmZDEsHNGbfyG/Y8teocZV+Ah+/nko6/HoUqB/yMBe6wr3
-         ynkSix+OWHzsm20gxZfiADENMhvNffCBnj7IjqcyoZB/tCsVPSyRj9DCmO+gbrTScd9q
-         CGR6M57LTUE7RvIjzbd/Kpt9EBJzPEAauWCOYXYhzkDOU0dTp7a3u0SRjpHxAngYmgq5
-         jmRygfCDplrFlha7XRH0rRSRAs5Cz8bcTMhgeSwfRJBQCyujWvDVnIucbmBFNOBXgXok
-         KFsA==
+        d=gmail.com; s=20260707; t=1798060013; x=1798664813; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RvfQ7yYyROiwDu0soptMgaeb0o3HkAvxq0O1peZ4TfM=;
+        b=EEADukVGIs/BiLIqe6JhxFQO0yqL8yvkzGRkSxUwmMI5Lf/E2r2jDx7KwZTlrnXZ83
+         IeoiRSmxvh58LcEM44BipS/kOt8o79zn06gj/+U4XDUNSBmwJq8u9rXtWPliEYXPU08T
+         6uKuD7FTe6EBCnclTsOZWellxoISWKECE+Nys58181tiSOV0MP3X4T5WYr4vzEZU2g58
+         gMDBcsB65qKffJ1IcVkRZs6lS5Ups+WrMjoGAjBuB+4QbZohnASeUI+Ho64xK4q9y/fu
+         3/0kJCEQ4vGvn7wTsER8gT4RUNNY5dVFJl54U/DD51fQII31ADLmNgbCaeRcjMIWMldD
+         2F6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798052167; x=1798656967;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ARcxaHJCgz78Q/asJ4CNryd/F+aNc79rgd3wR2Z8Jzs=;
-        b=rWaf7kCHxn1+7eJL8QPIS8wf5/Yg+Q44DHu7K7bwJSFNkY3AqLP42tK155D0tzwtsh
-         63Px72vToUvO7a7l0gbUvlUbgI00gGGiFfnC2Hf6PpKuirhqDUg+zvg0v2y6YZ205gNk
-         yKdLRH0lj9A0ut3azaCW0RH5fP/Z5omgBl7lHjrpGLEwtFy04aS1TXcnoz7SzXwcVuPq
-         VZDwz9kAx0KLrf5avlOdZZINK3BvD3fTQe7JxjNvSgINhwkkVh6bs7WphHdQlcfNpztR
-         hU7CrM36X/1nlZyZoMbF01X19FvCxglbKU+JPruQNemcNJ9I+LSuTcU8RbxLgxf35xrm
-         HY+g==
-X-Forwarded-Encrypted: i=1; AL+hErHPAA5YGTtN0IeWwhBKgZteidcZYdktmuo23ASIoZjmFKL5etjJZCysDWyC6gyfQ5Ho5YNbqhy50uuKaIqK@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMuB7FQXWRkbJiNKQuGtN0lGymyndyZdnOs3+VpHJc5pT7Fvaa
-	SQSSV19kfdKiUWBP+JBIzic9wUes8jNXikyV9yvWSAt/Mtfi/liSZ/F3hAdJhTvKLZ0v+sQ9nsB
-	eX173S0o=
-X-Gm-Gg: AZFdTZeBNKCmtVTH+aBbCIGHyrkOoSbcUg24tvOPE+/CRQ6oo2l2+BZrBoiRXiLGMTN
-	pgw/ACextNswLyjDZkAJ5bstl5fCa9EitS9+KV4+1HQoIjNn1SLRFWL7AFqoRbJtgcMmhCzM2u0
-	3+BBuFVRncgSlimV8L2+quwo2m0Zw8qCLuc4FltzDI5Quq+StnKT0Fy7g6QfMc29tueu7sbKvUs
-	Eyzh3yjeQQC9tGJwy9kkZ8TYRZBrtyTArWS0nevh2CItnoCQLWs4VNZOsZ4jFBb0bf2BqUTEUAC
-	n+IeLqBBkhrnfqOpZJg2KGKwHF809dtk/0a7oVpCpzoHtvEupwMbOnIPQFbj6RbeOzY7MUI4epK
-	NZ+XdVbW4mBf/Wt4htD+t1L6KeafUqJWMwABmZyCqPAf6MO+s8sxSvcbwHXT8qQomgyQhEd/0Sn
-	TUR47B/i/r0Tmk6dAj9mgnry0oUN8VB2PP2b+JJwv3gfYqzvTbC1lf6EaLtD3yLUokg5zdS2W6J
-	C8o6Cs0TK0eY8IMu1rAnEBFUChKgAqMtM5r8Fx9fi5/+OkOGiFO2PDyjwHYZO9N4i8BkUQvZ85w
-	4rM8l/g14wWtEVjjaIBTflWm8GoZNEUpJWL5RzNUC/EdXtRM99Zu
-X-Received: by 2002:a05:600c:42d1:b0:4bd:b781:bde9 with SMTP id 5b1f17b1804b1-4bdccf5d10dmr102915835e9.13.1798052167050;
-        Wed, 23 Dec 2026 10:56:07 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm32505499f8f.23.2026.12.23.10.56.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 10:56:06 -0800 (PST)
-Date: Wed, 23 Dec 2026 19:56:04 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org
-Subject: [GIT PULL] livepatching for 7.5
-Message-ID: <aywZRK0jHPZsvavu@pathway.suse.cz>
+        d=1e100.net; s=20260707; t=1798060013; x=1798664813;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RvfQ7yYyROiwDu0soptMgaeb0o3HkAvxq0O1peZ4TfM=;
+        b=TTwrPvJ8M0GdAk+OFh9CqthMMnmxcGTJ0tvN4TXn+0G2syjbeE4L2eNOgu0IRTZZ70
+         iKdCiw2pr56VtWJOXiXxTJfQlTommsaByHeS+JFoNfqrPuDCoLZkE/+f8Zwi4cjWw/xR
+         uFLF/YavWNN175ypOsJvxAOlb4Xj0gfoPYw+tw7NYnyHcS0w2+FUggGazxjaMki7EZwN
+         qKD1myQNEL291SGqrhotkxYtbg7plKrBuasICynMKd2gWuFQx2vrhwDJQdJP0eMx5gSX
+         2cpzMsYOFLqHy5172Atnz4ajsi9XPx2ajMIFw9qB18/ATkqFFFmX82VXOcK5Ef9Ny4NX
+         n5tg==
+X-Forwarded-Encrypted: i=1; AL+hErGh/KXZ2bflq0dbpRaaL/PAVG8gs6Pv61GPZQxYwcS8Tl7CSHIwC+vl60mF/ODVnsffTAjnWM+l1Tzc3yha@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVhONIUxU8CJCTUv6XiG7bsqm6LBxjweMgQggH80OMtXgmZznv
+	c8UJBzLp70EsguGOJgyoquELnOOcWKflWwBsj83KbQEPV8MhHCeuZTL3B8ybJp+zrE4wrV+N6JB
+	4qHVn2eBi8uUTndQtV61AiNs3cSXjfrs=
+X-Gm-Gg: AZFdTZflNWuM+psPbQIMRJsOx2LAxSEr75L02ynWaext4HH06nhYqtDERmau3ktNDaK
+	qlDC5CvHe6nPBYvu9oAyP2Abq7svq3TeXIJ+7hcqk/k/rpz8VZyanIb9WHao4IlUc0BydCnDI8H
+	7C0XXmjn9msC3qKlZZHv+SYmN1UTTXkmW7M07f9DRlNp0DNcrnPT77vp421iabZ3E2PMElDim4U
+	ldjFJE0JeRut+59ICGf694VPvY3ziRlBeypZMYAD46Ks1qmSUGttEZh5ChhcIZMAqETyI7NTSss
+	GiSSHtKEBC1YI+YMhV+99D51i8CcCNHDhMtqouqYvqevNJhuMr55IDw1FKiW2vb2N3ettVQdcf+
+	vS8XJAOXyn0b7gvVb2bIe8YM2rQ1zb1Wa6wbv6tdML2YqX32BB/i9XkjxS3JlmA25eTyl94T1gp
+	0D5oiHwJV9lCTVzPl7wDqNmAfyl991pdi0DLzIM4+7EZlpgxw=
+X-Received: by 2002:a05:7022:281:20b0:1b5:5915:bb34 with SMTP id
+ a92af1059eb24-1c9b40ec12fmr5876314c88.4.1798060012858; Wed, 23 Dec 2026
+ 13:06:52 -0800 (PST)
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -94,127 +105,175 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261222173018.679096-1-yehoshuapw@gmail.com> <20261222173018.679096-3-yehoshuapw@gmail.com>
+ <sashiko-outbox-284744@kernel.org>
+In-Reply-To: <sashiko-outbox-284744@kernel.org>
+From: =?UTF-8?B?15nXlNeV16nXoiDXldec15o=?= <yehoshuapw@gmail.com>
+Date: Wed, 23 Dec 2026 23:06:39 +0200
+X-Gm-Features: Aa3M54o37uBI_aEnKStDu4StjxPyMq6TQHHAdJJ6gCPSlXRHIdsaYRgR2Y36_S4
+Message-ID: <CAMcanRVjbxQrQ_sfpemUu6ropSvOGHBE9MRT=7Mj+ox7epocUQ@mail.gmail.com>
+Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test fexit together with fail_function
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, 
+	andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com, 
+	song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, 
+	emil@etsalapatis.com, ihor.solodrai@linux.dev, peterz@infradead.org, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, x86@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, 
+	jpoimboe@kernel.org, xukuohai@huaweicloud.com, shuah@kernel.org, 
+	naveen@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+> - [Low] selftests/bpf: ad hoc x86_64 skip instead of DENYLIST in
+>   fexit_fail_function
 
-please pull the latest livepatching changes from
+DENYLIST does not work here: it only applies with -d, so manual runs
+could still fail. From reading the code, the redirect subtest would not
+pass on arm64, loongarch, riscv or s390. Leaving the guard.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/livepatching/livepatching.git tags/livepatching-for-7.5
+> - [Low] selftests/bpf: silent test__skip() calls in
+>   serial_test_fexit_fail_function()
 
-================================================================
+v2: added a reason when the fail_function inject file is not writable.
 
-- Replace the wild non-replace mode with a scoped atomic replace one.
-  It allows to install more non-conflicting livepatches in parallel
-  and update them separately using the atomic replace.
+> - [Low] selftests/bpf: write_sysctl() can consume fail-nth before
+>   nanosleep syscall
 
-  Two livepatches are conflicting when they either livepatch the same
-  function, or change the same system state or use the same shadow
-  variable ID. It is just the best effort and a co-ordination between
-  the livepatch authors is important.
+v2: fail-nth is opened in advance, with no other system call between the
+write and nanosleep.
 
-  The use of a single scope, aka an accumulative livepatch, is still
-  the preferred and the most safe solution. Though, some users clearly
-  want to use separate livepatches, for example, for tuning particular
-  drivers or subsystems which are not affected by other livepatches.
+> - [Low] selftests/bpf: missing fail-nth teardown reset in
+>   test_fail_function()
 
-  The feature removes the `replace` field in `struct klp_patch` and
-  `stack_order` sysfs attribute. Instead, it adds `provides` and
-  `obsoletes` fields into `struct klp_patch`, see
-  Documentation/livepatch/cumulative-patches.rst for more details.
+v2: added a reset right after the call.
 
-  The feature has been discussed and approved during the Livepatching
-  MC at Linux Plumbers 2026, see the summary at
-  https://lore.kernel.org/r/asdwx-BENZy6dajG@pathway.suse.cz
+Also in v2: fixed a crash in patch 1, which is why BPF CI failed. Since
+commit 71531b583c94 the size pass has no image, so two stores in v1 went
+to an address near 0.
 
-- Fix building and running of the livepatch selftests in more scenarios
-
-- Update Miroslav's mail address
-
-----------------------------------------------------------------
-
-The "scoped atomic replace" feature is controversial and has been
-heavily discussed. The motivation is:
-
-  + There are companies which use this mode in practice.
-
-  + It provides at least some safety over the original wild
-    non-replace mode which allowed to install any livepatches
-    in parallel and the behavior was unclear.
-
-  + It prevents adding workarounds, like `stack_order` sysfs attribute,
-    which were needed to manage the wild non-replace mode from the user
-    space.
-
-By other words, it seems to be a step in the right direction.
-All maintainers accepted it in the end.
-
-----------------------------------------------------------------
-
-Miroslav Benes (1):
-      livepatch: Use my kernel.org address
-
-Petr Mladek (2):
-      Merge branch 'for-7.5/scoped-atomic-replace' into for-linus
-      Merge branch 'for-7.5/selftests-build' into for-linus
-
-Sasha Levin (4):
-      selftests/livepatch: skip the tests on kernels without livepatch
-      selftests/livepatch: clean the test modules without a kernel build directory
-      selftests/livepatch: build the test modules against the kernel in O=
-      selftests/livepatch: run the tests with prebuilt test modules
-
-Yafang Shao (10):
-      selftests/livepatch: Clarify test module file names
-      selftests/livepatch: Adapt atomic replace tests to provides/obsoletes
-      livepatch: Make klp_find_func() non static
-      livepatch: Call klp_init_patch_early() earlier
-      livepatch: Implement provides and obsoletes for scoped atomic replace
-      livepatch: Remove stack_order
-      selftests/livepatch: Add provides/obsoletes test scenarios
-      selftests/livepatch: Add state test for provides/obsoletes
-      selftests/livepatch: Add function test for provides/obsoletes
-      livepatch: clear internal flags at init
-
- .mailmap                                           |   1 +
- Documentation/ABI/removed/sysfs-kernel-livepatch   |  16 +
- Documentation/ABI/testing/sysfs-kernel-livepatch   |  26 +-
- Documentation/livepatch/cumulative-patches.rst     | 115 +++-
- Documentation/livepatch/livepatch.rst              |  27 +-
- Documentation/livepatch/system-state.rst           |  22 +-
- MAINTAINERS                                        |   3 +-
- include/linux/livepatch.h                          |   8 +-
- kernel/livepatch/Kconfig                           |  15 +
- kernel/livepatch/core.c                            | 128 ++--
- kernel/livepatch/core.h                            |   2 +
- kernel/livepatch/state.c                           |  72 ++-
- kernel/livepatch/transition.c                      |  15 +-
- scripts/livepatch/init.c                           |  18 +-
- scripts/livepatch/klp-build                        |  23 +-
- tools/testing/selftests/livepatch/Makefile         |  29 +-
- tools/testing/selftests/livepatch/functions.sh     |  55 +-
- .../testing/selftests/livepatch/test-callbacks.sh  |  43 +-
- tools/testing/selftests/livepatch/test-ftrace.sh   |   2 +-
- tools/testing/selftests/livepatch/test-kprobe.sh   |  15 +-
- .../testing/selftests/livepatch/test-livepatch.sh  | 108 ++--
- .../selftests/livepatch/test-provides-obsoletes.sh | 656 +++++++++++++++++++++
- tools/testing/selftests/livepatch/test-syscall.sh  |   2 +-
- tools/testing/selftests/livepatch/test-sysfs.sh    |   9 +-
- .../selftests/livepatch/test_modules/Makefile      |  38 +-
- .../test_modules/test_klp_callbacks_demo2.c        |  12 +
- .../{test_klp_kprobe.c => test_klp_cmdline_kp.c}   |  10 +-
- ...{test_klp_livepatch.c => test_klp_cmdline_lp.c} |  21 +-
- ..._klp_atomic_replace.c => test_klp_meminfo_lp.c} |  32 +-
- .../livepatch/test_modules/test_klp_meminfo_lp2.c  |   2 +
- .../livepatch/test_modules/test_klp_state.c        |  38 +-
- .../livepatch/test_modules/test_klp_state2.c       |  46 +-
- ...est_klp_syscall.c => test_klp_syscall_getpid.c} |   4 +-
- 33 files changed, 1344 insertions(+), 269 deletions(-)
- create mode 100644 Documentation/ABI/removed/sysfs-kernel-livepatch
- create mode 100755 tools/testing/selftests/livepatch/test-provides-obsoletes.sh
- rename tools/testing/selftests/livepatch/test_modules/{test_klp_kprobe.c => test_klp_cmdline_kp.c} (78%)
- rename tools/testing/selftests/livepatch/test_modules/{test_klp_livepatch.c => test_klp_cmdline_lp.c} (66%)
- rename tools/testing/selftests/livepatch/test_modules/{test_klp_atomic_replace.c => test_klp_meminfo_lp.c} (57%)
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_meminfo_lp2.c
- rename tools/testing/selftests/livepatch/test_modules/{test_klp_syscall.c => test_klp_syscall_getpid.c} (95%)
+On Tue, Dec 22, 2026 at 7:40=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Low] selftests/bpf: ad hoc x86_64 skip instead of DENYLIST in
+>   fexit_fail_function
+> - [Low] selftests/bpf: silent test__skip() calls in
+>   serial_test_fexit_fail_function()
+> - [Low] selftests/bpf: write_sysctl() can consume fail-nth before
+>   nanosleep syscall
+> - [Low] selftests/bpf: missing fail-nth teardown reset in
+>   test_fail_function()
+> --
+>
+> commit a75fbc2643cf08409cb16eb3a5fb4528022f9a53
+> Author: Yehoshua P Wallach <yehoshuapw@gmail.com>
+>
+> selftests/bpf: Test fexit together with fail_function
+>
+> This commit adds a serial BPF selftest exercising an fexit trampoline
+> attached to nanosleep together with fail_function in both the resume and
+> error-injection redirect paths.
+>
+> > diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function=
+.c b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> > new file mode 100644
+> > index 0000000000000..84601cf4b51ad
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> > @@ -0,0 +1,59 @@
+>
+> [ ... ]
+>
+> > +     if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
+> > +             goto disarm;
+> > +
+> > +     /* EFAULT, unless the call is redirected */
+> > +     errno =3D 0;
+> > +     syscall(__NR_nanosleep, NULL, NULL);
+> > +     if (inject)
+> > +             ASSERT_NEQ(errno, EFAULT, "redirected");
+>
+> [Severity: Low]
+> Can write_sysctl() consume current->fail_nth before syscall(__NR_nanoslee=
+p)
+> runs?
+>
+> After write() sets current->fail_nth to 1, write_sysctl() still executes
+> close(fd) and ASSERT_EQ().  In verbose mode (test_progs -v), stdout is no=
+t
+> redirected to open_memstream() for serial tests, so ASSERT_EQ() flushes v=
+ia
+> a write(1, ...) syscall.
+>
+> With CONFIG_FAULT_INJECTION_USERCOPY=3Dy, copy_from_user() during that wr=
+ite
+> calls should_fail_usercopy() -> should_fail_ex(), which decrements
+> current->fail_nth to 0 before checking attr->probability =3D=3D 0.  The
+> subsequent nanosleep then returns EFAULT and fails the redirect assertion=
+.
+>
+> Writing directly to an already-open fail-nth descriptor without intermedi=
+ate
+> stdio or syscalls, or using fail_function's own probability/times/task-fi=
+lter
+> attributes with /proc/thread-self/make-it-fail, would avoid consuming
+> fail-nth early.
+>
+> [ ... ]
+>
+> > +disarm:
+> > +     write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
+> > +out:
+> > +     fexit_sleep_lskel__destroy(skel);
+> > +}
+>
+> [Severity: Low]
+> Should teardown reset /proc/thread-self/fail-nth back to 0 when inject is
+> true?
+>
+> If nanosleep does not consume current->fail_nth (for example when
+> kprobes_all_disarmed is set and fei_kprobe_handler() never runs), fail_nt=
+h
+> stays armed at 1.  That can fail the disarm write_sysctl() and leave the
+> kprobe registered globally, or leak into later serial tests on this threa=
+d.
+>
+> > +
+> > +void serial_test_fexit_fail_function(void)
+> > +{
+> > +#ifndef __x86_64__
+> > +     test__skip();
+> > +     return;
+> > +#endif
+>
+> [Severity: Low]
+> Why gate this on #ifndef __x86_64__ instead of using
+> tools/testing/selftests/bpf/DENYLIST.<arch>?
+>
+> Per tools/testing/selftests/bpf/README.rst, per-architecture exclusions u=
+se
+> DENYLIST.<arch>.  The test is architecture-neutral (arm64 and s390x also
+> support BPF_TRAMP_F_ORIG_STACK, and kernels without CONFIG_FAIL_FUNCTION
+> already skip via access()), so hardcoding __x86_64__ blocks other arches.
+>
+> > +     if (access(FAIL_FUNC_INJECT, W_OK)) {
+> > +             test__skip();
+> > +             return;
+> > +     }
+>
+> [Severity: Low]
+> Should both test__skip() paths in serial_test_fexit_fail_function() log w=
+hy
+> the test was skipped?
+>
+> test__skip() only updates the skip counter without printing any message, =
+so
+> kselftest logs cannot tell whether the test skipped due to the architectu=
+re
+> guard, missing CONFIG_FAIL_FUNCTION, unmounted debugfs, or permissions.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222173018.67=
+9096-1-yehoshuapw@gmail.com?part=3D2
