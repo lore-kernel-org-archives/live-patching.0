@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798061095;
-	b=AAezMprwYoysVFYjjHAEMz3VtzGLZTL1m5rz5ZVvHh3s3QR+DZnSOGJDImufPeJWSu81
-	 pv4Cp+Dkf3ChANsw+F405PcF6ibkcTyj5z0LjxAcwIU966rL6m4XZrLikj3vNQ4JrfBA2
-	 nibffgEE9aI4ZBfNDOYxynmztJhFcVhzKOU4m7FJvxv0iuMxYoCxvT4TNSGT88riE6tqJ
-	 6/jbEH1XEFoY3TXIkspQhsFsi6zHgTWaNh5IIBlPUEQkgu4DiOFLmLqqT5CnDFcGDNN4I
-	 MvfHSqOpopnIRkFARRdLTRzXCHrFxE7UDLKnNwku0bRqL2271ogjEu2FypWRRuj7Wcw==
+	t=1798074389;
+	b=KDSdShNMCM9kIUue23xw44im2hr8MEB14N+HKiEpv5TjzICV1Rt+BgRAqoB4/8X4ABRc
+	 U3lLL9Wj/hIVy3GkDyqoDBkDGP4F1M3Vf/zVd6W7/kmpmax54QWrDvb+N8KjO0XV2m9k5
+	 p+8FfyB6qt1OecwfERJIng46youfBWK3tMkFCyqlRQ2rW4AkO36juF628KdLEGTGqa7sh
+	 qI4n3NHUj9Lg3WNqj54ABO8eFiv+UAHo9GMgOcI17hqXYpHghqki+JYiUyOeMMCbY+KXh
+	 ZGdJNlTs9ZVEX52Y3/rJIEJYGNP89r+7Ktbw/B7FG/T3zIcyJfmnys3PqQKSJp53CUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798061095;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nl1FsmBoOoPCLivR7copzRPldm2Uqfoyf8X4Rn6a7XI=;
-	b=XlG+Kr000vL3vTQh+Vb4BiuE1Xmr+mG2BmJcVauWvtoREukCTcdgOEAZZg1dlfRcZkxa
-	 iQZRIalCASjufzCHTgjYFVl1AhHCA1J64AIWZhYCdx6UYFogTU4nj3XNtCilqeHV4hkaJ
-	 LwLJen3IY5lFSQa2xB8Buf5xUSCwqxI/gIQzSxIZS5y3ow4LhwZ/gXM86qhf2SJb/jueJ
-	 GiLG419UxACsV+KnG7HkERNrrdfgnqGCdMSO/TCrfxeIQDS2sQ5Yj1eWxgg93aJj6xHik
-	 aR6QnbLDTCIOvPjLm53Vhg+pwPrKrlzrK7ZDZVAxJm21BpiY7Z3ra7vl6iPpZJAet+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074389;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=eHHys88fynMJuAMQhyLK7mUeU2AlrU4MnEp+7nzCTO4=;
+	b=h+GAzYp4Syk3ug4JVxO7bRWvktQbYZErLSsu611xiPXIxIdJANVnkrpOlf93aupfdpvZ
+	 aFJk1VVDtOpy45uu2OH+JJQN7dsy+DALO1L1dcTN8pF+ji7dLktPm+lIlR9Z0rmxIRmJM
+	 DL/Sr0bNssfywd8lnz8heO2ZgYCYLjJ9dwh2Ac2Vcy1oY1Z20grquf2zcPLswa3Kt/YTl
+	 rx+FxVmL6soYMqvXgeo8Ha3fEFlVXXBnbrktva5gW9TmZDORHL+KjnhikR+U8xeDsz65c
+	 YXt/1IqiPgcOcd8xoJAQYk3NJrj4mn1TTjj0HKcke67BVhbetyWsiqoMdrjlfL9pgZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vps3L60z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHGj9zCN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C268606A31A;
-	Wed, 23 Dec 2026 21:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E00606A31A;
+	Thu, 24 Dec 2026 01:06:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vps3L60z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0B91F000D9;
-	Wed, 23 Dec 2026 21:24:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHGj9zCN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BB81F000DA;
+	Thu, 24 Dec 2026 01:06:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798061094;
-	bh=nl1FsmBoOoPCLivR7copzRPldm2Uqfoyf8X4Rn6a7XI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vps3L60zVcW+62NAnnfiQhNdO4EBY54GdD0bVF18Dc8ArrXIQE+KGPRgrbU4WkZ4x
-	 d1hr1F/pZ4p8SzkViaOO/9xdq77b4DJ71Zjf1UGiKyNVcSSJRApm/OArAgRG1HUfc1
-	 h88RlJLoK3NU+pSfHRJeNK/tkjEoUVNdovUyNjKWSlCxUBYhxZ8gRFyctqNviLg/CR
-	 pNMWjFZF4RFjx0XAeTXKZ08Ricqxr180ITudwPkS0+wsVAVl8Y07xkMHnujTIR97yb
-	 fWb0aCOMPy3m8oMsUMhxjiJ0c8SWuMt7T4AXnIlBp9/RHZtzPwOcd4bnP7BMewYBCq
-	 9znIG/r39U8kw==
-Message-ID: <sashiko-outbox-286597@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Test fexit together with
- fail_function
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yehoshua P Wallach" <yehoshuapw@gmail.com>, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org
-Cc: martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, x86@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, jpoimboe@kernel.org, xukuohai@huaweicloud.com, shuah@kernel.org, naveen@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
-In-Reply-To: <20261223210652.17483-3-yehoshuapw@gmail.com>
-References: <20261223210652.17483-1-yehoshuapw@gmail.com>
- <20261223210652.17483-3-yehoshuapw@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798074389;
+	bh=eHHys88fynMJuAMQhyLK7mUeU2AlrU4MnEp+7nzCTO4=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=VHGj9zCNzVYXkCdygewFNbQ33wHZC3bgW0BoCzqHVAmc4ji1Ec+kiVLvFpF7ca7NP
+	 dU28vpszoajsX/ixLdvRLUPKGTgOnmflzsSQphdKhjj7CWTf/8Oj38mb096R5Hccpa
+	 u2alOW4iuqUzkPeSkKP9FLtzimGonBgTJ8fNawtwG7BYNG3vz4RmeEsx5wGs3JA/OH
+	 jkbwbhevSEbrf1tDvszLWbnyVNJPYEI1ZSVSFlWa5nAxRCFvMsEpDDpe9Gv4e/MUwm
+	 mvfhR9JtwHdmO1JLBqZlONcj4SHK11kajEk67QYRCiCS0IhGqBbnd1ND7QPR5r2MY3
+	 EQuh3H82dZbpw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EA0F13808236;
+	Thu, 24 Dec 2026 01:06:28 +0000 (UTC)
+Subject: Re: [GIT PULL] livepatching for 7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <aywZRK0jHPZsvavu@pathway.suse.cz>
+References: <aywZRK0jHPZsvavu@pathway.suse.cz>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <aywZRK0jHPZsvavu@pathway.suse.cz>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/livepatching/livepatching.git tags/livepatching-for-7.5
+X-PR-Tracked-Commit-Id: 4ecbb9336bd3a428591d419f90c840a7645c8634
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 9d410ea8db8d81e9c82abe1949f06a515f196d84
+Message-Id: <179807438749.2072735.14418747084399354970.pr-tracker-bot@kernel.org>
+Date: Thu, 24 Dec 2026 01:06:27 +0000
+To: Petr Mladek <pmladek@suse.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, live-patching@vger.kernel.org
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -60,45 +67,16 @@ List-Subscribe: <mailto:live-patching+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 21:24:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: silent test__skip() in
-  serial_test_fexit_fail_function()
---
+The pull request you sent on Wed, 23 Dec 2026 19:56:04 +0100:
 
-commit 9613707adceb64666e8994717a74785deb47ae55
-Author: Yehoshua P Wallach <yehoshuapw@gmail.com>
+> git://git.kernel.org/pub/scm/linux/kernel/git/livepatching/livepatching.git tags/livepatching-for-7.5
 
-selftests/bpf: Test fexit together with fail_function
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/9d410ea8db8d81e9c82abe1949f06a515f196d84
 
-This commit adds a BPF selftest that exercises attaching an fexit program
-alongside fail_function error injection on x86_64, covering both the resume
-and redirect paths.
+Thank you!
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c=
- b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-> new file mode 100644
-> index 0000000000000..7db8c298a9c04
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-> @@ -0,0 +1,86 @@
-[ ... ]
-> +void serial_test_fexit_fail_function(void)
-> +{
-> +#ifndef __x86_64__
-> +	test__skip();
-> +	return;
-> +#endif
-
-[Severity: Low]
-Should this #ifndef __x86_64__ skip print a reason before calling
-test__skip()?  test__skip() only updates the skip state without printing
-anything, so unlike the access() check right below it, non-x86_64 runs
-leave no explanation in the logs for why the test was skipped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223210652.1748=
-3-1-yehoshuapw@gmail.com?part=3D2
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
