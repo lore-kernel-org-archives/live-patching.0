@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798283804;
-	b=bcNhvWxZBwvC44xREQK6sX2X7N3r1ZoKLvBMyd6e+1VWSYD2zQfi8DUdXxFx32adZuKn
-	 248Bou1Khh+Qqr5DNtsXyGMswTYe9xMnRS02Dm88Rq5b5erWbPmy6pn6KOH1gwIP9OkiG
-	 vaF2zaxZRJzTvSeZJHbM+ZU7QO6PbWNwtR6TQZOxi16nnmUHFBXj8r0M4oZ3o+g7hnrKP
-	 4iP1NBZnLFOUO50kOX5m5tZInfoKww4WqTr46p8pQnPzqNzhvk7bPkDr+zNCPFeBWiKAh
-	 ufSW48f8jZo4TQIxl8rsUyHsY0JUw3fg1UdgnO2A/t0zooSyzbvg4DiL1Kgr6xDtoAg==
+	t=1798283822;
+	b=As/uTmoh5d2j6c/uE283yzrQpbFx+6Zar9mb4P9O+YerkBhTaixkeOS9bycp/n+Pe8QL
+	 zOfeVwJ3sHBSpCrTj5LRCC0ltjvKxaD/JJAWccwAeW1OCBPBGMRUnuePi2Bp1sQRIBuBV
+	 WfbnPoCxEa/rJzLKFhCrupwigikrdbV2R567TLRM2OYkbIttuN97kWF+J+v4/dEwxaIxU
+	 eNPEBpJeEpeRRANy/mvKbB8iZ1sb1YYssC0s/i+ELTfPPFMCiJTEwfaN6INQ2D7HByO1a
+	 vTHWgPBXGOo4GDorkr7jZwzHv/RUe+19VMR3jJESM+Vf0NKgTVJ26UPR43RHfLZDELA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798283804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798283822;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xy3/4KKwCtpWcS6e21q3xEj3oSO+cNCy3yKodFdfpW8=;
-	b=djDIJ0mW7CG4l7PgRH8/snBkZxhQornolVLBOl5uzmy4S7YpiZ8FsPuqrpJhsEAJTjSz
-	 vdodIN0lTAQ8gj1t0lHljLFJpG9hYr/DfHY04ckpauhmXQhfRWM2QFyJSRy70DarSGP3P
-	 0GD6PxyqQVmSSexK0iy3ww9BBc9Ph7e4M9UKZTHSa5IHzVWgMA247lTkPpKphmyXIFHr+
-	 X1wNGqoYhH+62Fe3gCt2nXZ9AHb4OuRKpXbuaWQk1NTl2CcC6Gz7qBQFDOJHLW5Wg9SOF
-	 KvXNn7kxG98+Ynf4xedPtmmSrk1T0U0aqEJ4KETo9X9hjQKtTm7jaOccwSQBiN6btTw==
+	bh=1OHjldunm0ytUE34EH1lGgDQ4+ZIooY0QnzPbvyEtEo=;
+	b=IjDaHE0c3tJuBZvuLUDljZd0Un7O1VpTNDXF/fJuwdCs/PV861g2KmbwrlXoT9o7f+Gu
+	 6PB1zTL8DXlGI1ou4l4DzS8Nt+V7pFytRpD2+tD3DSbA7BKAMlsXmKFAk3ZHOn0VA96ih
+	 OJidMtGDERb7kaSEiGHwcaXJe40hH2n/O+dA8ebUlsyYcO74LU2BkwLx6F00KYmHlBh7V
+	 +1D2Jyate8eOF/tVf2vnPYeeEBedc+t4FGnTsvnqfR6GGLocYfLWANp66pl+ecr+Slkr7
+	 VuDnmzGkYgigRV1LTrlot/YwcNLsEDglpJFvxO3ypZh1DxNa0yrcoJVf1fWa9LLv3Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="CS2/q4VT";
-	arc=none smtp.remote-ip=95.215.58.12
-Received: from out-12.mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Zf0M/D6q";
+	arc=none smtp.remote-ip=95.215.58.21
+Received: from out-21.mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABA5606A31F
-	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 11:16:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DABA5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140C3606A31A
+	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 11:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140C3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CS2/q4VT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zf0M/D6q
 X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZciY8N7tAmIXuT7Rqs58sUXcC++JDJKbtPZD5wKNFiE=;
+DKIM-Signature: a=rsa-sha256; bh=GncnVq9ING+BSyX5DXqC34sY+ECN/lwqMy0DVXrV7xg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798283801; v=1; x=1798888601;
- b=CS2/q4VTla3KVGTUzirsQGwVNtpYYQyyDEj/ER8VIZm85vpIw7MSRXrUcYOBfa83uWYBeSoF
- yzhghXSIvyGj1mkgYmy0M840CuDFlrDVW0D4JOIUIYsHvlrzf7zy6Ag3ihVk/mhXXN14aZdjzWg
- +SRCjbZT3OJR65j10t8A/HJc=
+ t=1798283820; v=1; x=1798888620;
+ b=Zf0M/D6qAb+vqkN+l5yDPOmx0WWezqJc+MdVjsSHQpUtRCjg9AdZh8okJ/eVwv2o2ntXvtZj
+ dpVbw15z46Ufmabgg5DTNy3M5tzDDPV52LTnppdlQcLXngKJmbl7oc586Nu7AbLcb/vdUDqdFtX
+ 4ZytQkGI7dSPR+oJKGLc7YdQ=
 X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1bf54b1c5ba62191;
-	Sat, 26 Dec 2026 11:16:41 +0000
-X-Mizu-Trace-ID: 1bf54b1c5ba62191
+Received: by smtp.migadu.com with ESMTPS id a26b8cebeaaec9a4;
+	Sat, 26 Dec 2026 11:17:00 +0000
+X-Mizu-Trace-ID: a26b8cebeaaec9a4
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: sashiko-reviews@lists.linux.dev
@@ -57,12 +57,12 @@ Cc: jpoimboe@kernel.org,
 	mbenes@kernel.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] objtool/klp: Find ftrace call sites in __patchable_function_entries
-Date: Sat, 26 Dec 2026 03:16:26 -0800
-Message-ID: <20261226111626.187966-1-dongtai.guo@linux.dev>
+Subject: Re: [PATCH v2 3/5] objtool/klp: Build arm64 test fixtures with ftrace
+Date: Sat, 26 Dec 2026 03:16:42 -0800
+Message-ID: <20261226111642.187984-1-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-280516@kernel.org>
-References: <sashiko-outbox-280516@kernel.org>
+In-Reply-To: <sashiko-outbox-280508@kernel.org>
+References: <sashiko-outbox-280508@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -74,45 +74,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 04:14:13PM +0000, sashiko-bot@kernel.org wrote:
-> Should this loop be skipped when ARCH_HAS_PREFIX_SYMBOLS is defined?
+On Sun, Dec 20, 2026 at 04:04:52PM +0000, sashiko-bot@kernel.org wrote:
+> Does computing FTRACE_CFLAGS only from CC break arm64 ThinLTO tests when
+> THIN_CC is overridden?
 
-Yes.  On x86, __patchable_function_entries is used for CALL_PADDING,
-while ftrace call sites are recorded in __mcount_loc.
+Yes, in both directions.  The ThinLTO tests compile with $THIN_CC, and
+the test docs suggest setting it when $CC's clang has no matching lld.
 
-The PFE entries point to the padding before the function symbols,
-so the loop can only mark __pfx_ or __cfi_ symbols as traceable.
-These symbols are excluded from correlation by is_prefix_func(),
-so this doesn't cause a notrace function to be treated as traceable.
-
-Still, there's no reason to scan these sections on x86.  v3 skips
-the loop when ARCH_HAS_PREFIX_SYMBOLS is defined, consistent with
-read_pfe_offset().
-
-> Can calling read_pfe_offset() unconditionally on both e.orig and e.patched
-> fail on objects whose __patchable_function_entries sections contain only
-> orphan entries without function symbols (such as removed weak functions)?
-
-Yes.  I reproduced it on arm64 with an object whose only PFE entry
-points into a section without a function symbol.  A patch that only
-adds a function fails with:
-
-  orig.o: error: objtool: can't find __patchable_function_entries offset
-
-v1 didn't hit this, since it read only the patched object.  Your second
-case fails in v1 too, on the patched object.
-
-In v3, orphan entries no longer cause a failure.  The first two cases
-pass.  The third one, changing a notrace function, now fails with
-"no ftrace call site, can't patch", as it can't be redirected.
-
-To do this, v3 drops the "can't find __patchable_function_entries
-offset" error.  An entry without a function symbol can't be told apart
-from one with an unknown PFE layout, and arm64 only uses the layouts
-which klp diff handles.  With an unknown layout, changed functions would
-still be rejected, but the entry of a new function would be dropped.
-
-v3 adds tests for your three cases.
+v3 no longer looks at $CC.  On arm64, FTRACE_CFLAGS is
+-fpatchable-function-entry=2 by default, and KLP_TEST_PFE=4,2 selects
+the CALL_OPS layout, so $CC and $THIN_CC get the same flags.  The
+preflight output shows the layout in use.
 
 Thanks,
 George
