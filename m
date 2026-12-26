@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286182;
-	b=zPdB7TfpGkSjWGK0/L8Lmd/zyUMBUe8fqqlKVRZ00KvyrnPWiOYl+kPR0BBlQbO6megk
-	 dCiZuvxrUSUJcHM/XxIL3XDUvNH4Qpzh2CqrsBvkPOxN61XsWuJFdpkhzVb/IBzaGhZaS
-	 S4xjVAuH/SMgDGw6Xahq7RehusGqoOlLXhv32MxAkHC55bP6Q+Uc0Dk8y2VAAqe0YdInX
-	 E55SPTesTk0DAZWtD3xwFvCI/2D/Z73Mj/rAwfxA6/BC8x02hX6YYz5SN4DArFaN4TpJZ
-	 w6mkmnqxNaL5v90R7IhdBqI/FUURuA7gL5UVgUlh2KcxgHlJupLCkOIeFiQOSXQbtww==
+	t=1798287623;
+	b=hVZB0ULi6x0IeWeM0lg3SqVi8l78goKWGtCkbGJV00+g4vxH+VCO61CFqIy5Ni0MdZxd
+	 yq1Kptdyb3kwPk4tdyaGoe9OoSVI+2Ifx/yL96KQjreNywM4XcWecS1jTO0vutDjZlTdy
+	 7UJbB4NTYZdIKsNFL4qf1UkkkSQK9U8Gt010XQXiF4+thIiAiKAn0rBSZTJH3i4nZDoQF
+	 X+TuDnNpXLiAKB8GLwGkVsuiDrVeXaHsXL5Uc2kBl3hL8BxmjmsmkJ//WrQwewrSzsd3r
+	 XFVVLX0uzXbeAWQdpbCVdGn+WxiTI+NViOJx/DjnkjwqosxAnB69ULvmjT2JRFoeJ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286182;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8AZdwkeuNjmy6QS8tsCiSEmIJzk5hi9g6zecw6QlwII=;
-	b=GeZ0/cULJ7l4S/TcNY6AHvjxzm2DtAaeFxgddpBIgnkyBTqeoIJvrpSXTzwNe4YIScqT
-	 VkZor+Q79rzSYQ+jAVfCON33wsAFHqqfJzU5BOmVMnt4rW5oP5z/cbD9Xgk4oUhqJtVoF
-	 xKEVQ3Di/0cEtL4CoAfjonG6taGujd29i8ogfKNRMQRs+Z291EUfU3zcWAnH0j4Qc7JPC
-	 lPb9hA4MHxZoui8WQsBIVkOkIWqf0EN/oZXlCYGObxrWAi4uP6FC3F37H+hxCPFvp3bvN
-	 EXkGGgc01Lay/4g2xcpSn6Dv73nNTfuFizLnfQYd1owMTLmRQaIhDK0wztCmwuG7UuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798287623;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ysdzbzsFJBXF4kLzPwDRQ+Dr4kyrdQGb3ZKPcSUQXkM=;
+	b=YNS8EfzfuniaVg1rXtDRrknJTff2Hz4mZ9ITuVCXNTqJ+Sv5QhxPuotmy6+/JydY1UCJ
+	 4N82B0BFS/0RKrAYt8IfLbJ/OplpIrw31pbWEqcXcUjhSH/yqv7NYUE0qFllyZYBIqcxW
+	 GN18SpeY739fbdOeXcjS2CUglZgp+WVQjl8mY29LrAzmKPZ0a/4lMM6iEL3bBRoG9YqUJ
+	 kWvToIBODkQBb+Lxi0S3LIkkmBCpA5AHemmYiqRd4hJSzdrxWYFTD+Y8L8APd2/+WbR9W
+	 5x5iNlCbtyVYjc5x5Y77w9a2yYDyWiw02beHFzSuCQvylmMwWz6ApvrFSG8wXRkDnDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mBpSY9XO;
-	arc=none smtp.remote-ip=91.218.175.130
-Received: from out-130.mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAHq0XB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0FD606A31A
-	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 11:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F0FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04676606A31A
+	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 12:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mBpSY9XO
-X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DmuApgNg5wMXU7vZBvpsBslQ6haIVqk/CWbmCs0J/gc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798286179; v=1; x=1798890979;
- b=mBpSY9XO9oYWYcueAGxdYuspu3kIB1uKi9rSgzDQidu950Uww1kvNowPMmOxlxy1aUhNP64m
- Oojsek3zZookpXLw885mfAS7lUk7cfQUdeOPDaHQs7RNv1IHM9D6D0ifvD93txDjQe1w/PRJY0A
- OGp9IjG+smzUgiCcd52WyKso=
-X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dc5c26adb1308ba2;
-	Sat, 26 Dec 2026 11:56:19 +0000
-X-Mizu-Trace-ID: dc5c26adb1308ba2
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org,
-	puranjay@kernel.org
-Cc: peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	mbenes@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 6/6] objtool/klp: Add test for arm64 objects with only orphan PFE entries
-Date: Sat, 26 Dec 2026 03:55:23 -0800
-Message-ID: <20261226115523.224712-7-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226115523.224712-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAHq0XB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CA521F000DA;
+	Sat, 26 Dec 2026 12:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798287622;
+	bh=ysdzbzsFJBXF4kLzPwDRQ+Dr4kyrdQGb3ZKPcSUQXkM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VUAHq0XBcbWGYxb9AXdpzZ4RcKD7gY36UmBmPD47zxI6nKPvf3Srsjh33bqbFDMWJ
+	 0h+CP7zE51UYh15HgpXnKRxrvkZoPGRbVT++5LFBKwdsUoNNcSY+/A8Kfq7WxiJAGi
+	 UWrySwcQkgI/BB3PDM62HZ4qIagQ6zzj/R6K7MzDUmqwn8MPb3Q4FaoTp9uaeCEdF5
+	 Gza9VgJkRbnhmmVE2hswUm9U5YMTbrNrmIVvn0UzAo22HGv04BNLaahi+jIpqYBveH
+	 O1Ok6fHoAkQjiH3yQytL2ARPhJnsQ2Q1Jgma8IpHO3SX+AtBKKh7MgvGO/iWqAgtyU
+	 +OE0G6jfx7ePQ==
+Message-ID: <sashiko-outbox-288928@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/6] objtool/klp: Find ftrace call sites in
+ __patchable_function_entries
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "George Guo" <dongtai.guo@linux.dev>, jpoimboe@kernel.org, puranjay@kernel.org
+Cc: peterz@infradead.org, joe.lawrence@redhat.com, song@kernel.org, mbenes@kernel.org, guodongtai@kylinos.cn, live-patching@vger.kernel.org
+In-Reply-To: <20261226115523.224712-3-dongtai.guo@linux.dev>
 References: <20261226115523.224712-1-dongtai.guo@linux.dev>
+ <20261226115523.224712-3-dongtai.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -72,204 +61,114 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 12:20:21 +0000
 
-From: George Guo <guodongtai@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] objtool/klp: create_fake_symbols() fails on arm64 R_NONE PFE
+  relocations
+- [Medium] objtool/klp: missing is_undef_sym() check in PFE relocation
+  lookups
+--
 
-An overridden weak definition can leave a PFE entry without a
-corresponding function symbol.  If an object contains only such entries,
-klp diff can't determine the PFE layout from it.
+commit c7ccbfd404389eb2c6488f31d7cdde33cea5aaba
+Author: George Guo <guodongtai@kylinos.cn>
 
-Check that unrelated orphan entries don't prevent klp diff from adding a
-traceable function, making the only traceable function notrace, or
-adding a notrace function.
+objtool/klp: Find ftrace call sites in __patchable_function_entries
 
-Also check that changing an existing notrace function is rejected with a
-missing ftrace call site error.
+This commit scans __patchable_function_entries sections in addition to
+__mcount_loc when marking traceable functions, reads the PFE offset
+separately for the original and patched objects, and skips R_NONE
+relocations while allowing objects without usable PFE entries.
 
-Verified that making read_pfe_offset() fail on objects containing only
-orphan PFE entries breaks all four test cases.
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index 49442f65ae9dd..4d0b27da96d90 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
 
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- .../objtool/tests/arm64/fixtures/pfe_orphan.c | 56 +++++++++++++
- tools/objtool/tests/arm64/pfe.sh              | 14 ++++
- tools/objtool/tests/arm64/test-pfe-orphan.sh  | 82 +++++++++++++++++++
- 3 files changed, 152 insertions(+)
- create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_orphan.c
- create mode 100644 tools/objtool/tests/arm64/pfe.sh
- create mode 100755 tools/objtool/tests/arm64/test-pfe-orphan.sh
+[ ... ]
 
-diff --git a/tools/objtool/tests/arm64/fixtures/pfe_orphan.c b/tools/objtool/tests/arm64/fixtures/pfe_orphan.c
-new file mode 100644
-index 000000000000..76dcf9803a77
---- /dev/null
-+++ b/tools/objtool/tests/arm64/fixtures/pfe_orphan.c
-@@ -0,0 +1,56 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
-+
-+/* Match notrace with CC_USING_PATCHABLE_FUNCTION_ENTRY. */
-+#define notrace __attribute__((patchable_function_entry(0, 0)))
-+
-+/*
-+ * A PFE entry with no function symbol at its target.  Written by hand because
-+ * the compiler gives every function it emits a symbol.
-+ */
-+#if !defined(NEW_ORPHAN) || defined(PATCHED)
-+asm(".pushsection .text.orphan, \"ax\", %progbits\n"
-+    "	nop\n"
-+    "	nop\n"
-+    "	ret\n"
-+    ".popsection\n"
-+    ".pushsection __patchable_function_entries, \"awo\", %progbits, .text.orphan\n"
-+    "	.balign 8\n"
-+    "	.quad .text.orphan\n"
-+    ".popsection\n");
-+#endif
-+
-+#ifdef ADD_FUNCTION
-+
-+notrace int unchanged(int x)
-+{
-+	return x + 1;
-+}
-+
-+#ifdef PATCHED
-+#ifdef NEW_ORPHAN
-+notrace
-+#endif
-+int added(int x)
-+{
-+	return x * 3;
-+}
-+#endif
-+
-+#else /* !ADD_FUNCTION */
-+
-+#if defined(PATCHED) || defined(CHANGE_NOTRACE)
-+notrace
-+#endif
-+int target(int x)
-+{
-+#ifdef PATCHED
-+	return x + 2;
-+#else
-+	return x + 1;
-+#endif
-+}
-+
-+#endif
-diff --git a/tools/objtool/tests/arm64/pfe.sh b/tools/objtool/tests/arm64/pfe.sh
-new file mode 100644
-index 000000000000..3fe47d781fca
---- /dev/null
-+++ b/tools/objtool/tests/arm64/pfe.sh
-@@ -0,0 +1,14 @@
-+# SPDX-License-Identifier: GPL-2.0
-+# Print the offset of a section-relative PFE from its function symbol.
-+pfe_offset()
-+{
-+	local obj="$1" name="$2" entry start
-+
-+	entry="$(in_relocs "$obj" | awk -v s=".text.$name" '
-+		/\.rela__patchable_function_entries/,/^$/ {
-+			if ($3 == "R_AARCH64_ABS64" && $5 == s && $6 == "+") print $7
-+		}')"
-+	start="$(in_symbols "$obj" | awk -v f="$name" '$4 == "FUNC" && $8 == f { print $2 }')"
-+	[[ $entry =~ ^[[:xdigit:]]+$ && $start =~ ^[[:xdigit:]]+$ ]] || return 1
-+	echo "$((16#$entry - 16#$start))"
-+}
-diff --git a/tools/objtool/tests/arm64/test-pfe-orphan.sh b/tools/objtool/tests/arm64/test-pfe-orphan.sh
-new file mode 100755
-index 000000000000..7ff1527474dd
---- /dev/null
-+++ b/tools/objtool/tests/arm64/test-pfe-orphan.sh
-@@ -0,0 +1,82 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Some PFE entries have no function symbol.  If one object has only such
-+# entries, klp diff can't tell the PFE layout from it, but must still accept
-+# the patch when the other object shows the layout.
-+
-+. "$(dirname "$0")/../lib.sh"
-+. "$(dirname "$0")/pfe.sh"
-+
-+# pfe_syms <object>: the symbols its PFE relocations refer to.
-+pfe_syms()
-+{
-+	in_relocs "$1" | awk '/\.rela__patchable_function_entries/,/^$/ {
-+		if ($3 == "R_AARCH64_ABS64") print $5
-+	}' | sort | xargs
-+}
-+
-+# check_input <object> <expected symbols>
-+check_input()
-+{
-+	local syms
-+
-+	syms="$(pfe_syms "$1")"
-+	[ "$syms" = "$2" ] ||
-+		fail "expected PFE entries for '$2' in $1, found '$syms'"
-+}
-+
-+# Only the patched object shows the layout.
-+setup
-+build_pair pfe_orphan.c -DADD_FUNCTION
-+check_input "$orig_obj" ".text.orphan"
-+check_input "$patched_obj" ".text.added .text.orphan"
-+run_diff
-+assert_patched added
-+assert_not_patched unchanged
-+assert_reloc_count __patchable_function_entries 1
-+# In this fixture the input entry is relative to .text.added and the
-+# output entry is relative to added.  Check the resulting target.
-+offset="$(pfe_offset "$patched_obj" added)" || fail "missing input PFE for added"
-+case "$offset" in
-+-8) expected="- 8" ;;
-+0|4) expected="+ $offset" ;;
-+*) fail "unexpected input PFE offset $offset" ;;
-+esac
-+section_relocs __patchable_function_entries |
-+	awk -v e="$expected" '$3 == "R_AARCH64_ABS64" && $5 == "added" && $6 " " $7 == e' |
-+	grep -q . || fail "expected a PFE relocation to added $expected"
-+cleanup
-+
-+# Only the original object shows the layout.
-+setup
-+build_pair pfe_orphan.c
-+check_input "$orig_obj" ".text.orphan .text.target"
-+check_input "$patched_obj" ".text.orphan"
-+assert_checksum_differs target
-+run_diff
-+assert_patched target
-+assert_no_section __patchable_function_entries
-+cleanup
-+
-+# Without a valid PFE, reject a changed notrace target by name.
-+setup
-+build_pair pfe_orphan.c -DCHANGE_NOTRACE
-+check_input "$orig_obj" ".text.orphan"
-+check_input "$patched_obj" ".text.orphan"
-+assert_checksum_differs target
-+run_diff 255
-+assert_diff_log "target: no ftrace call site, can't patch"
-+cleanup
-+
-+# A new notrace function needs no PFE from the unrelated orphan section.
-+setup
-+build_pair pfe_orphan.c -DADD_FUNCTION -DNEW_ORPHAN
-+check_input "$orig_obj" ""
-+check_input "$patched_obj" ".text.orphan"
-+run_diff
-+assert_patched added
-+assert_no_section __patchable_function_entries
-+cleanup
-+
-+pass "orphan PFE entries do not affect unrelated functions"
--- 
-2.53.0
+> @@ -294,34 +293,30 @@ static int read_pfe_offset(struct elf *elf)
+>  		if (!sec->rsec)
+>  			continue;
+> =20
+> -		has_pfe =3D true;
+> -
+>  		for_each_reloc(sec->rsec, reloc) {
+> -			unsigned long target =3D reloc->sym->offset + reloc_addend(reloc);
+> +			unsigned long target;
+>  			struct symbol *func;
+> =20
+> +			if (reloc_type(reloc) =3D=3D R_NONE)
+> +				continue;
+> +
+> +			target =3D reloc->sym->offset + reloc_addend(reloc);
+> +
+>  			/* arm64 func */
+>  			func =3D find_func_containing(reloc->sym->sec, target);
+>  			if (func) {
+>  				elf->pfe_offset =3D target - func->offset;
+> -				return 0;
+> +				return;
+>  			}
 
+[Severity: Medium]
+Can a non-R_NONE relocation to an undefined symbol still match an undefined
+STT_FUNC here and set elf->pfe_offset to 0?
+
+read_symbols() puts symbol 0 (STN_UNDEF) and all SHN_UNDEF symbols into
+section 0 at offset 0.  With ld.lld -r, a relocation to a discarded section
+can be rewritten to symbol 0 while keeping its original relocation type
+(such as R_AARCH64_ABS64), bypassing the R_NONE check so
+find_func_containing() returns an arbitrary undefined function.
+
+On arm64 with CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS, pfe_offset must be -8.
+Setting it to 0 causes mark_traceable_functions() to miss traceable
+functions and __clone_symbol() to omit the 8-byte CALL_OPS prefix.
+
+mark_traceable_functions() and convert_pfe_reloc() have the same gap.
+Skipping is_undef_sym(reloc->sym) in these lookups (or in find_pfe_func())
+avoids querying section 0.
+
+[ ... ]
+
+> -	if (has_pfe) {
+> -		ERROR("can't find __patchable_function_entries offset");
+> -		return -1;
+> -	}
+> -
+> -	return 0;
+>  }
+
+[Severity: Medium]
+Does create_fake_symbols() fail on arm64 when a __patchable_function_entries
+section in e.patched starts with an R_NONE relocation?
+
+Compiler-emitted __patchable_function_entries sections have sh_entsize =3D=
+=3D 0
+and 8-byte entries on arm64, but create_fake_symbols() derives entry_size
+from the first relocation only:
+
+tools/objtool/klp-diff.c:create_fake_symbols() {
+    ...
+	entry_size =3D sec->sh.sh_entsize;
+	if (!entry_size) {
+		entry_size =3D arch_reloc_size(sec->rsec->relocs);
+		if (sec_size(sec) !=3D entry_size * sec_num_entries(sec->rsec)) {
+			ERROR("%s: missing special section entsize or annotations", sec->name);
+			return -1;
+		}
+	}
+    ...
+}
+
+On arm64, arch_reloc_size() returns 4 for R_AARCH64_NONE (its default case),
+so the size check fails and klp diff aborts even though read_pfe_offset()
+now allows objects with R_NONE or no usable PFE entries.
+
+Skipping R_NONE relocations when determining entry_size, or returning 8 for
+R_AARCH64_NONE in arm64's arch_reloc_size(), would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226115523.2247=
+12-1-dongtai.guo@linux.dev?part=3D2
