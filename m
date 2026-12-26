@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798283822;
-	b=As/uTmoh5d2j6c/uE283yzrQpbFx+6Zar9mb4P9O+YerkBhTaixkeOS9bycp/n+Pe8QL
-	 zOfeVwJ3sHBSpCrTj5LRCC0ltjvKxaD/JJAWccwAeW1OCBPBGMRUnuePi2Bp1sQRIBuBV
-	 WfbnPoCxEa/rJzLKFhCrupwigikrdbV2R567TLRM2OYkbIttuN97kWF+J+v4/dEwxaIxU
-	 eNPEBpJeEpeRRANy/mvKbB8iZ1sb1YYssC0s/i+ELTfPPFMCiJTEwfaN6INQ2D7HByO1a
-	 vTHWgPBXGOo4GDorkr7jZwzHv/RUe+19VMR3jJESM+Vf0NKgTVJ26UPR43RHfLZDELA==
+	t=1798283831;
+	b=RSYnUb8N2Wc/096g8nZn+QODpt9fOSZ4QsNxPDZ62sli1BRHqKkSy3TGBvP+9/IQheu1
+	 ZW1Ickr0AREJ9Qaz1vWExQc5DBzai4YtNdaHL7O1vKLNwMk25pxtnCujCnSG3l98rQ8hN
+	 3pawAdxbrmZxfkhUjKYqyq6D1p8nnqZx184NhI6O80ogH2ELGs5pWtKSvEYNUGlYn8LrD
+	 UvZgpjE5jIIkaKSIMnwU2LjaudSvihIGt3CJi+rwyQt+h9m083ER2WTeuBPfdOXAdBlFd
+	 5I3i/Javc+WJBZcqMrjaLqfx35hgz9k/N0BbceRzuw54O5t71z8HszytcHOjYr1Sfkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798283822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798283831;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1OHjldunm0ytUE34EH1lGgDQ4+ZIooY0QnzPbvyEtEo=;
-	b=IjDaHE0c3tJuBZvuLUDljZd0Un7O1VpTNDXF/fJuwdCs/PV861g2KmbwrlXoT9o7f+Gu
-	 6PB1zTL8DXlGI1ou4l4DzS8Nt+V7pFytRpD2+tD3DSbA7BKAMlsXmKFAk3ZHOn0VA96ih
-	 OJidMtGDERb7kaSEiGHwcaXJe40hH2n/O+dA8ebUlsyYcO74LU2BkwLx6F00KYmHlBh7V
-	 +1D2Jyate8eOF/tVf2vnPYeeEBedc+t4FGnTsvnqfR6GGLocYfLWANp66pl+ecr+Slkr7
-	 VuDnmzGkYgigRV1LTrlot/YwcNLsEDglpJFvxO3ypZh1DxNa0yrcoJVf1fWa9LLv3Gg==
+	bh=LC9AhLMn+YSadjefXMqzNOSwQQZcRE8paLF2NW1Hnl4=;
+	b=cTZSVNQ4is61qxVSJkW4CQVPTS+bZYiYQRsAHELR+OsB/s9ukU9556kGR022oTHRz+t5
+	 UEFl2SYM249YiifkPuZzUsW4glMZZ+5fAsGUaJRd3mcMO6QPM1PWcNPoKGieZtX0L4BIb
+	 G75LBCKRQX3my3/F52pomeLSIK9lsBV724YLtAqWCn/oE7vF1hHpEfTPu/dxjVQ30cVFI
+	 7PFj6LFpY1CeKHatR4fF9lhOoPGmvXDpWUgItfieWzepbCWyvBiV4Z4NyZgFVFCEC7qUB
+	 mopU/2MSxVMKlab37h995BvoqIVEw2OXtT7HvkbCf1LnGSymL31p0qL0R4c4DoPQXCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Zf0M/D6q";
-	arc=none smtp.remote-ip=95.215.58.21
-Received: from out-21.mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=afRAIxay;
+	arc=none smtp.remote-ip=95.215.58.28
+Received: from out-28.mta1.migadu.com (out-28.mta1.migadu.com [95.215.58.28])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140C3606A31A
-	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 11:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140C3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32019606A31A
+	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 11:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32019606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zf0M/D6q
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=afRAIxay
 X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GncnVq9ING+BSyX5DXqC34sY+ECN/lwqMy0DVXrV7xg=;
+DKIM-Signature: a=rsa-sha256; bh=M30tvCGTp1R7EpCKYfiUzJ1fBfQSyyWi3bktWVfmgH0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798283820; v=1; x=1798888620;
- b=Zf0M/D6qAb+vqkN+l5yDPOmx0WWezqJc+MdVjsSHQpUtRCjg9AdZh8okJ/eVwv2o2ntXvtZj
- dpVbw15z46Ufmabgg5DTNy3M5tzDDPV52LTnppdlQcLXngKJmbl7oc586Nu7AbLcb/vdUDqdFtX
- 4ZytQkGI7dSPR+oJKGLc7YdQ=
+ t=1798283829; v=1; x=1798888629;
+ b=afRAIxayeyRW7A3iP2CsEGLoKMc8QzkOBboxT+834+8k2gsdK1EDv8Y2cjuqabsKYxhTFp4Z
+ Xe5e8ewwOtBXbU//oj2mSchl/Z8nV+miG0rsFoPNrjMCk25odmmCg64/zKbu0xTCkrAB79pZzr8
+ ElvZL7lFzvT2YlV6KxgOmAiA=
 X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a26b8cebeaaec9a4;
-	Sat, 26 Dec 2026 11:17:00 +0000
-X-Mizu-Trace-ID: a26b8cebeaaec9a4
+Received: by smtp.migadu.com with ESMTPS id 26e6f5e9266545a6;
+	Sat, 26 Dec 2026 11:17:09 +0000
+X-Mizu-Trace-ID: 26e6f5e9266545a6
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: sashiko-reviews@lists.linux.dev
@@ -57,12 +57,12 @@ Cc: jpoimboe@kernel.org,
 	mbenes@kernel.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] objtool/klp: Build arm64 test fixtures with ftrace
-Date: Sat, 26 Dec 2026 03:16:42 -0800
-Message-ID: <20261226111642.187984-1-dongtai.guo@linux.dev>
+Subject: Re: [PATCH v2 4/5] objtool/klp: Add test for mixed arm64 BTI offsets
+Date: Sat, 26 Dec 2026 03:17:00 -0800
+Message-ID: <20261226111700.188002-1-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-280508@kernel.org>
-References: <sashiko-outbox-280508@kernel.org>
+In-Reply-To: <sashiko-outbox-280506@kernel.org>
+References: <sashiko-outbox-280506@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -74,17 +74,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 04:04:52PM +0000, sashiko-bot@kernel.org wrote:
-> Does computing FTRACE_CFLAGS only from CC break arm64 ThinLTO tests when
-> THIN_CC is overridden?
+On Sun, Dec 20, 2026 at 04:04:41PM +0000, sashiko-bot@kernel.org wrote:
+> Should this awk check also match field $6 (the addend sign), as the input
+> relocation check earlier in the script does?
 
-Yes, in both directions.  The ThinLTO tests compile with $THIN_CC, and
-the test docs suggest setting it when $CC's clang has no matching lld.
-
-v3 no longer looks at $CC.  On arm64, FTRACE_CFLAGS is
--fpatchable-function-entry=2 by default, and KLP_TEST_PFE=4,2 selects
-the CALL_OPS layout, so $CC and $THIN_CC get the same flags.  The
-preflight output shows the layout in use.
+Yes.  v3 matches "caller + 4" and "helper + 0" against all three
+fields.
 
 Thanks,
 George
