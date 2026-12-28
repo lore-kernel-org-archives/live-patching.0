@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798287623;
-	b=hVZB0ULi6x0IeWeM0lg3SqVi8l78goKWGtCkbGJV00+g4vxH+VCO61CFqIy5Ni0MdZxd
-	 yq1Kptdyb3kwPk4tdyaGoe9OoSVI+2Ifx/yL96KQjreNywM4XcWecS1jTO0vutDjZlTdy
-	 7UJbB4NTYZdIKsNFL4qf1UkkkSQK9U8Gt010XQXiF4+thIiAiKAn0rBSZTJH3i4nZDoQF
-	 X+TuDnNpXLiAKB8GLwGkVsuiDrVeXaHsXL5Uc2kBl3hL8BxmjmsmkJ//WrQwewrSzsd3r
-	 XFVVLX0uzXbeAWQdpbCVdGn+WxiTI+NViOJx/DjnkjwqosxAnB69ULvmjT2JRFoeJ8Q==
+	t=1798461650;
+	b=BfwD7zLbGOrTzv01JH84Z8xRGTQUHIoK96vHgnKISXyswj+mqDRvmF9I6QYDSaTM36eI
+	 /8li60bGAB4xhz+jt8A6vmu0K97SsidYPvHOuP71i7wvFwNdA0ux7YYpRFx9NZWOgmtFI
+	 oWKbf8Oha7tjR7hHDU2hz11NPXlUKJSNnb9fS5bBt1xk2sd0MtwePbCP9pnQr9Rk8+nOX
+	 vhrX3SPKOjngeiO2s4WJTCcOxpr5Zac8UI8AM1K+Shyszhz2x0tWDWCvAVI6TG2fFXKJN
+	 xk5WI6JrO9zFn/4PszLWsoG/aLMRM9RDeBgj7M4bkXrQ4peRC9bJGKPx07KmOjMvmTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798287623;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ysdzbzsFJBXF4kLzPwDRQ+Dr4kyrdQGb3ZKPcSUQXkM=;
-	b=YNS8EfzfuniaVg1rXtDRrknJTff2Hz4mZ9ITuVCXNTqJ+Sv5QhxPuotmy6+/JydY1UCJ
-	 4N82B0BFS/0RKrAYt8IfLbJ/OplpIrw31pbWEqcXcUjhSH/yqv7NYUE0qFllyZYBIqcxW
-	 GN18SpeY739fbdOeXcjS2CUglZgp+WVQjl8mY29LrAzmKPZ0a/4lMM6iEL3bBRoG9YqUJ
-	 kWvToIBODkQBb+Lxi0S3LIkkmBCpA5AHemmYiqRd4hJSzdrxWYFTD+Y8L8APd2/+WbR9W
-	 5x5iNlCbtyVYjc5x5Y77w9a2yYDyWiw02beHFzSuCQvylmMwWz6ApvrFSG8wXRkDnDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461650;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xkNg3qVbrUdKCaIR2DcCJ4uEcPmiT4cQjdkGa1sP1Kc=;
+	b=Gu9NkM3QoL6BDXf68PhayiCeWqVbg7CeLPLUucBCNKLjEwnCTxk7Btf3cGgX+3iN3UKt
+	 Yek5UVIFI1hJoYM8IFeCfs7zXaRZ0JK2ikB2F8CbRBuuUMt71cN9YizOgI/dPMIw4P/2d
+	 vMdR/rbBQLQFCjuFCaxt3ph02e1oGVwFk0jtQAhtQa88t7EnGAOPRqC8pwYk1p3PykfGc
+	 MKZTVbcD09yqWk9dZL4M+bxdzd901nhNxIwAqhMXDC2awNj3wtf9qaJZXw0cLNq7ngZJ3
+	 B7DXeOJXgpFsH1rB7D0ip1yX/icSEnf2uAu+eSyl9NIbCj83W4dvNxiFn+yQcbagRIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAHq0XB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fNoe11if;
+	arc=none smtp.remote-ip=95.215.58.88
+Received: from out-88.mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04676606A31A
-	for <live-patching@vger.kernel.org>; Sat, 26 Dec 2026 12:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0044C606A31F
+	for <live-patching@vger.kernel.org>; Mon, 28 Dec 2026 12:40:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0044C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAHq0XB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CA521F000DA;
-	Sat, 26 Dec 2026 12:20:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798287622;
-	bh=ysdzbzsFJBXF4kLzPwDRQ+Dr4kyrdQGb3ZKPcSUQXkM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VUAHq0XBcbWGYxb9AXdpzZ4RcKD7gY36UmBmPD47zxI6nKPvf3Srsjh33bqbFDMWJ
-	 0h+CP7zE51UYh15HgpXnKRxrvkZoPGRbVT++5LFBKwdsUoNNcSY+/A8Kfq7WxiJAGi
-	 UWrySwcQkgI/BB3PDM62HZ4qIagQ6zzj/R6K7MzDUmqwn8MPb3Q4FaoTp9uaeCEdF5
-	 Gza9VgJkRbnhmmVE2hswUm9U5YMTbrNrmIVvn0UzAo22HGv04BNLaahi+jIpqYBveH
-	 O1Ok6fHoAkQjiH3yQytL2ARPhJnsQ2Q1Jgma8IpHO3SX+AtBKKh7MgvGO/iWqAgtyU
-	 +OE0G6jfx7ePQ==
-Message-ID: <sashiko-outbox-288928@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/6] objtool/klp: Find ftrace call sites in
- __patchable_function_entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "George Guo" <dongtai.guo@linux.dev>, jpoimboe@kernel.org, puranjay@kernel.org
-Cc: peterz@infradead.org, joe.lawrence@redhat.com, song@kernel.org, mbenes@kernel.org, guodongtai@kylinos.cn, live-patching@vger.kernel.org
-In-Reply-To: <20261226115523.224712-3-dongtai.guo@linux.dev>
-References: <20261226115523.224712-1-dongtai.guo@linux.dev>
- <20261226115523.224712-3-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fNoe11if
+X-Envelope-To: live-patching@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1eBZv2HkwYkg/KMUPA6RLRqmdhQ25e2wzbe+3fhebB4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798461647; v=1; x=1799066447;
+ b=fNoe11ifXzRQHDY7O95xDlBYXmwnCJOwaH/6Qox9AnNECQPXYRcqe6SnwdDw7dpEpv9Nuedf
+ D4gdCvqN0HPyS2ZUECXprOdsQzVkmepRiExCxjyVJ+UrorNrM/W5e9QQbE+sIkvln6bxcXVz7AS
+ RAEPHrnzcqzZ2tzGpTZWzSGE=
+X-Envelope-To: live-patching@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8ef58e2f12280c9c;
+	Mon, 28 Dec 2026 12:40:46 +0000
+X-Mizu-Trace-ID: 8ef58e2f12280c9c
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: jpoimboe@kernel.org,
+	puranjay@kernel.org,
+	peterz@infradead.org,
+	joe.lawrence@redhat.com,
+	song@kernel.org,
+	mbenes@kernel.org,
+	guodongtai@kylinos.cn,
+	live-patching@vger.kernel.org
+Subject: Re: [PATCH v3 2/6] objtool/klp: Find ftrace call sites in __patchable_function_entries
+Date: Mon, 28 Dec 2026 04:40:31 -0800
+Message-ID: <20261228124031.92129-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-288928@kernel.org>
+References: <sashiko-outbox-288928@kernel.org>
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -61,114 +72,43 @@ List-Unsubscribe: <mailto:live-patching+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:live-patching+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:20:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] objtool/klp: create_fake_symbols() fails on arm64 R_NONE PFE
-  relocations
-- [Medium] objtool/klp: missing is_undef_sym() check in PFE relocation
-  lookups
---
+On Sat, Dec 26, 2026 at 12:20:21PM +0000, sashiko-bot@kernel.org wrote:
+> Can a non-R_NONE relocation to an undefined symbol still match an undefined
+> STT_FUNC here and set elf->pfe_offset to 0?
 
-commit c7ccbfd404389eb2c6488f31d7cdde33cea5aaba
-Author: George Guo <guodongtai@kylinos.cn>
+Yes.  I reproduced it with a hand-written PFE entry which refers to a
+local label in a discarded COMDAT section.  ld.lld -r keeps
+R_AARCH64_ABS64 and sets the symbol to 0.  With the CALL_OPS layout and
+an undefined STT_FUNC symbol in the object, read_pfe_offset() then finds
+0 instead of -8.
 
-objtool/klp: Find ftrace call sites in __patchable_function_entries
+If this happens in the original object, klp diff rejects a changed
+function:
 
-This commit scans __patchable_function_entries sections in addition to
-__mcount_loc when marking traceable functions, reads the PFE offset
-separately for the original and patched objects, and skips R_NONE
-relocations while allowing objects without usable PFE entries.
+  error: objtool: target: no ftrace call site, can't patch
 
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index 49442f65ae9dd..4d0b27da96d90 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
+If it happens in the patched object, klp diff can silently drop the
+CALL_OPS prefix and the PFE entry of a cloned function.
 
-[ ... ]
+I couldn't trigger it with compiler-generated entries.  Clang's entries
+refer to the section symbol, and are discarded together with the
+function.
 
-> @@ -294,34 +293,30 @@ static int read_pfe_offset(struct elf *elf)
->  		if (!sec->rsec)
->  			continue;
-> =20
-> -		has_pfe =3D true;
-> -
->  		for_each_reloc(sec->rsec, reloc) {
-> -			unsigned long target =3D reloc->sym->offset + reloc_addend(reloc);
-> +			unsigned long target;
->  			struct symbol *func;
-> =20
-> +			if (reloc_type(reloc) =3D=3D R_NONE)
-> +				continue;
-> +
-> +			target =3D reloc->sym->offset + reloc_addend(reloc);
-> +
->  			/* arm64 func */
->  			func =3D find_func_containing(reloc->sym->sec, target);
->  			if (func) {
->  				elf->pfe_offset =3D target - func->offset;
-> -				return 0;
-> +				return;
->  			}
+I'll skip relocations which are R_NONE or refer to an undefined symbol
+in all three places, including convert_pfe_reloc().
 
-[Severity: Medium]
-Can a non-R_NONE relocation to an undefined symbol still match an undefined
-STT_FUNC here and set elf->pfe_offset to 0?
+> Does create_fake_symbols() fail on arm64 when a __patchable_function_entries
+> section in e.patched starts with an R_NONE relocation?
 
-read_symbols() puts symbol 0 (STN_UNDEF) and all SHN_UNDEF symbols into
-section 0 at offset 0.  With ld.lld -r, a relocation to a discarded section
-can be rewritten to symbol 0 while keeping its original relocation type
-(such as R_AARCH64_ABS64), bypassing the R_NONE check so
-find_func_containing() returns an arbitrary undefined function.
+Yes, I reproduced this one too, again only with a hand-written entry.
 
-On arm64 with CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS, pfe_offset must be -8.
-Setting it to 0 causes mark_traceable_functions() to miss traceable
-functions and __clone_symbol() to omit the 8-byte CALL_OPS prefix.
+It isn't specific to PFE sections, so I'll fix it in a separate patch.
+I'll use the first non-R_NONE relocation to infer the entry size, and
+skip the section if all relocations are R_NONE.
 
-mark_traceable_functions() and convert_pfe_reloc() have the same gap.
-Skipping is_undef_sym(reloc->sym) in these lookups (or in find_pfe_func())
-avoids querying section 0.
+I'll include both fixes in v4, along with regression tests.
 
-[ ... ]
-
-> -	if (has_pfe) {
-> -		ERROR("can't find __patchable_function_entries offset");
-> -		return -1;
-> -	}
-> -
-> -	return 0;
->  }
-
-[Severity: Medium]
-Does create_fake_symbols() fail on arm64 when a __patchable_function_entries
-section in e.patched starts with an R_NONE relocation?
-
-Compiler-emitted __patchable_function_entries sections have sh_entsize =3D=
-=3D 0
-and 8-byte entries on arm64, but create_fake_symbols() derives entry_size
-from the first relocation only:
-
-tools/objtool/klp-diff.c:create_fake_symbols() {
-    ...
-	entry_size =3D sec->sh.sh_entsize;
-	if (!entry_size) {
-		entry_size =3D arch_reloc_size(sec->rsec->relocs);
-		if (sec_size(sec) !=3D entry_size * sec_num_entries(sec->rsec)) {
-			ERROR("%s: missing special section entsize or annotations", sec->name);
-			return -1;
-		}
-	}
-    ...
-}
-
-On arm64, arch_reloc_size() returns 4 for R_AARCH64_NONE (its default case),
-so the size check fails and klp diff aborts even though read_pfe_offset()
-now allows objects with R_NONE or no usable PFE entries.
-
-Skipping R_NONE relocations when determining entry_size, or returning 8 for
-R_AARCH64_NONE in arm64's arch_reloc_size(), would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226115523.2247=
-12-1-dongtai.guo@linux.dev?part=3D2
+Thanks,
+George
