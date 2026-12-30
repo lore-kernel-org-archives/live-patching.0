@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463387;
-	b=b+mT5xiR+C41N4VPk390VaBdZbAAYNdoNxH4zfxdyOFfw+Ae30Wf5q1ZQcSKN5zfkzra
-	 3PTGJBEsL2pSAdX5OT/8/e4tz7UPoTacQFR6/7INNr6ANKWxtxea2bV1iFf7MgJYB8Vj6
-	 qrAMhuuOg6z5ob32GhkthhRgaRWk3SAmEZraZ5PW2cUAZwtlDKztFJWmCPLuC9vYZm+Ev
-	 LuJRyeO5H1pGDKOcUa3KTK2AYDaAva7FbqTUUQDedct1yPK3/BHu5ArzZU11SRa++wSRH
-	 FPH8o7r9OEceGoZ/uP0ZOnD4/PwBFbSfg3G+vufjHP8CbBLf8NLdX3MMKEl+3QaF7DA==
+	t=1798634694;
+	b=CzLZBClUBY/f6MCw+1z0QaNTDQTmtfbOCLdqSnAYZGs/g3OYOrd+D5wzCMZdH1e2kTgv
+	 F0V3pc4Fi+hktPTUw6poiAoTRbmTcCg80x5PQzst23EzzvIzneOiU2Vo9eSS0WciajdI4
+	 kzUJwSJppR2MXp4WsEBQifiuEpLvSLIs2GZQe4txWZUicdDr/Bzk01bEECykJWCfWG2E4
+	 eWQZB1iCPiMuPYZoT+WVVdj/7KnZ4tpd2kVZpKdUzYqz60z/N2DCfsfU9vyl9XY8hkNMq
+	 FKWvK8N2cykGN/A/oN0e96VP34AGHqIRPp3u4N4ekYgj7UNmN0eZ6l+9lJyUuMWyZMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463387;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634694;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KQDWvcc/Ny72/X51C7SmQZo3PXrX8xT3NfqS25noADw=;
-	b=BIgj89B83nT099IgfAgGQLOjA3drroPdE9g20qiwUYEEw2AttEPohUoRdx4vgUX6Gjkl
-	 2HrBkpcV4gxm5OBhGRUGJ069pUl9HMpAmJrjRmmpb10HRnkedDE8cM6H0o6gIfvvzDG/r
-	 BL0Pb+z+hSLatBir6KPbY3J9eWad3S0emHGRW8OxqZH/L1fyEzpLqD6cFWX2CLFwfepw1
-	 slI+NriR4cRa0FXCyc0IIz9HQFsustjZ42/Qp8sqPb2QgwxpwcbTaNWP3j4Chx1z/iDLy
-	 DPq/+h11zwtXhoucoQcPedaq9acphO6sWKrYdpv0PuFm0zW8nql37dsvhigKq1W3MwA==
+	bh=Yv/0JC1gmzASEy5tUpp4vspZvF+eF7N5EOpoq84siaM=;
+	b=3p9WQ6ZL3lyBhzv9rXLu/FTBYKfGZ8h6F51rZuloOUUjd9yUnaXSYOw2nZdoHRTK9Dun
+	 v+OyuRp3ByEgo6pVbAR8KiLR+O3UtWQQrdvtujcQ4cWpcp7pnqU916yzVXLXSepvUTOx6
+	 fwToR+q8/tHVCwT8LQ4gcS3O+1+EwRPZTmX7nobuSG4fGU9gC0FGnZk/dEFNrrXqe2y1I
+	 eM+yCoCSR6Xkah/Uf+UCxBwM3t1zei8dt7gUk2hNEizsbmyGJPVZlCOC7lkWnsLlJ7PAV
+	 4KdZbmd/tkKvAxeNEc5y2svLNzxlT62gN4fenqjtzJuNNBS33O0Non2XTD6hOX9d5ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NqJp1IHL;
-	arc=none smtp.remote-ip=95.215.58.134
-Received: from out-134.mta1.migadu.com (out-134.mta1.migadu.com [95.215.58.134])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7F1Oted;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2A0606A682
-	for <live-patching@vger.kernel.org>; Mon, 28 Dec 2026 13:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2A0606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8CA606A31F
+	for <live-patching@vger.kernel.org>; Wed, 30 Dec 2026 12:44:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8CA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NqJp1IHL
-X-Envelope-To: live-patching@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fOdlrvSN4+H0GNct24esLziD54yusnleKpUsU4Ew9jk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798463384; v=1; x=1799068184;
- b=NqJp1IHL3nN81RxxpUx5fWz132cMfNIjQe2wR0nepWcgquOijHFu+ZM2KhI/6ONgRkUyKRaM
- DCoATRD+J65l95Pysoq1m81gC6nGDezBrn8Uvvuj7vISTmnXPflSlIpKcZ1Z32QMHQ05uwt5OJW
- Yth3/ygLXe4m5l3vso/OWFR4=
-X-Envelope-To: live-patching@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0ba5adba78908be;
-	Mon, 28 Dec 2026 13:09:44 +0000
-X-Mizu-Trace-ID: d0ba5adba78908be
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org
-Cc: x86@kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7F1Oted
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso55699665e9.1
+        for <live-patching@vger.kernel.org>; Wed, 30 Dec 2026 04:44:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798634692; x=1799239492; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yv/0JC1gmzASEy5tUpp4vspZvF+eF7N5EOpoq84siaM=;
+        b=w7F1Oted1h5n7hXNercU+vJXSTLiBD3zY7v/2wNlcjkz9uZK6SXiCwbqPaxYLs3QvI
+         IjCp5YKPsEinpkcY74fMzycgw+L9pBeferASabPrBdr+9pcOExD3AVvppg7QaVghn/qi
+         zJVhQbIsyWL5ByIj01KQIMFZ4UG9Tko10NKPNj2p5bkGUCPoafBI2Q7XsheDR/b+Ngxi
+         7jr4wRmQ4p/xHNcqTea09Zx3uyYfJT36V7DQDKVkUcE1fFvNqpQ7hiXbQiOxd3nXqnBT
+         lhWPLkFHC31FUl1ifOqZzAtLsPae/I91yj16FQfQIkjG6YQE5KEhBQ5m05+FcQiJ8uxz
+         uvhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798634692; x=1799239492;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yv/0JC1gmzASEy5tUpp4vspZvF+eF7N5EOpoq84siaM=;
+        b=RKr7ECcP5ydMxt2UOURi296mhZE2znr+viV4Mn/X0xHXrh16nm+DdDXCoQ89T8ixXv
+         BEYQAF+B5dnPLS9kCIMVoMrQSv+gByTtJSS+VUOHXmCEBtePgab+xst71mpPOBcw+iLc
+         k2ek+lrQosTbPwJ9kYm81mwG9pyfF+5Y2Zp+nkNxE32e9WgBImHOsWbhDZm7wPpv7xWN
+         kZvVXcMakXlCR3mLkWINkH8uRMxH9xlYP1y8CB/1Wde79Ah7c7Zo1HNt3eBCsw2hJF6X
+         DxcASp1uRDBopFK8zFi5nU0A4FqKhZtMVjTSHAGtZX3nY4dfKfGnaK9gIJMNbZBcK7JY
+         44Ow==
+X-Forwarded-Encrypted: i=1; AL+hErGm6fZw5lecUCF/2wddoMY/gMv9cZR2DWJAUdjOWWKtYalc2TShOe5GCe6gSAib57EQFdkCS0Uh574wCo4N@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWaEvVwLTcb07NU1eneOJZNLjpDH+a9DX+cz4DUoxKUcfhJ9iJ
+	zOlf+LDE6GVBVALp0RLl4/6n29qJV59KqE8Ufd9lVLoOS6O2sDb0LKPY
+X-Gm-Gg: AZFdTZdD5mauYXbEJ8leuMwAYWZy/yepYu3wiSEfgyPAwjDziWxjyB767FLBw8YUkJw
+	T7MCEiGZRN+KS5RuJF+yPkZMJ3LtTU8Q007IlSh2aEXb+ONtiOqgNxrCnD98iLxpmpPeKneCGLg
+	GaTP5F/m+xJvC2XiB/LTH+ecquxSu51Fzf202DAgJByyZH2GlK6mFNE6F+OdoaBZnTTy09P367r
+	LwSlxrKBIaq8lNaEfA9N9GXrZBKDk7a6D96rhH4KwaAi+OUX+E+znBfs6lmO09Ij6F1P5SgCdgD
+	lBiuqqzyxPB+52Zq4ZZ+9O2qYoIlKvNtKzybrvaRt+zpKUP5DjxM78XsrE/6K86bPqYrUupJ74K
+	A4I5kDuDOOu5TDFEjSRTVnuVhKz9ocgMEbVYgOfVwedsULE58NI+JfG2UyrD3Puf9x1XH6Zzgr0
+	w7tIhqumDogYmLE21YPhkqRcTCQ92zlrwU+4PUrXi8s8mGKA89XOwLZmvStTj1tSFN+fs0ORXUm
+	19Awn79PnBMJVz12oTHQEd1qDxBXRH9lvEOmCMvwnmjf6HU2MbHgx3mmDUU4cQecD/Sfu7Z3XHb
+	abzUCVloMyONvUfqIC1NZ0weOFERkzoW4lzgqx7esWZJi0S+WP4zNcA+1z1ve923cKCpE8mu8hu
+	hxJifUDbm/h9Be+S7mlYkEdXFRjlMUXTq9TQl36mzy95h0AgMmisw0ipjUAkJeYXnPZJRRzdVsw
+	==
+X-Received: by 2002:a05:600c:620c:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdcf8e49ffmr436394025e9.30.1798634692120;
+        Wed, 30 Dec 2026 04:44:52 -0800 (PST)
+Received: from Developer ([216.234.217.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm877398345e9.6.2026.12.30.04.44.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:44:51 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Miroslav Benes <mbenes@kernel.org>,
+	Petr Mladek <pmladek@suse.com>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Song Liu <song@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
 	live-patching@vger.kernel.org,
-	peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	mark.rutland@arm.com,
-	nathan@kernel.org,
-	nsc@kernel.org,
-	herbert@gondor.apana.org.au,
-	mbenes@suse.cz,
-	pmladek@suse.com
-Subject: Re: [PATCH v5 16/22] objtool/klp: Add arm64 support for prefix/PFE detection
-Date: Mon, 28 Dec 2026 05:09:33 -0800
-Message-ID: <20261228130933.93874-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ce2b335e152b37fe79f5d48cb65e00e363736141.1797232818.git.jpoimboe@kernel.org>
-References: <ce2b335e152b37fe79f5d48cb65e00e363736141.1797232818.git.jpoimboe@kernel.org>
+	linux-doc@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] Documentation: livepatch: Kretprobes no longer conflict with livepatches
+Date: Wed, 30 Dec 2026 14:44:44 +0200
+Message-ID: <20261230124444.36858-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Mailing-List: live-patching@vger.kernel.org
 List-Id: <live-patching.vger.kernel.org>
 List-Post: <mailto:live-patching@vger.kernel.org>
@@ -81,41 +107,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Josh,
+The list of limitations says that a kretprobe and a livepatch cannot be
+used on the same function. This has not been true since commit
+0bc11ed5ab60 ("kprobes: Allow kprobes coexist with livepatch"). Only
+kprobes with a post_handler still register their ftrace handler with
+FTRACE_OPS_FL_IPMODIFY, and a kretprobe has none.
 
-On Sun, Dec 13, 2026 at 11:28:31PM -0800, Josh Poimboeuf wrote:
-> Add arm64 support for detecting prefixed areas before functions (for
-> kCFI or ftrace with call ops), and __patchable_function_entries (for
-> ftrace with call ops or args).
+Tested with the test_klp_livepatch selftest module and probes on
+cmdline_proc_show(), on distribution kernels from 5.14 to 7.0, in both
+orders. Kretprobes and kprobes without a post_handler kept firing while the
+patch was enabled. A livepatch was refused with -EBUSY when a kprobe with
+a post_handler was there first, and such a kprobe did not work when the
+livepatch was there first.
 
-While preparing the LoongArch klp-build v5 series [1], I found that klp
-diff rejects every changed function on LoongArch, and that arm64 has the
-same problem.  It only looks for ftrace call sites in __mcount_loc, but
-both architectures record them in __patchable_function_entries.
+Describe the conflict that is left.
 
-I've sent the fix separately, now at v4 [2].  It applies on top of this
-v5, and also fixes three other issues which Sashiko reported on this
-patch:
+Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
+---
+ Documentation/livepatch/livepatch.rst | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-  - A single PFE offset per object drops PFE entries when some functions
-    start with BTI C and others don't (patch 1).
+diff --git a/Documentation/livepatch/livepatch.rst b/Documentation/livepatch/livepatch.rst
+index 2567e09..8cd3cbd 100644
+--- a/Documentation/livepatch/livepatch.rst
++++ b/Documentation/livepatch/livepatch.rst
+@@ -445,12 +445,15 @@ The current Livepatch implementation has several limitations:
+     this is handled on the ftrace level.
+ 
+ 
+-  - Kretprobes using the ftrace framework conflict with the patched
+-    functions.
++  - Kprobes with a post_handler conflict with the patched functions when
++    they use the ftrace framework.
+ 
+-    Both kretprobes and livepatches use a ftrace handler that modifies
+-    the return address. The first user wins. Either the probe or the patch
+-    is rejected when the handler is already in use by the other.
++    Both these kprobes and livepatches use a ftrace handler that is allowed
++    to modify the instruction pointer. The first user wins. Either the probe
++    or the patch is rejected when the handler is already in use by the other.
++
++    Kretprobes, and kprobes without a post_handler, do not conflict. They
++    can be used at the entry of a patched function.
+ 
+ 
+   - Kprobes in the original function are ignored when the code is
+-- 
+2.51.0.windows.1
 
-  - R_NONE relocations and null symbols can match an undefined function
-    (patch 2).
-
-  - read_pfe_offset() can fail on an object without changed functions
-    (patch 4).
-
-Could you take a look when you split and repost the arm64 series?
-Patches 1 and 2 fix this patch directly, so feel free to fold them in.
-Patch 4 fixes the call site lookup, and is needed because the check is
-already in tip objtool/core.  The series also adds arm64 tests for these
-cases.
-
-If it's easier for you, I can rebase it on your next version.
-
-[1] https://lore.kernel.org/all/20261215141916.16384-1-dongtai.guo@linux.dev/
-[2] https://lore.kernel.org/all/20261228125043.92863-1-dongtai.guo@linux.dev/
-
-Thanks,
-George
